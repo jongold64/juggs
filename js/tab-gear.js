@@ -94,7 +94,7 @@ export function renderGear(D, c, rollBtn) {
       </div>
       <div class="gear-result"><b>Attack ${signed(atk.total)}</b> ${rollBtn(`${w.name} attack`, atk.total)}
         <span class="hint">${esc(D.abilitiesById.get(atk.ability).name)} + ${esc(D.skillsById.get(atk.skill).name)} + quality${
-          w.effect && w.effect !== c.signature.offensive ? ' · non-Signature Effect: −1' : ''}</span> ${overWarn(w.quality)}
+          R.offSignature(D, c, w.effect) ? ' · non-Signature Effect: −1' : ''}</span> ${overWarn(w.quality)}
         <button type="button" class="tiny" data-gear="remove-weapon" data-arg="${i}">Remove</button></div>
       ${w.notes ? `<p class="hint">${esc(w.notes)}</p>` : ''}</div>`;
   }).join('');

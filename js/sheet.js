@@ -146,11 +146,13 @@ export function renderSheet(D, c) {
   const sigName = id => D.effectsById.get(id)?.name || D.maneuversById.get(id)?.name || '';
   const extras = c.signature.extra.slice(0, R.extraSignatureSlots(D, c).count).filter(Boolean).map(sigName);
   const extraField = extras.length ? field('Expanded Signature', extras.join(' · ')) : '';
+  const sigEffects = R.signatureEffects(D, c);
+  const mainLabel = c.signature.offensive === 'healing' ? 'Effect (1 more box on an Effort 2+ heal)' : 'Effect (1-box rung free on an Effort 2+ hit)';
   const small = `<section class="s-box"><h3>Signature</h3>${man
-    ? `${field('Maneuver (free on an Effort 2+ hit)', man.name)}<p class="s-hint">No one can use it on you while you can act.</p>`
-    : `${field('Effect (1-box rung free on an Effort 2+ hit)', eff(c.signature.offensive))}
-      <p class="s-hint">DR ${R.signatureDR(D, c)} against damage of each Signature type${
-        [c.signature.offensive, ...c.signature.extra].includes('healing') ? ' (Healing: against Void and Necrotic)' : ''}. Any other Effect: −1 to the roll.</p>`}${extraField}</section>
+    ? `${field('Maneuver (free on an Effort 2+ hit)', man.name)}<p class="s-hint">${man.as_signature ? `${esc(man.as_signature)} ` : ''}No one can use it on you while you can act.</p>`
+    : field(mainLabel, eff(c.signature.offensive))}${extraField}${sigEffects.length
+    ? `<p class="s-hint">DR ${R.signatureDR(D, c)} against damage of each Signature type${
+      sigEffects.includes('healing') ? ' (Healing: against Void and Necrotic)' : ''}. Any other Effect: −1 to the roll.</p>` : ''}</section>
     <section class="s-box"><h3>Power Source</h3><p>${R.powerSources(D, c).map(s => esc(D.sourcesById.get(s).name)).join(' · ')}</p>
       <p class="s-hint">Physical always applies.</p></section>
     <section class="s-box"><h3>Wealth &amp; Standing</h3>${field('Wealth Tier', `${wealth} · ${w.name}`)}${field('Cash on Hand', R.cashOnHand(D, wealth))}

@@ -41,6 +41,16 @@ export function extraSignatureSlots(D, c, level = c.level) {
 // gives it against Void and Necrotic damage instead.
 export const signatureDR = (D, c) => tierNumber(D, c.level);
 
+// The Effect types that count as your Signature: the one you chose and any Expanded Signature Effects you have the slots for.
+export function signatureEffects(D, c, level = c.level) {
+  const extra = (c.signature?.extra || []).slice(0, extraSignatureSlots(D, c, level).count);
+  return [c.signature?.offensive, ...extra].filter(id => id && D.effectsById.has(id));
+}
+
+// Using an Effect type that is not one of your Signatures is −1 to the roll. Void never takes the −1.
+export const offSignature = (D, c, effect, level = c.level) =>
+  !!effect && effect !== 'void' && !signatureEffects(D, c, level).includes(effect);
+
 // Levels at or below `level` where something happens.
 export const levelsUpTo = (list, level) => list.filter(lv => lv <= level);
 export const isTierChange = (D, level) => D.core.advancement.tier_change_levels.includes(level);

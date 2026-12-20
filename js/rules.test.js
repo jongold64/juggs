@@ -208,6 +208,14 @@ check('Expanded Signature: 1 extra (Effect only) at Novice, Maneuvers from Seaso
 check('No extra Signatures without the Feat', R.extraSignatureSlots(D, make()).count, 0);
 check('A Maneuver can be the Signature', [clean(D, { signature: { offensive: 'knockdown' } }).signature.offensive, clean(D, { signature: { offensive: 'nonsense' } }).signature.offensive], ['knockdown', '']);
 check('Signature DR is the tier number', [1, 5, 9, 13, 17].map(level => R.signatureDR(D, make({ level }))), [1, 2, 3, 4, 5]);
+{
+  const sig = { offensive: 'knockdown', extra: ['fire', 'cold'] };
+  const novice = make({ level: 1, feats: { 1: 'expanded-signature' }, signature: sig });
+  check('Signature Effects: a Maneuver is not one, an Expanded Signature Effect is', R.signatureEffects(D, novice), ['fire']);
+  check('Second Expanded Signature counts at Legendary', R.signatureEffects(D, make({ level: 17, feats: { 1: 'expanded-signature' }, signature: sig })), ['fire', 'cold']);
+  check('Off-Signature −1: not for an Expanded Signature Effect or Void, yes for others',
+    ['fire', 'void', 'cold', ''].map(e => R.offSignature(D, novice, e)), [false, false, true, false]);
+}
 const caster1 = make({ genres: ['magic'], focus: ['cast-attack'] });
 check('Near utility cantrip is free for a practitioner', R.spellStepSummary(D, caster1, D.spellsById.get('message').steps[0]).mana, 0);
 check('Self cantrip is free for a practitioner', R.spellStepSummary(D, caster1, D.spellsById.get('disguise-self').steps[0]).mana, 0);
@@ -287,6 +295,7 @@ check('14 Effect types + Healing', D.effects.length, 15);
 check('Old conditions merge', clean(D, { play: { conditions: ['dazed', 'stunned', 'exhausted', 'invisible', 'quickened'] } }).play.conditions, ['stunned', 'weakened', 'hidden', 'hasted']);
 check('Conditions with no new home are dropped', clean(D, { play: { conditions: ['confused', 'petrified', 'doomed', 'blessed'] } }).play.conditions, []);
 check('Old supplemental Effects map or clear', [clean(D, { signature: { offensive: 'gravity' } }).signature.offensive, clean(D, { signature: { offensive: 'shadow' } }).signature.offensive], ['force', '']);
+check('Expanded Signature picks survive loading, renamed', clean(D, { signature: { offensive: 'fire', extra: ['gravity', 'cold'] } }).signature.extra, ['force', 'cold']);
 check('Old weapon Effect maps', clean(D, { weapons: [{ name: 'x', effect: 'nature' }] }).weapons[0].effect, 'earth');
 
 // Loading old or broken saves

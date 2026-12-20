@@ -74,7 +74,8 @@
       "boxes": 1,
       "pool": "stamina"
     },
-    "rank": 1
+    "rank": 1,
+    "as_signature": "As a Signature: once per round, aim with no Action and no Stamina; your next ranged attack this round gets +2 and ignores partial cover."
   },
   {
     "id": "flurry",
@@ -95,7 +96,8 @@
     "cost": {
       "reactions": 1
     },
-    "notes": "Overlaps the Duelist Specialty's Riposte. Kept for now (DECISIONS.md)."
+    "notes": "Overlaps the Duelist Specialty's Riposte. Kept for now (DECISIONS.md).",
+    "as_signature": "As a Signature: once per round, Counter without spending a Reaction."
   },
   {
     "id": "shove",

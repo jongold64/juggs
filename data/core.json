@@ -373,7 +373,7 @@
       "backlash": "7 more boxes; casters: Catastrophic Fallout"
     }
   ],
-  "effects_rule": "Declare the type before rolling. Spend boxes before the roll (Stamina for weapons, Mana for Powers, Resolve for Spirit and social actions), paid win or lose. Non-Signature type: -1 to the roll. Your Offensive Signature's 1-box rung is free on an Effort 2+ hit, if you choose.",
+  "effects_rule": "Declare the type before rolling. Spend boxes before the roll (Stamina for weapons, Mana for Powers, Resolve for Spirit and social actions), paid win or lose. Non-Signature type: -1 to the roll. Your Signature Effect's 1-box rung is free on an Effort 2+ hit, if you choose. A Healing Signature fires on a heal instead: heal with Effort 2+ and the target unmarks 1 more box, free.",
   "costs_rule": "Basic Attack, Basic Cast and Basic Press are free. Anything added costs at least 1 box. Techniques: Rank less the tier discount (0 / 1 / 2 / 3 / 4), minimum 1. Effort: not reduced except by Effort Discipline.",
   "object_dc": [
     {

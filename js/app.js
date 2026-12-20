@@ -352,7 +352,8 @@ function renderCharacter() {
     ${problems(R.featProblems(D, c))}
     <label class="field">Signature <select data-bind="signature.offensive">${groupedOptions([['Effects', effectOpts],
       ['Maneuvers', D.maneuvers.map(m => ({ value: m.id, label: m.name }))]], c.signature.offensive, 'None')}</select></label>
-    <p class="hint">An Effect or a Maneuver, free on an Effort 2+ hit. Any other Effect is −1 to the roll. The Expanded Signature Feat adds more.</p>
+    <p class="hint">An Effect or a Maneuver, free on an Effort 2+ hit (Healing: on an Effort 2+ heal, 1 more box). Any other Effect is −1 to the roll. The Expanded Signature Feat adds more.${
+      D.maneuversById.get(c.signature.offensive)?.as_signature ? ` ${esc(D.maneuversById.get(c.signature.offensive).as_signature)}` : ''}</p>
     ${(() => {
       const slots = R.extraSignatureSlots(D, c);
       const groups = [['Effects', effectOpts], ...(slots.maneuvers ? [['Maneuvers', D.maneuvers.map(m => ({ value: m.id, label: m.name }))]] : [])];

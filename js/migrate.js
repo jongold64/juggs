@@ -157,7 +157,9 @@ export function migrate(raw, featLevels = []) {
     c.play = { ...c.play, conditions: [...new Set(c.play.conditions.map(x => rename(CONDITIONS, x)))] };
   }
   if (isObj(c.signature)) {
-    c.signature = { offensive: rename(EFFECTS, c.signature.offensive), utility: rename(EFFECTS, c.signature.utility) };
+    const sig = c.signature;
+    c.signature = { ...sig, offensive: rename(EFFECTS, sig.offensive), utility: rename(EFFECTS, sig.utility) };
+    if (Array.isArray(sig.extra)) c.signature.extra = sig.extra.map(s => rename(EFFECTS, s));
   }
   if (Array.isArray(c.weapons)) c.weapons = c.weapons.map(w => (isObj(w) ? { ...w, effect: rename(EFFECTS, w.effect) } : w));
   if (Array.isArray(c.powers)) {

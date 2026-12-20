@@ -506,3 +506,9 @@ design, with Pilot and Tactics station rolls moved to Operate and Analyze. Gunne
   "players can't call one"), Spirit Over Flesh (Belief 3+; pay a Body or Mind roll's Effort from Resolve), Serene Guard
   (Serenity 2+) and Quiet Word (Morale 2+; a Quick Rest also clears 2 Hurt Resolve boxes). Drafted by Claude,
   approved as drafted; page count not a concern.
+- **Signature rulings (decided 2026-12-20):**
+  - **Aimed Shot and Counter as a Signature:** they come before or instead of a hit, so a Signature one works once per
+    round with no Action, Reaction or Stamina (Aimed Shot: your next ranged attack this round +2, ignoring partial cover).
+  - **Healing Signature:** fires on a heal, not a hit: heal with Effort 2+ and the target unmarks 1 more box, free.
+  - **Expanded Signature gives Signature DR from Novice**, even while its extra Effect has no free rung.
+  - **Relentless** (Striker, Heroic) counts as Effort 2 for your Signature, Effect or Maneuver.
