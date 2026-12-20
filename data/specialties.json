@@ -141,8 +141,8 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Interpose: Spend 1 Reaction to take a hit meant for any adjacent ally. You receive all damage and conditions. (Synergy: also clears 1 Fear from the ally) Hold the Line: If you did not move this round, your Deflect threshold increases by +2 until your next turn. Brace: Spend 1 Stamina to ignore the first Condition applied to you this round.",
-        "at_the_table": "Hold the Line and Brace stack. Interpose triggers as a Reaction — it does not cost your Action."
+        "text": "Interpose: Once per round, take a hit meant for any adjacent ally without spending a Reaction; each further Interpose that round costs 1 Reaction. You receive all damage and conditions. (Synergy: also clears 1 Fear from the ally) Hold the Line: If you did not move this round, your Deflect threshold increases by +2 until your next turn. Brace: Spend 1 Stamina to ignore the first Condition applied to you this round.",
+        "at_the_table": "Hold the Line and Brace stack. Interpose is free once per round, then costs a Reaction. It never costs your Action."
       },
       {
         "tier": "Seasoned",

@@ -495,3 +495,7 @@ design, with Pilot and Tactics station rolls moved to Operate and Analyze. Gunne
   Origin or Background (the street, a company, a noble house, a temple, a crew): Reputation counts 1 higher there and 1
   lower (minimum 0) in the circle opposed to it. Highborn keeps its flat Reputation 2, as does the Noble Background.
   Replaces the Player Book's one-off notes for Street Survivor and Corporate Asset.
+- **Interpose (decided 2026-12-20):** any Defender may Interpose: spend 1 Reaction to take a hit meant for an adjacent
+  ally, receiving all its damage and conditions. A Guardian Interposes once per round without spending a Reaction;
+  further Interposes that round cost 1 Reaction each. Replaces the Defender's "Interpose costs 0 Reactions once per
+  round", which named an ability only the Guardian had.

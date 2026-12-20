@@ -55,7 +55,7 @@
       {
         "step": 1,
         "level": 1,
-        "text": "+1 DR (stacks with armor). Interpose costs 0 Reactions once per round.",
+        "text": "+1 DR (stacks with armor). Interpose: spend 1 Reaction to take a hit meant for any adjacent ally. You receive all damage and conditions.",
         "tier": "Novice"
       },
       {
