@@ -88,8 +88,8 @@
     "kind": "stepped",
     "domain": "universal",
     "magic": false,
-    "prerequisite_text": "A declared Offensive Signature Effect",
-    "text": "Declare one more Offensive Signature Effect. It works exactly like your first: no penalty to use, and on an Effort 2+ hit you may fire its 1-box rung for free (one Signature per hit). Choose a type that fits your Power Source or concept; it can be changed between sessions with GM approval.",
+    "prerequisite_text": "A declared Signature",
+    "text": "Declare one more Signature, an Effect or a Maneuver. An extra Effect works exactly like your first: no penalty to use, and on an Effort 2+ hit you may fire its 1-box rung for free. An extra Maneuver works as a Signature Maneuver from Seasoned on. Only one Signature fires per hit. It can be changed between sessions with GM approval.",
     "at_the_table": "",
     "steps": [
       {
@@ -115,12 +115,12 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "A third Offensive Signature Effect."
+        "text": "A third Signature."
       }
     ],
     "requires": [
       {
-        "text": "A declared Offensive Signature Effect"
+        "text": "A declared Signature"
       }
     ]
   },
@@ -4404,7 +4404,7 @@
     "kind": "gated",
     "domain": "mastery",
     "magic": false,
-    "prerequisite_text": "Striker at Veteran tier or above",
+    "prerequisite_text": "Basher at Veteran tier or above",
     "text": "When your Stamina pool drops below half its maximum, you gain +2 to all Attack rolls. This bonus increases to +3 when Stamina drops to box 13 or higher (Injured threshold). This is not voluntary — it activates automatically. Frenzy is always on when the condition is met. It cannot be suppressed.",
     "at_the_table": "",
     "steps": [],
@@ -5202,7 +5202,7 @@
     "domain": "magic",
     "magic": true,
     "prerequisite_text": "Active Magical Specialty, Intellect 4+, Veteran tier+",
-    "text": "Your Effort costs for all Powers are reduced by 1 Mana box, to a minimum of 1. This stacks with the Controller Role at Veteran tier (which reduces Effort on area Techniques by 1). A dedicated Caster who takes this Feat becomes notably more resource-efficient — the combination represents mastery of the cost structure of magical power.",
+    "text": "Your Effort costs for all Powers are reduced by 1 Mana box, to a minimum of 1. This stacks with the Controller Role at Veteran tier (which reduces Effort on area Techniques by 1). A dedicated caster who takes this Feat becomes notably more resource-efficient — the combination represents mastery of the cost structure of magical power.",
     "at_the_table": "All Effort costs reduced by 1 Mana box (min 1 per Effort box). Stacks with the Controller Role at Veteran tier on area Techniques. Permanent. Applies to all schools of casting.",
     "steps": [],
     "requires": [

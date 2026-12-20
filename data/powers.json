@@ -40,8 +40,8 @@
       "tier": "core",
       "basic_cast_pool": "resolve",
       "text": [
-        "Backlash 1 lighter; Fallout inward: you gain Removed (Spirit) for d4 hours, until the bond with your Source is repaired.",
-        "Faith Source: can’t be Defended, only Deflected (Deflect Ability, no skill). A successful cast clears 1 of your own Resolve boxes, unless used against your faith’s values. Can’t be copied, transcribed or learned by watching.",
+        "Backlash 1 lighter; Fallout inward: the caster gains Removed (Spirit) for d4 hours, until the bond with the Source is repaired by prayer, ritual or a meaningful act.",
+        "Faith Source. They can’t be Defended, only Deflected (Deflect Ability, no skill): faith can be evaded, not argued out of existence. A successful cast clears 1 of your own Resolve boxes, unless it is used against your faith’s values. They can’t be copied, transcribed or learned by watching; the power must be called or gifted.",
         "Holy symbols, prayer, laying on hands. The power is your own stored faith, not the deity’s approval for each act; a crisis of faith Drains Mana −2 until resolved. Can’t be Silenced. Native access to the Healing Effect. Authority over the Supernatural: a Divine Power aimed at an undead, demonic, spirit-touched or Void-sourced target counts as 1 Rank higher, at no extra Mana, and can reach Rank 6. Can be Abjured."
       ],
       "default_from_focus": []
@@ -50,7 +50,7 @@
       "id": "innate",
       "name": "Innate",
       "abilities": [],
-      "pools_text": "Any matching the Power",
+      "pools_text": "Any that fits",
       "tier": "core",
       "basic_cast_pool": "stamina",
       "text": [
@@ -86,8 +86,8 @@
       "tier": "core",
       "basic_cast_pool": "resolve",
       "text": [
-        "Backlash 1 lighter; Fallout inward: you gain Removed (Spirit) for d4 hours, until the bond with your Source is repaired.",
-        "Faith Source: can’t be Defended, only Deflected (Deflect Ability, no skill). A successful cast clears 1 of your own Resolve boxes, unless used against your faith’s values. Can’t be copied, transcribed or learned by watching.",
+        "Backlash 1 lighter; Fallout inward: the caster gains Removed (Spirit) for d4 hours, until the bond with the Source is repaired by prayer, ritual or a meaningful act.",
+        "Faith Source. They can’t be Defended, only Deflected (Deflect Ability, no skill): faith can be evaded, not argued out of existence. A successful cast clears 1 of your own Resolve boxes, unless it is used against your faith’s values. They can’t be copied, transcribed or learned by watching; the power must be called or gifted.",
         "Ritual objects, offerings, spoken bargains, drumming, dance. The power is gifted by spirits, ancestors or forces of nature, not your own, so you must keep that relationship: the entity may want something in return, and can renege on the deal or improve it. Can’t be Abjured, since the spirit, not you, is casting. Its Void Effects are not forbidden power."
       ],
       "default_from_focus": [
@@ -116,11 +116,12 @@
       "abilities": [
         "int"
       ],
-      "pools_text": "Stamina (physical lab work); Mana (reactive formulas)",
+      "pools_text": "Stamina",
       "tier": "expansion",
       "basic_cast_pool": "stamina",
       "text": [
-        "TL 3+. Potions, bombs, salves and reagents crafted out of combat; drawing and using one is instant. Carry 3–6 per scene (the GM sets it). Activation costs Stamina, not Mana: the preparation was the hard part."
+        "Needs: TL 3+; crafted in advance.",
+        "Potions, bombs, salves and reagents crafted out of combat; drawing and using one is instant. Carry 3–6 per scene (the GM sets it). Activation costs Stamina, not Mana: the preparation was the hard part."
       ],
       "default_from_focus": []
     },
@@ -131,10 +132,11 @@
         "str",
         "tou"
       ],
-      "pools_text": "Stamina (life force as fuel)",
+      "pools_text": "Stamina only",
       "tier": "expansion",
       "basic_cast_pool": "stamina",
       "text": [
+        "Needs: A tradition of sacrifice.",
         "Spend Stamina boxes as Mana, one for one, with no Mana pool needed. Those boxes count as damage taken and can make you Hurt or Injured. Using an unwilling target’s blood is forbidden power. Often restricted or forbidden by law."
       ],
       "default_from_focus": []
@@ -147,10 +149,11 @@
         "tou",
         "agi"
       ],
-      "pools_text": "Stamina (physical mastery)",
+      "pools_text": "Stamina",
       "tier": "expansion",
       "basic_cast_pool": "stamina",
       "text": [
+        "Needs: Trained discipline.",
         "No components: breath, movement and trained focus. Innate is what you were born with; Chi is what you trained for, and anyone can learn it with time. Can’t be Abjured, only disrupted by anti-ki techniques."
       ],
       "default_from_focus": []
@@ -162,11 +165,12 @@
         "int",
         "acu"
       ],
-      "pools_text": "Mana (system processing); Stamina (physical enhancement)",
+      "pools_text": "Mana / Stamina",
       "tier": "expansion",
       "basic_cast_pool": "stamina",
       "text": [
-        "TL 8+. Implanted, always on or on demand, and can’t be dropped, stolen or targeted without surgery. An Electric Effect at 3+ boxes can short it out; an EMP disables it for the scene. Heavy implants may bring social penalties (GM)."
+        "Needs: TL 8+; implants.",
+        "Implanted, always on or on demand, and can’t be dropped, stolen or targeted without surgery. An Electric Effect at 3+ boxes can short it out; an EMP disables it for the scene. Heavy implants may bring social penalties (GM)."
       ],
       "default_from_focus": []
     },
@@ -177,10 +181,11 @@
         "bel",
         "ser"
       ],
-      "pools_text": "Mana / Resolve (and sometimes Stamina — see notes)",
+      "pools_text": "Mana / Resolve",
       "tier": "expansion",
       "basic_cast_pool": "resolve",
       "text": [
+        "Needs: An entity willing to deal.",
         "Power from a demonic or infernal entity with a fixed agenda, through a symbol, trigger word or gesture the pact sets. The deal was bad, and the contract can’t be renegotiated. Every Pact-Bound Power is forbidden power."
       ],
       "default_from_focus": []
@@ -196,6 +201,7 @@
       "tier": "expansion",
       "basic_cast_pool": "stamina",
       "text": [
+        "Needs: A living natural world.",
         "Touch, nearness to natural material and spoken communion, never manufactured components: a bond with the land itself, not its spirits. −1 to its rolls in urban TL 8+ settings. An Earth Effect counts 1 Rank higher against Void-sourced targets."
       ],
       "default_from_focus": []
@@ -207,11 +213,12 @@
         "int",
         "acu"
       ],
-      "pools_text": "Mana (preparation); activation is free",
+      "pools_text": "Mana (preparation)",
       "tier": "expansion",
       "basic_cast_pool": "stamina",
       "text": [
-        "TL 2+. Runes, sigils and inscriptions written in advance; a rune fires for free, once, then is spent. Permanent runes etched in stone or metal cost double Mana to prepare. You can’t improvise a new effect in combat: you bring what you prepared."
+        "Needs: TL 2+; written runes.",
+        "Runes, sigils and inscriptions written in advance; a rune fires for free, once, then is spent. Permanent runes etched in stone or metal cost double Mana to prepare. You can’t improvise a new effect in combat: you bring what you prepared."
       ],
       "default_from_focus": []
     },

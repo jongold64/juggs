@@ -23,6 +23,10 @@ DOMAINS = {'Universal Feats': 'universal', 'Body Feats': 'body', 'Mind Feats': '
            'Stepped Magic Feats': 'magic', 'Gated Magic Feats': 'magic'}
 
 
+# Ids that stay as they were when a Feat was renamed (Surge became Effort), so saved characters still load.
+KEEP_IDS = {'effort-discipline': 'surge-discipline', 'power-effort-mastery': 'power-surge-mastery'}
+
+
 def slug(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower().replace('’', '').replace("'", '')).strip('-')
 
@@ -73,6 +77,9 @@ class Reader:
             return [{'specialty': [self.specialties[m[1]]]}, {'power_level_min': TIERS[m[2]]}]
         if m and m[1] in self.feats:
             return [{'feat': [self.feats[m[1]]]}, {'power_level_min': TIERS[m[2]]}]
+        m = re.fullmatch(r'(.+?) Specialty', part)
+        if m and m[1] in self.specialties:
+            return [{'specialty': [self.specialties[m[1]]]}]
         m = re.fullmatch(r'An? (Combat|Magical|Spiritual|Social) Specialty and an? (Combat|Magical|Spiritual|Social) Specialty', part)
         if m:
             return [{'specialty_category': m[1].lower()}, {'specialty_category': m[2].lower()}]
@@ -115,7 +122,7 @@ def feats_from(blocks, magic):
                 section_kind = this_kind
             continue
         if b.heading == 3:
-            cur = {'id': slug(b.text), 'name': b.text, 'kind': section_kind, 'domain': domain, 'magic': magic,
+            cur = {'id': KEEP_IDS.get(slug(b.text), slug(b.text)), 'name': b.text, 'kind': section_kind, 'domain': domain, 'magic': magic,
                    'prerequisite_text': 'None', 'text': '', 'at_the_table': '', 'steps': []}
             out.append(cur)
             continue
@@ -133,6 +140,33 @@ def feats_from(blocks, magic):
         elif b.text:
             cur['text'] = f"{cur['text']}\n{b.text}".strip()
     return out
+
+
+CHOOSE = '(choose one when you take it):'
+
+
+def summary_from(text):
+    """'Summary. Bonus Focus Skills: A, B. Synergy: Cond — effect. More.' -> (summary, (condition, effect) or None).
+
+    The Bonus Focus Skills sentence is dropped (specialties.json keeps them as bonus_skills); sentences after the
+    Synergy go back on the summary. "Synergy (choose one when you take it): A — x; B — y" lists several options.
+    """
+    text = text.replace('>=', '≥')
+    head, sep, syn = text.partition('Synergy')
+    head = re.sub(r'\s*Bonus Focus Skills: [^.]*\.', '', head).strip()
+    if not sep:
+        return head, None
+    syn = syn.strip()
+    if syn.startswith(CHOOSE):
+        options = [o.split(' — ', 1) for o in syn[len(CHOOSE):].strip().rstrip('.').split('; ')]
+        names = [o[0] for o in options]
+        cond = f"choose one when you take it: {', '.join(names[:-1])} or {names[-1]}"
+        return head, (cond, ' '.join(f'{c}: {e}.' for c, e in options))
+    cond, _, effect = syn.lstrip(':').partition('—')
+    effect, _, more = effect.strip().partition('. ')
+    if more:
+        head = f'{head} {more}'
+    return head, (cond.strip(), effect.strip())
 
 
 def specialties_from(blocks):
@@ -153,10 +187,7 @@ def specialties_from(blocks):
                 cur['fallout'] = b.text.split(':', 1)[1].strip()
                 cur = None
             elif b.text:
-                summary, _, synergy = b.text.partition('Synergy:')
-                cur['summary'] = summary.strip()
-                cond, _, effect = synergy.partition('—')
-                cur['synergy'] = (cond.strip(), effect.strip())
+                cur['summary'], cur['synergy'] = summary_from(b.text)
     return out
 
 
@@ -171,59 +202,102 @@ def spells_from(blocks):
         if not active:
             continue
         if b.heading == 3:
-            cur = {'id': slug(b.text), 'name': b.text, 'sources_text': '', 'effect_text': '', 'pace': '', 'reskin': '', 'steps': []}
+            cur = {'id': slug(b.text), 'name': b.text, 'sources_text': '', 'effect_text': '', 'reskin': '', 'steps': []}
             out.append(cur)
         elif cur and b.kind == 't':
             for row in b.rows[1:]:
-                reach, targets, duration = [x.strip() for x in row[2].split(' · ', 2)]
-                cur['steps'].append({'level': int(row[0]), 'pl': int(row[1]), 'reach': reach, 'targets': targets,
-                                     'duration': duration, 'text': row[3]})
-        elif cur and b.text and not cur['pace']:
+                reach, targets, duration = [x.strip() for x in row[1].split(' · ', 2)]
+                cur['steps'].append({'pl': int(row[0]), 'reach': reach, 'targets': targets,
+                                     'duration': duration, 'text': row[2]})
+        elif cur and b.text and not cur['sources_text']:
+            # "Sources · Effect type · Reskin: words"; spells with no Effect type skip the middle part.
             parts = [x.strip() for x in b.text.split(' · ')]
             for p in parts:
-                if p in ('Quick', 'Steady', 'Measured', 'Slow', 'Epic'):
-                    cur['pace'] = p
-                elif p.startswith('Reskin:'):
+                if p.startswith('Reskin:'):
                     cur['reskin'] = p[len('Reskin:'):].strip()
-            before = parts[:[i for i, p in enumerate(parts) if p == cur['pace']][0]]
-            cur['sources_text'] = before[0] if before else ''
+            before = [p for p in parts if not p.startswith('Reskin:')]
+            cur['sources_text'] = before[0]
             cur['effect_text'] = before[1] if len(before) > 1 else ''
     return out
 
 
-SOURCE_IDS = {'Arcane (Magic)': 'arcane', 'Divine (Miracles)': 'divine', 'Innate': 'innate', 'Psionic': 'psionic',
+SOURCE_IDS = {'Arcane': 'arcane', 'Divine': 'divine', 'Innate': 'innate', 'Psionic': 'psionic',
               'Spirit / Shamanic': 'spirit', 'Weird Science': 'weird-science', 'Alchemical': 'alchemical',
-              'Blood Magic': 'blood-magic', 'Chi / Ki (Internal Discipline)': 'chi', 'Cybernetic': 'cybernetic',
+              'Blood Magic': 'blood-magic', 'Chi / Ki': 'chi', 'Cybernetic': 'cybernetic',
               'Demonic / Pact-Bound': 'demonic', 'Nature / Primal': 'nature', 'Runic / Inscription': 'runic',
               'Void': 'void'}
-BASIC_CAST = {'arcane': 'mana', 'psionic': 'mana', 'divine': 'resolve', 'spirit': 'resolve', 'innate': 'stamina', 'void': 'stamina'}
+FAITH = ('divine', 'spirit')
 
 
 def sources_from(blocks):
-    """The 14 Power Sources: [{id, name, abilities, pools_text, tier, text}], core ones first as in the book."""
-    out = []
-    active = False
+    """The 14 Power Sources: [{id, name, abilities, pools_text, tier, basic_cast_pool, text}], Void last.
+
+    Reads the Core and Supplemental tables, the Backlash, Faith and Basic Cast notes, then each Source's
+    paragraphs ("Arcane (Magic). Words…") up to the next Source or heading.
+    """
+    out, fallout, faith, cast_rule = {}, {}, '', None
     cur = None
+    active = False
     for b in blocks:
         if b.heading == 1:
             active = b.text == 'Power Sources'
+            continue
+        if not active:
+            continue
+        if b.heading == 2 and b.text != 'Supplemental Sources' or b.heading == 1:
+            if out:
+                break
+            continue
+        if b.heading:
             cur = None
-        elif active and b.heading == 3 and b.text in SOURCE_IDS:
-            sid = SOURCE_IDS[b.text]
-            cur = {'id': sid, 'name': b.text.split(' (')[0], 'abilities': [], 'pools_text': '',
-                   'tier': 'core' if len(out) < 6 else 'own Source' if sid == 'void' else 'expansion', 'basic_cast_pool': BASIC_CAST.get(sid), 'text': []}
-            out.append(cur)
-        elif active and b.heading:
-            cur = None
-        elif cur and b.kind == 'p' and b.text:
-            if b.text.startswith('Ability:'):
-                head = b.text.split(' | ')
-                cur['abilities'] = [ABILITY[w] for w in re.findall(r'\w+', head[0]) if w in ABILITY]
-                cur['pools_text'] = head[1].replace('Pools:', '').strip() if len(head) > 1 else ''
-                cur['text'].append(' | '.join(head[2:]))
-            else:
-                cur['text'].append(b.text)
-    return out
+            continue
+        if b.kind == 't' and b.rows and b.rows[0][:2] == ['Source', 'Ability']:
+            head = b.rows[0]
+            for row in b.rows[1:]:
+                cell = dict(zip(head, row))
+                sid = SOURCE_IDS[cell['Source']]
+                core = 'Backlash and Fallout' in cell
+                out[sid] = {'id': sid, 'name': cell['Source'],
+                            'abilities': [ABILITY[w] for w in re.findall(r'\w+', cell['Ability']) if w in ABILITY],
+                            'pools_text': cell['Pools'],
+                            'tier': ('own Source' if sid == 'void' else 'core') if core else 'expansion',
+                            'basic_cast_pool': cell['Basic Cast crosses'].lower() if core else None,
+                            'text': [], '_backlash': cell.get('Backlash and Fallout'), '_needs': cell.get('Needs')}
+            continue
+        if b.kind != 'p' or not b.text:
+            continue
+        t = b.text
+        if t.startswith('Backlash:'):
+            fallout = dict(re.findall(r'(Fallout [a-z ]+?): (.+?\.)(?= Fallout |$)', t))
+        elif t.startswith('Faith Sources:'):
+            faith = 'Faith Source. ' + t.split('Both follow three rules.', 1)[1].strip()
+        elif m := re.fullmatch(r'A Basic Cast from any of these crosses (\w+), except (.+?), which crosses (\w+)\.', t):
+            cast_rule = (m[1].lower(), SOURCE_IDS[m[2]], m[3].lower())
+        else:
+            named = [n for n in SOURCE_IDS if re.match(re.escape(n) + r'(?: \([^)]*\))?\. ', t)]
+            if named:
+                cur = out[SOURCE_IDS[named[0]]]
+                t = t.split('. ', 1)[1]
+                if t.startswith(cur['pools_text'] + ';') or re.match(r'[\w ]+ or [\w ]+; ', t):
+                    t = t.split('. ', 1)[1]      # Void repeats its Ability; Pools; setting line: the table has it
+                cur['text'].append(t)
+            elif cur:
+                cur['text'].append(t)
+    for s in out.values():
+        lead = []
+        if s['_backlash']:
+            kind, _, fall = s['_backlash'].partition('; ')
+            kind = 'Standard backlash' if kind == 'Standard' else f'Backlash {kind}'
+            lead.append(f'{kind}; {fall}: {fallout[fall]}' if fall else f'{kind}.')
+        if s['id'] in FAITH:
+            lead.append(faith)
+        if s['_needs']:
+            lead.append(f"Needs: {s['_needs']}.")
+        if s['basic_cast_pool'] is None and cast_rule:
+            s['basic_cast_pool'] = cast_rule[2] if s['id'] == cast_rule[1] else cast_rule[0]
+        s['text'] = lead + s['text']
+        del s['_backlash'], s['_needs']
+    return sorted(out.values(), key=lambda s: s['id'] == 'void')
 
 
 def main(books, data):
