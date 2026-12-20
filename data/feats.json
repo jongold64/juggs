@@ -3009,6 +3009,384 @@
     ]
   },
   {
+    "id": "sworn-vow",
+    "name": "Sworn Vow",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "Belief 2+",
+    "text": "At the start of each session, state a Vow in one sentence: a thing you will do, protect or never allow. You gain +1 on any roll that directly advances it. If you act against your Vow, you lose the bonus for the rest of the session and mark 2 Resolve boxes. Faith does not have to be in a god; it only has to be in something.",
+    "at_the_table": "State the Vow aloud at the start of the session; the GM may ask you to sharpen it. +1 on rolls that directly advance it. Break it: no bonus for the session, and mark 2 Resolve boxes. You may restate the same Vow each session.",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "As written above."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Also, once per scene, clear Frightened or Charmed for free when it stands between you and your Vow."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "+2 instead of +1."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Allies in Near range also gain +1 on rolls that directly advance your Vow."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Once per session, one roll that advances your Vow triggers a Boon, whatever the die shows."
+      }
+    ],
+    "requires": [
+      {
+        "ability": [
+          "bel"
+        ],
+        "min": 2
+      }
+    ]
+  },
+  {
+    "id": "zealots-glare",
+    "name": "Zealot’s Glare",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "Belief 2+, Intimidate as a Focus Skill",
+    "text": "+1 to Intimidate when you roll it with Belief. When you Press with Intimidate and win by overage 3 or more, the target is Frightened until the end of its next turn. It is not the threat that does it; it is the certainty behind it.",
+    "at_the_table": "+1 to Intimidate rolled with Belief. Intimidate Press at overage 3+: the target is Frightened until the end of its next turn. Normal Press rules otherwise.",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "As written above."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Frightened also lands at overage 2 or higher."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "+2 to Intimidate rolled with Belief."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Once per scene, one Intimidate Press reaches every enemy in Close range; each resists separately."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "The Frightened lasts until the end of the scene."
+      }
+    ],
+    "requires": [
+      {
+        "ability": [
+          "bel"
+        ],
+        "min": 2
+      },
+      {
+        "focus": [
+          "intimidate"
+        ],
+        "all": false
+      }
+    ]
+  },
+  {
+    "id": "showstopper",
+    "name": "Showstopper",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "Perform as a Focus Skill, Morale 2+",
+    "text": "+1 to Perform. Once per scene, spend your Action on a song, a speech, a dance or a well-timed joke: roll Perform against DC 12. On a success, every ally in Near range gains +1 on their next roll. At overage 5 or more, each of them also unmarks 1 Resolve box. The show must go on, and so must everyone watching it.",
+    "at_the_table": "Once per scene, uses your Action. Perform DC 12. Success: allies in Near range +1 on their next roll. Overage 5+: each also unmarks 1 Resolve box. You do not benefit yourself.",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "As written above."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "The bonus becomes +2."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Twice per scene."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "It reaches allies at Far range."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Every ally who benefits unmarks 1 Resolve box, whatever the overage."
+      }
+    ],
+    "requires": [
+      {
+        "focus": [
+          "perform"
+        ],
+        "all": false
+      },
+      {
+        "ability": [
+          "mor"
+        ],
+        "min": 2
+      }
+    ]
+  },
+  {
+    "id": "animal-companion",
+    "name": "Animal Companion",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "Handle as a Focus Skill, Serenity 2+",
+    "text": "You have a loyal animal: a hound, a hawk, a wolf, a horse, or something stranger the GM allows. It fights as a Minion of your tier and answers only to you. Once per round, command it as a Free Action to attack or to do one simple task. If it falls, it is not dead; it limps back after your next Full Rest. Nobody else can feed it.",
+    "at_the_table": "Use the Minion line of the NPC table at your tier. One free command per round (attack, fetch, guard, carry, track). It acts on your turn. If it is Broken, it returns after your next Full Rest.",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "As written above."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "It becomes a Rival of your tier."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Once per scene, it takes a hit meant for you; it receives all the damage and Conditions."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "+2 to its attacks, and you can share its senses as a Free Action."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "It becomes an Antagonist of your tier."
+      }
+    ],
+    "requires": [
+      {
+        "focus": [
+          "handle"
+        ],
+        "all": false
+      },
+      {
+        "ability": [
+          "ser"
+        ],
+        "min": 2
+      }
+    ]
+  },
+  {
+    "id": "born-lucky",
+    "name": "Born Lucky",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "Serenity 2+",
+    "text": "+2 to Luck Rolls. When fate alone decides, it tends to decide in your favor. Nobody, least of all you, knows why.",
+    "at_the_table": "+2 to any Luck Roll the GM calls for you. Players still cannot call for a Luck Roll until Legendary tier.",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "As written above."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Once per session, reroll a Luck Roll and keep either result."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Once per session, one of your natural 1s brings no Bane; it counts only as a roll of 1."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "+4 to Luck Rolls."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Once per session, you may call for a Luck Roll yourself; the GM says first what a success would mean."
+      }
+    ],
+    "requires": [
+      {
+        "ability": [
+          "ser"
+        ],
+        "min": 2
+      }
+    ]
+  },
+  {
+    "id": "spirit-over-flesh",
+    "name": "Spirit Over Flesh",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "Belief 3+",
+    "text": "Once per scene, pay the Effort for a Body or Mind roll from Resolve instead of that Domain’s pool. You get the usual bonus and the usual Hit Cap rise. A Big Effort’s backlash comes out of Resolve as well. The flesh is tired; the spirit does not care.",
+    "at_the_table": "Once per scene. Declare before rolling. Effort boxes and any backlash come from Resolve. Maximum Effort still follows your tier. Does not pay for Techniques, Maneuvers or Effects.",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "As written above."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Twice per scene."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "You may split one Effort between Resolve and the roll’s own pool."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "On a hit, also unmark 1 box in the roll’s own pool."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "No limit per scene."
+      }
+    ],
+    "requires": [
+      {
+        "ability": [
+          "bel"
+        ],
+        "min": 3
+      }
+    ]
+  },
+  {
+    "id": "serene-guard",
+    "name": "Serene Guard",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "Serenity 2+",
+    "text": "+1 to your Spirit Deflect. Once per scene, when a Spirit attack or Press fails to beat it, unmark 1 Resolve box. Insults slide off, threats find nothing to hold, and the attempt itself steadies you.",
+    "at_the_table": "+1 Spirit Deflect, always on. Once per scene: a Spirit attack or Press against you misses, unmark 1 Resolve box. No action needed.",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "As written above."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "The unmark works twice per scene."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "+2 to your Spirit Deflect."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "An attacker who misses you takes −1 on its next roll."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "+3 to your Spirit Deflect, and the unmark works every time."
+      }
+    ],
+    "requires": [
+      {
+        "ability": [
+          "ser"
+        ],
+        "min": 2
+      }
+    ]
+  },
+  {
+    "id": "quiet-word",
+    "name": "Quiet Word",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "Morale 2+",
+    "text": "Spend a Quick Rest talking with one ally: a joke, a confession, a plan for afterward. They unmark 2 Hurt Resolve boxes, which a Quick Rest normally cannot clear. You are not a healer. You just know what people need to hear.",
+    "at_the_table": "During a Quick Rest, choose one ally. They unmark 2 Hurt Resolve boxes (boxes 6–10) on top of the Quick Rest. No roll. Does not touch Injured or Broken until Heroic tier.",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "As written above."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Two allies."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "It also clears Frightened, or one Fear level."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "During a Full Rest, one ally also unmarks 1 Injured Resolve box."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "It works for everyone resting with you."
+      }
+    ],
+    "requires": [
+      {
+        "ability": [
+          "mor"
+        ],
+        "min": 2
+      }
+    ]
+  },
+  {
     "id": "command-presence",
     "name": "Command Presence",
     "kind": "stepped",

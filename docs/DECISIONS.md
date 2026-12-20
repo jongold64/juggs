@@ -499,3 +499,10 @@ design, with Pilot and Tactics station rolls moved to Operate and Analyze. Gunne
   ally, receiving all its damage and conditions. A Guardian Interposes once per round without spending a Reaction;
   further Interposes that round cost 1 Reaction each. Replaces the Defender's "Interpose costs 0 Reactions once per
   round", which named an ability only the Guardian had.
+- **Eight new Spirit Feats (decided 2026-12-20):** Spirit had 9 Stepped Feats to Body's and Mind's 19. Added Sworn Vow
+  (Belief 2+), Zealot's Glare (Belief 2+, Intimidate Focus), Showstopper (Perform Focus, Morale 2+), Animal Companion
+  (Handle Focus, Serenity 2+; the companion uses the NPC table's Minion, then Rival, then Antagonist line at your
+  tier), Born Lucky (Serenity 2+; at Legendary, once per session, you may call a Luck Roll yourself, an exception to
+  "players can't call one"), Spirit Over Flesh (Belief 3+; pay a Body or Mind roll's Effort from Resolve), Serene Guard
+  (Serenity 2+) and Quiet Word (Morale 2+; a Quick Rest also clears 2 Hurt Resolve boxes). Drafted by Claude,
+  approved as drafted; page count not a concern.
