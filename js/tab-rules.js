@@ -15,11 +15,11 @@ const CHEAT = [
   ['Armor', 'DR comes off Stamina damage; it does not raise Defend or Deflect'],
   ['Minions', 'in the target\'s zone, they fall at the rate of your total overage, which ignores the Hit Cap; each lasts as many hits as the party\'s tier number'],
   ['Basics', 'free: one plain use of a skill, in or out of combat (Basic Attack, Basic Cast, Basic Press, picking a lock)'],
-  ['Techniques', 'a Basic with upgrades: Rank 1 + 1 per upgrade; pay Rank boxes less your tier discount (min 1); on a hit cross the overage or the Rank; highest Rank 2 / 3 / 4 / 5 / 5 by tier'],
+  ['Techniques', 'a Basic with upgrades: Rank 1 + 1 per upgrade; costs 1 box, or 2 at your tier\'s highest Rank (Legendary: always 1); on a hit cross the overage or the Rank; highest Rank 2 / 3 / 4 / 5 / 5 by tier'],
   ['Effort', '+1 to the roll and +1 Hit Cap per box, before the roll, paid win or lose; max 3 / 4 / 5 / 6 / 7 by tier'],
   ['Big Effort', '3+ boxes: on a hit the target can only Deflect; a natural 1 crosses the same boxes again'],
-  ['Effects', 'declare the type, spend boxes before the roll, one ladder for every type; off-Signature −1; Signature 1-box rung free on an Effort 2+ hit'],
-  ['Fallout', 'natural 1: casters using 5+ Effort; Specialty and Weird Fallout at Effort 3+'],
+  ['Effects', 'an Effect type names the condition a Technique gives (its one small thing; a second condition is Major, more targets is Targets); off-Signature −1; your Signature condition is free on an Effort 2+ hit'],
+  ['Fallout', 'natural 1 on Big Effort (3+): the backlash, and your Specialty\'s Fallout (Weird Fallout with Weird Magic)'],
   ['Boon', 'natural 20 (wider at higher tiers): pick from the Boon Menu, 1 / 1 / 2 / 2 / 3 choices by tier'],
   ['Boon Menu', 'never the same twice: Momentum, +2 to all rolls until the end of your next turn · Recovery, unmark 1 box · Tempo (Seasoned+), +1 Action, once per round · Clarity, clear a Condition on you · Guard, +2 to Deflect and Defend until your next turn · Opening, next ally to attack the same target this round gets +2 · Break Through, this hit ignores armor DR, once per round · Reset, regain one spent Reaction, once per round · Keen Eye, one true answer from the GM · Grace, give one of these to an ally in Near range'],
   ['Bane', 'natural 1: −2 to all rolls until the end of your next turn; from Seasoned the GM also picks from the Bane Menu; no Bane while your Boon is still active'],
@@ -27,11 +27,11 @@ const CHEAT = [
   ['Pools', '15 boxes; Hurt 6–10 −1, Injured 11–14 −2 (that Domain), last box Broken'],
   ['Rest', 'Quick: Healthy boxes · Full: Healthy and Hurt · Broken: magic + Full Rest'],
   ['Heal', 'd20 + Belief or Serenity + Channel vs DC 15; overage or Rank unmarks boxes; mundane healing uses Survive'],
-  ['Crafting', 'ordinary things are a Basic: Operate or Craft vs the quality DC (8 / 10 / 13 / 16 / 19 / 23); an item with a Rating is a Technique of that Rank, paid in Mana; Wealth Tier must reach Rating + 2'],
+  ['Crafting', 'ordinary things are a Basic: Operate or Craft vs the quality DC (10 / 10 / 13 / 16 / 19 / 23); an item with a Rating is a Technique of that Rank, paid in Mana; Wealth Tier must reach Rating + 2'],
   ['Helping', 'free +2, or spend an Action / Reaction for +4; two helpers at most'],
   ['Movement', 'next zone free; farther 1 Action; leaving a Contested zone without an Action = Bane'],
   ['Social', 'pick an approach; Press / Hold / Deflect; total overage sets the result'],
-  ['Levels', '6 skill points, +1 Score on even levels, Feats at 1 / 3 / 7 / 11 / 15 / 17 / 19, Roles, Specialties and Stepped Feats grow at 5 / 9 / 13 / 17'],
+  ['Levels', 'skill ranks rise with tier, +1 Score on even levels, Feats at 1 / 3 / 7 / 11 / 15 / 17 / 19, Roles, Specialties and Stepped Feats grow at 5 / 9 / 13 / 17'],
 ];
 
 const table = (head, rows, cls = '') => `<div class="table-wrap"><table class="qr-table ${cls}">
@@ -48,15 +48,15 @@ export function renderRules(D, c) {
   const menu = card('Boon Menu', `<p>On a Boon you pick <b>${tier.boon_choices === 1 ? 'one' : tier.boon_choices}</b> of these (never the same one twice):</p>
     <ul class="qr-menu">${R.boonMenu(D, c.level).map(b => `<li><b>${esc(b.name)}</b> ${esc(b.effect)}</li>`).join('')}</ul>`);
 
-  const tiers = card(`Tiers <span class="hint">you are ${esc(tier.name)}, Level ${c.level}</span>`, table(
+  const tiers = card(`Tier Card <span class="hint">you are ${esc(tier.name)}, Level ${c.level}</span>`, table(
     ['Tier', 'Levels', 'Actions / Reactions', 'Boon on', 'Boon choices', 'Bane Menu', 'Deflect bonus', 'Hit Cap', 'Effort max',
-     'Skill caps (Focus / other)', 'Governing cap', 'Highest Rank', 'Technique cost'],
+     'Skill ranks (Focus / other)', 'Governing cap', 'Highest Rank', 'Technique cost'],
     D.core.tiers.map(t => `<tr${t.id === tier.id ? ' class="current"' : ''}><th scope="row">${esc(t.name)}</th>
       <td>${t.levels[0]}–${t.levels[1]}</td><td>${t.actions} / ${t.reactions}</td>
       <td>${t.boon_threshold === 20 ? '20' : `${t.boon_threshold}–20`}</td>
       <td>${t.boon_choices}</td><td>${t.bane_choices || '—'}</td><td>${signed(t.deflect_bonus)}</td><td>${t.hit_cap}</td>
       <td>${t.surge_max}</td><td>${t.focus_skill_cap} / ${t.other_skill_cap}</td><td>${t.governing_ability_cap}</td>
-      <td>${t.technique_rank_cap}</td><td>${t.technique_discount ? `Rank − ${t.technique_discount}` : 'Rank'}</td></tr>`), 'tiers'));
+      <td>${t.technique_rank_cap}</td><td>${t.technique_rank_cap - t.technique_discount > 1 ? `1; Rank ${t.technique_rank_cap}: 2` : '1'}</td></tr>`), 'tiers'));
 
   const boons = card('Boons and Banes', `
     <p><b>Boon</b> (natural ${tier.boon_threshold === 20 ? '20' : `${tier.boon_threshold}–20`} for you):
@@ -86,11 +86,10 @@ export function renderRules(D, c) {
     <h3>Positive</h3>${conds(R.playConditions(D, true))}
     <details class="qr-cond"><summary><b>Supernatural</b> <span class="hint">GM reference, from the appendix</span></summary>${conds(D.conditions.filter(x => x.supernatural))}</details>`);
 
-  const ladder = list => table(['Boxes', 'On a hit'], list.map(r => `<tr><th scope="row">${esc(r.boxes)}</th><td>${esc(r.text)}</td></tr>`));
-  const effects = card('Effects', `<p class="hint">${esc(D.core.effects_rule)}</p>${ladder(D.core.effect_ladder)}
+  const effects = card('Effects', `<p class="hint">${esc(D.core.effects_rule)}</p>
     ${table(['Type', 'Condition', 'Pools', 'Usually from'], D.effects.map(e => `<tr><th scope="row">${esc(e.name)}</th><td>${esc(e.condition)}</td>
       <td>${esc(e.pools.map(p => p[0].toUpperCase() + p.slice(1)).join(', '))}</td><td>${esc(e.use)}</td></tr>`))}
-    <h3>Healing</h3><p class="hint">A separate action: declare Heal, roll against DC 15, pay the Power's cost from Mana or Resolve, and unmark the overage or the Power Level, whichever is higher, with no cap. Not on yourself in active combat.</p>`);
+    <h3>Healing</h3><p class="hint">A separate action: declare Heal, roll against DC 15, pay the Power's cost from Mana or Resolve, and unmark the overage or the Rank, whichever is higher, with no cap. Not on yourself in active combat.</p>`);
 
   return cheat + menu + tiers + boons + surge + (weirdOn(c) ? weirdCard(D) : '') + effects + maneuvers + conditions;
 }

@@ -4,7 +4,7 @@ The rules documents in `source/` disagree with each other in places. This file r
 settled by the author (Jon). The builder and its data follow this file. When a new conflict turns up, ask the
 author and add the answer here; do not guess.
 
-Last updated: 2026-10-31.
+Last updated: 2026-12-20.
 
 ## Lite rules (2026-10-31)
 
@@ -512,3 +512,34 @@ design, with Pilot and Tactics station rolls moved to Operate and Analyze. Gunne
   - **Healing Signature:** fires on a heal, not a hit: heal with Effort 2+ and the target unmarks 1 more box, free.
   - **Expanded Signature gives Signature DR from Novice**, even while its extra Effect has no free rung.
   - **Relentless** (Striker, Heroic) counts as Effort 2 for your Signature, Effect or Maneuver.
+
+## Streamlining: the top five (decided 2026-12-20)
+
+Picked from a streamlining review of the Lite books. Applied to the data, the builder and every Lite document (the four
+books, the Quick Start Guide and Heroes, the One Page Lite sheets, the Book of Genres). Word backups end in
+`_Before_Streamline`.
+
+- **One Tier Card.** The Player Book prints every number that grows by tier (Levels, Actions / Reactions, Deflect
+  bonus, Hit Cap, Maximum Effort, highest Rank, Technique cost, skill ranks, governing cap, Boon threshold and choices,
+  Bane choices, Minion hits) in one table in Chapter 1; the separate tier tables point to it or are gone.
+- **Technique cost is "1 box, or 2 at your tier's highest Rank"** (at Legendary, always 1). It is the same number the
+  old "Rank less your tier discount, minimum 1" gave at every tier, said once. "Full cost" Feats still pay the Rank.
+- **Skill ranks are set by tier; there are no skill points.** Level 1 stays Focus 2 / other 1. From Level 2, Focus
+  Skills are tier + 2 (3 / 4 / 5 / 6 / 7) and every other skill tier + 1 (2 / 3 / 4 / 5 / 6). A Background overlap and
+  the Standard Origin's two picks are **lasting +1s that can pass the cap**. Swapping a Focus Skill at a tier change
+  takes the new ranks at once. Old saves drop their skill points.
+- **The Effect Ladder is folded into Techniques.** An Effect type names the condition a Technique gives: at Rank 1 the
+  condition is the one small thing, a second condition is the Major upgrade, more targets are the Targets upgrade, and a
+  scene-changing spread is the Scene-changing upgrade. The Signature Effect's free benefit is its condition on an
+  Effort 2+ hit (a Healing Signature: 1 more box on an Effort 2+ heal). The 1–5 box ladder and "rungs" are gone,
+  including Healing's (Healing rolls against DC 15 and unmarks the overage or the Rank).
+- **One Fallout rule.** A Natural 1 on a Big Effort (3+ boxes) crosses the same boxes again, and you suffer your
+  Specialty's Fallout (Weird Fallout with Weird Magic). No Major / Severe / Catastrophic grades, no Source backlash
+  modifiers (the Sources' "Backlash and Fallout" column is gone), and Fallout no longer adds Corruption. Feats that
+  named a grade now name the plain rule (Theorist's Reduce Fallout: on a success, no Fallout).
+- **One DC ladder: 10 / 13 / 16 / 19 / 23.** Every DC moved to the nearest step (8–11 → 10, 12–14 → 13, 15–17 → 16,
+  18–20 → 19, 21+ → 23). **Healing stays DC 15**, the one exception. Ranges and ordered scales keep their order: Horror
+  Ratings 10 / 13 / 19 / 23 (GM Guide: Disturbing 13, Horrifying 16, Terrible 19, Shattering 23), Fear Rating 10–16,
+  Fix-It ranges 10–13 / 13–16 / 16–23, Research 13 / 16 / 19, an Improvised object 10. Where a later Feat step would
+  have landed on the same DC as the step before, the earlier one went down (Deep Knowledge Veteran 10, Unconquerable
+  Heroic 10).

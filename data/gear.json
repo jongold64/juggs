@@ -187,7 +187,7 @@
       "tech_level": 4,
       "quality": "quality",
       "bonus": 3,
-      "text": "Heavy cavalry and infantry blade. Special: Trip property (on a hit, target DC 12 Strength or falls Prone)."
+      "text": "Heavy cavalry and infantry blade. Special: Trip property (on a hit, target DC 13 Strength or falls Prone)."
     },
     {
       "id": "halberd-pike",

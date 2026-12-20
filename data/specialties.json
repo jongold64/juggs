@@ -251,7 +251,7 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Grapple: On a successful hit, may apply Restrained instead of Stamina damage. Opposed Strength DC 12 to break each round. Improvised Master: Improvised weapons are Light (+1) for this character, not +0. Wear Down: Each consecutive hit on the same target adds +1 overage, stacking to +3. Resets on a different target. (Synergy: stacks to +4)",
+        "text": "Grapple: On a successful hit, may apply Restrained instead of Stamina damage. Opposed Strength DC 13 to break each round. Improvised Master: Improvised weapons are Light (+1) for this character, not +0. Wear Down: Each consecutive hit on the same target adds +1 overage, stacking to +3. Resets on a different target. (Synergy: stacks to +4)",
         "at_the_table": "Grapple replaces damage — you do not get both. Wear Down tracks per-target, resets at encounter end."
       },
       {
@@ -275,7 +275,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Juggernaut: Once per scene, declare a Charge: move up to 3 range bands in a straight line and make an unarmed attack at the end of the movement. Every enemy in your path must make a Toughness DC 14 check or be pushed 1 range band aside and fall Prone. The final target of your attack takes double overage from the Charge strike, ignoring the Hit Cap. The Charge movement does not cost an Action. The attack at the end does.",
+        "text": "Juggernaut: Once per scene, declare a Charge: move up to 3 range bands in a straight line and make an unarmed attack at the end of the movement. Every enemy in your path must make a Toughness DC 13 check or be pushed 1 range band aside and fall Prone. The final target of your attack takes double overage from the Charge strike, ignoring the Hit Cap. The Charge movement does not cost an Action. The attack at the end does.",
         "at_the_table": ""
       }
     ]
@@ -392,8 +392,8 @@
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Overflow Conduit: Once per session, when you cast at 5 Effort boxes, the Power does not consume those Effort boxes from your pool — they are refunded after the cast resolves. Additionally, any Fallout that would trigger from this cast is reduced one severity step (Catastrophic becomes Severe, Severe becomes Major, Major is negated). The sheer volume of power passing through you simply moves on.",
-        "at_the_table": "Once per session. Must declare at 5 Effort boxes before rolling. Boxes are refunded after the roll resolves — they are spent for the roll and then returned. Fallout reduction applies to the same cast."
+        "text": "Overflow Conduit: Once per session, when you cast at 5 Effort boxes, the Power does not consume those Effort boxes from your pool — they are refunded after the cast resolves. Additionally, this cast triggers no Fallout. The sheer volume of power passing through you simply moves on.",
+        "at_the_table": "Once per session. Must declare at 5 Effort boxes before rolling. Boxes are refunded after the roll resolves — they are spent for the roll and then returned. No Fallout on the same cast."
       },
       {
         "tier": "Heroic",
@@ -435,14 +435,14 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Counterspell: Spend 1 Mana and make an opposed Intellect roll when an opponent casts. On success, the Power fails. (Synergy: auto-success vs Rank 3 or below) Prepared Formula: Once per scene, cast one pre-prepared Power as a free action. Declare during any rest. Reduce Fallout: When you would suffer Casting Fallout, make Intellect DC 12. On success, reduce severity by one step.",
+        "text": "Counterspell: Spend 1 Mana and make an opposed Intellect roll when an opponent casts. On success, the Power fails. (Synergy: auto-success vs Rank 3 or below) Prepared Formula: Once per scene, cast one pre-prepared Power as a free action. Declare during any rest. Reduce Fallout: When you would suffer Fallout, make Intellect DC 13. On success, you suffer none.",
         "at_the_table": "Counterspell is a Reaction — it uses your Reaction for the round. Prepared Formula requires the Power to be declared specifically during the preceding rest."
       },
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Analytical Strike: Once per encounter, before making a casting roll, declare that you are analyzing the target’s defenses. Make a free Analyze check (DC 12). On success, your next cast against that target this scene ignores their Defend roll entirely — they may only Deflect. On failure, the cast proceeds normally. No Mana cost for the Analyze check.",
-        "at_the_table": "Free Analyze check (DC 12) declared before the casting roll. Success: target cannot Defend (Reaction-based) against this specific cast — Deflect still applies. Failure: normal cast, no penalty. Once per encounter."
+        "text": "Analytical Strike: Once per encounter, before making a casting roll, declare that you are analyzing the target’s defenses. Make a free Analyze check (DC 13). On success, your next cast against that target this scene ignores their Defend roll entirely — they may only Deflect. On failure, the cast proceeds normally. No Mana cost for the Analyze check.",
+        "at_the_table": "Free Analyze check (DC 13) declared before the casting roll. Success: target cannot Defend (Reaction-based) against this specific cast — Deflect still applies. Failure: normal cast, no penalty. Once per encounter."
       },
       {
         "tier": "Veteran",
@@ -491,7 +491,7 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Redirect: After a Power hits, spend 1 Mana to change the Effect type before applying the result. Same Rank and cost. (Synergy: free action once/round) Layered Effect: When you spend 2+ boxes on an Effect, split across two Effect types (1 box each). Both apply at 1-box potency. Adaptive Range: Once per scene, cast at one range band beyond stated range at no added cost.",
+        "text": "Redirect: After a Power hits, spend 1 Mana to change the Effect type before applying the result. Same Rank and cost. (Synergy: free action once/round) Layered Effect: Once per scene, a Power may carry the conditions of two Effect types without the Major upgrade. Adaptive Range: Once per scene, cast at one range band beyond stated range at no added cost.",
         "at_the_table": "Redirect changes the Effect type after the hit is confirmed — after the roll, before damage is applied. Layered Effect is declared before the cast."
       },
       {
@@ -509,7 +509,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Layered Effect Enhancement: Layered Effect now applies at full 1-box potency for each Effect type (instead of splitting the potency). 2 Effect boxes spent = two full 1-box effects, not two half-effects.",
+        "text": "Layered Effect Enhancement: Layered Effect now works once per round instead of once per scene.",
         "at_the_table": ""
       },
       {
@@ -544,7 +544,7 @@
         "min": 3
       }
     },
-    "fallout": "Backlash. You take the Power’s own Effect at 1-box potency yourself. If Healing, unmark 2 boxes instead (power inverts).",
+    "fallout": "Backlash. You gain the condition of the Power’s own Effect yourself. If Healing, unmark 2 boxes instead (power inverts).",
     "steps": [
       {
         "tier": "Novice",
@@ -573,7 +573,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Cataclysm: Once per session, spend 5 Mana to cast Cataclysm: a Rank 5 Area effect (Near range burst centered on a point you can see) that deals your normal Power damage to all targets in the area and applies one Effect of your choice at 3-box potency. Every target Defends or Deflects separately. Costs no additional Action beyond the cast. Cataclysm is always Arcane Magic regardless of your Power Source.",
+        "text": "Cataclysm: Once per session, spend 5 Mana to cast Cataclysm: a Rank 5 Area effect (Near range burst centered on a point you can see) that deals your normal Power damage to all targets in the area and every target gains the condition of one Effect type of your choice. Every target Defends or Deflects separately. Costs no additional Action beyond the cast. Cataclysm is always Arcane Magic regardless of your Power Source.",
         "at_the_table": ""
       }
     ]
@@ -670,7 +670,7 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Effort Reading: As a free action, read one target within Near range — current pool levels and any Conditions. (Synergy: also learn source and remaining duration) Commune: Once per scene, spend 10 minutes with a willing person to clear one persistent Condition (Drained 3, Charmed). Resolve DC 12 for tier 2+. Reflected Pain: When an ally within Close range takes Stamina damage, you may take 1 of those boxes yourself. No roll, no cost.",
+        "text": "Effort Reading: As a free action, read one target within Near range — current pool levels and any Conditions. (Synergy: also learn source and remaining duration) Commune: Once per scene, spend 10 minutes with a willing person to clear one persistent Condition (Drained 3, Charmed). Resolve DC 13 for tier 2+. Reflected Pain: When an ally within Close range takes Stamina damage, you may take 1 of those boxes yourself. No roll, no cost.",
         "at_the_table": "Effort Reading is entirely free. Commune requires a rest or significant downtime. Reflected Pain is voluntary — declare when the ally marks the box."
       },
       {
@@ -788,8 +788,8 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Name the Thing: Once per scene, when you have used Liminal Sense to detect a supernatural entity or object, spend 2 Resolve and make a Belief roll (DC 14). On success, the GM tells you exactly what it is — its nature, general Rank, and any special vulnerabilities or immunities it has. On failure, you learn one true thing about it. This information is accurate; the GM cannot withhold or distort it.",
-        "at_the_table": "Requires prior Liminal Sense detection of the same entity or object this scene. Belief roll DC 14. Success: full nature, power, vulnerabilities. Failure: one accurate fact. The GM must be honest."
+        "text": "Name the Thing: Once per scene, when you have used Liminal Sense to detect a supernatural entity or object, spend 2 Resolve and make a Belief roll (DC 13). On success, the GM tells you exactly what it is — its nature, general Rank, and any special vulnerabilities or immunities it has. On failure, you learn one true thing about it. This information is accurate; the GM cannot withhold or distort it.",
+        "at_the_table": "Requires prior Liminal Sense detection of the same entity or object this scene. Belief roll DC 13. Success: full nature, power, vulnerabilities. Failure: one accurate fact. The GM must be honest."
       },
       {
         "tier": "Veteran",
@@ -846,7 +846,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Commanding Presence: Once per encounter, as an Action, make a Morale roll (DC = the highest Morale in the room, minimum 12). On success, one of the following occurs immediately at no further cost: all hostile NPCs pause their current action (they hold, they do not act this round), or one NPC changes their immediate attitude one step toward Friendly, or all allies in Near range may re-roll their next social check with +2. Declare which effect before rolling. Cost: 1 Resolve.",
+        "text": "Commanding Presence: Once per encounter, as an Action, make a Morale roll (DC = the highest Morale in the room, minimum 13). On success, one of the following occurs immediately at no further cost: all hostile NPCs pause their current action (they hold, they do not act this round), or one NPC changes their immediate attitude one step toward Friendly, or all allies in Near range may re-roll their next social check with +2. Declare which effect before rolling. Cost: 1 Resolve.",
         "at_the_table": "Once per encounter. 1 Resolve + 1 Action. Declare which of three effects before rolling. Hostile NPC pause: they hold this round — they take no actions. One attitude shift: immediate, lasts the scene. Ally re-roll: applies to each ally’s next social check individually."
       },
       {
@@ -958,8 +958,8 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "The Leverage: Once per scene, when you know a debt, secret, or weakness belonging to a target (through Market Read, The Deal Synergy, or other means), spend 1 Resolve to apply that knowledge directly. The target’s next social roll against you is made at -3. Additionally, if they would take a hostile action against you this scene, they must first succeed on a Willpower check DC 14 or delay that action one round.",
-        "at_the_table": "Requires known leverage (debt, secret, weakness) on the target. 1 Resolve cost. -3 to their next social roll vs you. Hostile action delay: Willpower DC 14 or hold for 1 round. Once per scene per target."
+        "text": "The Leverage: Once per scene, when you know a debt, secret, or weakness belonging to a target (through Market Read, The Deal Synergy, or other means), spend 1 Resolve to apply that knowledge directly. The target’s next social roll against you is made at -3. Additionally, if they would take a hostile action against you this scene, they must first succeed on a Willpower check DC 13 or delay that action one round.",
+        "at_the_table": "Requires known leverage (debt, secret, weakness) on the target. 1 Resolve cost. -3 to their next social roll vs you. Hostile action delay: Willpower DC 13 or hold for 1 round. Once per scene per target."
       },
       {
         "tier": "Veteran",
@@ -1084,7 +1084,7 @@
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Overclock: Once per scene, push an item, weapon or vehicle for the scene: +2 to its Rating or output. Afterwards, Operate DC 12, or it drops one quality tier.",
+        "text": "Overclock: Once per scene, push an item, weapon or vehicle for the scene: +2 to its Rating or output. Afterwards, Operate DC 13, or it drops one quality tier.",
         "at_the_table": ""
       },
       {

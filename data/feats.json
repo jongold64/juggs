@@ -89,13 +89,13 @@
     "domain": "universal",
     "magic": false,
     "prerequisite_text": "A declared Signature",
-    "text": "Declare one more Signature, an Effect or a Maneuver. An extra Effect works exactly like your first: no penalty to use, and on an Effort 2+ hit you may fire its 1-box rung for free. An extra Maneuver works as a Signature Maneuver from Seasoned on. Only one Signature fires per hit. It can be changed between sessions with GM approval.",
+    "text": "Declare one more Signature, an Effect or a Maneuver. An extra Effect works exactly like your first: no penalty to use, and on an Effort 2+ hit its condition is free. An extra Maneuver works as a Signature Maneuver from Seasoned on. Only one Signature fires per hit. It can be changed between sessions with GM approval.",
     "at_the_table": "",
     "steps": [
       {
         "tier": "Novice",
         "level": 1,
-        "text": "One extra Effect type carries no −1 penalty and gives Signature DR, though it has no free rung."
+        "text": "One extra Effect type carries no −1 penalty and gives Signature DR, though its condition is never free."
       },
       {
         "tier": "Seasoned",
@@ -105,7 +105,7 @@
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Once per scene, your free rung can be the 2-box rung."
+        "text": "Once per scene, your free Signature condition also reaches one more target in Close range."
       },
       {
         "tier": "Heroic",
@@ -634,8 +634,8 @@
     "domain": "universal",
     "magic": false,
     "prerequisite_text": "Willpower 2+",
-    "text": "When your Resolve pool would reach Broken, you may make a free Willpower check (DC 14) immediately. On success, your Resolve holds at box 14 — one box above Broken — and you remain functional until end of scene. On failure, Broken proceeds normally. This Feat does not prevent Broken; it gives you a chance to deny it once per encounter.",
-    "at_the_table": "When box 15 of Resolve would be marked, roll d20 + Willpower vs DC 14 as a free interrupt. Success: hold at 14 until scene ends. Failure: mark box 15 normally. Once per encounter.",
+    "text": "When your Resolve pool would reach Broken, you may make a free Willpower check (DC 13) immediately. On success, your Resolve holds at box 14 — one box above Broken — and you remain functional until end of scene. On failure, Broken proceeds normally. This Feat does not prevent Broken; it gives you a chance to deny it once per encounter.",
+    "at_the_table": "When box 15 of Resolve would be marked, roll d20 + Willpower vs DC 13 as a free interrupt. Success: hold at 14 until scene ends. Failure: mark box 15 normally. Once per encounter.",
     "steps": [
       {
         "tier": "Novice",
@@ -645,7 +645,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "DC 15, once per session, lasting until the end of the scene."
+        "text": "DC 16, once per session, lasting until the end of the scene."
       },
       {
         "tier": "Veteran",
@@ -655,7 +655,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "DC 12."
+        "text": "DC 10."
       },
       {
         "tier": "Legendary",
@@ -721,7 +721,7 @@
     "domain": "universal",
     "magic": false,
     "prerequisite_text": "None",
-    "text": "Makes using Effort cheaper without making it safer. You still commit the full number of boxes for the roll bonus and Fallout severity; you simply pay fewer. An Effort always costs at least 1 box. A Legendary character committing 7 boxes pays 3 and still faces Catastrophic Fallout on a Natural 1.",
+    "text": "Makes using Effort cheaper without making it safer. You still commit the full number of boxes for the roll bonus and the backlash; you simply pay fewer. An Effort always costs at least 1 box. A Legendary character committing 7 boxes pays 3 and still faces a 7-box backlash on a Natural 1.",
     "at_the_table": "",
     "steps": [
       {
@@ -780,7 +780,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Armor DR can’t be lowered by Acid or Void at the 1-box rung."
+        "text": "Armor DR can’t be lowered by Acid or ignored by Void from a Rank 1 Technique or a free Signature condition."
       },
       {
         "tier": "Legendary",
@@ -1456,7 +1456,7 @@
     "domain": "body",
     "magic": false,
     "prerequisite_text": "Athletics as a Focus Skill, Agility 2+",
-    "text": "Athletics checks involving balance, climbing, swimming, or movement through difficult terrain automatically succeed unless conditions are extreme (GM sets DC 18+ as the threshold for a roll to still be required). When a roll is still required at extreme difficulty, gain +2. You move through the world’s physical obstacles the way other characters move through open ground.",
+    "text": "Athletics checks involving balance, climbing, swimming, or movement through difficult terrain automatically succeed unless conditions are extreme (GM sets DC 19+ as the threshold for a roll to still be required). When a roll is still required at extreme difficulty, gain +2. You move through the world’s physical obstacles the way other characters move through open ground.",
     "at_the_table": "",
     "steps": [
       {
@@ -1798,8 +1798,8 @@
     "domain": "mind",
     "magic": false,
     "prerequisite_text": "Intellect 2+, Knowledge as a Focus Skill",
-    "text": "Once per scene, you may make a Knowledge roll about any subject — including subjects outside your stated expertise — at Difficulty 14. On success, the GM provides accurate, detailed information as if you had studied the topic. On failure, the GM tells you specifically what you don’t know, which is itself useful. The range of subjects is genuinely unlimited: magic, history, engineering, biology, criminal organizations, whatever the fiction contains.",
-    "at_the_table": "Once per scene: Knowledge roll DC 14 on any topic. Success: GM provides accurate detail. Failure: GM identifies the knowledge gap. This is not a research action — it is immediate recall. Cannot be retried on the same topic in the same scene.",
+    "text": "Once per scene, you may make a Knowledge roll about any subject — including subjects outside your stated expertise — at Difficulty 13. On success, the GM provides accurate, detailed information as if you had studied the topic. On failure, the GM tells you specifically what you don’t know, which is itself useful. The range of subjects is genuinely unlimited: magic, history, engineering, biology, criminal organizations, whatever the fiction contains.",
+    "at_the_table": "Once per scene: Knowledge roll DC 13 on any topic. Success: GM provides accurate detail. Failure: GM identifies the knowledge gap. This is not a research action — it is immediate recall. Cannot be retried on the same topic in the same scene.",
     "steps": [
       {
         "tier": "Novice",
@@ -1814,7 +1814,7 @@
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Difficulty 12."
+        "text": "Difficulty 10."
       },
       {
         "tier": "Heroic",
@@ -2089,8 +2089,8 @@
     "domain": "mind",
     "magic": false,
     "prerequisite_text": "Willpower 2+, Concentrate as a Focus Skill",
-    "text": "Mind-affecting Conditions (Silenced, Charmed, Confused, Stunned) have their duration halved when applied to you. Charmed additionally requires a Willpower check DC 14 before it can take hold at all — this is not a removal, it is resistance at the moment of application. Failing the check means Charmed proceeds normally with halved duration.",
-    "at_the_table": "Silenced, Confused, Stunned, Charmed: duration halved. Charmed: additionally requires d20 + Willpower vs DC 14 before applying. On success: Charmed does not apply. On failure: Charmed applies with halved duration.",
+    "text": "Mind-affecting Conditions (Silenced, Charmed, Confused, Stunned) have their duration halved when applied to you. Charmed additionally requires a Willpower check DC 13 before it can take hold at all — this is not a removal, it is resistance at the moment of application. Failing the check means Charmed proceeds normally with halved duration.",
+    "at_the_table": "Silenced, Confused, Stunned, Charmed: duration halved. Charmed: additionally requires d20 + Willpower vs DC 13 before applying. On success: Charmed does not apply. On failure: Charmed applies with halved duration.",
     "steps": [
       {
         "tier": "Novice",
@@ -2385,7 +2385,7 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "During a Task Block, Survive DC 12: restore 2 Stamina boxes and clear one Condition."
+        "text": "During a Task Block, Survive DC 13: restore 2 Stamina boxes and clear one Condition."
       },
       {
         "tier": "Seasoned",
@@ -2679,8 +2679,8 @@
     "domain": "spirit",
     "magic": false,
     "prerequisite_text": "Morale 2+, Lead as a Focus Skill",
-    "text": "Once per scene, when you or any ally within Near range fails a Horror Check or Fear roll, you may immediately make a free Lead check (DC 12) before the failed result takes effect. On success, the failed roll is treated as a success — the Condition is not applied and the Dread is not filled. On failure, consequences proceed normally. You may use this on yourself.",
-    "at_the_table": "On any failed Horror or Fear roll within Near range: free Lead DC 12 as interrupt. Success: treat original roll as success. Failure: original consequences apply. Once per scene. Works on self or allies. Declare immediately after the failed roll.",
+    "text": "Once per scene, when you or any ally within Near range fails a Horror Check or Fear roll, you may immediately make a free Lead check (DC 13) before the failed result takes effect. On success, the failed roll is treated as a success — the Condition is not applied and the Dread is not filled. On failure, consequences proceed normally. You may use this on yourself.",
+    "at_the_table": "On any failed Horror or Fear roll within Near range: free Lead DC 13 as interrupt. Success: treat original roll as success. Failure: original consequences apply. Once per scene. Works on self or allies. Declare immediately after the failed roll.",
     "steps": [
       {
         "tier": "Novice",
@@ -2690,7 +2690,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "DC 10 instead of DC 12."
+        "text": "DC 10 instead of DC 13."
       },
       {
         "tier": "Veteran",
@@ -3111,8 +3111,8 @@
     "domain": "spirit",
     "magic": false,
     "prerequisite_text": "Perform as a Focus Skill, Morale 2+",
-    "text": "+1 to Perform. Once per scene, spend your Action on a song, a speech, a dance or a well-timed joke: roll Perform against DC 12. On a success, every ally in Near range gains +1 on their next roll. At overage 5 or more, each of them also unmarks 1 Resolve box. The show must go on, and so must everyone watching it.",
-    "at_the_table": "Once per scene, uses your Action. Perform DC 12. Success: allies in Near range +1 on their next roll. Overage 5+: each also unmarks 1 Resolve box. You do not benefit yourself.",
+    "text": "+1 to Perform. Once per scene, spend your Action on a song, a speech, a dance or a well-timed joke: roll Perform against DC 13. On a success, every ally in Near range gains +1 on their next roll. At overage 5 or more, each of them also unmarks 1 Resolve box. The show must go on, and so must everyone watching it.",
+    "at_the_table": "Once per scene, uses your Action. Perform DC 13. Success: allies in Near range +1 on their next roll. Overage 5+: each also unmarks 1 Resolve box. You do not benefit yourself.",
     "steps": [
       {
         "tier": "Novice",
@@ -4134,7 +4134,7 @@
     "domain": "mind",
     "magic": false,
     "prerequisite_text": "Pharmacology or Surgical Precision, Leader Role at Veteran tier, Intellect 4+, Veteran tier",
-    "text": "Once per scene, clear the Broken condition from one ally without a Full Rest — requires one uninterrupted minute of treatment and a Survive Check vs DC 14. On success: the ally is restored to Injured range (boxes 11–14 unmarked) and clears one Condition. On overage 3+: they are restored to Hurt range instead. This is the non-magical equivalent of magical restoration.",
+    "text": "Once per scene, clear the Broken condition from one ally without a Full Rest — requires one uninterrupted minute of treatment and a Survive Check vs DC 13. On success: the ally is restored to Injured range (boxes 11–14 unmarked) and clears one Condition. On overage 3+: they are restored to Hurt range instead. This is the non-magical equivalent of magical restoration.",
     "at_the_table": "",
     "steps": [],
     "requires": [

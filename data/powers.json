@@ -1,5 +1,5 @@
 {
-  "cost_rule": "Mana = Rank, less your tier discount (Seasoned 1, Veteran 2, Heroic 3, Legendary 4), minimum 1. Paid win or lose. Effort and Effect boxes are never discounted. Basic Casts are free.",
+  "cost_rule": "Mana: 1, or 2 at your tier's highest Rank (Novice 2, Seasoned 3, Veteran 4, Heroic 5); at Legendary, always 1. Paid win or lose. Effort is never discounted. Basic Casts are free.",
   "sources": [
     {
       "id": "physical",
@@ -20,8 +20,7 @@
       "tier": "core",
       "basic_cast_pool": "mana",
       "text": [
-        "Backlash 1 heavier; Fallout outward: the GM sets an environmental consequence that escapes into the world.",
-        "Gestures, spoken words, runes and components, always visible to any bystander. It can be taught, copied and learned from writing; a witness can identify a cast with Analyze DC 12 and, with study, reproduce it. Silenced stops it unless you pass Cast DC 10; Restrained is −2. A target who is also an Arcane caster may Defend against it with Willpower, not just Deflect. Casting offers no Resolve comfort. Can be Abjured."
+        "Gestures, spoken words, runes and components, always visible to any bystander. It can be taught, copied and learned from writing; a witness can identify a cast with Analyze DC 13 and, with study, reproduce it. Silenced stops it unless you pass Cast DC 10; Restrained is −2. A target who is also an Arcane caster may Defend against it with Willpower, not just Deflect. Casting offers no Resolve comfort. Can be Abjured."
       ],
       "default_from_focus": [
         "cast-attack",
@@ -40,7 +39,6 @@
       "tier": "core",
       "basic_cast_pool": "resolve",
       "text": [
-        "Backlash 1 lighter; Fallout inward: the caster gains Removed (Spirit) for d4 hours, until the bond with the Source is repaired by prayer, ritual or a meaningful act.",
         "Faith Source. They can’t be Defended, only Deflected (Deflect Ability, no skill): faith can be evaded, not argued out of existence. A successful cast clears 1 of your own Resolve boxes, unless it is used against your faith’s values. They can’t be copied, transcribed or learned by watching; the power must be called or gifted.",
         "Holy symbols, prayer, laying on hands. The power is your own stored faith, not the deity’s approval for each act; a crisis of faith Drains Mana −2 until resolved. Can’t be Silenced. Native access to the Healing Effect. Authority over the Supernatural: a Divine Power aimed at an undead, demonic, spirit-touched or Void-sourced target counts as 1 Rank higher, at no extra Mana, and can reach Rank 6. Can be Abjured."
       ],
@@ -54,7 +52,6 @@
       "tier": "core",
       "basic_cast_pool": "stamina",
       "text": [
-        "Standard backlash.",
         "No components: a bloodline, biological or cosmic gift. It can’t be taught or copied. It uses whatever Ability fits the power, chosen at creation and never changed, and the GM sets its source with you. Can’t be Abjured, only Negated by Powers made for it. Its Void Effects are not forbidden power."
       ],
       "default_from_focus": []
@@ -70,8 +67,7 @@
       "tier": "core",
       "basic_cast_pool": "mana",
       "text": [
-        "Standard backlash; Fallout in the mind: mental broadcast, burnout, echo or feedback.",
-        "Silent, with no visible tell unless you choose one, so it is the only Source usable in a social scene without being noticed. Can’t be Silenced, but psionic shielding (specific Powers or TL 9+ technology) blocks it, and lead shielding blocks Telepathy. Other psionics detect its use at Acuity DC 13. Creatures with no mind may be immune to its Psychic Effects at 1–3 boxes."
+        "Silent, with no visible tell unless you choose one, so it is the only Source usable in a social scene without being noticed. Can’t be Silenced, but psionic shielding (specific Powers or TL 9+ technology) blocks it, and lead shielding blocks Telepathy. Other psionics detect its use at Acuity DC 13. Creatures with no mind may be immune to its Psychic conditions from Powers of Rank 3 or lower."
       ],
       "default_from_focus": []
     },
@@ -86,7 +82,6 @@
       "tier": "core",
       "basic_cast_pool": "resolve",
       "text": [
-        "Backlash 1 lighter; Fallout inward: the caster gains Removed (Spirit) for d4 hours, until the bond with the Source is repaired by prayer, ritual or a meaningful act.",
         "Faith Source. They can’t be Defended, only Deflected (Deflect Ability, no skill): faith can be evaded, not argued out of existence. A successful cast clears 1 of your own Resolve boxes, unless it is used against your faith’s values. They can’t be copied, transcribed or learned by watching; the power must be called or gifted.",
         "Ritual objects, offerings, spoken bargains, drumming, dance. The power is gifted by spirits, ancestors or forces of nature, not your own, so you must keep that relationship: the entity may want something in return, and can renege on the deal or improve it. Can’t be Abjured, since the spirit, not you, is casting. Its Void Effects are not forbidden power."
       ],
@@ -105,7 +100,6 @@
       "tier": "core",
       "basic_cast_pool": "stamina",
       "text": [
-        "Standard backlash.",
         "TL 5+. Always a physical gadget, serum, device or formula, most needing 10 minutes to an hour of preparation out of combat. A gadget can be targeted (DR 0, 6 Stamina) and is unusable until rebuilt. Anyone with the Intellect and the materials can learn it. It has no Corruption track."
       ],
       "default_from_focus": []
@@ -170,7 +164,7 @@
       "basic_cast_pool": "stamina",
       "text": [
         "Needs: TL 8+; implants.",
-        "Implanted, always on or on demand, and can’t be dropped, stolen or targeted without surgery. An Electric Effect at 3+ boxes can short it out; an EMP disables it for the scene. Heavy implants may bring social penalties (GM)."
+        "Implanted, always on or on demand, and can’t be dropped, stolen or targeted without surgery. An Electric Power of Rank 3+ can short it out; an EMP disables it for the scene. Heavy implants may bring social penalties (GM)."
       ],
       "default_from_focus": []
     },
@@ -233,7 +227,6 @@
       "tier": "own Source",
       "basic_cast_pool": "stamina",
       "text": [
-        "Standard backlash.",
         "Choose its origin at creation: Space, the empty dark between worlds, impersonal and wanting nothing; or the Old Ones, vast minds outside the world who may notice you and whom the GM may call on. No visible components: light dims and sound dulls around you. A Void Basic Cast crosses Stamina, since Void unmakes the physical. All Void power is forbidden power. The Void Effect never takes the −1 for being non-Signature. Divine Powers and Nature / Primal Earth Effects count 1 Rank higher against Void-sourced targets. It can’t be taught safely: it is learned from forbidden texts or from contact. Can be Abjured.",
         "Void is contact with something that does not care about you. A deal with something that wants you is Demonic / Pact-Bound."
       ],
@@ -316,13 +309,13 @@
         "min": 1,
         "max": 5,
         "name": "Uncontrolled outward",
-        "effect": "The Power manifests in the environment (as Arcane Fallout). Add 1 Corruption."
+        "effect": "The Power manifests in the environment. Add 1 Corruption."
       },
       {
         "min": 6,
         "max": 10,
         "name": "Inward",
-        "effect": "The caster gains Removed (Spirit) for the rest of the scene (as Spiritual Fallout). Add 1 Corruption."
+        "effect": "The caster gains Removed (Spirit) for the rest of the scene. Add 1 Corruption."
       },
       {
         "min": 11,
@@ -338,9 +331,9 @@
       }
     ],
     "notes": [
-      "Weird Control (Willpower, DC 14): try to direct or suppress a Weird Table result before it resolves — choose between the rolled result and a re-roll. Succeeding twice on Weird Control in one scene adds 1 Corruption.",
+      "Weird Control (Willpower, DC 13): try to direct or suppress a Weird Table result before it resolves — choose between the rolled result and a re-roll. Succeeding twice on Weird Control in one scene adds 1 Corruption.",
       "Weird Read (Acuity): after 3+ Weird rolls in a session, the GM gives insight into what the Weird is doing.",
-      "Witnesses to Weird Magic, allies included, make a Horror Check DC 12 when they see it cast. The caster is exempt.",
+      "Witnesses to Weird Magic, allies included, make a Horror Check DC 13 when they see it cast. The caster is exempt.",
       "The Weird Role changes these rolls: roll twice and choose (Step 1), Revelation marks no Resolve (Step 2), declare a result once per scene (Step 3), choose the Drain pool (Step 4), redirect Backlash to a visible target (Step 5)."
     ]
   },
@@ -1024,14 +1017,14 @@
           "reach": "Near",
           "targets": "One Minion",
           "duration": "1 round",
-          "text": "Confused for 1 round: at the start of its turn, it rolls Willpower vs DC 12 or loses its Actions this turn. It can still Deflect."
+          "text": "Confused for 1 round: at the start of its turn, it rolls Willpower vs DC 13 or loses its Actions this turn. It can still Deflect."
         },
         {
           "pl": 3,
           "reach": "Far",
           "targets": "One, up to a Rival",
           "duration": "Scene",
-          "text": "Confused; the Willpower check to act normally is DC 14."
+          "text": "Confused; the Willpower check to act normally is DC 13."
         },
         {
           "pl": 4,
@@ -1420,7 +1413,7 @@
           "reach": "Self",
           "targets": "You",
           "duration": "Scene",
-          "text": "Look like anyone of similar build. Observe DC 14 to doubt it."
+          "text": "Look like anyone of similar build. Observe DC 13 to doubt it."
         },
         {
           "pl": 3,
@@ -2212,14 +2205,14 @@
           "reach": "Near",
           "targets": "Area",
           "duration": "1 round",
-          "text": "A slick zone until your next turn: anyone in it must pass Agility DC 12 or fall Prone."
+          "text": "A slick zone until your next turn: anyone in it must pass Agility DC 13 or fall Prone."
         },
         {
           "pl": 3,
           "reach": "Near",
           "targets": "Area",
           "duration": "Scene",
-          "text": "It lasts the scene; Agility DC 14."
+          "text": "It lasts the scene; Agility DC 13."
         },
         {
           "pl": 4,
@@ -3011,7 +3004,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Scene",
-          "text": "A larger illusion, placed further away. Observe DC 14 to doubt it."
+          "text": "A larger illusion, placed further away. Observe DC 13 to doubt it."
         },
         {
           "pl": 4,
@@ -3025,7 +3018,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Hours",
-          "text": "Lasts for hours and reacts on its own. Observe DC 18 to doubt it."
+          "text": "Lasts for hours and reacts on its own. Observe DC 19 to doubt it."
         }
       ]
     },
@@ -3231,7 +3224,7 @@
           "reach": "Near",
           "targets": "Up to 6, up to a Rival",
           "duration": "1 round",
-          "text": "Morale DC 12: Stunned and Confused."
+          "text": "Morale DC 13: Stunned and Confused."
         },
         {
           "pl": 4,
@@ -3437,7 +3430,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "1 round",
-          "text": "Morale DC 12 or Frightened."
+          "text": "Morale DC 13 or Frightened."
         },
         {
           "pl": 2,
@@ -3451,7 +3444,7 @@
           "reach": "Far",
           "targets": "Area",
           "duration": "1 round",
-          "text": "Morale DC 14: Frightened and Prone."
+          "text": "Morale DC 13: Frightened and Prone."
         },
         {
           "pl": 4,
@@ -3833,7 +3826,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "1 round",
-          "text": "Attackers must pass Morale DC 12 to target the protected one. Ends if the target attacks."
+          "text": "Attackers must pass Morale DC 13 to target the protected one. Ends if the target attacks."
         },
         {
           "pl": 2,
@@ -3847,7 +3840,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Scene",
-          "text": "Morale DC 14, cast at range."
+          "text": "Morale DC 13, cast at range."
         },
         {
           "pl": 4,
@@ -5072,7 +5065,7 @@
           "reach": "Near",
           "targets": "Area",
           "duration": "1 round",
-          "text": "A webbed zone until your next turn. Minions in it are Restrained (Strength DC 12 to escape)."
+          "text": "A webbed zone until your next turn. Minions in it are Restrained (Strength DC 13 to escape)."
         },
         {
           "pl": 3,
@@ -5086,7 +5079,7 @@
           "reach": "Far",
           "targets": "Area",
           "duration": "Scene",
-          "text": "Works at range. Antagonists are held too; Strength DC 14. The webs burn away if lit, dealing 1 box."
+          "text": "Works at range. Antagonists are held too; Strength DC 13. The webs burn away if lit, dealing 1 box."
         },
         {
           "pl": 5,
@@ -5145,7 +5138,7 @@
   "making_rule": "Start at Rank 1: one target, Near range or closer, instant, doing one small thing. Add +1 for each upgrade. On a hit, cross boxes equal to the overage or the Rank, whichever is higher, up to the Hit Cap.",
   "limits_rule": "Tough targets: a Power that controls or removes a foe without crossing boxes must be at least Rank 3 against a Rival, Rank 4 against an Antagonist, Rank 5 against a Boss. Minions can be affected at any Rank. Ask the GM only for story-changing magic.",
   "cantrip_rule": "A cantrip is Rank 1 on one target or yourself, with no Effort: an attack, heal or Condition at Close or Touch that crosses at least 1 box on a hit, or a utility trick up to Near (one that only senses may cover an area). Free when your Attack Ability plus Cast or Channel skill totals 3 or more, otherwise it costs normal Mana.",
-  "spell_rule": "A spell’s Step N is its Rank N form. Use any Step up to your tier’s highest Rank (Novice 2, Seasoned 3, Veteran 4, Heroic 5). Its Rank is its cost, less your tier discount. On a hit, cross boxes equal to the overage or the Rank, whichever is higher.",
+  "spell_rule": "A spell’s Step N is its Rank N form. Use any Step up to your tier’s highest Rank (Novice 2, Seasoned 3, Veteran 4, Heroic 5). It costs 1 Mana, or 2 at your tier's highest Rank (at Legendary, always 1). On a hit, cross boxes equal to the overage or the Rank, whichever is higher.",
   "upgrades": {
     "reach": [
       {
@@ -5226,5 +5219,5 @@
       }
     ]
   },
-  "corruption_rule": "A Bane on a roll that uses forbidden power gives Corruption +1, automatically, at every tier. Forbidden power is Void power (except a Void Effect used by an Innate or Spirit / Shamanic caster), a Pact-Bound Power, Blood Magic using an unwilling target’s blood, a faith Source turned against its values, and any other overreach the GM calls. Fallout adds Corruption too: Major +1, Severe +1, Catastrophic +2. There are no Corruption checks."
+  "corruption_rule": "A Bane on a roll that uses forbidden power gives Corruption +1, automatically, at every tier. Forbidden power is Void power (except a Void Effect used by an Innate or Spirit / Shamanic caster), a Pact-Bound Power, Blood Magic using an unwilling target’s blood, a faith Source turned against its values, and any other overreach the GM calls. There are no Corruption checks."
 }

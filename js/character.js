@@ -16,11 +16,10 @@ export function newCharacter() {
     origin: '', originChoice: '',
     originPicks: [],            // +1 rank to each, for an Origin with skill_picks (Standard's Adaptable)
     focus: [],                  // the 6 chosen Focus Skills
-    overlapPicks: [],           // +1 skill for each bonus skill that was already a Focus Skill
+    overlapPicks: [],           // lasting +1 skill for each bonus skill that was already a Focus Skill
     role: '',                   // the free Role; a further Role sits in a Feat slot
     specialties: [],            // [{ id, level }] — the free one; any further Specialty sits in a Feat slot
     abilityIncreases: {},       // even level -> Ability Score id
-    skillPoints: {},            // level -> [skill ids], 6 per level from Level 2
     bonusFeat: '',              // a Stepped Feat taken instead of the free Specialty
     feats: {},                  // Feat level -> Feat id, "specialty:<id>" or "role:<id>"
     capstone: '', capstoneNote: '',     // Level 17: a free Gated Feat and a scene-level capability
@@ -152,10 +151,6 @@ export function clean(D, raw) {
       .map(s => ({ id: s.id, level: int(s.level, 1, 1, 20) })).slice(0, 2)
     : [];
   c.abilityIncreases = levelMap(raw.abilityIncreases, a => has(D.abilitiesById, a));
-  c.skillPoints = levelMap(raw.skillPoints, v => Array.isArray(v));
-  for (const lv of Object.keys(c.skillPoints)) {
-    c.skillPoints[lv] = c.skillPoints[lv].map(s => (has(D.skillsById, s) ? s : '')).slice(0, 6);
-  }
   c.feats = levelMap(raw.feats, f => has(D.featsById, f)
     || (typeof f === 'string' && f.startsWith('specialty:') && has(D.specialtiesById, f.slice(10)))
     || (typeof f === 'string' && f.startsWith('role:') && has(D.rolesById, f.slice(5))));

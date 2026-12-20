@@ -92,7 +92,7 @@
     "notes": [
       "Weird Magic has only two unique skills because it is primarily defined by the Weird Table and Tainted track mechanics in the System Mechanics section, not by a skill expansion.",
       "All Magic Genre skills are available to Weird Magic practitioners. The difference is in what happens after they cast, not how they cast.",
-      "Weird Control is intentionally difficult (DC 14) and self-punishing (double success adds Tainted). The Weird should feel ungovernable."
+      "Weird Control is intentionally difficult (DC 13) and self-punishing (double success adds Tainted). The Weird should feel ungovernable."
     ],
     "skills": [
       "weird-control",

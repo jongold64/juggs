@@ -9,8 +9,8 @@
       "name": "Lycanthropy",
       "domain": "body",
       "contracted_by": "A wound from an infected creature that crosses 3 or more Stamina boxes in a single hit.",
-      "incubation": "Three nights. A Toughness check vs DC 15 on the third night resists it entirely — success means no Affliction and immunity to that strain.",
-      "cure": "Wolfsbane distillation prepared by someone with Survive 4+, taken during a full moon, followed by a Willpower check vs DC 14 + current stage. Success removes one stage. Stage 5 cannot be cured.",
+      "incubation": "Three nights. A Toughness check vs DC 16 on the third night resists it entirely — success means no Affliction and immunity to that strain.",
+      "cure": "Wolfsbane distillation prepared by someone with Survive 4+, taken during a full moon, followed by a Willpower check vs DC 13 + current stage. Success removes one stage. Stage 5 cannot be cured.",
       "stages": [
         {
           "stage": 0,
@@ -80,7 +80,7 @@
           "stage": 3,
           "name": "The Hunger",
           "gives": "Feeding restores 3 boxes to any pool. +2 Strength. Charm as a Mind Effect at no Mana cost once per scene.",
-          "takes": "Cannot enter a private dwelling uninvited. Running water blocks your passage. Willpower check vs DC 14 to refuse an offered throat."
+          "takes": "Cannot enter a private dwelling uninvited. Running water blocks your passage. Willpower check vs DC 13 to refuse an offered throat."
         },
         {
           "stage": 4,
@@ -147,8 +147,8 @@
       "name": "Ghoul Fever",
       "domain": "body",
       "contracted_by": "A ghoul’s bite, or consuming meat that a ghoul had already claimed.",
-      "incubation": "One night. A Toughness check vs DC 14 on waking resists it.",
-      "cure": "A full month of clean food, isolation, and a Survive check vs DC 15 each week. Three consecutive successes remove one stage. Relapse resets the count.",
+      "incubation": "One night. A Toughness check vs DC 13 on waking resists it.",
+      "cure": "A full month of clean food, isolation, and a Survive check vs DC 16 each week. Three consecutive successes remove one stage. Relapse resets the count.",
       "stages": [
         {
           "stage": 0,
@@ -218,7 +218,7 @@
           "stage": 3,
           "name": "Claimed",
           "gives": "+2 to a second Ability Score, again chosen by the fae. You can see through glamour automatically.",
-          "takes": "You must accept any formal invitation from the Fair Folk. Willpower DC 15 to delay, never to refuse."
+          "takes": "You must accept any formal invitation from the Fair Folk. Willpower DC 16 to delay, never to refuse."
         },
         {
           "stage": 4,

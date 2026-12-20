@@ -129,7 +129,7 @@
       "acu"
     ],
     "genres": [],
-    "description": "Navigation, foraging, shelter, improvising from available materials, field triage, and emergency treatment. Out of combat: DC 12 clears the Injured condition (requires a Quick Rest to take effect). DC 14 treats the Poisoned condition (requires a Full Rest to clear). DC 16 stabilises the Broken condition (prevents death — does not clear the condition; Full Rest and downtime care required). Cannot address Dread or spiritual damage — those require Channel-based methods. Survive is the skill for mundane healing; magical healing uses Channel. Heal is the action, whichever skill rolls it.",
+    "description": "Navigation, foraging, shelter, improvising from available materials, field triage, and emergency treatment. Out of combat: DC 13 clears the Injured condition (requires a Quick Rest to take effect). DC 13 treats the Poisoned condition (requires a Full Rest to clear). DC 16 stabilises the Broken condition (prevents death — does not clear the condition; Full Rest and downtime care required). Cannot address Dread or spiritual damage — those require Channel-based methods. Survive is the skill for mundane healing; magical healing uses Channel. Heal is the action, whichever skill rolls it.",
     "notes": "First Aid is part of Survive."
   },
   {
@@ -581,7 +581,7 @@
     "genres": [
       "weird-magic"
     ],
-    "description": "Attempting to direct or suppress a Weird Table result before it resolves. Roll Weird Control DC 14 to choose between the rolled result and re-rolling. Succeeding twice on Weird Control in one scene adds 1 Tainted regardless of outcome."
+    "description": "Attempting to direct or suppress a Weird Table result before it resolves. Roll Weird Control DC 13 to choose between the rolled result and re-rolling. Succeeding twice on Weird Control in one scene adds 1 Tainted regardless of outcome."
   },
   {
     "id": "weird-read",

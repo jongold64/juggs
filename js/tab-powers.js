@@ -97,7 +97,7 @@ function makeCard(D, c) {
       ${sel('Reach', 'reach', u.reach)}${sel('Targets', 'targets', u.targets)}${sel('Duration', 'duration', u.duration)}${sel('Impact', 'impact', u.impact)}
       <div class="sb-cat"><div class="sb-label">Force <span class="hint">(+1 each: hits harder)</span></div>
         <select data-draft="force" data-type="int">${options([0, 1, 2, 3, 4].map(n => ({ value: n, label: String(n) })), draft.force)}</select></div>
-      <div class="sb-cat"><div class="sb-label">Effect type <span class="hint">(boxes on the ladder, never discounted)</span></div>
+      <div class="sb-cat"><div class="sb-label">Effect type <span class="hint">(names the condition; off-Signature −1)</span></div>
         <select data-draft="effect">${options(effects, draft.effect, 'None')}</select></div>
     </div>
     <div class="sb-result">

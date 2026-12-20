@@ -57,7 +57,7 @@
     "ability": "ser",
     "effect": "−2 to all rolls while the source is visible.",
     "source": null,
-    "removed": "source removed, or Lead or Concentrate vs DC 12."
+    "removed": "source removed, or Lead or Concentrate vs DC 13."
   },
   {
     "id": "charmed",
@@ -67,7 +67,7 @@
     "ability": "wil",
     "effect": "Treats the source as a trusted ally. Cannot willingly attack the source. −4 to all social rolls made against it.",
     "source": null,
-    "removed": "the source attacks you, or Concentrate vs DC 14."
+    "removed": "the source attacks you, or Concentrate vs DC 13."
   },
   {
     "id": "weakened",
@@ -129,7 +129,7 @@
     "ability": "tou",
     "effect": "1 Stamina box per round. Separate from Burning and Bleeding.",
     "source": null,
-    "removed": "Survive DC 14 (requires a Full Rest to clear), or after one scene without exposure.",
+    "removed": "Survive DC 13 (requires a Full Rest to clear), or after one scene without exposure.",
     "group": "ongoing"
   },
   {
@@ -222,7 +222,7 @@
     "domain": "spirit",
     "ability": "mor",
     "effect": "+2 to your next roll of any kind, and unmark 1 box from any pool.",
-    "source": "Lead DC 10 (one ally), Lead DC 12 (all allies in Close range), Analyze DC 12 (yourself), completing a mission objective, Boon Menu.",
+    "source": "Lead DC 10 (one ally), Lead DC 13 (all allies in Close range), Analyze DC 13 (yourself), completing a mission objective, Boon Menu.",
     "removed": "used on a roll, or end of scene."
   },
   {
@@ -232,7 +232,7 @@
     "domain": "spirit",
     "ability": "ser",
     "effect": "Immune to Frightened and Charmed until the end of the round.",
-    "source": "Lead DC 14, Boon Menu (Clarity on a Spirit roll).",
+    "source": "Lead DC 13, Boon Menu (Clarity on a Spirit roll).",
     "removed": "end of round."
   },
   {
@@ -253,7 +253,7 @@
     "positive": false,
     "domain": "mind",
     "ability": null,
-    "effect": "Another will directs your actions. The GM controls you. Make a Willpower check vs DC 14 at the start of each of your turns to act freely for that round.",
+    "effect": "Another will directs your actions. The GM controls you. Make a Willpower check vs DC 13 at the start of each of your turns to act freely for that round.",
     "source": null,
     "removed": null,
     "source_doc": "Player Book, Conditions - full reference",
@@ -301,7 +301,7 @@
     "positive": false,
     "domain": "mind",
     "ability": null,
-    "effect": "Cannot willingly act against a named person. Attempting it costs 1 Action and a Willpower check vs DC 13. Removed by Abjure DC 14 or the thrall-holder’s death.",
+    "effect": "Cannot willingly act against a named person. Attempting it costs 1 Action and a Willpower check vs DC 13. Removed by Abjure DC 13 or the thrall-holder’s death.",
     "source": null,
     "removed": null,
     "source_doc": "Player Book, Conditions - full reference",
@@ -313,7 +313,7 @@
     "positive": false,
     "domain": null,
     "ability": null,
-    "effect": "All healing and pool restoration you receive is halved, rounded down. Removed by Restoration, or Survive DC 14 over a Full Rest.",
+    "effect": "All healing and pool restoration you receive is halved, rounded down. Removed by Restoration, or Survive DC 13 over a Full Rest.",
     "source": null,
     "removed": null,
     "source_doc": "Player Book, Conditions - full reference",

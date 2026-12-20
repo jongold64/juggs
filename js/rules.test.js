@@ -80,15 +80,15 @@ check('Aptitude bonus skill becomes Focus', R.focusInfo(D, make({ focus, aptitud
 check('Overlap with a Focus Skill is recorded', R.focusInfo(D, make({ focus, aptitude: 'savage' })).overlaps.length, 1);
 check('Overlap +1 goes to the picked skill',
   R.skillRank(D, make({ focus, aptitude: 'savage', overlapPicks: ['stealth'] }), 'stealth'), 2);
-check('Skill points add ranks', R.skillRank(D, make({ level: 2, focus, skillPoints: { 2: ['endure'] } }), 'endure'), 3);
+check('From Level 2 a Focus Skill sits at its tier cap', R.skillRank(D, make({ level: 2, focus }), 'endure'), 3);
+check('From Level 2 another skill sits at its tier cap', R.skillRank(D, make({ level: 4, focus }), 'stealth'), 2);
+check('Legendary ranks are 7 and 6', [R.skillRank(D, make({ level: 17, focus }), 'endure'), R.skillRank(D, make({ level: 20, focus }), 'stealth')], [7, 6]);
+check('An overlap +1 is a lasting bonus past the cap',
+  R.skillRank(D, make({ level: 9, focus, aptitude: 'savage', overlapPicks: ['stealth'] }), 'stealth'), 5);
 check('Skill total = Ability + rank + Domain Mastery', R.skillTotal(D, fighter, 'combat-melee'), 4 + 2);
 check('Persuade uses the Primary Domain Attack Score', R.skillAbility(D, fighter, 'persuade', spread), 'str');
 check('Novice Focus cap is 3', R.skillCap(D, fighter, 'endure', 1), 3);
 check('Novice other cap is 2', R.skillCap(D, fighter, 'stealth', 1), 2);
-check('Over-cap skill point is a problem',
-  R.skillPointProblems(D, make({ level: 3, focus, skillPoints: { 2: ['stealth'], 3: ['stealth'] } })).length, 1);
-check('Same skill twice in one level is a problem',
-  R.skillPointProblems(D, make({ level: 2, focus, skillPoints: { 2: ['endure', 'endure'] } })).length > 0, true);
 check('Genre skills hidden without their Genre', R.availableSkills(D, make()).some(s => s.id === 'channel'), false);
 check('Magic Genre shows Channel', R.availableSkills(D, make({ genres: ['magic'] })).some(s => s.id === 'channel'), true);
 check('Weird Magic needs Magic on too',
@@ -156,6 +156,9 @@ check('Capstone is a Gated Feat, from Level 17', [clean(D, { capstone: 'toughene
 check('Technique cost: full Rank at Novice', R.techniqueCost(D, 2, 1), 2);
 check('Technique cost: Rank 3 at Level 9 is 1', R.techniqueCost(D, 3, 9), 1);
 check('Technique cost: Rank 5 at Level 13 is 2', R.techniqueCost(D, 5, 13), 2);
+check('Technique cost is 1 box, or 2 at the tier\'s highest Rank (Legendary: always 1)',
+  D.core.tiers.every(t => [1, 2, 3, 4, 5].filter(r => r <= t.technique_rank_cap).every(r =>
+    R.techniqueCost(D, r, t.levels[0]) === (r === t.technique_rank_cap && t.id !== 'legendary' ? 2 : 1))), true);
 check('Technique cost never below 1', R.techniqueCost(D, 2, 18), 1);
 check('Highest Rank by tier', [1, 5, 9, 13, 17].map(level => R.rankCap(D, level)), [2, 3, 4, 5, 5]);
 check('Hit Cap is 5 + tier number', D.core.tiers.map(t => t.hit_cap), [6, 7, 8, 9, 10]);
@@ -301,11 +304,9 @@ check('Old weapon Effect maps', clean(D, { weapons: [{ name: 'x', effect: 'natur
 // Loading old or broken saves
 check('Merged skills: 23 universal skills (Luck is a Luck Roll)', D.skills.filter(s => !s.genres.length).length, 23);
 check('Luck Roll is d20 + Serenity', R.luckBonus(D, make()), R.abilityScores(D, make()).ser);
-check('Old Luck skill points are dropped', clean(D, { skillPoints: { 2: ['luck', 'trade'] } }).skillPoints[2], ['', 'trade']);
+check('Old skill points are dropped', clean(D, { skillPoints: { 2: ['luck', 'trade'] } }).skillPoints, undefined);
 check('Old Focus Skills are renamed', clean(D, { focus: ['pilot', 'tactics', 'resist'] }).focus, ['operate', 'analyze', 'concentrate']);
 check('Two old skills merging empties a Focus slot', clean(D, { focus: ['operate', 'pilot'] }).focus, ['operate', '']);
-check('Old skill points move, and a collision frees the point',
-  clean(D, { skillPoints: { 2: ['inspire', 'lead', 'endure'] } }).skillPoints[2], ['lead', '', 'endure']);
 check('The Heal skill becomes Channel', clean(D, { focus: ['heal'] }).focus, ['channel']);
 check('Old Enhancement target is renamed', clean(D, { items: [{ template: 'enhancement', rating: 1, appliesTo: 'skill:pilot' }] }).items[0].appliesTo, 'skill:operate');
 check('Old Specialty ids are renamed', clean(D, { specialties: [{ id: 'empath', level: 1 }] }).specialties[0].id, 'martyr');

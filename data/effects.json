@@ -147,6 +147,6 @@
       "resolve"
     ],
     "use": "Powers and Spirit-based actions only — cannot be used to target self in active combat",
-    "condition": "Unmarks boxes (its own ladder)"
+    "condition": "Unmarks boxes (see Healing)"
   }
 ]

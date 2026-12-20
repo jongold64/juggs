@@ -129,7 +129,7 @@
       "boxes": "power",
       "rating": "The vehicle’s Mana. Effort ceiling = Rating. Effort and weapon strain mark Power boxes.",
       "penalty": "Firing a weapon with a strain cost, and any roll with Effort committed.",
-      "broken": "Dead Stick: Speed 0 and every System that needs Power is offline. Restart with Operate DC 14."
+      "broken": "Dead Stick: Speed 0 and every System that needs Power is offline. Restart with Operate DC 13."
     },
     {
       "id": "weapon",

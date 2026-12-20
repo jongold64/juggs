@@ -147,7 +147,7 @@ export function renderSheet(D, c) {
   const extras = c.signature.extra.slice(0, R.extraSignatureSlots(D, c).count).filter(Boolean).map(sigName);
   const extraField = extras.length ? field('Expanded Signature', extras.join(' · ')) : '';
   const sigEffects = R.signatureEffects(D, c);
-  const mainLabel = c.signature.offensive === 'healing' ? 'Effect (1 more box on an Effort 2+ heal)' : 'Effect (1-box rung free on an Effort 2+ hit)';
+  const mainLabel = c.signature.offensive === 'healing' ? 'Effect (1 more box on an Effort 2+ heal)' : 'Effect (its condition free on an Effort 2+ hit)';
   const small = `<section class="s-box"><h3>Signature</h3>${man
     ? `${field('Maneuver (free on an Effort 2+ hit)', man.name)}<p class="s-hint">${man.as_signature ? `${esc(man.as_signature)} ` : ''}No one can use it on you while you can act.</p>`
     : field(mainLabel, eff(c.signature.offensive))}${extraField}${sigEffects.length

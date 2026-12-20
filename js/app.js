@@ -1,5 +1,5 @@
 // Page code: loads the data, keeps the open character in `state`, and redraws every tab from it. Controls carry a
-// data-bind path (e.g. "base.str", "skillPoints.5.2"); one change handler writes the value and calls update().
+// data-bind path (e.g. "base.str", "feats.3"); one change handler writes the value and calls update().
 import { loadData } from './data.js';
 import { newCharacter, clean } from './character.js';
 import * as R from './rules.js';
@@ -17,7 +17,7 @@ import { renderRoles, rolesAction, setRolesFilter } from './tab-roles.js';
 const TABS = ['character', 'skills', 'roles', 'advancement', 'powers', 'gear', 'vehicles', 'sheet', 'rules'];
 export const rollBtn = (what, bonus) =>
   `<button type="button" class="roll no-print" data-roll="${esc(what)}" data-bonus="${bonus}" aria-label="Roll ${esc(what)}">d20</button>`;
-const LEVEL_MAPS = new Set(['skillPoints', 'feats', 'abilityIncreases']);
+const LEVEL_MAPS = new Set(['feats', 'abilityIncreases']);
 
 let D = null;
 let state = null;
@@ -399,11 +399,10 @@ function renderSkills() {
       disabled: c.focus.includes(o.value) && c.focus[i] !== o.value })), c.focus[i] || '', 'Pick a Focus Skill…')}</select>`).join('');
   const bonus = R.bonusSkills(D, c);
   const overlapRows = overlaps.map((o, i) => `<label class="row">${esc(skillName(o.skill))} (from ${esc(o.from)}) is already a
-    Focus Skill — +1 to <select data-bind="overlapPicks.${i}">${options(skillOpts.filter(s => !focus.has(s.value)),
+    Focus Skill — a lasting +1 to <select data-bind="overlapPicks.${i}">${options(skillOpts.filter(s => !focus.has(s.value)),
     c.overlapPicks[i] || '', 'Pick a skill…')}</select></label>`).join('');
   const picks = card('Focus Skills', `
-    <p class="hint">Choose ${D.core.creation.focus_skills}. Focus Skills start at rank ${D.core.creation.focus_skill_start},
-      every other skill at ${D.core.creation.other_skill_start}, and Focus Skills cap one rank higher.</p>
+    <p class="hint">Choose ${D.core.creation.focus_skills}. ${esc(D.core.advancement.skill_ranks.rule)}</p>
     <div class="focus-grid">${chosen}</div>
     ${bonus.length ? `<p><b>Bonus Focus Skills:</b> ${bonus.map(b => `${esc(skillName(b.skill))} <span class="hint">(${esc(b.from)})</span>`).join(', ')}</p>` : ''}
     ${overlapRows}`, 'wide');
@@ -411,20 +410,18 @@ function renderSkills() {
   const scores = R.abilityScores(D, c);
   const byCat = ['body', 'mind', 'spirit', 'social'].map(cat => [cat, skills.filter(s => s.category === cat)]);
   const table = byCat.filter(([, list]) => list.length).map(([cat, list]) => `
-    <tr class="domain-row"><th colspan="5">${cap(cat)}</th></tr>` + list.map(s => {
+    <tr class="domain-row"><th colspan="4">${cap(cat)}</th></tr>` + list.map(s => {
       const rank = R.skillRank(D, c, s.id);
       const ab = R.skillAbility(D, c, s.id, scores);
       return `<tr${focus.has(s.id) ? ' class="focus"' : ''}><td class="left">${focus.has(s.id) ? '★ ' : ''}${esc(s.name)}${
         s.genres.length ? ` <span class="hint">${esc(s.genres.map(g => D.genresById.get(g).name).join(', '))}</span>` : ''}</td>
-        <td>${ab ? esc(abilityName(ab)) : ''}</td><td>${rank}</td><td class="hint">${R.skillCap(D, c, s.id)}</td>
+        <td>${ab ? esc(abilityName(ab)) : ''}</td><td>${rank}</td>
         <td><b>${ab ? signed(R.skillTotal(D, c, s.id)) : ''}</b></td></tr>`;
     }).join('')).join('');
   const list = card('Skills', `
-    <p class="hint">Total = Ability Score + rank + Domain Mastery. Spend skill points
-      on the Advancement tab.</p>
-    <div class="table-wrap"><table class="skills"><thead><tr><th class="left">Skill</th><th>Ability</th><th>Rank</th><th>Cap</th>
-      <th>Total</th></tr></thead><tbody>${table}</tbody></table></div>
-    ${problems(R.skillPointProblems(D, c))}`, 'wide');
+    <p class="hint">Total = Ability Score + rank + Domain Mastery. Ranks rise with tier on their own.</p>
+    <div class="table-wrap"><table class="skills"><thead><tr><th class="left">Skill</th><th>Ability</th><th>Rank</th>
+      <th>Total</th></tr></thead><tbody>${table}</tbody></table></div>`, 'wide');
   return picks + list;
 }
 
@@ -466,15 +463,6 @@ function levelCard(level) {
     parts.push(`<label class="field">+1 Ability Score <select data-bind="abilityIncreases.${level}">${options(
       R.ABILITIES.map(a => ({ value: a, label: `${abilityName(a)} (cap ${R.abilityCap(D, c, a, level)})` })), c.abilityIncreases[level] || '', 'Choose…')}</select></label>`);
   }
-  const points = R.skillPointsAt(D, level);
-  if (points) {
-    const skillOpts = R.availableSkills(D, c).map(s => ({ value: s.id, label: s.name }));
-    const list = c.skillPoints[level] || [];
-    parts.push(`<p><b>${points} skill points</b> <span class="hint">each to a different skill; caps: Focus ${tier.focus_skill_cap}, other ${tier.other_skill_cap}</span></p>
-      <div class="focus-grid">${Array.from({ length: points }, (_, i) => `<select data-bind="skillPoints.${level}.${i}">${options(
-        skillOpts.map(o => ({ ...o, label: `${o.label} (${R.skillRank(D, c, o.value, level - 1)})`,
-          disabled: list.includes(o.value) && list[i] !== o.value })), list[i] || '', '—')}</select>`).join('')}</div>`);
-  }
   if (R.isFeatLevel(D, level)) {
     const f = D.featsById.get(c.feats[level]);
     const check = f ? R.checkRequirements(f.requires, R.requirementContext(D, c, level)) : null;
@@ -495,7 +483,7 @@ function levelCard(level) {
   }
   const gains = [];
   if (D.core.advancement.pool_increase_levels.includes(level)) gains.push('+1 to all three pools');
-  if (R.isTierChange(D, level)) gains.push(`${tier.name}: ${tier.actions} Actions / ${tier.reactions} Reactions, Boon on ${tier.boon_threshold}–20`);
+  if (R.isTierChange(D, level)) gains.push(`${tier.name}: ${tier.actions} Actions / ${tier.reactions} Reactions, Boon on ${tier.boon_threshold}–20, skills to Focus ${tier.focus_skill_cap} / other ${tier.other_skill_cap}`);
   return `<section class="card wide level-card"><h2>Level ${level} <span class="hint">${esc(tier.name)}</span></h2>
     ${gains.length ? `<p class="gain">${esc(gains.join(' · '))}</p>` : ''}${parts.join('')}</section>`;
 }
@@ -505,7 +493,7 @@ function renderAdvancement() {
     .filter(lv => lv > 1 || R.isFeatLevel(D, 1));
   return card('Advancement', `<p class="hint">Everything a level grants, level by level. Set the character's level on the
     Character tab. ✓ requirements met · ✗ not met · ? written in words, check by hand.</p>
-    ${problems([...R.featProblems(D, state), ...R.skillPointProblems(D, state), ...R.increaseProblems(D, state)])}`, 'wide')
+    ${problems([...R.featProblems(D, state), ...R.increaseProblems(D, state)])}`, 'wide')
     + levels.map(levelCard).join('');
 }
 

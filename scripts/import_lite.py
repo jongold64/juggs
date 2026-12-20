@@ -232,10 +232,10 @@ FAITH = ('divine', 'spirit')
 def sources_from(blocks):
     """The 14 Power Sources: [{id, name, abilities, pools_text, tier, basic_cast_pool, text}], Void last.
 
-    Reads the Core and Supplemental tables, the Backlash, Faith and Basic Cast notes, then each Source's
+    Reads the Core and Supplemental tables, the Faith and Basic Cast notes, then each Source's
     paragraphs ("Arcane (Magic). Words…") up to the next Source or heading.
     """
-    out, fallout, faith, cast_rule = {}, {}, '', None
+    out, faith, cast_rule = {}, '', None
     cur = None
     active = False
     for b in blocks:
@@ -256,20 +256,18 @@ def sources_from(blocks):
             for row in b.rows[1:]:
                 cell = dict(zip(head, row))
                 sid = SOURCE_IDS[cell['Source']]
-                core = 'Backlash and Fallout' in cell
+                core = 'Basic Cast crosses' in cell
                 out[sid] = {'id': sid, 'name': cell['Source'],
                             'abilities': [ABILITY[w] for w in re.findall(r'\w+', cell['Ability']) if w in ABILITY],
                             'pools_text': cell['Pools'],
                             'tier': ('own Source' if sid == 'void' else 'core') if core else 'expansion',
                             'basic_cast_pool': cell['Basic Cast crosses'].lower() if core else None,
-                            'text': [], '_backlash': cell.get('Backlash and Fallout'), '_needs': cell.get('Needs')}
+                            'text': [], '_needs': cell.get('Needs')}
             continue
         if b.kind != 'p' or not b.text:
             continue
         t = b.text
-        if t.startswith('Backlash:'):
-            fallout = dict(re.findall(r'(Fallout [a-z ]+?): (.+?\.)(?= Fallout |$)', t))
-        elif t.startswith('Faith Sources:'):
+        if t.startswith('Faith Sources:'):
             faith = 'Faith Source. ' + t.split('Both follow three rules.', 1)[1].strip()
         elif m := re.fullmatch(r'A Basic Cast from any of these crosses (\w+), except (.+?), which crosses (\w+)\.', t):
             cast_rule = (m[1].lower(), SOURCE_IDS[m[2]], m[3].lower())
@@ -285,10 +283,6 @@ def sources_from(blocks):
                 cur['text'].append(t)
     for s in out.values():
         lead = []
-        if s['_backlash']:
-            kind, _, fall = s['_backlash'].partition('; ')
-            kind = 'Standard backlash' if kind == 'Standard' else f'Backlash {kind}'
-            lead.append(f'{kind}; {fall}: {fallout[fall]}' if fall else f'{kind}.')
         if s['id'] in FAITH:
             lead.append(faith)
         if s['_needs']:
@@ -296,7 +290,7 @@ def sources_from(blocks):
         if s['basic_cast_pool'] is None and cast_rule:
             s['basic_cast_pool'] = cast_rule[2] if s['id'] == cast_rule[1] else cast_rule[0]
         s['text'] = lead + s['text']
-        del s['_backlash'], s['_needs']
+        del s['_needs']
     return sorted(out.values(), key=lambda s: s['id'] == 'void')
 
 

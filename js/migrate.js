@@ -145,10 +145,7 @@ export function migrate(raw, featLevels = []) {
   if (Array.isArray(c.focus)) c.focus = renameSkills(c.focus);
   if (Array.isArray(c.aptitudeSkills)) c.aptitudeSkills = renameSkills(c.aptitudeSkills);
   if (Array.isArray(c.overlapPicks)) c.overlapPicks = c.overlapPicks.map(s => rename(SKILLS, s));
-  if (isObj(c.skillPoints)) {
-    c.skillPoints = Object.fromEntries(Object.entries(c.skillPoints)
-      .map(([lv, list]) => [lv, Array.isArray(list) ? renameSkills(list) : list]));
-  }
+  delete c.skillPoints;          // skill ranks are set by tier now (decided 2026-12-20)
   if (Array.isArray(c.items)) {
     c.items = c.items.map(it => (isObj(it) && typeof it.appliesTo === 'string' && it.appliesTo.startsWith('skill:')
       ? { ...it, appliesTo: `skill:${rename(SKILLS, it.appliesTo.slice(6))}` } : it));

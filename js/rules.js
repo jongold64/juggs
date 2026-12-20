@@ -30,7 +30,7 @@ export const tierNumber = (D, level) => D.core.tiers.indexOf(tierFor(D, level)) 
 // A Luck Roll, called by the GM when fate alone decides: d20 + Serenity, no skill.
 export const luckBonus = (D, c, level = c.level) => abilityScores(D, c, level).ser;
 
-// Extra Signatures from the Expanded Signature Feat: one from Novice (an Effect only until Seasoned, with no free rung),
+// Extra Signatures from the Expanded Signature Feat: one from Novice (an Effect only until Seasoned, with no free condition),
 // a second at Legendary. Returns how many slots and whether Maneuvers may fill them.
 export function extraSignatureSlots(D, c, level = c.level) {
   if (!featsTaken(D, c, level).includes('expanded-signature')) return { count: 0, maneuvers: false };
@@ -56,8 +56,6 @@ export const levelsUpTo = (list, level) => list.filter(lv => lv <= level);
 export const isTierChange = (D, level) => D.core.advancement.tier_change_levels.includes(level);
 export const isFeatLevel = (D, level) => D.core.advancement.feat_levels.includes(level);
 export const isAbilityLevel = (D, level) => D.core.advancement.ability_increase_levels.includes(level);
-export const skillPointsAt = (D, level) =>
-  level >= D.core.advancement.skill_points.from_level ? D.core.advancement.skill_points.per_level : 0;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Ability Scores
@@ -239,7 +237,7 @@ export function bonusSkills(D, c, level = c.level) {
 }
 
 // Focus Skills: the 6 chosen plus bonus skills. A bonus skill that is already a Focus Skill becomes an "overlap":
-// +1 to another skill of the player's choice instead (c.overlapPicks, one per overlap, in bonusSkills order).
+// a lasting +1 to another skill of the player's choice instead (c.overlapPicks, one per overlap, in bonusSkills order).
 export function focusInfo(D, c, level = c.level) {
   const focus = new Set((c.focus || []).filter(Boolean));
   const overlaps = [];
@@ -250,14 +248,18 @@ export function focusInfo(D, c, level = c.level) {
   return { focus, overlaps };
 }
 
+// Skill ranks are set by tier: Level 1 uses the creation ranks (Focus 2, other 1); from Level 2 a skill sits at its
+// tier's cap (Focus tier + 2, other tier + 1). Overlap and Standard Origin picks are lasting +1s on top (they can
+// pass the cap).
 export function skillRank(D, c, skill, level = c.level) {
   const { focus, overlaps } = focusInfo(D, c, level);
   const cr = D.core.creation;
-  let rank = focus.has(skill) ? cr.focus_skill_start : cr.other_skill_start;
+  let rank = level < D.core.advancement.skill_ranks.from_level
+    ? (focus.has(skill) ? cr.focus_skill_start : cr.other_skill_start)
+    : skillCap(D, c, skill, level);
   rank += overlaps.filter((o, i) => (c.overlapPicks || [])[i] === skill).length;
   const picks = D.originsById.get(c.origin)?.skill_picks || 0;
   rank += (c.originPicks || []).slice(0, picks).filter(s => s === skill).length;
-  for (const [, list] of byLevel(c.skillPoints, level)) rank += (list || []).filter(s => s === skill).length;
   return rank;
 }
 
@@ -282,23 +284,6 @@ export function skillTotal(D, c, skill, level = c.level) {
   if (!ability) return null;
   const mastery = domainMastery(D, scores)[DOMAIN_OF[ability]];
   return scores[ability] + skillRank(D, c, skill, level) + mastery + gearRollBonus(D, c, ability, skill);
-}
-
-// Problems with the skill points spent at each level.
-export function skillPointProblems(D, c) {
-  const out = [];
-  for (let level = 2; level <= c.level; level++) {
-    const list = (c.skillPoints?.[level] || []).filter(Boolean);
-    const allowed = skillPointsAt(D, level);
-    if (list.length > allowed) out.push(`Level ${level}: ${list.length} skill points, only ${allowed} allowed.`);
-    if (new Set(list).size !== list.length) out.push(`Level ${level}: each point must go to a different skill.`);
-    for (const s of new Set(list)) {
-      const rank = skillRank(D, c, s, level);
-      const cap = skillCap(D, c, s, level);
-      if (rank > cap) out.push(`Level ${level}: ${D.skillsById.get(s)?.name || s} rank ${rank} is over its cap of ${cap}.`);
-    }
-  }
-  return out;
 }
 
 // ---------------------------------------------------------------------------------------------------------------

@@ -136,13 +136,12 @@
     "aptitude_ability_bonus": 1,
     "aptitude_bonus_skills": 2,
     "specialty_bonus_skills": 2,
-    "bonus_skill_overlap": "If a bonus skill is already a Focus Skill, +1 to any other skill instead."
+    "bonus_skill_overlap": "If a bonus skill is already a Focus Skill, take a lasting +1 to any other skill instead (it can pass the cap)."
   },
   "advancement": {
-    "skill_points": {
+    "skill_ranks": {
       "from_level": 2,
-      "per_level": 6,
-      "one_per_skill_per_level": true
+      "rule": "Skill ranks are set by tier. At Level 1, Focus Skills are rank 2 and every other skill rank 1. From Level 2, Focus Skills are tier + 2 (3 / 4 / 5 / 6 / 7) and every other skill tier + 1 (2 / 3 / 4 / 5 / 6). There are no skill points."
     },
     "ability_increase_levels": [
       2,
@@ -342,43 +341,43 @@
       "roll_bonus": "+3",
       "hit_cap_rise": 3,
       "big_surge": true,
-      "backlash": "3 more boxes"
+      "backlash": "3 more boxes, and your Specialty's Fallout"
     },
     {
       "boxes": 4,
       "roll_bonus": "+4",
       "hit_cap_rise": 4,
       "big_surge": true,
-      "backlash": "4 more boxes"
+      "backlash": "4 more boxes, and your Specialty's Fallout"
     },
     {
       "boxes": 5,
       "roll_bonus": "+5",
       "hit_cap_rise": 5,
       "big_surge": true,
-      "backlash": "5 more boxes; casters: Major Fallout"
+      "backlash": "5 more boxes, and your Specialty's Fallout"
     },
     {
       "boxes": 6,
       "roll_bonus": "+6",
       "hit_cap_rise": 6,
       "big_surge": true,
-      "backlash": "6 more boxes; casters: Severe Fallout"
+      "backlash": "6 more boxes, and your Specialty's Fallout"
     },
     {
       "boxes": 7,
       "roll_bonus": "+7",
       "hit_cap_rise": 7,
       "big_surge": true,
-      "backlash": "7 more boxes; casters: Catastrophic Fallout"
+      "backlash": "7 more boxes, and your Specialty's Fallout"
     }
   ],
-  "effects_rule": "Declare the type before rolling. Spend boxes before the roll (Stamina for weapons, Mana for Powers, Resolve for Spirit and social actions), paid win or lose. Non-Signature type: -1 to the roll. Your Signature Effect's 1-box rung is free on an Effort 2+ hit, if you choose. A Healing Signature fires on a heal instead: heal with Effort 2+ and the target unmarks 1 more box, free.",
-  "costs_rule": "Basic Attack, Basic Cast and Basic Press are free. Anything added costs at least 1 box. Techniques: Rank less the tier discount (0 / 1 / 2 / 3 / 4), minimum 1. Effort: not reduced except by Effort Discipline.",
+  "effects_rule": "An Effect type names the condition a Technique gives; declare it before rolling. A Technique's one small thing can be its Effect's condition; a second condition is the Major upgrade, and more targets are the Targets upgrade. Until a Technique carries it, an Effect type is description, and description is free. Non-Signature type: -1 to the roll. On a hit with Effort 2+, your Signature Effect's condition is free, if you choose, even on a Basic. A Healing Signature fires on a heal instead: heal with Effort 2+ and the target unmarks 1 more box, free.",
+  "costs_rule": "Basic Attack, Basic Cast and Basic Press are free. A Technique costs 1 box, or 2 at your tier's highest Rank (at Legendary, always 1). Effort: not reduced except by Effort Discipline.",
   "object_dc": [
     {
       "quality": "Improvised / Flimsy",
-      "dc": 8
+      "dc": 10
     },
     {
       "quality": "Light / Simple",
@@ -524,7 +523,7 @@
     {
       "id": "spent",
       "name": "Spent",
-      "effect": "Lose the boxes you spent on this roll's Effort or Effect a second time. Spent doesn't repeat boxes already crossed by backlash."
+      "effect": "Lose the boxes you spent on this roll's Effort or Technique a second time. Spent doesn't repeat boxes already crossed by backlash."
     },
     {
       "id": "shaken",
@@ -538,24 +537,6 @@
     }
   ],
   "bane_rule": "A natural 1 always triggers a Bane: -2 to all rolls until the end of your next turn. From Seasoned the GM also picks from the Bane Menu (tier bane_choices), never the same option twice. No Bane while one of your Boons is still active (until the end of your next turn after the Boon): it counts only as a roll of 1. A Big Effort's backlash and Fallout still apply.",
-  "effect_ladder": [
-    {
-      "boxes": "1",
-      "text": "The target gains the type's condition."
-    },
-    {
-      "boxes": "2",
-      "text": "As above, and one more target in Close range gains it too."
-    },
-    {
-      "boxes": "3",
-      "text": "Every enemy in Close range gains the condition."
-    },
-    {
-      "boxes": "4–5",
-      "text": "Everyone in Near range gains the condition, and the scene changes: the fire spreads, the wall falls, the power grid dies. The GM decides what lasts."
-    }
-  ],
-  "technique_rule": "Basics are free: a Basic is one plain use of a skill, in or out of combat. A Technique is a Basic with upgrades: Rank 1 (one target, Near or closer, or Close for a melee weapon, instant, one small thing), +1 Rank per upgrade. Pay Rank boxes, less your tier discount, minimum 1, from the pool of the Domain you are using, hit or miss. On a hit, cross the overage or the Rank, whichever is higher, up to the Hit Cap. Highest Rank: Novice 2, Seasoned 3, Veteran 4, Heroic and Legendary 5.",
-  "crafting_rule": "Making or repairing an ordinary thing is a Basic: d20 + Ability + Operate (or Craft) against the object’s quality DC (Improvised 8, Light 10, Standard 13, Quality 16, Masterwork 19, Legendary 23), with tools, materials and time by quality (one Action, minutes, a Task Block, a day, a week, a month). Gear can’t exceed what your Wealth Tier buys. Building an item with a Rating is a Technique: Rank = Rating, +1 per Descriptor, capped by your tier; roll d20 + Intellect + Operate (Craft, or Cast for magic) against its Rank’s quality DC (Rank 1 = Light ... Rank 5 = Legendary); pay Rank Mana less your tier discount. Your Wealth Tier must reach the Rating + 2, and Rank 4–5 items need a rare component."
+  "technique_rule": "Basics are free: a Basic is one plain use of a skill, in or out of combat. A Technique is a Basic with upgrades: Rank 1 (one target, Near or closer, or Close for a melee weapon, instant, one small thing), +1 Rank per upgrade. Pay 1 box, or 2 at your tier's highest Rank (at Legendary, always 1), from the pool of the Domain you are using, hit or miss. On a hit, cross the overage or the Rank, whichever is higher, up to the Hit Cap. Highest Rank: Novice 2, Seasoned 3, Veteran 4, Heroic and Legendary 5.",
+  "crafting_rule": "Making or repairing an ordinary thing is a Basic: d20 + Ability + Operate (or Craft) against the object’s quality DC (Improvised and Light 10, Standard 13, Quality 16, Masterwork 19, Legendary 23), with tools, materials and time by quality (one Action, minutes, a Task Block, a day, a week, a month). Gear can’t exceed what your Wealth Tier buys. Building an item with a Rating is a Technique: Rank = Rating, +1 per Descriptor, capped by your tier; roll d20 + Intellect + Operate (Craft, or Cast for magic) against its Rank’s quality DC (Rank 1 = Light ... Rank 5 = Legendary); pay 1 Mana, or 2 at your tier's highest Rank. Your Wealth Tier must reach the Rating + 2, and Rank 4–5 items need a rare component."
 }
