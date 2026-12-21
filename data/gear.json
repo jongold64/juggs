@@ -529,7 +529,7 @@
       "dr": 1,
       "heavy_allowed": true,
       "min_wealth_tier": 2,
-      "examples": "Leather, padded vest, buff coat, light tactical gear"
+      "examples": "Leather, padded vest, buff coat; as Heavy: chain shirt, brigandine"
     },
     {
       "id": "standard",
@@ -537,7 +537,7 @@
       "dr": 2,
       "heavy_allowed": true,
       "min_wealth_tier": 3,
-      "examples": "Chain shirt, brigandine, flak jacket, tactical vest"
+      "examples": "Flak jacket, tactical vest, reinforced coat; as Heavy: plate, full harness"
     },
     {
       "id": "quality",
@@ -545,7 +545,7 @@
       "dr": 3,
       "heavy_allowed": true,
       "min_wealth_tier": 5,
-      "examples": "Plate, full harness, combat armor, blast suit"
+      "examples": "Fine mail, combat armor; as Heavy: blast suit, full combat armor"
     },
     {
       "id": "masterwork",

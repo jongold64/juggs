@@ -275,7 +275,7 @@
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Each Full Rest clears one level of Weakened beyond the normal amount."
+        "text": "Each Full Rest clears one level of Weakened, even one meant to last longer."
       },
       {
         "tier": "Heroic",
@@ -759,8 +759,8 @@
     "domain": "body",
     "magic": false,
     "prerequisite_text": "Toughness 2+",
-    "text": "Reduce the Agility penalty of any armor you wear by 1, to a minimum of 0. Heavy armor that normally imposes −2 imposes −1 for you; medium armor imposes 0. You are also never considered Encumbered from wearing armor — only from additional carried gear if the optional Encumbrance rule is active.",
-    "at_the_table": "When recording armor, reduce its Agility penalty by 1 (min 0). Cannot reduce below 0. Encumbered condition from armor alone does not apply.",
+    "text": "Heavy armor costs you no Agility. You are also never considered Encumbered from wearing armor — only from additional carried gear if the optional Encumbrance rule is active.",
+    "at_the_table": "When recording Heavy armor, ignore its −1 Agility. Encumbered from armor alone does not apply.",
     "steps": [
       {
         "tier": "Novice",
@@ -770,7 +770,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Reduce the Agility penalty by 2, so heavy armor imposes none."
+        "text": "Your Heavy armor gives +2 DR instead of +1."
       },
       {
         "tier": "Veteran",
@@ -2146,7 +2146,7 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Hack skill rolls gain +2. When using the Fix-It Framework for digital tasks, Phase 1 (Diagnose) automatically succeeds — skip straight to Phase 2 without a roll or Complication risk."
+        "text": "Hack skill rolls gain +2. On a digital Challenge Track, your first success is automatic: count it without a roll or a Complication risk."
       },
       {
         "tier": "Seasoned",

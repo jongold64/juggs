@@ -79,7 +79,7 @@
       "agi"
     ],
     "genres": [],
-    "description": "Artful hands: picking locks, disarming simple traps, pickpocketing, sleight of hand, stage trickery, and Slip Free from bonds or grapples. Machines and complex devices use Operate under the Fix-It Framework."
+    "description": "Artful hands: picking locks, disarming simple traps, pickpocketing, sleight of hand, stage trickery, and Slip Free from bonds or grapples. Machines and complex devices use Operate on a Challenge Track."
   },
   {
     "id": "operate",
@@ -89,7 +89,7 @@
       "int"
     ],
     "genres": [],
-    "description": "Vehicles and vessels — including at speed or under pressure — machines, technology, crafting, and repair. Complex traps and devices use the Fix-It Framework; simple locks and traps use Legerdemain."
+    "description": "Vehicles and vessels — including at speed or under pressure — machines, technology, crafting, and repair. Complex traps and devices are a Challenge Track; simple locks and traps use Legerdemain."
   },
   {
     "id": "knowledge",
@@ -129,7 +129,7 @@
       "acu"
     ],
     "genres": [],
-    "description": "Navigation, foraging, shelter, improvising from available materials, field triage, and emergency treatment. Out of combat: DC 13 clears the Injured condition (requires a Quick Rest to take effect). DC 13 treats the Poisoned condition (requires a Full Rest to clear). DC 16 stabilises the Broken condition (prevents death — does not clear the condition; Full Rest and downtime care required). Cannot address Dread or spiritual damage — those require Channel-based methods. Survive is the skill for mundane healing; magical healing uses Channel. Heal is the action, whichever skill rolls it.",
+    "description": "Navigation, foraging, shelter, improvising from available materials, field triage, and emergency treatment. Out of combat: DC 13 clears the Injured condition (requires a Quick Rest to take effect). DC 16 stabilises the Broken condition (prevents death — does not clear the condition; Full Rest and downtime care required). Cannot address Dread or spiritual damage — those require Channel-based methods. Survive is the skill for mundane healing; magical healing uses Channel. Heal is the action, whichever skill rolls it.",
     "notes": "First Aid is part of Survive."
   },
   {

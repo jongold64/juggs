@@ -606,3 +606,17 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   - The Background's "Signature Ability" is renamed **Talent**.
 - **Armor Training** (follows from the armor merge): Novice, Heavy armor costs you no Agility and armor never makes you
   Encumbered; Seasoned, your Heavy armor gives +2 DR instead of +1. Veteran, Heroic and Legendary are unchanged.
+- **Written in (2026-12-21):** Player Book Lite (58 pages, was 60): the Boon and Bane Menus sit with the Chapter 1 rule;
+  Milestones, Tiers and Levels and the progression table moved into Chapter 7, and the Roles overview into Chapter 5's
+  The Seven Roles; Initiative variants and No Guard gone; one Gear Quality table in Chapter 9 (bonus, Armor DR, Wealth,
+  examples) with Heavy; Wealth without Cash on Hand or chits; the conditions rule and trimmed entries; Air gone; the
+  Challenge Track replaces the Fix-It Framework (sizes Repair 3, Overhaul 5, **Epic 7**); four social bands; Talent.
+  GM Guide Lite (25 pages): Optional Rules (Initiative Options, Challenge Track Phases), Fix-It references, four social
+  bands. Book of Powers: Air out of the Source lists, Gust of Wind is Force, the Rank and Cost table gives way to the
+  Tier Card. Book of Feats: Armor Training as above; Net Diver's Novice step is "on a digital Challenge Track, your first
+  success is automatic"; Light Sleeper's Veteran step is "each Full Rest clears one level of Weakened, even one meant to
+  last longer". Quick Start Guide (14 pages, PDF re-exported), and the One Page Conditions, GM Screen, Gear and Wealth,
+  Social Conflict, Combat and Casting, Start Here (the Cheat Codes box is gone) and Build a Character sheets, each still
+  one page. Backups end in `_Before_Streamline2`.
+- **Armor examples follow the old numbers:** a chain shirt or brigandine is Light, Heavy (DR 2, −1 Agility) and plate is
+  Standard, Heavy (DR 3, −1), so the Quick Start heroes' numbers are unchanged and old saves keep their DR.
