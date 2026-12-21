@@ -7,7 +7,8 @@
       "str"
     ],
     "genres": [],
-    "description": "All close-range fighting with weapons or bare hands."
+    "description": "All close-range fighting with weapons or bare hands.",
+    "notes": "Melee Maneuvers (trip, grapple, shove, disarm) use this skill, with Strength or Agility."
   },
   {
     "id": "combat-ranged",
@@ -17,18 +18,8 @@
       "agi"
     ],
     "genres": [],
-    "description": "All ranged attacks — thrown, launched, or fired."
-  },
-  {
-    "id": "combat-maneuver",
-    "name": "Combat (Maneuver)",
-    "category": "body",
-    "governing": [
-      "str",
-      "agi"
-    ],
-    "genres": [],
-    "description": "Tripping, grappling, overrunning, throwing, shoving, and all combat maneuvers that are not direct strikes."
+    "description": "All ranged attacks — thrown, launched, or fired.",
+    "notes": "Ranged Maneuvers, such as a disarming shot, use this skill."
   },
   {
     "id": "athletics",
@@ -129,7 +120,7 @@
       "acu"
     ],
     "genres": [],
-    "description": "Navigation, foraging, shelter, improvising from available materials, field triage, and emergency treatment. Out of combat: DC 13 clears the Injured condition (requires a Quick Rest to take effect). DC 16 stabilises the Broken condition (prevents death — does not clear the condition; Full Rest and downtime care required). Cannot address Dread or spiritual damage — those require Channel-based methods. Survive is the skill for mundane healing; magical healing uses Channel. Heal is the action, whichever skill rolls it.",
+    "description": "Navigation, foraging, shelter, improvising from available materials, field triage, and emergency treatment. Out of combat: DC 13 clears the Injured condition (requires a Quick Rest to take effect). DC 16 stabilises the Broken condition (prevents death — does not clear the condition; Full Rest and downtime care required). Cannot address Dread or spiritual damage — those require magical methods. Survive is the skill for mundane healing; magical healing uses Cast. Heal is the action, whichever skill rolls it.",
     "notes": "First Aid is part of Survive."
   },
   {
@@ -177,61 +168,57 @@
     "name": "Persuade",
     "category": "social",
     "governing": [
-      "primary_attack"
+      "primary"
     ],
     "genres": [],
-    "description": "Argument, appeal, or pressure. Defaults to primary Domain’s Attack Ability; declaration overrides."
+    "description": "Argument, appeal, or pressure."
   },
   {
     "id": "deceive",
     "name": "Deceive",
     "category": "social",
     "governing": [
-      "acu"
+      "primary"
     ],
     "genres": [],
-    "description": "Lying, bluffing, misdirection. Always Acuity regardless of approach. Covers long-term false identities."
+    "description": "Lying, bluffing, misdirection. Covers long-term false identities."
   },
   {
     "id": "intimidate",
     "name": "Intimidate",
     "category": "social",
     "governing": [
-      "str",
-      "bel"
+      "primary"
     ],
     "genres": [],
-    "description": "Body approach: Strength. Spirit approach: Belief. Speed/surprise: Agility."
+    "description": "Threats, menace, and force of presence."
   },
   {
     "id": "perform",
     "name": "Perform",
     "category": "social",
     "governing": [
-      "agi",
-      "mor"
+      "primary"
     ],
     "genres": [],
-    "description": "Body approach: Agility. Spirit approach: Morale."
+    "description": "Music, acting, oratory, and spectacle."
   },
   {
     "id": "network",
     "name": "Network",
     "category": "social",
     "governing": [
-      "mor",
-      "acu"
+      "primary"
     ],
     "genres": [],
-    "description": "Contacts and reputation leverage. Spirit approach (Morale): warm networking. Mind approach (Acuity): intelligence gathering."
+    "description": "Contacts and reputation leverage, from warm introductions to intelligence gathering."
   },
   {
     "id": "trade",
     "name": "Trade",
     "category": "social",
     "governing": [
-      "int",
-      "acu"
+      "primary"
     ],
     "genres": [],
     "description": "Negotiating, appraising value, making deals."
@@ -256,7 +243,7 @@
     "name": "Diplomacy",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "fantasy",
@@ -288,7 +275,7 @@
     "name": "Streetwise",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "fantasy",
@@ -298,56 +285,16 @@
     "relation": "Supplements Network"
   },
   {
-    "id": "cast-attack",
-    "name": "Cast (Attack)",
+    "id": "cast",
+    "name": "Cast",
     "category": "mind",
     "governing": [
-      "int",
-      "bel"
+      "source"
     ],
     "genres": [
       "magic"
     ],
-    "description": "Offensive Power use: damaging, controlling, binding, or impairing a target. The base roll for most aggressive magical effects."
-  },
-  {
-    "id": "cast-defend",
-    "name": "Cast (Defend)",
-    "category": "mind",
-    "governing": [
-      "wil",
-      "bel"
-    ],
-    "genres": [
-      "magic"
-    ],
-    "description": "Protective and warding Power use: shields, absorption, countering incoming magical effects, protecting allies."
-  },
-  {
-    "id": "cast-utility",
-    "name": "Cast (Utility)",
-    "category": "mind",
-    "governing": [
-      "acu",
-      "int"
-    ],
-    "genres": [
-      "magic"
-    ],
-    "description": "Ritual, detection, utility, and information Powers. Extended casting time (30 min minimum). Cannot use Effort in the same way as combat casting."
-  },
-  {
-    "id": "channel",
-    "name": "Channel",
-    "category": "spirit",
-    "governing": [
-      "bel"
-    ],
-    "genres": [
-      "magic"
-    ],
-    "description": "Divine, spiritual, or empathic Power direction. Includes all healing Powers. The primary skill for healers and faith casters.",
-    "notes": "Only available when the Magic Genre is switched on (DECISIONS.md)."
+    "description": "Using Powers from any Power Source: throwing them at a target, opposing them, healing, rituals, and everything else. Faith casters may call it Channel. Rolls with your Power Source Ability."
   },
   {
     "id": "psi-alter",
@@ -539,7 +486,7 @@
     "name": "Cult Lore",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "cthulhu"
@@ -712,7 +659,7 @@
     "name": "Underworld",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "modern",
@@ -741,7 +688,7 @@
     "name": "Seduction",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "espionage"
@@ -815,7 +762,7 @@
     "name": "Street",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "cyberpunk"
@@ -897,7 +844,7 @@
     "name": "Society",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "steampunk"
@@ -984,7 +931,7 @@
     "name": "Hero ID",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "superhero"
@@ -1020,7 +967,7 @@
     "name": "Presence",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "superhero"
@@ -1175,7 +1122,7 @@
     "name": "Barter",
     "category": "social",
     "governing": [
-      "int"
+      "primary"
     ],
     "genres": [
       "post-apocalyptic",
@@ -1188,7 +1135,7 @@
     "name": "Faction",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "post-apocalyptic"
@@ -1322,7 +1269,7 @@
     "name": "Legend",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "weird-west"
@@ -1334,7 +1281,7 @@
     "name": "Society (Renaissance)",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "weird-west"
@@ -1491,7 +1438,7 @@
     "name": "Honor",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "wuxia"
@@ -1503,7 +1450,7 @@
     "name": "Poetry",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "wuxia"
@@ -1552,7 +1499,7 @@
     "name": "Epithet",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "mythic"
@@ -1588,7 +1535,7 @@
     "name": "Heroic Legend",
     "category": "social",
     "governing": [
-      "mor"
+      "primary"
     ],
     "genres": [
       "mythic"

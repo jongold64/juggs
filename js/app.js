@@ -341,11 +341,12 @@ function renderCharacter() {
   };
 
   const effectOpts = D.effects.map(e => ({ value: e.id, label: e.name }));
-  const autoSources = R.powerSources(D, { ...c, powerSources: [] });
+  // Cast as a Focus Skill gives Arcane until another Source is chosen.
+  const autoSources = c.powerSources.length ? [] : R.powerSources(D, { ...c, powerSources: [] });
   const sourceBoxes = D.powers.sources.filter(s => !s.universal).map(s => {
     const auto = autoSources.includes(s.id);
     return `<label class="check"><input type="checkbox" data-toggle="powerSources" value="${s.id}"${
-      auto || c.powerSources.includes(s.id) ? ' checked' : ''}${auto ? ' disabled' : ''}> ${esc(s.name)}${auto ? ' <span class="hint">(from Focus Skills)</span>' : ''}</label>`;
+      auto || c.powerSources.includes(s.id) ? ' checked' : ''}${auto ? ' disabled' : ''}> ${esc(s.name)}${auto ? ' <span class="hint">(from Cast; choose another Source to replace it)</span>' : ''}</label>`;
   }).join('');
 
   const wealth = c.wealth ?? R.startingWealth(D, c);

@@ -23,9 +23,7 @@
         "Gestures, spoken words, runes and components, always visible to any bystander. It can be taught, copied and learned from writing; a witness can identify a cast with Analyze DC 13 and, with study, reproduce it. Silenced stops it unless you pass Cast DC 10; Restrained is −2. A target who is also an Arcane caster may Defend against it with Willpower, not just Deflect. Casting offers no Resolve comfort. Can be Abjured."
       ],
       "default_from_focus": [
-        "cast-attack",
-        "cast-defend",
-        "cast-utility"
+        "cast"
       ]
     },
     {
@@ -85,9 +83,7 @@
         "Faith Source. They can’t be Defended, only Deflected (Deflect Ability, no skill): faith can be evaded, not argued out of existence. A successful cast clears 1 of your own Resolve boxes, unless it is used against your faith’s values. They can’t be copied, transcribed or learned by watching; the power must be called or gifted.",
         "Ritual objects, offerings, spoken bargains, drumming, dance. The power is gifted by spirits, ancestors or forces of nature, not your own, so you must keep that relationship: the entity may want something in return, and can renege on the deal or improve it. Can’t be Abjured, since the spirit, not you, is casting. Its Void Effects are not forbidden power."
       ],
-      "default_from_focus": [
-        "channel"
-      ]
+      "default_from_focus": []
     },
     {
       "id": "weird-science",
@@ -338,6 +334,50 @@
     ]
   },
   "spells": [
+    {
+      "id": "abjure",
+      "name": "Abjure",
+      "sources_text": "Divine, Spirit",
+      "effect_text": "Radiant",
+      "reskin": "exorcist’s rite",
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "Opposed Morale; only a supernatural entity. It is Frightened."
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Frightened for the scene."
+        },
+        {
+          "pl": 3,
+          "reach": "Near",
+          "targets": "One, up to a Rival",
+          "duration": "Scene",
+          "text": "Removed (Spirit) for the scene: no Spirit skills, supernatural powers or Resolve."
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "One, up to an Antagonist",
+          "duration": "Scene",
+          "text": "Now works on Antagonists."
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "One, up to a Boss",
+          "duration": "Scene",
+          "text": "Now works on Bosses."
+        }
+      ]
+    },
     {
       "id": "acid-arrow",
       "name": "Acid Arrow",

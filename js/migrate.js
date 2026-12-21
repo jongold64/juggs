@@ -2,8 +2,11 @@
 // saved before the Lite rules still load. Anything with no new home is simply dropped by clean().
 
 // Luck is no longer a skill (it is a Luck Roll, d20 + Serenity): '' empties its slot.
+// The four casting skills became one, Cast, and Combat (Maneuver) folded into Combat (Melee) (2026-12-21).
 export const SKILLS = { pilot: 'operate', language: 'knowledge', tactics: 'analyze', inspire: 'lead', resist: 'concentrate',
-                        heal: 'channel', luck: '' };
+                        heal: 'cast', luck: '', 'cast-attack': 'cast', 'cast-defend': 'cast', 'cast-utility': 'cast',
+                        channel: 'cast', 'combat-maneuver': 'combat-melee' };
+const OLD_CAST = new Set(['cast-attack', 'cast-defend', 'cast-utility']);
 export const SPECIALTIES = { skirmisher: 'sharpshooter', shaper: 'weaver', empath: 'martyr', infiltrator: 'chameleon', striker: 'basher' };
 export const APTITUDES = { duelist: 'weapon-master', polymath: 'jack-of-all-trades' };
 
@@ -25,6 +28,8 @@ const ARTIFICER_FEATS = new Set(['modular-design', 'overclock', 'rapid-fabricati
 const DABBLER_FEATS = new Set(['cantrip-access', 'power-access', 'channel-access', 'divine-intervention',
                                'power-unleashed', 'channel-mastery']);
 const GATED_DABBLER = new Set(['power-unleashed', 'channel-mastery']);
+// Abjure became a spell (2026-12-21) and Radiant Authority, its Gated Feat, is gone.
+const GONE_GATED = { 'radiant-authority': 'Radiant Authority' };
 
 export const SOURCES = { weird: 'weird-science', element: 'nature' };
 // Old Roles and what they are now: the nine Lite Roles became seven jobs (2026-11-17), and the Roles that had already
@@ -168,6 +173,10 @@ function moveLevel17(c, featLevels, featById) {
 export function migrate(raw, featLevels = [], featById = () => undefined) {
   if (!isObj(raw)) return raw;
   const c = { ...raw };
+  // Channel as a Focus Skill gave the Spirit Source by default; Cast now gives Arcane unless another Source is chosen,
+  // so a Channel caster keeps Spirit as a chosen Source.
+  if (Array.isArray(c.focus) && c.focus.some(s => s === 'channel' || s === 'heal') && !c.focus.some(s => OLD_CAST.has(s))
+      && !(Array.isArray(c.powerSources) && c.powerSources.length)) c.powerSources = ['spirit'];
   if (Array.isArray(c.focus)) c.focus = renameSkills(c.focus);
   if (Array.isArray(c.aptitudeSkills)) c.aptitudeSkills = renameSkills(c.aptitudeSkills);
   if (Array.isArray(c.overlapPicks)) c.overlapPicks = c.overlapPicks.map(s => rename(SKILLS, s));
@@ -200,6 +209,13 @@ export function migrate(raw, featLevels = [], featById = () => undefined) {
     c.notes = [c.notes, 'Old save: your Gated Feat (Power Unleashed or Channel Mastery) is now part of the Dabbler Feat.']
       .filter(Boolean).join('\n');
     c.capstone = '';
+  }
+  const gone = [...Object.values(isObj(c.feats) ? c.feats : {}), c.capstone].filter(f => f in GONE_GATED);
+  if (gone.length) {
+    c.notes = [c.notes, `Old save: ${gone.map(f => GONE_GATED[f]).join(', ')} is gone; Abjure is a spell now. Its slot is open.`]
+      .filter(Boolean).join('\n');
+    if (isObj(c.feats)) for (const lv of Object.keys(c.feats)) if (c.feats[lv] in GONE_GATED) delete c.feats[lv];
+    if (c.capstone in GONE_GATED) c.capstone = '';
   }
   migrateRoles(c, featLevels);
   if (wasAscetic) keepAscetic(c, featLevels);

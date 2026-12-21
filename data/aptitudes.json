@@ -372,7 +372,7 @@
       "ser": 1
     },
     "bonus_skills": [
-      "channel",
+      "cast",
       "lead"
     ],
     "talent": "Your faith is recognized. Once per session, request aid from a related institution — shelter, information, resources, or passage — without a roll if the request is reasonable.",
@@ -391,7 +391,7 @@
       "ser": 1
     },
     "bonus_skills": [
-      "channel",
+      "cast",
       "survive"
     ],
     "talent": "You can communicate with spirits of place. Once per scene, ask one honest question. The spirit answers from its own limited perspective.",
@@ -410,7 +410,7 @@
       "wil": 1
     },
     "bonus_skills": [
-      "channel",
+      "cast",
       "endure"
     ],
     "talent": "Once per session, call on your order’s authority, shelter, or resources without a roll. The order must be able to plausibly provide what you ask for.",

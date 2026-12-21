@@ -268,11 +268,19 @@ export function skillCap(D, c, skill, level = c.level) {
   return focusInfo(D, c, level).focus.has(skill) ? tier.focus_skill_cap : tier.other_skill_cap;
 }
 
-// The Ability Score a skill rolls with: the best of its governing Scores ("primary_attack" = the Primary Domain's
-// Attack Score, for Persuade).
+// The Ability Score a skill rolls with: the best of its governing Scores. "primary" (every social skill) is the best
+// Score in the Primary Domain, the rule when no approach is declared; in a conflict the approach sets it. "source"
+// (Cast) is the best Ability of the character's Power Sources, or Intellect or Belief before one is chosen.
 export function skillAbility(D, c, skill, scores) {
   const s = D.skillsById.get(skill);
-  const options = s.governing.map(g => (g === 'primary_attack' ? SLOT_ABILITY[primaryDomain(c)].attack : g));
+  const options = s.governing.flatMap(g => {
+    if (g === 'primary') return Object.values(SLOT_ABILITY[primaryDomain(c)]);
+    if (g === 'source') {
+      const own = powerSources(D, c).flatMap(id => D.powers.sources.find(x => x.id === id)?.abilities || []);
+      return own.length ? [...new Set(own)] : ['int', 'bel'];
+    }
+    return [g];
+  });
   if (!options.length) return null;
   return options.reduce((best, a) => (scores[a] > scores[best] ? a : best), options[0]);
 }
@@ -476,12 +484,12 @@ export function madePowerLevel(D, p) {
 // A spell's Step N is its Rank N form: the Steps up to the tier's highest Rank are open.
 export const spellStepsAt = (D, spell, level) => spell.steps.filter(s => s.pl <= rankCap(D, level));
 
-// Anyone who can cast (the Magic Overlay is on, so Cast and Channel exist) gets the Basic Cast and harmless tricks
+// Anyone who can cast (the Magic Overlay is on, so the Cast skill exists) gets the Basic Cast and harmless tricks
 // free. A trick is description: the spells that are only tricks say "Free for casters: a harmless trick". Anything
 // with a mechanical effect is a Power and costs Mana, Rank 1 included.
 export function canCast(D, c) {
   const on = new Set(availableSkills(D, c).map(s => s.id));
-  return ['cast-attack', 'cast-defend', 'cast-utility', 'channel'].some(s => on.has(s));
+  return on.has('cast');
 }
 
 function manaFor(D, c, powerLevel, trick) {
@@ -568,12 +576,12 @@ export function weaponAttack(D, c, w) {
   };
 }
 
-// A Basic Cast with an implement: d20 + the best Attack Ability for Cast (Intellect or Belief) + the best of the
-// character's Cast (Attack) / Channel ranks + Domain Mastery + implement quality.
+// A Basic Cast with an implement: d20 + the best Attack Ability for Cast (Intellect or Belief) + Cast rank
+// + Domain Mastery + implement quality.
 export function basicCast(D, c, implement) {
   const scores = abilityScores(D, c);
   const ability = scores.bel > scores.int ? 'bel' : 'int';
-  const skill = ['cast-attack', 'channel'].reduce((best, s) => (skillRank(D, c, s) > skillRank(D, c, best) ? s : best), 'cast-attack');
+  const skill = 'cast';
   return { ability, skill, total: rollBonus(D, scores, ability) + skillRank(D, c, skill)
     + qualityBonus(D, implement?.quality) + gearRollBonus(D, c, ability, skill) };
 }
@@ -608,8 +616,11 @@ export function reputation(D, c) {
 export function powerSources(D, c) {
   const { focus } = focusInfo(D, c);
   const out = new Set(['physical']);
-  for (const s of D.powers.sources) {
-    if ((s.default_from_focus || []).some(f => focus.has(f))) out.add(s.id);
+  // Cast as a Focus Skill gives Arcane, unless the character has chosen another Source.
+  if (!(c.powerSources || []).length) {
+    for (const s of D.powers.sources) {
+      if ((s.default_from_focus || []).some(f => focus.has(f))) out.add(s.id);
+    }
   }
   for (const s of c.powerSources || []) out.add(s);
   return [...out];

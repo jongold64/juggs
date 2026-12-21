@@ -86,11 +86,18 @@ check('Legendary ranks are 7 and 6', [R.skillRank(D, make({ level: 17, focus }),
 check('An overlap +1 is a lasting bonus past the cap',
   R.skillRank(D, make({ level: 9, focus, aptitude: 'savage', overlapPicks: ['stealth'] }), 'stealth'), 5);
 check('Skill total = Ability + rank + Domain Mastery', R.skillTotal(D, fighter, 'combat-melee'), 4 + 2);
-check('Persuade uses the Primary Domain Attack Score', R.skillAbility(D, fighter, 'persuade', spread), 'str');
+check('Persuade uses the best Score in the Primary Domain', R.skillAbility(D, fighter, 'persuade', spread), 'str');
+const agile = { ...spread, str: 2, agi: 5 };
+check('Every social skill follows the Primary Domain, Deceive too',
+  ['deceive', 'intimidate', 'perform', 'network', 'trade'].map(id => R.skillAbility(D, make({ base: agile, focus }), id, agile)), ['agi', 'agi', 'agi', 'agi', 'agi']);
+check('Combat (Maneuver) and the four casting skills are gone',
+  ['combat-maneuver', 'cast-attack', 'cast-defend', 'cast-utility', 'channel'].some(id => D.skillsById.has(id)), false);
+check('Cast rolls with its Power Source Ability', R.skillAbility(D, make({ genres: ['magic'], focus: ['cast'], powerSources: ['divine'],
+  base: { ...spread, bel: 4, mor: 3 } }), 'cast', { ...spread, bel: 4, mor: 3 }), 'bel');
 check('Novice Focus cap is 3', R.skillCap(D, fighter, 'endure', 1), 3);
 check('Novice other cap is 2', R.skillCap(D, fighter, 'stealth', 1), 2);
-check('Genre skills hidden without their Genre', R.availableSkills(D, make()).some(s => s.id === 'channel'), false);
-check('Magic Genre shows Channel', R.availableSkills(D, make({ genres: ['magic'] })).some(s => s.id === 'channel'), true);
+check('Genre skills hidden without their Genre', R.availableSkills(D, make()).some(s => s.id === 'cast'), false);
+check('Magic Genre shows Cast', R.availableSkills(D, make({ genres: ['magic'] })).some(s => s.id === 'cast'), true);
 check('Weird Magic needs Magic on too',
   R.availableSkills(D, make({ genres: ['weird-magic'] })).some(s => s.id === 'weird-control'), false);
 
@@ -139,7 +146,7 @@ check('A Feat taken at this level does not count for itself',
 // Feat slots
 const gated = D.feats.find(f => f.kind === 'gated');
 const stepped = D.feats.find(f => f.kind === 'stepped');
-check('Book counts: 90 Stepped and 47 Gated Feats (Dabbler took six)', [D.feats.filter(f => f.kind === 'stepped').length, D.feats.filter(f => f.kind === 'gated').length], [90, 47]);
+check('Book counts: 90 Stepped and 46 Gated Feats (Dabbler took six; Radiant Authority went)', [D.feats.filter(f => f.kind === 'stepped').length, D.feats.filter(f => f.kind === 'gated').length], [90, 46]);
 check('Stepped Feats fit Level 1', R.slotAccepts(D, 1, stepped), true);
 check('Gated Feats wait for Level 11', [R.slotAccepts(D, 7, gated), R.slotAccepts(D, 11, gated)], [false, true]);
 check('A Stepped Feat shows its Steps by level', R.stepsAt(stepped, 9).length, 3);
@@ -189,8 +196,8 @@ check('Noble starts Wealthy', R.startingWealth(D, make({ aptitude: 'noble' })), 
 check('Reputation circles are kept and trimmed', (x => [x.repCircle, x.repOpposed.length])(clean(D, { repCircle: 'the docks', repOpposed: 'x'.repeat(120) })), ['the docks', 80]);
 check('Noble starts at Reputation 2', R.reputation(D, make({ aptitude: 'noble' })), 2);
 check('Physical is always a Power Source', R.powerSources(D, make()), ['physical']);
-check('Channel Focus defaults to Spirit',
-  R.powerSources(D, make({ genres: ['magic'], focus: ['channel'] })).includes('spirit'), true);
+check('Cast Focus defaults to Arcane', R.powerSources(D, make({ genres: ['magic'], focus: ['cast'] })), ['physical', 'arcane']);
+check('Choosing another Source replaces Arcane', R.powerSources(D, make({ genres: ['magic'], focus: ['cast'], powerSources: ['divine'] })), ['physical', 'divine']);
 
 // Powers
 const made = (changes = {}) => ({ reach: 'near', targets: 'one', duration: 'instant', impact: 'none', force: 0, ...changes });
@@ -206,9 +213,9 @@ check('A Rank 1 Touch Power costs 1 Mana', R.madePowerSummary(D, make(), made({ 
 const lowMagic = { ...spread, int: 1, bel: 1 };
 check('Anyone with the Magic Overlay can cast', R.canCast(D, make({ base: lowMagic, genres: ['magic'] })), true);
 check('No casting without the Magic Overlay', R.canCast(D, make({ base: { ...lowMagic, int: 4 } })), false);
-check('A made Rank 1 Touch Power is never free, even for a caster', R.madePowerSummary(D, make({ base: lowMagic, genres: ['magic'], focus: ['cast-attack'] }), made({ reach: 'touch' })).mana, 1);
+check('A made Rank 1 Touch Power is never free, even for a caster', R.madePowerSummary(D, make({ base: lowMagic, genres: ['magic'], focus: ['cast'] }), made({ reach: 'touch' })).mana, 1);
 const fireball = D.spellsById.get('fireball');
-check('109 spells, 5 Steps each', [D.powers.spells.length, D.powers.spells.every(s => s.steps.length === 5)], [109, true]);
+check('110 spells with Abjure, 5 Steps each', [D.powers.spells.length, D.powers.spells.every(s => s.steps.length === 5)], [110, true]);
 check('Spell Steps open by Rank cap', [1, 5, 9, 13].map(level => R.spellStepsAt(D, fireball, level).length), [2, 3, 4, 5]);
 check('Standard Origin: +1 rank to each of two picked skills', [R.skillRank(D, make({ origin: 'standard', originPicks: ['trade', 'perform'] }), 'trade') - R.skillRank(D, make(), 'trade'),
   R.skillRank(D, make({ origin: 'standard', originPicks: ['trade', 'perform'] }), 'perform') - R.skillRank(D, make(), 'perform')], [1, 1]);
@@ -227,7 +234,7 @@ check('Signature DR is the tier number', [1, 5, 9, 13, 17].map(level => R.signat
   check('Off-Signature −1: not for an Expanded Signature Effect or Void, yes for others',
     ['fire', 'void', 'cold', ''].map(e => R.offSignature(D, novice, e)), [false, false, true, false]);
 }
-const caster1 = make({ genres: ['magic'], focus: ['cast-attack'] });
+const caster1 = make({ genres: ['magic'], focus: ['cast'] });
 check('A harmless trick is free for a caster', R.spellStepSummary(D, caster1, D.spellsById.get('message').steps[0]).mana, 0);
 check('Disguise Self is a free trick', R.spellStepSummary(D, caster1, D.spellsById.get('disguise-self').steps[0]).mana, 0);
 check('Counterspell is a Power: 1 Mana', R.spellStepSummary(D, caster1, D.spellsById.get('counterspell').steps[0]).mana, 1);
@@ -324,12 +331,19 @@ check('Expanded Signature picks survive loading, renamed', clean(D, { signature:
 check('Old weapon Effect maps', clean(D, { weapons: [{ name: 'x', effect: 'nature' }] }).weapons[0].effect, 'earth');
 
 // Loading old or broken saves
-check('Merged skills: 23 universal skills (Luck is a Luck Roll)', D.skills.filter(s => !s.genres.length).length, 23);
+check('Merged skills: 22 universal skills (Luck is a Luck Roll; Maneuvers use the Combat skills)', D.skills.filter(s => !s.genres.length).length, 22);
 check('Luck Roll is d20 + Serenity', R.luckBonus(D, make()), R.abilityScores(D, make()).ser);
 check('Old skill points are dropped', clean(D, { skillPoints: { 2: ['luck', 'trade'] } }).skillPoints, undefined);
 check('Old Focus Skills are renamed', clean(D, { focus: ['pilot', 'tactics', 'resist'] }).focus, ['operate', 'analyze', 'concentrate']);
 check('Two old skills merging empties a Focus slot', clean(D, { focus: ['operate', 'pilot'] }).focus, ['operate', '']);
-check('The Heal skill becomes Channel', clean(D, { focus: ['heal'] }).focus, ['channel']);
+check('The Heal skill becomes Cast', clean(D, { focus: ['heal'] }).focus, ['cast']);
+check('The four casting skills become one Cast, emptying the extra slots',
+  clean(D, { genres: ['magic'], focus: ['cast-attack', 'concentrate', 'cast-utility', 'channel'] }).focus, ['cast', 'concentrate', '', '']);
+check('Combat (Maneuver) folds into Combat (Melee)', clean(D, { focus: ['combat-maneuver', 'endure'] }).focus, ['combat-melee', 'endure']);
+check('An old Channel caster keeps the Spirit Source', clean(D, { genres: ['magic'], focus: ['channel'] }).powerSources, ['spirit']);
+const oldRadiant = clean(D, { level: 13, feats: { 1: 'toughened', 11: 'radiant-authority' } });
+check('Radiant Authority is gone, with a note', [11 in oldRadiant.feats, /Radiant Authority is gone/.test(oldRadiant.notes)], [false, true]);
+check('Abjure is a spell', D.powers.spells.some(s => s.id === 'abjure'), true);
 check('Old Enhancement target is renamed', clean(D, { items: [{ template: 'enhancement', rating: 1, appliesTo: 'skill:pilot' }] }).items[0].appliesTo, 'skill:operate');
 check('Old Specialty ids are renamed', clean(D, { specialties: [{ id: 'empath', level: 1 }] }).specialties[0].id, 'martyr');
 check('Old Aptitude ids are renamed', [clean(D, { aptitude: 'duelist' }).aptitude, clean(D, { aptitude: 'polymath' }).aptitude], ['weapon-master', 'jack-of-all-trades']);

@@ -78,11 +78,11 @@
     "signature_effect": "knockdown",
     "focus_skills": [
       "combat-melee",
-      "combat-maneuver",
       "athletics",
       "endure",
       "intimidate",
-      "lead"
+      "lead",
+      "combat-ranged"
     ],
     "power_sources": [],
     "feat": "weapon-specialist"
@@ -100,7 +100,7 @@
       "evasion",
       "endure",
       "concentrate",
-      "channel"
+      "cast"
     ],
     "power_sources": []
   },
@@ -115,7 +115,7 @@
       "combat-melee",
       "endure",
       "lead",
-      "channel",
+      "cast",
       "concentrate",
       "persuade"
     ],
@@ -295,7 +295,7 @@
       "endure",
       "observe",
       "athletics",
-      "combat-maneuver"
+      "evasion"
     ],
     "power_sources": [],
     "feat": "second-wind"
@@ -313,7 +313,7 @@
       "analyze",
       "persuade",
       "knowledge",
-      "cast-attack"
+      "cast"
     ],
     "power_sources": [
       "psionic"
@@ -327,12 +327,12 @@
     "aptitude": "trained-by-nature",
     "signature_effect": "cold",
     "focus_skills": [
-      "cast-utility",
+      "cast",
       "survive",
-      "channel",
       "observe",
       "endure",
-      "handle"
+      "handle",
+      "knowledge"
     ],
     "power_sources": [
       "nature"
@@ -346,7 +346,7 @@
     "aptitude": "shaman",
     "signature_effect": "void",
     "focus_skills": [
-      "cast-attack",
+      "cast",
       "concentrate",
       "survive",
       "observe",
@@ -367,7 +367,7 @@
     "aptitude": "celebrant",
     "signature_effect": "healing",
     "focus_skills": [
-      "channel",
+      "cast",
       "concentrate",
       "observe",
       "persuade",
@@ -388,7 +388,7 @@
     "aptitude": "shaman",
     "signature_effect": "healing",
     "focus_skills": [
-      "channel",
+      "cast",
       "survive",
       "handle",
       "concentrate",

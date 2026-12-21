@@ -105,7 +105,7 @@
     "pool": "stamina",
     "bonus_skills": [
       "endure",
-      "combat-maneuver"
+      "combat-melee"
     ],
     "summary": "Protection and control — the shield-bearer, bodyguard, last line of defense.",
     "synergy": null,
@@ -168,8 +168,8 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Disengage: May exit a Contested Zone once per round without spending an Action. Mobile Platform: You no longer suffer the -2 attack penalty for moving and attacking in the same round. Additionally, when you use Disengage and attack on the same turn, your first attack that turn gains +1. The bonus applies once per turn regardless of how many attacks you make.",
-        "at_the_table": "Passive removal of the move-and-attack penalty. The +1 on the first attack after Disengaging applies to melee or ranged and stacks with Sniper if the attack is at Far range."
+        "text": "Disengage: May exit a Contested Zone once per round without spending an Action. Mobile Platform: Once per round, when you make a ranged attack, you may also close or open two zones (Far to Near, or Near to Far) without spending the Action. When you Disengage and attack on the same turn, your first attack that turn gains +1. The bonus applies once per turn regardless of how many attacks you make.",
+        "at_the_table": "One free two-zone move with a ranged attack, once per round. The +1 on the first attack after Disengaging applies to melee or ranged and stacks with Sniper if the attack is at Far range."
       },
       {
         "tier": "Veteran",
@@ -180,13 +180,13 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Covering Fire: Spend 1 Stamina to force up to two enemies to spend an Action to move toward you this round. Sniper now gives +2 instead of +1; at Legendary, attacks at Extreme range (if the GM defines it) gain +3.",
+        "text": "Covering Fire: Spend 1 Stamina to force up to two enemies to spend an Action to move toward you this round. Sniper now gives +2 instead of +1.",
         "at_the_table": ""
       },
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Untouchable: Once per session, declare Untouchable as a free action. For the remainder of the scene, ranged attacks against you from targets at Far range or beyond automatically miss (no roll made). Close and Near attacks are unaffected. Untouchable does not apply to area effects or Power effects.",
+        "text": "Untouchable: Once per session, declare Untouchable as a free action. For the remainder of the scene, ranged attacks against you from targets at Far range or beyond automatically miss (no roll made). Close and Near attacks are unaffected. Untouchable does not apply to area effects or Power effects. Sniper now gives +3.",
         "at_the_table": ""
       }
     ]
@@ -201,7 +201,7 @@
     "pool": "stamina",
     "bonus_skills": [
       "athletics",
-      "combat-maneuver"
+      "combat-melee"
     ],
     "summary": "Control and dominance — the grappler, wrestler, street fighter.",
     "synergy": null,
@@ -299,7 +299,7 @@
     ],
     "pool": "mana",
     "bonus_skills": [
-      "cast-attack",
+      "cast",
       "concentrate"
     ],
     "summary": "Direct channeling — the vessel, the one who lets power flow through rather than shaping it.",
@@ -347,7 +347,7 @@
     ],
     "pool": "mana",
     "bonus_skills": [
-      "cast-utility",
+      "cast",
       "knowledge"
     ],
     "summary": "Systematic and precise — the scholar, the one who understands the mechanics of what they are doing.",
@@ -396,7 +396,7 @@
     ],
     "pool": "mana",
     "bonus_skills": [
-      "cast-attack",
+      "cast",
       "survive"
     ],
     "summary": "Flexible and adaptive — the improviser, the one who bends what power does rather than simply launching it.",
@@ -445,8 +445,8 @@
     ],
     "pool": "mana",
     "bonus_skills": [
-      "cast-attack",
-      "channel"
+      "cast",
+      "concentrate"
     ],
     "summary": "Raw force and escalation — the blaster, the one who hits harder rather than smarter.",
     "synergy": null,
@@ -493,7 +493,7 @@
     ],
     "pool": "resolve",
     "bonus_skills": [
-      "channel",
+      "cast",
       "endure"
     ],
     "summary": "Presence and stability — the confessor, the one whose calm is structurally load-bearing.",
@@ -590,7 +590,7 @@
     ],
     "pool": "resolve",
     "bonus_skills": [
-      "channel",
+      "cast",
       "lead"
     ],
     "summary": "Leadership and collective will — the banner-carrier, the one who keeps the line from breaking.",
@@ -862,7 +862,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Word Gets Around: NPCs who have heard of you from a trusted source start at Friendly rather than Neutral where your reputation is known. Trust Bond now covers up to two characters at once, and its +2 becomes +3 while either of you is Injured or worse in any pool. Open Door also gives a free Channel or Survive roll to clear 1 Condition from a social or emotional source.",
+        "text": "Word Gets Around: NPCs who have heard of you from a trusted source start at Friendly rather than Neutral where your reputation is known. Trust Bond now covers up to two characters at once, and its +2 becomes +3 while either of you is Injured or worse in any pool. Open Door also gives a free Cast or Survive roll to clear 1 Condition from a social or emotional source.",
         "at_the_table": ""
       },
       {

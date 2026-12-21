@@ -4666,28 +4666,28 @@
     "domain": "magic",
     "magic": true,
     "prerequisite_text": "Belief 3+, Magic Overlay",
-    "text": "When your Abjure roll succeeds with overage 5+, the supernatural entity gains Removed (Spirit) for the rest of the session — not just the scene. Abjure costs you 1 fewer Resolve box (minimum 1), and you may Abjure more than once per scene, at −1 to the roll for each earlier use that scene. Without this Feat, Abjure gives no Removed result and works once per scene.",
-    "at_the_table": "Abjure with overage 5+: entity gains Removed (Spirit) for the session. Abjure costs 1 fewer Resolve (min 1). Repeat Abjures in a scene at −1 per earlier use.",
+    "text": "Your Abjure reaches one NPC tier further than its Rank: at Rank 3 it affects Antagonists, and at Rank 4 Bosses.",
+    "at_the_table": "Abjure counts one Rank higher for who it can affect.",
     "steps": [
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Abjure opens at Seasoned tier, so this Step gives nothing yet."
+        "text": "As written above."
       },
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "As written above."
+        "text": "Your Abjure never costs more than 1 Mana."
       },
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "The session-long effect triggers at overage 4+."
+        "text": "Removed (Spirit) from your Abjure lasts the session."
       },
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Triggers at overage 3+, and once per scene an Abjure costs no Resolve."
+        "text": "Once per scene, an Abjure costs no Mana."
       },
       {
         "tier": "Legendary",
@@ -4715,19 +4715,19 @@
     "kind": "stepped",
     "domain": "magic",
     "magic": true,
-    "prerequisite_text": "Cast or Channel as a Focus Skill, Strength or Agility 2+",
+    "prerequisite_text": "Cast as a Focus Skill, Strength or Agility 2+",
     "text": "Your physical Effort ceiling increases by 1 box when using Combat (Melee) or Combat (Ranged) skills — you can commit one more Effort box than your tier normally allows. Additionally, once per encounter, use a physical Maneuver as a Free Action (no Stamina cost) immediately after completing a successful Cast or Channel action.",
     "at_the_table": "",
     "steps": [
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Once per encounter, after a Cast or Channel action, +1 to your next physical attack."
+        "text": "Once per encounter, after a Cast action, +1 to your next physical attack."
       },
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Once per encounter, make a Maneuver for 1 Stamina as a Free Action after a Cast or Channel action."
+        "text": "Once per encounter, make a Maneuver for 1 Stamina as a Free Action after a Cast action."
       },
       {
         "tier": "Veteran",
@@ -4747,7 +4747,7 @@
     ],
     "requires": [
       {
-        "text": "Cast or Channel as a Focus Skill, Strength or Agility 2+"
+        "text": "Cast as a Focus Skill, Strength or Agility 2+"
       }
     ]
   },
@@ -4853,7 +4853,7 @@
     "kind": "stepped",
     "domain": "magic",
     "magic": true,
-    "prerequisite_text": "Cast or Channel as a Focus Skill, Strength or Agility 2+",
+    "prerequisite_text": "Cast as a Focus Skill, Strength or Agility 2+",
     "text": "Gain Combat (Melee) or Combat (Ranged) as a Focus Skill (your choice) even if it was not selected at creation. Your Deflect calculation may now use the higher of your Agility Score or Willpower Score — whichever is naturally higher from your build. You are no longer considered untrained in physical combat for the purpose of Maneuver access.",
     "at_the_table": "",
     "steps": [
@@ -4885,7 +4885,7 @@
     ],
     "requires": [
       {
-        "text": "Cast or Channel as a Focus Skill, Strength or Agility 2+"
+        "text": "Cast as a Focus Skill, Strength or Agility 2+"
       }
     ]
   },
@@ -4938,8 +4938,8 @@
     "domain": "magic",
     "magic": true,
     "prerequisite_text": "Belief 2+, active spiritual commitment (narrative)",
-    "text": "+2 to all Abjure rolls and Spirit rolls made against supernatural sources. Fear DCs from supernatural sources are reduced by 2 for you — what frightens others does not touch you the same way, because you carry something with you that the supernatural cannot easily reach. The narrative prerequisite is not a formal religious requirement — it is a genuine conviction of any kind that the GM acknowledges.",
-    "at_the_table": "+2 to all Abjure rolls. +2 to Spirit rolls vs supernatural sources. Supernatural Fear DCs reduced by 2 for you. Permanent. Passive. Requires ongoing narrative justification — if the character loses their faith, this Feat may be suspended at GM discretion.",
+    "text": "+2 to Spirit rolls made against supernatural sources, and your Abjure counts one Rank higher for who it can affect. Fear DCs from supernatural sources are reduced by 2 for you — what frightens others does not touch you the same way, because you carry something with you that the supernatural cannot easily reach. The narrative prerequisite is not a formal religious requirement — it is a genuine conviction of any kind that the GM acknowledges.",
+    "at_the_table": "Abjure counts one Rank higher for who it can affect. +2 to Spirit rolls vs supernatural sources. Supernatural Fear DCs reduced by 2 for you. Permanent. Passive. Requires ongoing narrative justification — if the character loses their faith, this Feat may be suspended at GM discretion.",
     "steps": [
       {
         "tier": "Novice",
@@ -4949,7 +4949,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "+3 to Abjure rolls."
+        "text": "+3 to Spirit rolls vs supernatural sources."
       },
       {
         "tier": "Veteran",
@@ -5060,40 +5060,13 @@
     ]
   },
   {
-    "id": "radiant-authority",
-    "name": "Radiant Authority",
-    "kind": "gated",
-    "domain": "magic",
-    "magic": true,
-    "prerequisite_text": "Abjurer’s Authority, Belief 5+, Legendary tier+",
-    "text": "Once per session, your Abjure automatically succeeds against any supernatural entity — no roll required. The entity gains Removed (Spirit) for the session. No opposed check, no Willpower contest, no chance of failure. Against Legendary-tier entities (major demons, gods, elder things), this may only be used once per campaign arc — the entity’s power eventually reasserts. Against anything below Legendary tier, once per session.",
-    "at_the_table": "Once per session: Abjure with no roll. Automatic success. Target gains Removed (Spirit) for session. Against Legendary-tier entities: once per campaign arc only. GM defines what qualifies as Legendary-tier in the active Genre.",
-    "steps": [],
-    "requires": [
-      {
-        "feat": [
-          "abjurers-authority"
-        ]
-      },
-      {
-        "ability": [
-          "bel"
-        ],
-        "min": 5
-      },
-      {
-        "power_level_min": 5
-      }
-    ]
-  },
-  {
     "id": "iron-body",
     "name": "Iron Body",
     "kind": "gated",
     "domain": "magic",
     "magic": true,
     "prerequisite_text": "Combat Conditioning, Strength or Agility 4+, Heroic tier+",
-    "text": "Your physical pool (Stamina) maximum increases by 3 boxes permanently. When both Stamina and Mana (or Resolve) pools are active in the same round, you may split Actions between them freely — using one pool for a Cast action and another for a Combat action in the same round is no longer subject to the standard “one primary action type per round” limitation. The caster who reaches Iron Body is genuinely dangerous in close quarters.",
+    "text": "Your Stamina maximum increases by 3 boxes permanently. When you make both a Cast and a Combat attack in the same round, the second one gains +1, and you may pay its Technique cost from Stamina or Mana.",
     "at_the_table": "",
     "steps": [],
     "requires": [

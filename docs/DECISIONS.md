@@ -696,3 +696,43 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   (PDF re-exported); page counts unchanged (58, 25, 63, 49, 14). The One Page Lite sheets were refreshed to the Lite
   rules: Combat and Casting, GM Screen and Vehicles rebuilt; Powers, Advancement, Build a Character, Origins, Gear,
   Conditions and the Sheet Index edited; the Turn Flowchart image redrawn. Backups end in `_Before_LooseEnds`.
+
+## Streamlining, skills batch: one Cast skill, social skills by approach, Abjure a spell (decided 2026-12-21)
+
+- **One casting skill (B3).** Cast (Attack), Cast (Defend), Cast (Utility) and Channel become one skill, Cast, for
+  every Power Source; faith casters may call it Channel. It rolls with your Power Source Ability. Heal is d20 + Belief
+  or Serenity + Cast. Taking Cast as a Focus Skill gives the Arcane Source unless you choose another Source (Channel
+  used to give Spirit). The Psi and Force genre skills are unchanged. Old saves: the old casting skills become Cast
+  (a second one in the Focus list leaves an empty slot to pick again), and a Channel-only caster keeps Spirit as a
+  chosen Source.
+- **No Combat (Maneuver) (B3).** A Maneuver rolls d20 + Strength or Agility (whichever fits how you do it) + the
+  Combat skill of the weapon: Melee, or Ranged for a ranged Maneuver such as a disarming shot. There are 22 universal
+  skills. Old saves: Combat (Maneuver) becomes Combat (Melee).
+- **Social skills use the approach (B4).** Every social skill, genre ones included, uses the declared approach's
+  Ability: Attack to Press, Defend to Hold, Deflect to Deflect. No exceptions (Deceive is no longer always Acuity).
+  With no approach declared, use the highest Score in your Primary Domain (the Player Book's existing default), which
+  is what the builder and the Quick Start heroes show.
+- **Abjure is a spell (B7).** Divine and Spirit Sources; a holy symbol is its implement. Rank 1 Frightened for a
+  round, Rank 2 for the scene, Rank 3 Removed (Spirit) up to a Rival, Rank 4 up to an Antagonist, Rank 5 up to a Boss.
+  Abjurer's Authority is a simple Stepped Feat: Abjure reaches one NPC tier further (Seasoned never more than 1 Mana ·
+  Veteran Removed lasts the session · Heroic once per scene free · Legendary the entity loses a Special). Unshakeable
+  Faith's Abjure bonus becomes the same one-tier reach (its Seasoned Step is +3 to Spirit rolls vs supernatural
+  sources). Radiant Authority is gone; an old save's slot is emptied with a note. "Abjure DC 13 / DC 16" in the GM
+  Guide, the Conditions sheet and the Book of Genres became "Abjure" / "Abjure at Rank 2 or higher".
+- **Three Feats that pointed at missing rules** (the author approved these drafts):
+  - Sharpshooter's Mobile Platform: once per round, with a ranged attack, close or open two zones without spending
+    the Action; the +1 after Disengaging stays.
+  - Sharpshooter: Covering Fire's Extreme-range clause goes; Untouchable adds "Sniper now gives +3."
+  - Iron Body: +3 Stamina boxes; a Cast and a Combat attack in the same round, the second gets +1 and may pay its
+    Technique cost from Stamina or Mana.
+- **Small fixes:** the Book of Feats' Gated example names the Striker Role (not Warrior), and both Feat books say the
+  Level 17 Feat is the Capstone.
+- **Filled in without a ruling (easy to change):** the Role Focus suggestions lost a skill, so Striker takes
+  Intimidate, Defender Concentrate and Controller Sixth Sense; in the builder, the Fighter Archetype takes Combat
+  (Ranged), the Combat Medic Evasion, the Shaper Knowledge, and the Invoker Specialty's second bonus skill is
+  Concentrate.
+- **Written in (2026-12-21):** Player Book Lite (58 pages), Quick Start Guide (14; PDF re-exported), Book of Feats
+  (63), Book of Powers (47, was 49), GM Guide Lite (25), Book of Genres (47), and the Build a Character, Combat and
+  Casting, Conditions, Powers, Affliction Tracker and Social Conflict sheets (one page each). Backups end in
+  `_Before_Skills`. Not updated: the eight Quick Start Heroes handouts (Dec 20), which were already behind the
+  streamlining batches.

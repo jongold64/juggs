@@ -8,11 +8,11 @@
     "signature_effect": "force",
     "focus_skills": [
       "combat-melee",
-      "combat-maneuver",
       "athletics",
       "endure",
       "analyze",
-      "evasion"
+      "evasion",
+      "intimidate"
     ],
     "reasoning": "Basher sharpens the attack the Role already favors; Soldier adds the Strength and Toughness to survive standing still."
   },
@@ -26,10 +26,10 @@
     "focus_skills": [
       "combat-melee",
       "endure",
-      "combat-maneuver",
       "observe",
       "analyze",
-      "athletics"
+      "athletics",
+      "concentrate"
     ],
     "reasoning": "Guardian and Sentinel both reward holding position — the Background supplies Toughness and the sustained attention the work needs."
   },
@@ -60,12 +60,12 @@
     ],
     "signature_effect": "fire",
     "focus_skills": [
-      "cast-attack",
-      "cast-utility",
+      "cast",
       "concentrate",
       "knowledge",
       "analyze",
-      "observe"
+      "observe",
+      "sixth-sense"
     ],
     "reasoning": "Academic raises Intellect, Acuity and Willpower together; Invoker turns that into area Techniques that land."
   },

@@ -127,7 +127,7 @@ def main(folder):
     powers = ck.load('powers.json') or {}
     sources = ck.records('powers.json sources', powers.get('sources', []))
     abilities, domains = ctx['abilities'], ctx['domains']
-    ability_or_primary = set(abilities) | {'primary_attack'}
+    ability_or_primary = set(abilities) | {'primary', 'source'}   # social skills; Cast
 
     for d in domains.values():
         ck.ref(f'domain {d["id"]}', d.get('pool'), POOLS, 'pool')
