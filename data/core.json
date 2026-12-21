@@ -139,6 +139,15 @@
     "bonus_skill_overlap": "If a bonus skill is already a Focus Skill, take a lasting +1 to any other skill instead (it can pass the cap)."
   },
   "advancement": {
+    "milestones": {
+      "per_level": 3,
+      "rule": "No experience points. At the start of an adventure the GM names one to three story goals; when the party reaches one, every character gains a Milestone. Three Milestones make a level, at every tier; four levels make a tier, played as the climax of the arc.",
+      "menu": [
+        {"id": "boon_token", "name": "A Boon Token", "effect": "Hold at most one, and keep it until you use it. Spend it after any roll to cancel a Bane, or on a success to take one Boon Menu choice as if you had rolled a Boon."},
+        {"id": "recovery", "name": "Recovery", "effect": "Clear one lasting Condition, one Affliction stage, or one Corruption point. Scars stay permanent."},
+        {"id": "story_asset", "name": "A story asset", "effect": "A contact, a favor, a secret, or gear within your Wealth tier, as the story offers."}
+      ]
+    },
     "skill_ranks": {
       "from_level": 2,
       "rule": "Skill ranks are set by tier. At Level 1, Focus Skills are rank 2 and every other skill rank 1. From Level 2, Focus Skills are tier + 2 (3 / 4 / 5 / 6 / 7) and every other skill tier + 1 (2 / 3 / 4 / 5 / 6). There are no skill points."

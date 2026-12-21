@@ -87,7 +87,9 @@ function onChange(e) {
     setDraft(D, el.dataset.draft, readValue(el));
     render();
   } else if (el.dataset.bind) {
+    const before = state.level;
     setPath(state, el.dataset.bind, readValue(el));
+    if (el.dataset.bind === 'level' && state.level > before) state.play.milestones = 0;  // a new level starts the count again
     update();
   } else if (el.dataset.toggle) {  // a checkbox list stored as an array of ids
     const list = new Set(getPath(state, el.dataset.toggle) || []);
@@ -147,6 +149,10 @@ function onClick(e) {
     const cur = state.play.trackers[d.track];
     const n = Number(d.val);
     state.play.trackers[d.track] = cur === n ? n - 1 : n;
+    update();
+  } else if (d.milestone) {  // the Milestone boxes toward the next level
+    const n = Number(d.milestone);
+    state.play.milestones = state.play.milestones === n ? n - 1 : n;
     update();
   } else if (d.roll) {
     roll(d.roll, Number(d.bonus));
@@ -229,7 +235,9 @@ function renderCharacter() {
     <label class="row">Level <select data-bind="level" data-type="int">${options(
       Array.from({ length: 20 }, (_, i) => ({ value: i + 1, label: `${i + 1} (${R.tierFor(D, i + 1).name})` })), c.level)}</select></label>
     <p class="hint">${esc(tier.name)}: ${tier.actions} Action / ${tier.reactions} Reaction, Boon on ${
-      tier.boon_threshold === 20 ? 'a natural 20' : `${tier.boon_threshold}–20`}, Effort up to ${tier.surge_max}.</p>`, 'wide');
+      tier.boon_threshold === 20 ? 'a natural 20' : `${tier.boon_threshold}–20`}, Effort up to ${tier.surge_max}.</p>
+    <p class="hint">${esc(D.core.advancement.milestones.rule)} ${c.level < 20 ? `This character has ${c.play.milestones} of ${
+      D.core.advancement.milestones.per_level} toward Level ${c.level + 1} (mark them on the Sheet).` : ''}</p>`, 'wide');
 
   const role = D.rolesById.get(c.role);
   const concepts = role ? (D.conceptsById.get(role.id)?.concepts || []) : [];

@@ -194,11 +194,20 @@ export function renderSheet(D, c) {
   const powers = c.powers.length ? `<section class="s-box s-wide"><h3>Powers</h3><table class="s-powers">
     <thead><tr><th>Power</th><th>Top Step</th><th>Mana</th><th>What it does</th></tr></thead><tbody>${powerRows}</tbody></table></section>` : '';
 
+  const ms = D.core.advancement.milestones;
+  const msBoxes = Array.from({ length: ms.per_level }, (_, i) => `<button type="button" class="box small${
+    i < c.play.milestones ? ' marked' : ''}" data-milestone="${i + 1}" aria-label="Milestone ${i + 1}"></button>`).join('');
+  const milestones = `<div class="s-tracker"><span>Milestones</span><span class="s-boxes">${msBoxes}</span><span class="s-hint">${
+    c.play.milestones >= ms.per_level ? `Level up: Level ${c.level + 1}, then clear these` : `${ms.per_level} make a level`}</span></div>
+    <div class="s-tracker"><span>Boon Token</span><span class="s-boxes"><input type="checkbox" data-bind="play.boonToken"${
+      c.play.boonToken ? ' checked' : ''} aria-label="Boon Token"></span><span class="s-hint">cancel a Bane, or a Boon pick on a success</span></div>
+    <p class="s-hint">Each Milestone, pick one: ${ms.menu.map(m => m.name).join(' · ')}.</p>`;
   const trackers = `<section class="s-box"><h3>Status Trackers</h3>
     ${[['corruption', 5, 'persistent · never resets'], ['fear', 4, 'individual, acute'], ['morale', 5, 'party shared'],
        ['sanity', 4, 'horror campaigns']].map(([k, n, note]) =>
       `<div class="s-tracker"><span>${cap(k)}</span><span class="s-boxes">${trackerBoxes(c, k, n)}</span><span class="s-hint">${note}</span></div>`).join('')}
-    <p class="s-hint">Corruption: Clean · Tainted 1–2 · Marked 3–4 · Claimed 5</p></section>`;
+    <p class="s-hint">Corruption: Clean · Tainted 1–2 · Marked 3–4 · Claimed 5</p>
+    <h4>Advancement</h4>${milestones}</section>`;
   const conds = R.playConditions(D, false);
   const conditions = `<section class="s-box"><h3>Conditions</h3><div class="s-conds">${conds.map(x =>
     `<label><input type="checkbox" data-toggle="play.conditions" value="${x.id}"${c.play.conditions.includes(x.id) ? ' checked' : ''}> ${esc(x.name)}</label>`).join('')}</div>

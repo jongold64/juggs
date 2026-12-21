@@ -342,6 +342,12 @@ check('Weird Fallout covers 1-20 once each', covers(W.fallout), true);
 check('Weird Drain covers 1-20 once each', covers(W.table.find(r => r.drain).drain), true);
 check('Weird 1 is Backlash, 10 Drain, 20 Revelation', [1, 10, 20].map(n => weirdResult(W.table, n).name), ['Backlash', 'Drain', 'Revelation']);
 
+// Milestones
+check('A new character has no Milestones and no Boon Token', [clean(D, {}).play.milestones, clean(D, {}).play.boonToken], [0, false]);
+check('Milestones are kept, up to 3', [clean(D, { play: { milestones: 2 } }).play.milestones, clean(D, { play: { milestones: 9 } }).play.milestones], [2, 3]);
+check('A Boon Token is kept', clean(D, { play: { boonToken: true } }).play.boonToken, true);
+check('The Milestone menu has three picks', D.core.advancement.milestones.menu.map(m => m.id), ['boon_token', 'recovery', 'story_asset']);
+
 // Report
 const failed = results.filter(r => !r.pass);
 const summary = document.getElementById('summary');

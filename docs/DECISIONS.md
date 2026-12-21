@@ -544,7 +544,7 @@ books, the Quick Start Guide and Heroes, the One Page Lite sheets, the Book of G
   have landed on the same DC as the step before, the earlier one went down (Deep Knowledge Veteran 10, Unconquerable
   Heroic 10).
 
-## Advancement by Milestones (decided 2026-12-20; not yet in the books)
+## Advancement by Milestones (decided 2026-12-20)
 
 No experience points. The GM tracks Milestones so the table can see how far the next level is.
 
@@ -561,3 +561,8 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   a Feat or a tier step).
 - **Tier:** 4 levels, i.e. 12 Milestones, make an arc. The tier change is played as the arc's climax: a story beat, with
   no reward beyond the Tier Card and the Role step.
+- **Written in (2026-12-20):** Player Book Lite Chapter 4 (Milestones replaces Experience Points) and Chapter 7's
+  opening; GM Guide Lite, Milestones and Levels (after Scar Arcs: naming goals, pace of one to two sessions a goal,
+  abandoned goals); the One Page Advancement sheet. The builder keeps Milestones (0–3) and a Boon Token on the
+  character, shows them on the Sheet's Status Trackers, and clears the count when the Level goes up. Backups end in
+  `_Before_Milestones`.

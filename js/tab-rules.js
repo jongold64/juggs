@@ -31,6 +31,7 @@ const CHEAT = [
   ['Helping', 'free +2, or spend an Action / Reaction for +4; two helpers at most'],
   ['Movement', 'next zone free; farther 1 Action; leaving a Contested zone without an Action = Bane'],
   ['Social', 'pick an approach; Press / Hold / Deflect; total overage sets the result'],
+  ['Milestones', 'the GM names 1–3 goals per adventure; each one reached is a Milestone: pick a Boon Token, Recovery or a story asset; 3 Milestones make a level'],
   ['Levels', 'skill ranks rise with tier, +1 Score on even levels, Feats at 1 / 3 / 7 / 11 / 15 / 17 / 19, Roles, Specialties and Stepped Feats grow at 5 / 9 / 13 / 17'],
 ];
 
