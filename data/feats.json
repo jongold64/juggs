@@ -4710,107 +4710,6 @@
     ]
   },
   {
-    "id": "cantrip-access",
-    "name": "Cantrip Access",
-    "kind": "stepped",
-    "domain": "magic",
-    "magic": true,
-    "prerequisite_text": "Intellect 2+ or Belief 2+, Magic Overlay",
-    "text": "You gain access to a single Rank 1 Power with no Mana cost. You cannot use Effort on it. You cannot add Effects to it. The specific manifestation is defined when you take this Feat: a flicker of fire, a spark of light, a small levitation, a whisper across distance. The effect is minor and defined. This is the first step on the warrior-to-mage path: one small repeatable magical act, earned through training rather than identity.",
-    "at_the_table": "One specific Rank 1 Power, defined at Feat acquisition, usable at no Mana cost. No Effort. No Effects. GM approves the specific manifestation. This is not a general casting ability — it is one specific thing you can do.",
-    "steps": [
-      {
-        "tier": "Novice",
-        "level": 1,
-        "text": "As written above."
-      },
-      {
-        "tier": "Seasoned",
-        "level": 5,
-        "text": "A second Rank 1 Power, defined the same way."
-      },
-      {
-        "tier": "Veteran",
-        "level": 9,
-        "text": "You may use Effort on these Powers."
-      },
-      {
-        "tier": "Heroic",
-        "level": 13,
-        "text": "A third Rank 1 Power, and you may add Effects."
-      },
-      {
-        "tier": "Legendary",
-        "level": 17,
-        "text": "Each can be cast at Rank 2 by paying its Mana."
-      }
-    ],
-    "requires": [
-      {
-        "ability": [
-          "int",
-          "bel"
-        ],
-        "min": 2
-      },
-      {
-        "genre": [
-          "magic"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "channel-access",
-    "name": "Channel Access",
-    "kind": "stepped",
-    "domain": "magic",
-    "magic": true,
-    "prerequisite_text": "Belief 2+, Magic Overlay",
-    "text": "You gain access to a single Rank 1 Healing Power, paying full Mana cost. You cannot use Effort on it. The effect is limited: the healing roll unmars up to 2 boxes from the target’s chosen pool. This is the fighter who has learned to lay hands — not channel miracles, not perform divine acts, but offer a trained, earnest act of healing that costs real resources and produces real results.",
-    "at_the_table": "One Rank 1 Healing Power available. Full Mana cost. No Effort. Unmarks up to 2 boxes from one pool (target’s choice). Requires a healing roll against DC 15. One defined manifestation, chosen when Feat is taken.",
-    "steps": [
-      {
-        "tier": "Novice",
-        "level": 1,
-        "text": "As written above."
-      },
-      {
-        "tier": "Seasoned",
-        "level": 5,
-        "text": "You may also choose one Rank 1 protection Power."
-      },
-      {
-        "tier": "Veteran",
-        "level": 9,
-        "text": "You may use Effort on these Powers."
-      },
-      {
-        "tier": "Heroic",
-        "level": 13,
-        "text": "Your Healing Power can also remove one Condition."
-      },
-      {
-        "tier": "Legendary",
-        "level": 17,
-        "text": "Your Healing Power can be cast at Rank 2 by paying its Mana."
-      }
-    ],
-    "requires": [
-      {
-        "ability": [
-          "bel"
-        ],
-        "min": 2
-      },
-      {
-        "genre": [
-          "magic"
-        ]
-      }
-    ]
-  },
-  {
     "id": "combat-conditioning",
     "name": "Combat Conditioning",
     "kind": "stepped",
@@ -4898,44 +4797,45 @@
     ]
   },
   {
-    "id": "divine-intervention",
-    "name": "Divine Intervention",
+    "id": "dabbler",
+    "name": "Dabbler",
     "kind": "stepped",
     "domain": "magic",
     "magic": true,
-    "prerequisite_text": "Belief 2+, Magic Overlay",
-    "text": "You may now use Healing Powers up to Rank 2, paying full cost. You get no tier discount on them. Your healing is genuine in this range — you can restore meaningful capacity, clear Hurt boxes, address Poisoned or Bleeding conditions. The divine source answers when you call. It is simply not your primary relationship.",
-    "at_the_table": "Healing Powers up to Rank 2. Full cost. No tier discount. Available from Level 9.",
+    "prerequisite_text": "Intellect 2+ or Belief 2+, Magic Overlay",
+    "text": "Choose a Power Source. You cast its Powers, healing and protection included, but your highest Rank is always one below a caster’s at your tier. Costs are the usual ones: 1 Mana, or 2 at your highest Rank. Because you have a Source, the Basic Cast and harmless tricks are free for you.",
+    "at_the_table": "Powers of one Source, highest Rank 1 / 2 / 3 / 4 / 4 by tier, at the usual Mana cost. Healing is a Power like any other.",
     "steps": [
       {
         "tier": "Novice",
         "level": 1,
-        "text": "One Rank 1 Healing Power, paying full cost."
+        "text": "Rank 1 Powers of your Source. No Effort on them."
       },
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Any Rank 1 Healing Power, paying full cost."
+        "text": "Up to Rank 2, and you may use Effort."
       },
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "As written above."
+        "text": "Up to Rank 3. Pick one Rank 1 Power: it costs you no Mana."
       },
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Also Level 1 and 2 protection Powers."
+        "text": "Up to Rank 4. Once per scene, your most expensive cast costs 1 less Mana (minimum 1)."
       },
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Healing Powers up to Rank 3."
+        "text": "A second Power Source, at the same limits."
       }
     ],
     "requires": [
       {
         "ability": [
+          "int",
           "bel"
         ],
         "min": 2
@@ -4986,57 +4886,6 @@
     "requires": [
       {
         "text": "Cast or Channel as a Focus Skill, Strength or Agility 2+"
-      }
-    ]
-  },
-  {
-    "id": "power-access",
-    "name": "Power Access",
-    "kind": "stepped",
-    "domain": "magic",
-    "magic": true,
-    "prerequisite_text": "Intellect 2+ or Belief 2+, Magic Overlay",
-    "text": "You may now use Powers up to Rank 2, paying full Mana and Effort costs: you get no tier discount on them. Your relationship with magic is deliberate practice, not innate identity. You are the warrior-mage: real capability, real cost, never the efficiency of a dedicated caster.",
-    "at_the_table": "Powers up to Rank 2 available. Full Mana and Effort costs, no tier discount. Available from Level 9.",
-    "steps": [
-      {
-        "tier": "Novice",
-        "level": 1,
-        "text": "Choose one Rank 1 Power and cast it, paying full Mana."
-      },
-      {
-        "tier": "Seasoned",
-        "level": 5,
-        "text": "Any Rank 1 Power, paying full Mana and Effort."
-      },
-      {
-        "tier": "Veteran",
-        "level": 9,
-        "text": "As written above."
-      },
-      {
-        "tier": "Heroic",
-        "level": 13,
-        "text": "Powers up to Rank 3, paying full cost."
-      },
-      {
-        "tier": "Legendary",
-        "level": 17,
-        "text": "One chosen Power costs 1 less Mana, minimum 1."
-      }
-    ],
-    "requires": [
-      {
-        "ability": [
-          "int",
-          "bel"
-        ],
-        "min": 2
-      },
-      {
-        "genre": [
-          "magic"
-        ]
       }
     ]
   },
@@ -5125,73 +4974,18 @@
     ]
   },
   {
-    "id": "power-unleashed",
-    "name": "Power Unleashed",
-    "kind": "gated",
-    "domain": "magic",
-    "magic": true,
-    "prerequisite_text": "Power Access, Intellect 4+ or Belief 4+, Heroic tier+",
-    "text": "You may now use Powers up to Rank 4, paying full cost, except that your highest-cost cast each scene costs 1 Mana less. At this tier your magic is undeniably real — limited and costly, but real. This is the ceiling of the warrior-mage path within the Feat system.",
-    "at_the_table": "Powers up to Rank 4. Full cost minus 1 Mana on one cast per scene (the highest-cost one). Available from Level 13.",
-    "steps": [],
-    "requires": [
-      {
-        "feat": [
-          "power-access"
-        ]
-      },
-      {
-        "ability": [
-          "int",
-          "bel"
-        ],
-        "min": 4
-      },
-      {
-        "power_level_min": 4
-      }
-    ]
-  },
-  {
     "id": "arcane-supremacy",
     "name": "Arcane Supremacy",
     "kind": "gated",
     "domain": "magic",
     "magic": true,
-    "prerequisite_text": "Power Unleashed or any Mastery-tier Magical Specialty Feat, Legendary tier+",
+    "prerequisite_text": "Dabbler or any Magical Specialty, Legendary tier+",
     "text": "Once per session, cast any Power you know at any Rank with no Mana cost. Effort costs still apply if you choose to use Effort. This is the warrior-mage’s single moment of unrestricted magical expression — the culmination of a career spent practicing something you were told was not yours. You were wrong. The cost (Effort, if any) remains because commitment to power is its own price.",
     "at_the_table": "Once per session: cast any known Power at any Rank, 0 Mana cost. Effort costs apply if declared. One use resets each session. Cannot exceed Rank 5 regardless of this Feat.",
     "steps": [],
     "requires": [
       {
-        "text": "Power Unleashed or any Mastery-tier Magical Specialty Feat, Legendary tier+"
-      }
-    ]
-  },
-  {
-    "id": "channel-mastery",
-    "name": "Channel Mastery",
-    "kind": "gated",
-    "domain": "magic",
-    "magic": true,
-    "prerequisite_text": "Divine Intervention, Belief 4+, Heroic tier+",
-    "text": "You may now use Healing and Protection Powers up to Rank 4, paying full cost, except that your highest-cost healing or protection cast each scene costs 1 Mana less. Your faith is genuine enough that the source answers with real power. The conversation is real. It is simply not the central relationship of your identity.",
-    "at_the_table": "Healing and Protection Powers up to Rank 4. Full cost minus 1 Mana on one cast per scene (the highest-cost qualifying cast). Available from Level 13.",
-    "steps": [],
-    "requires": [
-      {
-        "feat": [
-          "divine-intervention"
-        ]
-      },
-      {
-        "ability": [
-          "bel"
-        ],
-        "min": 4
-      },
-      {
-        "power_level_min": 4
+        "text": "Dabbler or any Magical Specialty, Legendary tier+"
       }
     ]
   },

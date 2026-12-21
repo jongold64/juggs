@@ -108,6 +108,11 @@ check('Cut Role becomes its core Role', clean(D, { role: 'investigator' }).role,
 check('Artificer becomes Expert', clean(D, { role: 'artificer' }).role, 'expert');
 check('Cut Role keeps its Feat', (x => [x.role, x.feats[1]])(clean(D, { role: 'hunter' })), ['infiltrator', 'marked-prey']);
 check('No open slot: it goes in the notes', /battle-fury/.test(clean(D, { role: 'berserker', feats: { 1: 'toughened' } }).notes), true);
+check('Old warrior-mage Feats become one Dabbler', clean(D, { level: 9, genres: ['magic'], base: { ...newCharacter().base, int: 2 }, feats: { 1: 'cantrip-access', 3: 'power-access', 5: 'toughened' } }).feats, { 1: 'dabbler', 5: 'toughened' });
+check('Old Gated Power Unleashed leaves a note', /Dabbler/.test(clean(D, { level: 13, capstone: 'power-unleashed' }).notes), true);
+check('Specialties have no Synergy now', D.specialties.every(s => !s.synergy), true);
+check('Basher keeps one ability at Novice', /^Knockback/.test(D.specialtiesById.get('basher').steps[0].text), true);
+check('Paladin Archetype takes Dabbler', D.archetypes.find(a => a.id === 'paladin')?.feat, 'dabbler');
 check('A second clean changes nothing', (x => clean(D, x))(clean(D, { level: 9, role: 'hunter', roleAdvances: { 5: 'defender' } })).feats, clean(D, { level: 9, role: 'hunter', roleAdvances: { 5: 'defender' } }).feats);
 check('Old Element Source becomes Nature', clean(D, { powerSources: ['element'] }).powerSources, ['nature']);
 check('Second Stepped Feat instead of a free Specialty', R.featsTaken(D, make({ bonusFeat: 'toughened' })), ['toughened']);
@@ -134,7 +139,7 @@ check('A Feat taken at this level does not count for itself',
 // Feat slots
 const gated = D.feats.find(f => f.kind === 'gated');
 const stepped = D.feats.find(f => f.kind === 'stepped');
-check('Book counts: 93 Stepped and 49 Gated Feats', [D.feats.filter(f => f.kind === 'stepped').length, D.feats.filter(f => f.kind === 'gated').length], [93, 49]);
+check('Book counts: 90 Stepped and 47 Gated Feats (Dabbler took six)', [D.feats.filter(f => f.kind === 'stepped').length, D.feats.filter(f => f.kind === 'gated').length], [90, 47]);
 check('Stepped Feats fit Level 1', R.slotAccepts(D, 1, stepped), true);
 check('Gated Feats wait for Level 11', [R.slotAccepts(D, 7, gated), R.slotAccepts(D, 11, gated)], [false, true]);
 check('A Stepped Feat shows its Steps by level', R.stepsAt(stepped, 9).length, 3);

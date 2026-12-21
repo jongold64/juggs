@@ -321,8 +321,9 @@ def main(books, data):
         s['steps'] = got['steps']
         s['summary'] = got['summary']
         s['fallout'] = got['fallout']
-        if got['synergy']:
-            s['synergy'] = {**s.get('synergy', {}), 'condition_text': got['synergy'][0], 'effect': got['synergy'][1]}
+        # Synergies were folded into the Heroic Step (2026-12-21); a Synergy back in the books comes back here.
+        s['synergy'] = ({**(s.get('synergy') or {}), 'condition_text': got['synergy'][0], 'effect': got['synergy'][1]}
+                        if got['synergy'] else None)
         s.pop('abilities', None)
     (data / 'specialties.json').write_text(json.dumps(specialties, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 

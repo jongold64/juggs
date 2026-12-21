@@ -20,6 +20,11 @@ const DROPPED_FEATS = new Set(['specialty-ability-2', 'specialty-ability-3', 'sp
 const SURGE_DISCIPLINES = new Set(['surge-discipline-1', 'surge-discipline-2', 'surge-discipline-3', 'surge-discipline-4']);
 // The four Expert crafting Feats became the Artificer Specialty: the first one held becomes that Specialty.
 const ARTIFICER_FEATS = new Set(['modular-design', 'overclock', 'rapid-fabrication', 'salvage-expert']);
+// The warrior-mage Feats became one Stepped Feat, Dabbler (2026-12-21): the first one held becomes Dabbler. The two
+// Gated ones are gone (Arcane Supremacy stays).
+const DABBLER_FEATS = new Set(['cantrip-access', 'power-access', 'channel-access', 'divine-intervention',
+                               'power-unleashed', 'channel-mastery']);
+const GATED_DABBLER = new Set(['power-unleashed', 'channel-mastery']);
 
 export const SOURCES = { weird: 'weird-science', element: 'nature' };
 // Old Roles and what they are now: the nine Lite Roles became seven jobs (2026-11-17), and the Roles that had already
@@ -66,7 +71,7 @@ function migratePower(p) {
 
 function migrateFeats(feats) {
   const out = {};
-  let discipline = false, artificer = false;
+  let discipline = false, artificer = false, dabbler = false;
   for (const lv of Object.keys(feats).sort((a, b) => a - b)) {
     const f = feats[lv];
     if (DROPPED_FEATS.has(f)) continue;
@@ -77,6 +82,9 @@ function migrateFeats(feats) {
       out[lv] = `role:${rename(ROLES, f.slice(5))}`;
     } else if (typeof f === 'string' && f.startsWith('specialty:')) {
       out[lv] = `specialty:${rename(SPECIALTIES, f.slice(10))}`;
+    } else if (DABBLER_FEATS.has(f)) {
+      if (!dabbler) out[lv] = 'dabbler';
+      dabbler = true;
     } else if (ARTIFICER_FEATS.has(f)) {
       if (!artificer) out[lv] = 'specialty:artificer';
       artificer = true;
@@ -172,6 +180,12 @@ export function migrate(raw, featLevels = []) {
   }
   const wasAscetic = c.role === 'ascetic' || (isObj(c.feats) && Object.values(c.feats).includes('role:ascetic'));
   if (isObj(c.feats)) c.feats = migrateFeats(c.feats);
+  if (DABBLER_FEATS.has(c.bonusFeat)) c.bonusFeat = isObj(c.feats) && Object.values(c.feats).includes('dabbler') ? '' : 'dabbler';
+  if (GATED_DABBLER.has(c.capstone)) {
+    c.notes = [c.notes, 'Old save: your Gated Feat (Power Unleashed or Channel Mastery) is now part of the Dabbler Feat.']
+      .filter(Boolean).join('\n');
+    c.capstone = '';
+  }
   migrateRoles(c, featLevels);
   if (wasAscetic) keepAscetic(c, featLevels);
   moveSpecialties(c, featLevels);

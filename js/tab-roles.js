@@ -148,8 +148,8 @@ function renderSpecialtyList(D, c) {
         ${held.includes(sp.id) ? '<span class="good">Yours</span>' : ''}</summary>
       <p class="hint">${esc(sp.summary || '')} Bonus Focus Skills: ${sp.bonus_skills.map(s => esc(D.skillsById.get(s)?.name || s)).join(', ')}.</p>
       ${tierSteps(sp, c.level)}
-      <p><b>Synergy</b> (${esc(sp.synergy?.condition_text || '')}) ${syn === true ? '<span class="good">✓ you have it</span>' : syn === false ? '<span class="bad">✗ not yet</span>' : ''}:
-        ${esc(sp.synergy?.effect || '')}</p>
+      ${sp.synergy ? `<p><b>Synergy</b> (${esc(sp.synergy.condition_text || '')}) ${syn === true ? '<span class="good">✓ you have it</span>' : syn === false ? '<span class="bad">✗ not yet</span>' : ''}:
+        ${esc(sp.synergy.effect || '')}</p>` : ''}
       <p><b>Fallout</b> (Natural 1 at 3+ Effort): ${esc(sp.fallout || '')}</p>
       ${buttons.length ? `<div class="rf-buttons">${buttons.join('')}</div>` : ''}</details>`;
   }).join('');

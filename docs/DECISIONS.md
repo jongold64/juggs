@@ -638,3 +638,23 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   Guide Lite (NPC table and note, Magic Saturation), Book of Powers (Free Casting replaces Cantrips, spell notes, Cantrip
   Access), Quick Start Guide (casting text and hero spells; PDF re-exported), and the One Page Powers, Combat and Casting,
   GM Screen and Conditions sheets. Backups end in `_Before_Streamline3`.
+
+## Streamlining, fourth batch: Dabbler and lighter Specialties (decided 2026-12-21)
+
+- **B10 is dropped.** The Boon Menu will be expanded, not cut; the author will say what to add.
+- **Dabbler (B8).** Cantrip Access, Power Access, Power Unleashed, Channel Access, Divine Intervention and Channel
+  Mastery become one Stepped Feat, Dabbler (Intellect 2+ or Belief 2+, Magic Overlay). Choose a Power Source: you cast
+  its Powers, healing and protection included, with your highest Rank one below a caster's at your tier, at the usual
+  cost. Having a Source makes the Basic Cast and harmless tricks free. Steps: Novice Rank 1, no Effort · Seasoned Rank 2,
+  Effort allowed · Veteran Rank 3, one chosen Rank 1 Power costs no Mana · Heroic Rank 4, once per scene the most
+  expensive cast costs 1 less Mana (minimum 1) · Legendary a second Power Source at the same limits. Arcane Supremacy
+  stays as the Gated finisher and now requires Dabbler or a magical Specialty. Old saves: the first of the six old Feats
+  held becomes Dabbler; a Gated slot that held Power Unleashed or Channel Mastery is emptied, with a note. The Paladin
+  Archetype's Feat is Dabbler.
+- **One ability at Novice, no Synergy (B11).** Each Specialty keeps one ability at Novice (plus its Fallout). The second
+  joins the Seasoned Step, and the third joins the Heroic Step together with the old Enhancement. The old Synergy bonus
+  becomes part of the Heroic Step for everyone, with no stat check. The order keeps anything a later Step builds on
+  arriving first. The Ascetic keeps its Novice ability; its three-way Synergy becomes a choice at Heroic. Guardian's and
+  Anchor's Synergies cleared "Fear", which no longer exists: at Heroic they clear Frightened.
+- **Written in (2026-12-21):** Book of Feats (63 pages, was 64) and Book of Powers (49, was 51): the 19 Specialties
+  and Dabbler; Player Book Lite: the Paladin Archetype takes Dabbler. Backups end in `_Before_Streamline4`.
