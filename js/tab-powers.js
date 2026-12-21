@@ -68,7 +68,7 @@ export function describe(D, p) {
   return `${parts.join(' · ')}${eff ? ` · ${eff.name}` : ''}${p.notes ? `. ${p.notes}` : ''}`;
 }
 
-const manaNote = s => (s.cantrip ? 'free cantrip' : s.discounted ? `tier discount (base ${s.powerLevel})` : 'base cost');
+const manaNote = s => (s.trick ? 'free trick' : s.discounted ? `tier discount (base ${s.powerLevel})` : 'base cost');
 
 // ---------------------------------------------------------------------------------------------------------------
 // Drawing
@@ -113,7 +113,7 @@ function makeCard(D, c) {
       </div>
     </div>
     <label class="field">Notes <input type="text" data-draft="notes" value="${esc(draft.notes)}" maxlength="500"></label>
-    <p class="hint">${esc(D.powers.limits_rule)} ${esc(D.powers.cantrip_rule)}</p>
+    <p class="hint">${esc(D.powers.limits_rule)} ${esc(D.powers.tricks_rule)}</p>
   </section>`;
 }
 

@@ -201,7 +201,7 @@
     "positive": true,
     "domain": "body",
     "ability": "agi",
-    "effect": "Gain 1 extra Action per round. Hasted and Slowed cancel each other out.",
+    "effect": "Gain 1 extra Action per round, never above 5. Hasted and Slowed cancel each other out.",
     "source": "specific Powers, Boon Menu.",
     "removed": "end of scene, or when the source ends."
   },

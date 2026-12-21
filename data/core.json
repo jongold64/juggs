@@ -287,7 +287,7 @@
     {
       "id": "tempo",
       "name": "Tempo",
-      "effect": "One additional Action this round, once per round (Seasoned tier and above)"
+      "effect": "One additional Action this round, once per round, never above 5 (Seasoned tier and above)"
     },
     {
       "id": "clarity",
@@ -388,6 +388,7 @@
   "assist_rule": "Declare before the roll. A free assist gives +2; a committed assist (1 Action or Reaction) gives +4. At most two helpers on one roll.",
   "challenge_track": "An extended task needs 3 (Repair), 5 (Overhaul) or 7 (Epic) successes before 3 Complications: Setback (DC +2, time doubles), Damage (GM picks: DC +4, Stamina damage = overage, an alarm, an ally at risk), Critical (the task fails; the GM picks the disaster). A one-roll job is a Task.",
   "costs_rule": "Basic Attack, Basic Cast and Basic Press are free. A Technique costs 1 box, or 2 at your tier's highest Rank (at Legendary, always 1). Effort: not reduced except by Effort Discipline.",
+  "action_cap_rule": "No one, hero or NPC, takes more than 5 Actions or 5 Reactions in a round. Extra Actions from Tempo, Hasted or anything else stop at 5.",
   "object_dc": [
     {
       "quality": "Improvised / Flimsy",

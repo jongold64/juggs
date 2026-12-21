@@ -191,15 +191,11 @@ check('Above 5 is flagged and held at 5', (s => [s.powerLevel, s.over])(R.madePo
 check('Everyone gets the tier discount', R.madePowerSummary(D, make({ level: 12 }), made({ force: 2 })).mana, 1);
 check('Controller at Level 12 pays Rank - 2', R.madePowerSummary(D, make({ level: 12, role: 'controller' }), made({ force: 2 })).mana, 1);
 check('Leader at Level 12 pays Rank - 2', R.madePowerSummary(D, make({ level: 12, role: 'leader' }), made({ force: 3 })).mana, 2);
-check('Cantrip costs 1 Mana without Cast or Channel 2+', R.madePowerSummary(D, make(), made({ reach: 'touch' })).mana, 1);
+check('A Rank 1 Touch Power costs 1 Mana', R.madePowerSummary(D, make(), made({ reach: 'touch' })).mana, 1);
 const lowMagic = { ...spread, int: 1, bel: 1 };
-check('Practitioner: Focus Cast with Ability 1 totals 3', R.isPractitioner(D, make({ base: lowMagic, genres: ['magic'], focus: ['cast-attack'] })), true);
-check('Practitioner: non-Focus Cast with Ability 2 totals 3', R.isPractitioner(D, make({ base: { ...lowMagic, int: 2 }, genres: ['magic'] })), true);
-check('Not a practitioner: rank 1 + Ability 1 totals 2', R.isPractitioner(D, make({ base: lowMagic, genres: ['magic'] })), false);
-check('Not a practitioner without the Magic Genre', R.isPractitioner(D, make({ base: { ...lowMagic, int: 4 } })), false);
-check('Cantrip is free for a practitioner', R.madePowerSummary(D, make({ base: lowMagic, genres: ['magic'], focus: ['cast-attack'] }), made({ reach: 'touch' })).mana, 0);
-check('Cantrip costs 1 Mana below a total of 3', R.madePowerSummary(D, make({ base: lowMagic, genres: ['magic'] }), made({ reach: 'touch' })).mana, 1);
-check('Near range is not a cantrip', R.madePowerSummary(D, make({ genres: ['magic'], focus: ['cast-attack'] }), made()).mana, 1);
+check('Anyone with the Magic Overlay can cast', R.canCast(D, make({ base: lowMagic, genres: ['magic'] })), true);
+check('No casting without the Magic Overlay', R.canCast(D, make({ base: { ...lowMagic, int: 4 } })), false);
+check('A made Rank 1 Touch Power is never free, even for a caster', R.madePowerSummary(D, make({ base: lowMagic, genres: ['magic'], focus: ['cast-attack'] }), made({ reach: 'touch' })).mana, 1);
 const fireball = D.spellsById.get('fireball');
 check('109 spells, 5 Steps each', [D.powers.spells.length, D.powers.spells.every(s => s.steps.length === 5)], [109, true]);
 check('Spell Steps open by Rank cap', [1, 5, 9, 13].map(level => R.spellStepsAt(D, fireball, level).length), [2, 3, 4, 5]);
@@ -221,9 +217,13 @@ check('Signature DR is the tier number', [1, 5, 9, 13, 17].map(level => R.signat
     ['fire', 'void', 'cold', ''].map(e => R.offSignature(D, novice, e)), [false, false, true, false]);
 }
 const caster1 = make({ genres: ['magic'], focus: ['cast-attack'] });
-check('Near utility cantrip is free for a practitioner', R.spellStepSummary(D, caster1, D.spellsById.get('message').steps[0]).mana, 0);
-check('Self cantrip is free for a practitioner', R.spellStepSummary(D, caster1, D.spellsById.get('disguise-self').steps[0]).mana, 0);
-check('Near Rank 1 attack is not a cantrip', R.spellStepSummary(D, caster1, D.spellsById.get('counterspell').steps[0]).mana, 1);
+check('A harmless trick is free for a caster', R.spellStepSummary(D, caster1, D.spellsById.get('message').steps[0]).mana, 0);
+check('Disguise Self is a free trick', R.spellStepSummary(D, caster1, D.spellsById.get('disguise-self').steps[0]).mana, 0);
+check('Counterspell is a Power: 1 Mana', R.spellStepSummary(D, caster1, D.spellsById.get('counterspell').steps[0]).mana, 1);
+check('Guidance has an effect: 1 Mana', R.spellStepSummary(D, caster1, D.spellsById.get('guidance').steps[0]).mana, 1);
+check('A trick costs Mana without the Magic Overlay', R.spellStepSummary(D, make(), D.spellsById.get('message').steps[0]).mana, 1);
+check('Action cap rule is stated', /more than 5 Actions/.test(D.core.action_cap_rule), true);
+check('No tier gives more than 5 Actions or Reactions', D.core.tiers.every(t => t.actions <= 5 && t.reactions <= 5), true);
 check('Spell Step Mana with the tier discount', R.spellStepSummary(D, make({ level: 9, role: 'controller' }), fireball.steps[2]).mana, 1);
 check('Old example Power becomes its spell', clean(D, { powers: [{ name: 'Arcane Bolt', example: 'arcane-bolt', exampleLevel: 2 }] }).powers[0].spell, 'arcane-bolt');
 check('Old Mend example becomes Mend Wounds', clean(D, { powers: [{ example: 'mend', exampleLevel: 1 }] }).powers[0].spell, 'mend-wounds');

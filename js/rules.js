@@ -476,35 +476,30 @@ export function madePowerLevel(D, p) {
 // A spell's Step N is its Rank N form: the Steps up to the tier's highest Rank are open.
 export const spellStepsAt = (D, spell, level) => spell.steps.filter(s => s.pl <= rankCap(D, level));
 
-// A practitioner's Attack Ability + Cast or Channel rank totals 3 or more: Basic Casts and cantrips are free. Those
-// skills only exist with the Magic Genre on.
-export function isPractitioner(D, c, level = c.level) {
-  const scores = abilityScores(D, c, level);
+// Anyone who can cast (the Magic Overlay is on, so Cast and Channel exist) gets the Basic Cast and harmless tricks
+// free. A trick is description: the spells that are only tricks say "Free for casters: a harmless trick". Anything
+// with a mechanical effect is a Power and costs Mana, Rank 1 included.
+export function canCast(D, c) {
   const on = new Set(availableSkills(D, c).map(s => s.id));
-  const attack = s => (s === 'channel' ? scores.bel : Math.max(scores.int, scores.bel));
-  return ['cast-attack', 'cast-defend', 'cast-utility', 'channel'].filter(s => on.has(s))
-    .some(s => attack(s) + skillRank(D, c, s, level) >= 3);
+  return ['cast-attack', 'cast-defend', 'cast-utility', 'channel'].some(s => on.has(s));
 }
 
-function manaFor(D, c, powerLevel, cantrip) {
-  if (cantrip && isPractitioner(D, c)) return { mana: 0, discounted: false, cantrip: true };
+function manaFor(D, c, powerLevel, trick) {
+  if (trick && canCast(D, c)) return { mana: 0, discounted: false, trick: true };
   const mana = techniqueCost(D, powerLevel, c.level);
-  return { mana, discounted: mana < powerLevel, cantrip: false };
+  return { mana, discounted: mana < powerLevel, trick: false };
 }
 
 export function madePowerSummary(D, c, p) {
   const rawLevel = madePowerLevel(D, p);
   const powerLevel = Math.min(5, rawLevel);
-  const cantrip = powerLevel === 1 && p.reach === 'touch';
-  return { rawLevel, powerLevel, over: rawLevel > 5, ...manaFor(D, c, powerLevel, cantrip) };
+  return { rawLevel, powerLevel, over: rawLevel > 5, ...manaFor(D, c, powerLevel, false) };
 }
 
-// A Step of a spell: { pl, reach, targets, ... } (pl is its Rank). A cantrip is Rank 1 on one target or yourself at Touch or Close;
-// the utility tricks that reach Near or sense an area say "Free for casters as a Cantrip" in their text.
+// A Step of a spell: { pl, reach, targets, ... } (pl is its Rank).
 export function spellStepSummary(D, c, step) {
-  const cantrip = step.pl === 1 && (/Free for casters as a Cantrip/.test(step.text)
-    || (/^(Touch|Close|Self)$/.test(step.reach) && /^(One\b|You$)/.test(step.targets)));
-  return { powerLevel: step.pl, ...manaFor(D, c, step.pl, cantrip) };
+  const trick = step.pl === 1 && /Free for casters: a harmless trick/.test(step.text);
+  return { powerLevel: step.pl, ...manaFor(D, c, step.pl, trick) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------

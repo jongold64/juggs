@@ -4716,7 +4716,7 @@
     "domain": "magic",
     "magic": true,
     "prerequisite_text": "Intellect 2+ or Belief 2+, Magic Overlay",
-    "text": "You gain access to a single Rank 1 Power with no Mana cost — a cantrip. You cannot use Effort on it. You cannot add Effects to it. The specific manifestation is defined when you take this Feat: a flicker of fire, a spark of light, a small levitation, a whisper across distance. The effect is minor and defined. This is the first step on the warrior-to-mage path: one small repeatable magical act, earned through training rather than identity.",
+    "text": "You gain access to a single Rank 1 Power with no Mana cost. You cannot use Effort on it. You cannot add Effects to it. The specific manifestation is defined when you take this Feat: a flicker of fire, a spark of light, a small levitation, a whisper across distance. The effect is minor and defined. This is the first step on the warrior-to-mage path: one small repeatable magical act, earned through training rather than identity.",
     "at_the_table": "One specific Rank 1 Power, defined at Feat acquisition, usable at no Mana cost. No Effort. No Effects. GM approves the specific manifestation. This is not a general casting ability — it is one specific thing you can do.",
     "steps": [
       {

@@ -922,7 +922,7 @@
           "reach": "Touch",
           "targets": "You",
           "duration": "Scene",
-          "text": "Understand one piece of writing, including magical writing. Free for casters as a Cantrip."
+          "text": "Understand one piece of writing, including magical writing. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -1054,7 +1054,7 @@
           "reach": "Near",
           "targets": "One caster",
           "duration": "Instant",
-          "text": "Reaction. Opposed casting roll: stop a Cantrip or Basic Cast."
+          "text": "Reaction. Opposed casting roll: stop a Basic Cast."
         },
         {
           "pl": 2,
@@ -1274,7 +1274,7 @@
           "reach": "Near",
           "targets": "Area",
           "duration": "1 round",
-          "text": "Sense whether evil, undead or poison is nearby. Free for casters as a Cantrip."
+          "text": "Sense whether evil, undead or poison is nearby. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -1318,7 +1318,7 @@
           "reach": "Near",
           "targets": "Area",
           "duration": "Instant",
-          "text": "Learn whether magic is present nearby. Free for casters as a Cantrip."
+          "text": "Learn whether magic is present nearby. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -1406,7 +1406,7 @@
           "reach": "Self",
           "targets": "You",
           "duration": "Scene",
-          "text": "Change your clothes and features slightly. Free for casters as a Cantrip."
+          "text": "Change your clothes and features slightly. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -2286,7 +2286,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "1 round",
-          "text": "The target gains +1 to its next roll. Free for casters as a Cantrip."
+          "text": "The target gains +1 to its next roll."
         },
         {
           "pl": 2,
@@ -2638,7 +2638,7 @@
           "reach": "Touch",
           "targets": "One object",
           "duration": "Scene",
-          "text": "The object glows like a torch. Free for casters as a Cantrip."
+          "text": "The object glows like a torch. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -2858,7 +2858,7 @@
           "reach": "Touch",
           "targets": "One object",
           "duration": "Instant",
-          "text": "Repair a small break in a mundane object. Free for casters as a Cantrip."
+          "text": "Repair a small break in a mundane object. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -2902,7 +2902,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "1 round",
-          "text": "Whisper to one person; only they hear it. Free for casters as a Cantrip."
+          "text": "Whisper to one person; only they hear it. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -2990,7 +2990,7 @@
           "reach": "Near",
           "targets": "One sound or image",
           "duration": "1 round",
-          "text": "A brief sound or a small still image. Free for casters as a Cantrip."
+          "text": "A brief sound or a small still image. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -3034,7 +3034,7 @@
           "reach": "Touch",
           "targets": "One object",
           "duration": "Scene",
-          "text": "A small trick: clean, warm, mark, chill, or flavor something. Free for casters as a Cantrip."
+          "text": "A small trick: clean, warm, mark, chill, or flavor something. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -4750,7 +4750,7 @@
           "reach": "Near",
           "targets": "One object",
           "duration": "Scene",
-          "text": "Move a light object, open a door, or pull a lever. Free for casters as a Cantrip."
+          "text": "Move a light object, open a door, or pull a lever. Free for casters: a harmless trick."
         },
         {
           "pl": 2,
@@ -5137,7 +5137,7 @@
   ],
   "making_rule": "Start at Rank 1: one target, Near range or closer, instant, doing one small thing. Add +1 for each upgrade. On a hit, cross boxes equal to the overage or the Rank, whichever is higher, up to the Hit Cap.",
   "limits_rule": "Tough targets: a Power that controls or removes a foe without crossing boxes must be at least Rank 3 against a Rival, Rank 4 against an Antagonist, Rank 5 against a Boss. Minions can be affected at any Rank. Ask the GM only for story-changing magic.",
-  "cantrip_rule": "A cantrip is Rank 1 on one target or yourself, with no Effort: an attack, heal or Condition at Close or Touch that crosses at least 1 box on a hit, or a utility trick up to Near (one that only senses may cover an area). Free when your Attack Ability plus Cast or Channel skill totals 3 or more, otherwise it costs normal Mana.",
+  "tricks_rule": "Free for anyone who can cast: a Basic Cast, and harmless tricks (a light, a whisper, a spark), which are description. Anything with a mechanical effect is a Power and costs Mana, Rank 1 included.",
   "spell_rule": "A spell’s Step N is its Rank N form. Use any Step up to your tier’s highest Rank (Novice 2, Seasoned 3, Veteran 4, Heroic 5). It costs 1 Mana, or 2 at your tier's highest Rank (at Legendary, always 1). On a hit, cross boxes equal to the overage or the Rank, whichever is higher.",
   "upgrades": {
     "reach": [

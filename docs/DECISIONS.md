@@ -620,3 +620,21 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   one page. Backups end in `_Before_Streamline2`.
 - **Armor examples follow the old numbers:** a chain shirt or brigandine is Light, Heavy (DR 2, −1 Agility) and plate is
   Standard, Heavy (DR 3, −1), so the Quick Start heroes' numbers are unchanged and old saves keep their DR.
+
+## Streamlining, third batch: free casting and the Action cap (decided 2026-12-21)
+
+- **Cantrips fold into the Basic Cast (B2).** Anyone who can cast (the Magic Overlay is on and they have a Power
+  Source) makes a Basic Cast free, like a Basic Attack. The practitioner test (Attack Ability + Cast or Channel 3+) is
+  gone. Harmless tricks (a light, a whisper, a spark) are description and free. Anything with a mechanical effect
+  (damage, healing, a condition, a bonus) is a Power and costs Mana, Rank 1 included. The spells that are only tricks
+  say "Free for casters: a harmless trick"; Guidance (+1 to a roll) is no longer free. The Quick Start heroes' Rank 1
+  Lay on Hands, Protection from Evil, Mend Wounds, Sanctuary and Arcane Shield now cost 1 Mana. Cantrip Access keeps its
+  name and grants one Rank 1 Power with no Mana cost; the warrior-mage Feat merge (B8) will revisit it.
+- **Actions cap at 5 (the author's version of C3).** No one, hero or NPC, ever has more than 5 Actions or 5 Reactions
+  in a round; Tempo, Hasted and anything else that adds Actions stop at 5. The hero curve (1 to 5 by tier) is unchanged.
+  NPC Actions above 5 come down to 5: Antagonists at Heroic and Legendary, Bosses at Veteran, Heroic and Legendary.
+  Their boxes stay as they are.
+- **Written in (2026-12-21):** Player Book Lite (Tier Card paragraph, Basic Cast and harmless tricks, NPC table), GM
+  Guide Lite (NPC table and note, Magic Saturation), Book of Powers (Free Casting replaces Cantrips, spell notes, Cantrip
+  Access), Quick Start Guide (casting text and hero spells; PDF re-exported), and the One Page Powers, Combat and Casting,
+  GM Screen and Conditions sheets. Backups end in `_Before_Streamline3`.
