@@ -70,7 +70,7 @@
       "endure",
       "observe"
     ],
-    "talent": "You never suffer Surprised. When standing guard or watching a space, ask the GM one yes/no question about what has moved through it in the last hour.",
+    "talent": "You are never Surprised. When standing guard or watching a space, ask the GM one yes/no question about what has moved through it in the last hour.",
     "genres_text": "All genres. Guard, watchman, bodyguard, door warden.",
     "starting_wealth": 3,
     "ability_notes": "Toughness (holding a post through exhaustion and discomfort), Acuity (sustained attention and threat detection), Willpower (the mental endurance to stay alert when nothing happens for hours)."
@@ -336,7 +336,7 @@
       "survive",
       "handle"
     ],
-    "talent": "You never suffer Encumbered from personal gear. Your mount or vehicle never fails from fatigue while you tend to it. Once per session, find adequate shelter, water, and food for the group in any environment without a roll.",
+    "talent": "You carry far more than most people can without slowing down. Your mount or vehicle never fails from fatigue while you tend to it. Once per session, find adequate shelter, water, and food for the group in any environment without a roll.",
     "genres_text": "Fantasy and any setting where the role fits.",
     "starting_wealth": 2,
     "ability_notes": "Agility (the physical ease of movement, packing light, moving fast through varied terrain), Toughness (the endurance of constant travel and sleeping rough), Acuity (reading new environments fast)."
@@ -452,7 +452,7 @@
       "stealth",
       "intimidate"
     ],
-    "talent": "You are never flat-footed in urban environments. Once per session, find a useful item, contact, or piece of information in any settlement without a roll.",
+    "talent": "You are never Surprised in urban environments. Once per session, find a useful item, contact, or piece of information in any settlement without a roll.",
     "genres_text": "All genres. Urchin, street tough, gang survivor, urban drifter.",
     "starting_wealth": 2,
     "ability_notes": "Agility (constant movement, threading crowds, knowing how to move without drawing attention), Acuity (reading danger before it arrives), Willpower (the mental toughness that comes from surviving without a safety net)."

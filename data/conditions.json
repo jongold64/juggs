@@ -30,6 +30,16 @@
     "removed": "end of your next turn (never longer). Once per scene."
   },
   {
+    "id": "surprised",
+    "name": "Surprised",
+    "positive": false,
+    "domain": "mind",
+    "ability": "acu",
+    "effect": "Caught by an ambush you did not see coming: no Actions or Reactions in the first round of the fight. Deflect still protects you. The GM decides who is Surprised; anyone keeping watch, or who spots the ambush, is not.",
+    "source": null,
+    "removed": "end of the first round."
+  },
+  {
     "id": "blinded",
     "name": "Blinded",
     "positive": false,

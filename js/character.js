@@ -22,7 +22,7 @@ export function newCharacter() {
     abilityIncreases: {},       // even level -> Ability Score id
     bonusFeat: '',              // a Stepped Feat taken instead of the free Specialty
     feats: {},                  // Feat level -> Feat id, "specialty:<id>" or "role:<id>"
-    capstone: '', capstoneNote: '',     // Level 17: a free Gated Feat and a scene-level capability
+    capstone: '', capstoneNote: '',     // Level 17's Feat: any Gated Feat, and a scene-level capability
     signature: { offensive: '', extra: [] },   // extra: from the Expanded Signature Feat
     powerSources: [],           // declared beyond Physical and the Focus Skill defaults
     powers: [],                 // Powers made or listed in the Powers tab (see the Powers section of rules.js)
@@ -135,7 +135,7 @@ export function cleanItem(D, raw) {
 export function clean(D, raw) {
   const d = newCharacter();
   if (!isObj(raw)) return d;
-  raw = migrate(raw, D.core.advancement.feat_levels);
+  raw = migrate(raw, D.core.advancement.feat_levels, id => D.featsById.get(id));
   const has = (map, id) => typeof id === 'string' && map.has(id);
   const c = d;
   c.name = str(raw.name); c.player = str(raw.player); c.concept = str(raw.concept);

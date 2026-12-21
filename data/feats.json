@@ -6,23 +6,23 @@
     "domain": "universal",
     "magic": false,
     "prerequisite_text": "Acuity 2+",
-    "text": "You always act in the first round of any combat, regardless of Initiative result. You cannot be flanked — enemies gain no positional bonus from surrounding you, attacking from behind, or coordinating their approach. Your spatial awareness eliminates the tactical vulnerabilities that positioning normally creates.",
-    "at_the_table": "You act in Round 1 of every encounter regardless of Initiative. Flanking bonuses from any source do not apply against you. Passive, always on.",
+    "text": "You feel danger coming. You are never Surprised, and you gain +1 to Initiative.",
+    "at_the_table": "Never Surprised. +1 to Initiative. Passive, always on.",
     "steps": [
       {
         "tier": "Novice",
         "level": 1,
-        "text": "+1 to Initiative, and you’re not caught flat-footed by the first attack of a fight."
+        "text": "As written above."
       },
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "As written above."
+        "text": "+2 to Initiative instead."
       },
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Allies in Close range also can’t be flanked."
+        "text": "Allies in Close range can’t be Surprised either."
       },
       {
         "tier": "Heroic",
@@ -32,7 +32,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Twice per encounter."
+        "text": "Allies in Near range can’t be Surprised, and you may force up to three rerolls per scene."
       }
     ],
     "requires": [
@@ -513,8 +513,8 @@
     "domain": "universal",
     "magic": false,
     "prerequisite_text": "Observe as a Focus Skill",
-    "text": "You are never Surprised. When you enter any encounter where Initiative would place you lower than enemies who attacked first, you still act before Surprised enemies in the opening round. You have learned to read the room so thoroughly that ambushes simply do not land on you.",
-    "at_the_table": "You are immune to the Surprised condition. In ambush scenarios, you act in Round 1 at your normal Initiative position regardless of how the scene was framed.",
+    "text": "You read a room the moment you enter it. You can’t be Hidden from at Close range: anyone Hidden there is revealed to you.",
+    "at_the_table": "Hidden doesn’t work against you at Close range. Passive, always on.",
     "steps": [
       {
         "tier": "Novice",
@@ -524,12 +524,12 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "+1 to Initiative."
+        "text": "+2 to Observe rolls."
       },
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "+2 to Initiative, and allies in Close range can’t be Surprised either."
+        "text": "Near range as well."
       },
       {
         "tier": "Heroic",
@@ -539,7 +539,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "All allies in Near range can’t be Surprised, and you can’t be Hidden from at Close range."
+        "text": "Allies in Near range also can’t be Hidden from in your range."
       }
     ],
     "requires": [
@@ -759,8 +759,8 @@
     "domain": "body",
     "magic": false,
     "prerequisite_text": "Toughness 2+",
-    "text": "Heavy armor costs you no Agility. You are also never considered Encumbered from wearing armor — only from additional carried gear if the optional Encumbrance rule is active.",
-    "at_the_table": "When recording Heavy armor, ignore its −1 Agility. Encumbered from armor alone does not apply.",
+    "text": "Heavy armor costs you no Agility.",
+    "at_the_table": "When recording Heavy armor, ignore its −1 Agility.",
     "steps": [
       {
         "tier": "Novice",
@@ -2772,13 +2772,13 @@
     "domain": "spirit",
     "magic": false,
     "prerequisite_text": "Morale 2+, Lead as a Focus Skill",
-    "text": "Once per encounter, your Lead action affects all allies within Near range simultaneously — one Lead roll, one result, everyone in range benefits. Each ally who benefits clears 1 Fear level in addition to the normal Lead effect. This is the battlefield shout, the moment that turns a wavering group into a held line.",
-    "at_the_table": "Once per encounter: one Lead roll applies to all allies in Near range. Each affected ally clears 1 Fear level. Normal Lead effects also apply. One roll covers all. Uses your Action normally.",
+    "text": "Once per encounter, your Lead action affects all allies within Near range simultaneously — one Lead roll, one result, everyone in range benefits. Each ally who benefits clears 1 Fear level (or Frightened, if your table does not use the Fear tracker) in addition to the normal Lead effect. This is the battlefield shout, the moment that turns a wavering group into a held line.",
+    "at_the_table": "Once per encounter: one Lead roll applies to all allies in Near range. Each affected ally clears 1 Fear level (or Frightened). Normal Lead effects also apply. One roll covers all. Uses your Action normally.",
     "steps": [
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Once per encounter, one Lead action clears 1 Fear level for one ally."
+        "text": "Once per encounter, one Lead action clears 1 Fear level (or Frightened) for one ally."
       },
       {
         "tier": "Seasoned",
@@ -3364,7 +3364,7 @@
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "It also clears Frightened, or one Fear level."
+        "text": "It also clears 1 Fear level (or Frightened, without the Fear tracker)."
       },
       {
         "tier": "Heroic",

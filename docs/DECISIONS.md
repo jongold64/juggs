@@ -658,3 +658,41 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   Anchor's Synergies cleared "Fear", which no longer exists: at Heroic they clear Frightened.
 - **Written in (2026-12-21):** Book of Feats (63 pages, was 64) and Book of Powers (49, was 51): the 19 Specialties
   and Dabbler; Player Book Lite: the Paladin Archetype takes Dabbler. Backups end in `_Before_Streamline4`.
+
+## Loose ends (decided 2026-12-21)
+
+- **Fear (correction to batch 4).** The Fear tracker exists (a 0–4 Status Tracker in the Book of Genres and on the
+  sheet), so batch 4 was wrong to call Fear gone. Feats that cleared Fear now clear "1 Fear level (or Frightened, if
+  your table does not use the Fear tracker)": Warden (Rally, Hold Together), Rallying Cry, Quiet Word (Veteran), and
+  the Heroic Steps of Anchor and Guardian.
+- **Rival:** 1 Action and 1 Reaction, as the GM Guide's personality table already said. An Antagonist has no
+  Reactions; a Boss has as many as its Actions.
+- **Level 17:** the Capstone is the Level 17 Feat, not an extra one. It is any Gated Feat, ignoring requirements other
+  than tier, plus a scene-level capability defined with the GM. Feat slots are at Levels 1, 3, 7, 11, 15 and 19, plus
+  the Capstone: seven Feats in all. Old saves: a Level 17 Feat becomes the Capstone when it is Gated and no Capstone
+  was chosen; otherwise it moves to an open Feat slot, or is named in the notes.
+- **NPC boxes.** When the 5-Action cap took Actions away, those NPCs get boxes instead, and a Boss never has fewer
+  boxes than an Antagonist at its tier. Boss boxes: Novice 75, Seasoned 150 (was 135), Veteran 215 (180), Heroic 290
+  (180), Legendary 335 (180). Antagonist boxes at Heroic and Legendary: 290 and 335 (were 240). Boss Encounter Points:
+  65 / 61 / 50 / 58 / 52 (Seasoned was 55, Heroic and Legendary 50). The worked example's full Boss is 61. These
+  numbers are rough math, not simulated in play.
+- **Task Block:** about 10 minutes of uninterrupted work.
+- **Surprised** is a condition [Mind — Acuity]: caught by an ambush you did not see coming, you take no Actions or
+  Reactions in the first round; Deflect still protects you. The GM decides who is Surprised: anyone keeping watch, or
+  who spots the ambush, is not. It ends at the end of that round. It has its own rule (no shaking it off), like Prone,
+  Stunned, Hidden and Removed. "Flat-footed" became Surprised (the Street Survivor Origin and the street Background's
+  Talent).
+- **Flanking does not exist.** Danger Sense is rewritten: never Surprised and +1 Initiative (Seasoned +2 · Veteran
+  allies in Close range can't be Surprised · Heroic one forced reroll per encounter · Legendary allies in Near range,
+  and up to three rerolls per scene). Situational Awareness no longer duplicates it: you can't be Hidden from at Close
+  range (Seasoned +2 Observe · Veteran Near range · Heroic an Observe roll as a Free Action once per scene · Legendary
+  allies in Near range share it).
+- **Encumbered does not exist.** Armor Training drops its Encumbered sentences; the Nomad Talent reads "You carry far
+  more than most people can without slowing down."
+- **Concentration does not exist.** The Weaver's Environmental Shaping simply lasts the scene.
+- **Small fixes:** creation Step 3 reads "Background bonuses can push to 5" (Origins give no Ability bonus); the Book
+  of Powers' Basic Cast line now says it is free for anyone who can cast (the batch 3 ruling).
+- **Written in (2026-12-21):** Player Book Lite, GM Guide Lite, Book of Feats, Book of Powers and Quick Start Guide
+  (PDF re-exported); page counts unchanged (58, 25, 63, 49, 14). The One Page Lite sheets were refreshed to the Lite
+  rules: Combat and Casting, GM Screen and Vehicles rebuilt; Powers, Advancement, Build a Character, Origins, Gear,
+  Conditions and the Sheet Index edited; the Turn Flowchart image redrawn. Backups end in `_Before_LooseEnds`.

@@ -150,7 +150,22 @@ function moveSpecialties(c, featLevels) {
   c.specialties = kept;
 }
 
-export function migrate(raw, featLevels = []) {
+// Level 17 gives one Feat, the Capstone (2026-12-21). An old Level 17 Feat becomes the Capstone when it is Gated and no
+// Capstone was chosen; otherwise it moves to an open Feat slot, or is named in the notes.
+function moveLevel17(c, featLevels, featById) {
+  if (!featLevels.length || featLevels.includes(17) || !isObj(c.feats) || !(17 in c.feats)) return;
+  const f = c.feats[17];
+  delete c.feats[17];
+  if (!f) return;
+  if (!c.capstone && featById(f)?.kind === 'gated') { c.capstone = f; return; }
+  const slot = openSlot(c, featLevels, 1);
+  if (slot) { c.feats[slot] = f; return; }
+  const name = featById(f)?.name || String(f).replace(/^(role|specialty):/, '');
+  c.notes = [c.notes, `Old save: Level 17 now gives one Feat, the Capstone, so ${name} no longer has a slot.`]
+    .filter(Boolean).join('\n');
+}
+
+export function migrate(raw, featLevels = [], featById = () => undefined) {
   if (!isObj(raw)) return raw;
   const c = { ...raw };
   if (Array.isArray(c.focus)) c.focus = renameSkills(c.focus);
@@ -189,6 +204,7 @@ export function migrate(raw, featLevels = []) {
   migrateRoles(c, featLevels);
   if (wasAscetic) keepAscetic(c, featLevels);
   moveSpecialties(c, featLevels);
+  moveLevel17(c, featLevels, featById);
   if (typeof c.originChoice === 'string') c.originChoice = c.originChoice.replace('(+1 Tactics)', '(+1 Analyze)');
   return c;
 }

@@ -132,7 +132,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Hold the Line: If you did not move this round, your Deflect threshold increases by +2 until your next turn. When you Interpose, you take half the damage (round up) instead of all of it, and the ally you protect loses Frightened.",
+        "text": "Hold the Line: If you did not move this round, your Deflect threshold increases by +2 until your next turn. When you Interpose, you take half the damage (round up) instead of all of it, and the ally you protect clears 1 Fear level (or Frightened, without the Fear tracker).",
         "at_the_table": ""
       },
       {
@@ -412,8 +412,8 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Adaptive Range: Once per scene, cast at one range band beyond stated range at no added cost. Environmental Shaping: Once per scene, you may declare a persistent environmental Effect covering one range band — difficult terrain, obscuring fog, an area of intense heat or cold, a zone of silence. The Effect lasts until end of scene and requires no Concentration. The specific Effect is defined when declared and must be consistent with an available Effect type in the active Genre. Cost: 2 Mana. No attack roll — this targets the environment, not creatures.",
-        "at_the_table": "Environmental Effect persists without Concentration. It covers one range band (Close, Near, Far as defined by the zone’s center). Creatures entering the zone are subject to it. Cost is 2 Mana paid when declared."
+        "text": "Adaptive Range: Once per scene, cast at one range band beyond stated range at no added cost. Environmental Shaping: Once per scene, you may declare a persistent environmental Effect covering one range band — difficult terrain, obscuring fog, an area of intense heat or cold, a zone of silence. The Effect lasts until end of scene. The specific Effect is defined when declared and must be consistent with an available Effect type in the active Genre. Cost: 2 Mana. No attack roll — this targets the environment, not creatures.",
+        "at_the_table": "Environmental Effect lasts the scene. It covers one range band (Close, Near, Far as defined by the zone’s center). Creatures entering the zone are subject to it. Cost is 2 Mana paid when declared."
       },
       {
         "tier": "Veteran",
@@ -521,7 +521,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Unshakeable: Once per scene, when you would become Frightened, spend 2 Resolve to negate it. Steady the Ground now gives the ally a re-roll at +2, and clears Frightened from them.",
+        "text": "Unshakeable: Once per scene, when you would become Frightened, spend 2 Resolve to negate it. Steady the Ground now gives the ally a re-roll at +2, and clears 1 Fear level (or Frightened, without the Fear tracker) from them.",
         "at_the_table": ""
       },
       {
@@ -600,14 +600,14 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Rally: Spend 1 Resolve as an Action to clear 1 Fear level from all allies within Near range who can hear you. No roll.",
+        "text": "Rally: Spend 1 Resolve as an Action to clear 1 Fear level (or Frightened, if your table does not use the Fear tracker) from all allies within Near range who can hear you. No roll.",
         "at_the_table": ""
       },
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Hold Together: When a party member would become Frightened, spend 2 Resolve as a Reaction. They ignore it instead. Once per scene per character. Battlecry: Once per encounter, as an Action, make a Morale-based Lead roll (no target DC — this is an area effect). Every ally who can hear you gains +1 to all rolls until end of their next turn. Allies who are currently Frightened clear 1 Fear level in addition to the +1. This is not a social action — it cannot be Deflected or Defended against. Cost: 1 Resolve.",
-        "at_the_table": "Once per encounter. Costs 1 Resolve and 1 Action. Affects all allies in Near range who can hear — no roll needed, no DC. Frightened allies get +1 AND clear 1 Fear. Cannot be countered socially."
+        "text": "Hold Together: When a party member would become Frightened, spend 2 Resolve as a Reaction. They ignore it instead. Once per scene per character. Battlecry: Once per encounter, as an Action, make a Morale-based Lead roll (no target DC — this is an area effect). Every ally who can hear you gains +1 to all rolls until end of their next turn. Allies who are currently Frightened also clear 1 Fear level (or Frightened, without the Fear tracker). This is not a social action — it cannot be Deflected or Defended against. Cost: 1 Resolve.",
+        "at_the_table": "Once per encounter. Costs 1 Resolve and 1 Action. Affects all allies in Near range who can hear — no roll needed, no DC. Frightened allies get +1 AND clear 1 Fear level (or Frightened). Cannot be countered socially."
       },
       {
         "tier": "Veteran",

@@ -316,7 +316,7 @@ export function specialtiesHeld(D, c, level = c.level) {
   return [...new Set(ids)].map(id => D.specialtiesById.get(id)).filter(Boolean);
 }
 
-// Feats in the character's slots, the Stepped Feat taken instead of a free Specialty, and the Level 17 Capstone.
+// Feats in the character's slots, the Stepped Feat taken instead of a free Specialty, and the Capstone (Level 17's Feat).
 export function featsTaken(D, c, level = c.level) {
   const out = byLevel(c.feats, level).map(([, f]) => f).filter(f => f && !slotSpecialty(f) && !slotRole(f));
   if (c.bonusFeat) out.push(c.bonusFeat);

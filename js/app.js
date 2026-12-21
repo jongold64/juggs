@@ -483,7 +483,7 @@ function levelCard(level) {
   }
   if (level === D.core.advancement.capstone.level) {
     const f = D.featsById.get(c.capstone);
-    parts.push(`<label class="field">Capstone <span class="hint">one free Gated Feat, ignoring its requirements other than tier</span>
+    parts.push(`<label class="field">Capstone <span class="hint">your Level 17 Feat: any Gated Feat, ignoring its requirements other than tier</span>
       <select data-bind="capstone">${options(D.feats.filter(x => x.kind === 'gated').map(x => ({ value: x.id, label: x.name })), c.capstone, 'Choose a Gated Feat…')}</select></label>
       ${f ? `<div class="info"><p>${esc(R.featNow(f, c.level))}</p></div>` : ''}
       <label class="field">Scene-level capability <span class="hint">defined with the GM</span>

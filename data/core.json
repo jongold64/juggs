@@ -197,12 +197,11 @@
       7,
       11,
       15,
-      17,
       19
     ],
     "capstone": {
       "level": 17,
-      "text": "One free Gated Feat, ignoring its requirements other than tier, and a scene-level capability defined with the GM."
+      "text": "Your Level 17 Feat is the Capstone: any Gated Feat, ignoring its requirements other than tier, plus a scene-level capability defined with the GM."
     },
     "governing_ability": "Any of the nine. Can be changed once per tier with GM approval.",
     "gated_from_level": 11,

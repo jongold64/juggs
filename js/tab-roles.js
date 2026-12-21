@@ -188,7 +188,7 @@ function renderFeatList(D, c) {
     </details>`;
   }).join('');
   return `<section class="card wide"><h2>Feats <span class="hint">${list.length} of ${D.feats.length}</span></h2>
-    <p class="hint">Feats come at Levels ${D.core.advancement.feat_levels.join(', ')}. Stepped Feats fit any slot and grow by tier on their own.
+    <p class="hint">Feats come at Levels ${D.core.advancement.feat_levels.join(', ')}, and at Level ${D.core.advancement.capstone.level} the Capstone (any Gated Feat). Stepped Feats fit any slot and grow by tier on their own.
       Gated Feats need their requirement and are available from Level ${D.core.advancement.gated_from_level}. ✓ / ✗ / ? are checked at your current level.</p>
     ${filters}${cards || '<p class="hint">No Feats match.</p>'}</section>`;
 }

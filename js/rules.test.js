@@ -156,6 +156,12 @@ check('Old Expert crafting Feats become the Artificer Specialty', clean(D, { lev
 check('Artificer is a technical Specialty paid in Mana', [D.specialtiesById.get('artificer').category, D.specialtiesById.get('artificer').pool], ['technical', 'mana']);
 check('Two old Surge Disciplines become one Feat', clean(D, { level: 7, feats: { 1: 'surge-discipline-1', 3: 'surge-discipline-2' } }).feats, { 1: 'surge-discipline' });
 check('Capstone is a Gated Feat, from Level 17', [clean(D, { capstone: 'toughened' }).capstone, R.featsTaken(D, make({ level: 17, capstone: gated.id })).includes(gated.id), R.featsTaken(D, make({ level: 16, capstone: gated.id })).includes(gated.id)], ['', true, false]);
+check('Level 17 gives the Capstone, not a second Feat', [D.core.advancement.feat_levels.includes(17), D.core.advancement.feat_levels.length], [false, 6]);
+const old17 = clean(D, { level: 17, feats: { 1: 'toughened', 17: gated.id } });
+check('An old Gated Level 17 Feat becomes the Capstone', [old17.capstone, 17 in old17.feats], [gated.id, false]);
+check('An old Stepped Level 17 Feat moves to an open slot', clean(D, { level: 17, feats: { 1: 'toughened', 17: 'fleet' } }).feats, { 1: 'toughened', 3: 'fleet' });
+const full17 = clean(D, { level: 17, capstone: gated.id, feats: { 1: 'toughened', 3: 'fleet', 7: 'iron-will', 11: 'linguist', 15: 'light-sleeper', 17: 'first-move' } });
+check('No open slot: the old Level 17 Feat is noted', [17 in full17.feats, /Level 17 now gives one Feat/.test(full17.notes)], [false, true]);
 
 // Costs and standing
 check('Technique cost: full Rank at Novice', R.techniqueCost(D, 2, 1), 2);
@@ -309,7 +315,7 @@ check('Old Ascetic becomes Striker with the Ascetic Specialty', (x => [x.role, x
 check('Old Striker Specialty is Basher, and a further old Role in a slot is renamed', (x => [x.specialties[0].id, x.feats[3]])(clean(D, { level: 3, role: 'warrior', specialties: [{ id: 'striker', level: 1 }], feats: { 3: 'role:scout' } })), ['basher', 'role:infiltrator']);
 
 // Conditions and Effects
-check('15 negative conditions (three ongoing, Removed as one) + 4 positive', [R.playConditions(D, false).length, R.playConditions(D, true).length], [19, 4]);
+check('16 negative conditions with Surprised (three ongoing, Removed as one) + 4 positive', [R.playConditions(D, false).length, R.playConditions(D, true).length], [20, 4]);
 check('13 Effect types + Healing (Air merged into Force)', D.effects.length, 14);
 check('Old conditions merge', clean(D, { play: { conditions: ['dazed', 'stunned', 'exhausted', 'invisible', 'quickened'] } }).play.conditions, ['stunned', 'weakened', 'hidden', 'hasted']);
 check('Conditions with no new home are dropped', clean(D, { play: { conditions: ['confused', 'petrified', 'doomed', 'blessed'] } }).play.conditions, []);
