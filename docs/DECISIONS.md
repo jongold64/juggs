@@ -543,3 +543,21 @@ books, the Quick Start Guide and Heroes, the One Page Lite sheets, the Book of G
   Fix-It ranges 10–13 / 13–16 / 16–23, Research 13 / 16 / 19, an Improvised object 10. Where a later Feat step would
   have landed on the same DC as the step before, the earlier one went down (Deep Knowledge Veteran 10, Unconquerable
   Heroic 10).
+
+## Advancement by Milestones (decided 2026-12-20; not yet in the books)
+
+No experience points. The GM tracks Milestones so the table can see how far the next level is.
+
+- **Milestone:** at the start of an adventure the GM names one to three story goals ("find the cult's lair"). When the
+  party reaches one, every character gains a Milestone. **3 Milestones make a level**, the same at every tier. The GM
+  can say "2 of 3 to Level 4" at any time.
+- **Each Milestone, each character picks one:**
+  - **A Boon Token.** Keep it until used; hold at most one. Spend it after any roll to cancel a Bane, or on a success
+    to take one Boon Menu choice as if you had rolled a Boon.
+  - **Recovery.** Clear one lasting Condition, one Affliction stage, or one Corruption point. Scars stay permanent.
+  - **A story asset.** A contact, a favor, a secret, or gear within your Wealth tier, as the story offers.
+  Reputation is not on the menu; it still changes only at arc-level events.
+- **Level:** gains as in the Player Book's What Every Level Grants (every level grants something: an Ability point, pools,
+  a Feat or a tier step).
+- **Tier:** 4 levels, i.e. 12 Milestones, make an arc. The tier change is played as the arc's climax: a story beat, with
+  no reward beyond the Tier Card and the Role step.
