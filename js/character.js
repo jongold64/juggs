@@ -1,6 +1,6 @@
 // The saved character: what the player chose, never what is calculated from it. clean() fills in missing fields
 // and drops unknown ids, so characters saved by older versions (or edited by hand) still load.
-import { migrate } from './migrate.js';
+import { migrate, ARMOR } from './migrate.js';
 
 export const VERSION = 3;
 
@@ -28,7 +28,7 @@ export function newCharacter() {
     powers: [],                 // Powers made or listed in the Powers tab (see the Powers section of rules.js)
     weapons: [],                // [{ name, quality, kind: 'melee' | 'ranged', effect, notes }]
     implements: [],             // [{ name, quality, notes }] — a caster's focus
-    armor: null,                // { type, name } — see rules.js armorStats
+    armor: null,                // { type, heavy, name } — see rules.js armorStats
     shield: '',                 // id in data/gear.json shields
     items: [],                  // [{ name, template, rating, appliesTo, descriptors, genre, notes }]
     vehicles: [],               // [{ id: catalog id, name: the crew's name for it }]
@@ -94,17 +94,23 @@ export function itemTargets(D) {
 // Worn armor: { type, name } or null. Older saves stored the id of a named armor, or a weight and a quality; those
 // become the nearest type.
 export function cleanArmor(D, raw) {
+  // A named armor's DR and penalty: a penalty means Heavy (+1 DR), so the quality is one step lower.
+  const byDr = (dr, heavy) => {
+    const t = D.gear.armor_types.find(x => x.dr === Math.min(5, Math.max(1, dr - (heavy ? 1 : 0))));
+    return { type: t.id, heavy: heavy && t.heavy_allowed };
+  };
   if (typeof raw === 'string' && raw) {
     const old = D.gear.armor_examples.find(a => a.id === raw);
     if (!old || !old.dr) return null;
-    const type = old.agility_penalty <= -2 ? 'heavy' : old.agility_penalty === -1 ? 'medium'
-      : old.dr >= 5 ? 'legendary' : old.dr >= 4 ? 'powered' : 'light';
-    return { type, name: old.name.replace(/\s*\(.*\)$/, '') };
+    return { ...byDr(old.dr, old.agility_penalty < 0), name: old.name.replace(/\s*\(.*\)$/, '') };
   }
   if (!isObj(raw)) return null;
-  const type = raw.type ?? (raw.quality === 'legendary' ? 'legendary' : raw.quality === 'masterwork' ? 'powered' : raw.weight);
-  if (!D.gear.armor_types.some(t => t.id === type)) return null;
-  return { type, name: str(raw.name).slice(0, 80) };
+  let type = raw.type ?? (raw.quality === 'legendary' ? 'legendary' : raw.quality === 'masterwork' ? 'powered' : raw.weight);
+  let heavy = raw.heavy === true;
+  if (ARMOR[type]) ({ type, heavy } = ARMOR[type]);
+  const t = D.gear.armor_types.find(x => x.id === type);
+  if (!t) return null;
+  return { type, heavy: heavy && t.heavy_allowed, name: str(raw.name).slice(0, 80) };
 }
 
 export function newItem() {

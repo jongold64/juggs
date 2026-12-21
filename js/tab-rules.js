@@ -12,7 +12,8 @@ const CHEAT = [
   ['Declare first', 'attack, defend, heal, press or task — before the die lands'],
   ['Attack', '1 Action; target Defends (1 Reaction, roll) or Deflects (free, 10 + Deflect Score + tier bonus)'],
   ['Hit Cap', 'one hit crosses at most 5 + tier number boxes, after armor; each Effort box raises it for that hit; healing has no cap'],
-  ['Armor', 'DR comes off Stamina damage; it does not raise Defend or Deflect'],
+  ['Armor', 'DR by quality (Light 1 to Legendary 5); Heavy, below Masterwork, adds +1 DR and −1 Agility; DR comes off Stamina damage, not Defend or Deflect'],
+  ['Conditions', 'last rounds equal to the overage (at least 1), longer with the Duration upgrade; clear early with 1 Action, d20 + the tag\'s Ability vs DC 13 / 16 / 19 / 23 by the Rank that imposed it'],
   ['Minions', 'in the target\'s zone, they fall at the rate of your total overage, which ignores the Hit Cap; each lasts as many hits as the party\'s tier number'],
   ['Basics', 'free: one plain use of a skill, in or out of combat (Basic Attack, Basic Cast, Basic Press, picking a lock)'],
   ['Techniques', 'a Basic with upgrades: Rank 1 + 1 per upgrade; costs 1 box, or 2 at your tier\'s highest Rank (Legendary: always 1); on a hit cross the overage or the Rank; highest Rank 2 / 3 / 4 / 5 / 5 by tier'],
@@ -28,7 +29,8 @@ const CHEAT = [
   ['Rest', 'Quick: Healthy boxes · Full: Healthy and Hurt · Broken: magic + Full Rest'],
   ['Heal', 'd20 + Belief or Serenity + Channel vs DC 15; overage or Rank unmarks boxes; mundane healing uses Survive'],
   ['Crafting', 'ordinary things are a Basic: Operate or Craft vs the quality DC (10 / 10 / 13 / 16 / 19 / 23); an item with a Rating is a Technique of that Rank, paid in Mana; Wealth Tier must reach Rating + 2'],
-  ['Helping', 'free +2, or spend an Action / Reaction for +4; two helpers at most'],
+  ['Helping', 'free +2, or spend an Action / Reaction for +4; two helpers at most, for any roll'],
+  ['Long tasks', 'a Challenge Track: 3 / 5 / 7 successes before 3 Complications (Setback, Damage, Critical)'],
   ['Movement', 'next zone free; farther 1 Action; leaving a Contested zone without an Action = Bane'],
   ['Social', 'pick an approach; Press / Hold / Deflect; total overage sets the result'],
   ['Milestones', 'the GM names 1–3 goals per adventure; each one reached is a Milestone: pick a Boon Token, Recovery or a story asset; 3 Milestones make a level'],
@@ -81,8 +83,9 @@ export function renderRules(D, c) {
     })));
 
   const conds = list => list.map(x => `<details class="qr-cond"><summary><b>${esc(x.name)}</b> <span class="hint">${esc(x.effect || '')}</span></summary>
-    ${x.removed ? `<p class="hint">Ends: ${esc(x.removed)}</p>` : ''}${x.source ? `<p class="hint">From: ${esc(x.source)}</p>` : ''}</details>`).join('');
-  const conditions = card('Conditions', `<p class="hint">They do not stack, except Weakened (−2 per level, to −6) and Drained (to level 3). Burning, Bleeding and Poisoned are separate. Tap one for how it ends.</p>
+    ${x.removed ? `<p class="hint">Ends: ${esc(x.removed)}</p>` : x.positive || x.supernatural ? '' : '<p class="hint">Ends: the general rule above.</p>'}${x.source ? `<p class="hint">From: ${esc(x.source)}</p>` : ''}</details>`).join('');
+  const conditions = card('Conditions', `<p class="hint">${esc(D.core.conditions_rule)}</p>
+    <p class="hint">They do not stack, except Weakened (−2 per level, to −6) and Drained (to level 3). Burning, Bleeding and Poisoned are separate. Tap one for any rule of its own.</p>
     ${conds(R.playConditions(D, false))}
     <h3>Positive</h3>${conds(R.playConditions(D, true))}
     <details class="qr-cond"><summary><b>Supernatural</b> <span class="hint">GM reference, from the appendix</span></summary>${conds(D.conditions.filter(x => x.supernatural))}</details>`);

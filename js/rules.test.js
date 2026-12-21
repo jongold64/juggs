@@ -165,7 +165,8 @@ check('Hit Cap is 5 + tier number', D.core.tiers.map(t => t.hit_cap), [6, 7, 8, 
 check('Effort raises the Hit Cap', R.hitCap(D, 9, 3), 11);
 check('Deflect tier bonus', D.core.tiers.map(t => t.deflect_bonus), [0, 2, 4, 6, 8]);
 check('Deflect adds the tier bonus', R.deflectFor(D, make({ base: spread, level: 9 }), 'mind'), 10 + 2 + 4);
-check('Cash on Hand is Wealth Tier × multiplier', [1, 3, 8].map(w => R.cashOnHand(D, w)), [1, 24, 2048]);
+check('No Cash on Hand multipliers left', D.core.wealth_tiers.some(t => 'cash_on_hand' in t), false);
+check('Legendary gear from Wealth Tier 7', D.core.wealth_tiers[6].gear_ceiling.includes('Legendary'), true);
 check('Boon Menu has no Tempo at Novice', R.boonMenu(D, 1).some(b => b.id === 'tempo'), false);
 check('Boon choices by tier', D.core.tiers.map(t => t.boon_choices), [1, 1, 2, 2, 3]);
 check('Bane Menu choices by tier', D.core.tiers.map(t => t.bane_choices), [0, 1, 2, 2, 3]);
@@ -248,9 +249,9 @@ check('Only the highest Enhancement counts', R.enhancements(make({ items: [
 check('Skill Enhancement adds to that skill', R.skillTotal(D, make({ base: spread, focus,
   items: [{ template: 'enhancement', rating: 2, appliesTo: 'skill:stealth' }] }), 'stealth') - R.skillTotal(D, make({ base: spread, focus }), 'stealth'), 2);
 check('Armor DR', R.armorInfo(D, make({ armor: 'medium-armor', shield: 'buckler' })).dr, 3);
-check('Medium armor: Agility rolls -1', R.armorInfo(D, make({ armor: 'medium-armor' })).agilityPenalty, -1);
+check('Old medium armor: Agility rolls -1', R.armorInfo(D, make({ armor: 'medium-armor' })).agilityPenalty, -1);
 check('Armor penalty lowers Agility skills', R.skillTotal(D, make({ base: spread, armor: 'heavy-armor' }), 'stealth')
-  - R.skillTotal(D, make({ base: spread }), 'stealth'), -2);
+  - R.skillTotal(D, make({ base: spread }), 'stealth'), -1);
 check('Ascetic ignores armor penalty', R.armorInfo(D, make({ specialties: [{ id: 'ascetic', level: 1 }], armor: 'heavy-armor' })).agilityPenalty, 0);
 check('Defender Step 1 adds DR 1', R.armorInfo(D, make({ role: 'defender' })).dr, 1);
 check('Ward item adds DR', R.armorInfo(D, make({ items: [{ template: 'ward', rating: 2, appliesTo: 'dr' }] })).dr, 2);
@@ -265,13 +266,23 @@ check('Ability Score Enhancement counts for Domain Mastery', R.domainMastery(D, 
   items: [{ template: 'enhancement', rating: 2, appliesTo: 'ability:bel' }] }))).spirit, 1);
 check('Legendary quality from Very Wealthy (Tier 7)', R.overWealth(D, make({ wealth: 7 }), 'legendary'), false);
 const armored = make({ base: spread, armor: 'medium-armor', shield: 'buckler' });  // old save: DR 2 + 1, Agility -1
-const wear = type => R.armorInfo(D, make({ armor: { type } }));
-check('Armor DR 1 to 5 by type', ['light', 'medium', 'heavy', 'powered', 'legendary'].map(t => wear(t).dr), [1, 2, 3, 4, 5]);
-check('Agility penalty by type', ['light', 'medium', 'heavy', 'powered', 'legendary'].map(t => wear(t).agilityPenalty), [0, -1, -2, 0, 0]);
-check('Ascetic gets no DR from armor', R.armorInfo(D, make({ specialties: [{ id: 'ascetic', level: 1 }], armor: { type: 'heavy' } })).dr, 0);
-check('Old saved armor id becomes a type', clean(D, { armor: 'heavy-armor' }).armor.type, 'heavy');
-check('Old weight and quality become a type', clean(D, { armor: { weight: 'heavy', quality: 'standard' } }).armor.type, 'heavy');
-check('Old Masterwork armor becomes Powered or Masterwork', clean(D, { armor: { weight: 'light', quality: 'masterwork' } }).armor.type, 'powered');
+const qualities = ['light', 'standard', 'quality', 'masterwork', 'legendary'];
+const wear = (type, heavy = false) => R.armorInfo(D, make({ armor: { type, heavy } }));
+check('Armor DR 1 to 5 by quality', qualities.map(t => wear(t).dr), [1, 2, 3, 4, 5]);
+check('No Agility penalty unless Heavy', qualities.map(t => wear(t).agilityPenalty), [0, 0, 0, 0, 0]);
+check('Heavy: +1 DR and -1 Agility below Masterwork', qualities.map(t => [wear(t, true).dr, wear(t, true).agilityPenalty]),
+  [[2, -1], [3, -1], [4, -1], [4, 0], [5, 0]]);
+check('Masterwork cannot be saved as Heavy', clean(D, { armor: { type: 'masterwork', heavy: true } }).armor.heavy, false);
+check('Ascetic gets no DR from armor', R.armorInfo(D, make({ specialties: [{ id: 'ascetic', level: 1 }], armor: { type: 'quality', heavy: true } })).dr, 0);
+check('Old saved armor id: plate becomes Standard Heavy', (a => [a.type, a.heavy])(clean(D, { armor: 'heavy-armor' }).armor), ['standard', true]);
+check('Old Medium type becomes Light Heavy (DR 2, -1)', (a => [a.type, a.heavy])(clean(D, { armor: { type: 'medium' } }).armor), ['light', true]);
+check('Old Heavy type becomes Standard Heavy (DR 3, -1)', (a => [a.type, a.heavy])(clean(D, { armor: { type: 'heavy' } }).armor), ['standard', true]);
+check('Old weight and quality become a type', clean(D, { armor: { weight: 'heavy', quality: 'standard' } }).armor.type, 'standard');
+check('Old Masterwork armor becomes Masterwork', clean(D, { armor: { weight: 'light', quality: 'masterwork' } }).armor.type, 'masterwork');
+check('Old Powered type becomes Masterwork', clean(D, { armor: { type: 'powered' } }).armor.type, 'masterwork');
+check('Old Air Signature becomes Force', clean(D, { signature: { offensive: 'air', extra: ['air'] } }).signature.offensive, 'force');
+check('Air is merged into Force', D.effectsById.has('air'), false);
+check('Background Talent', typeof D.aptitudesById.get('soldier').talent, 'string');
 check('Old Legendary armor stays Legendary', clean(D, { armor: { weight: 'heavy', quality: 'legendary' } }).armor.type, 'legendary');
 check('No armor', clean(D, { armor: { type: '' } }).armor, null);
 check('DR no longer adds to the Defend roll', R.defendBonus(D, armored, 'body') - R.defendBonus(D, make({ base: spread }), 'body'), 0);
@@ -294,7 +305,7 @@ check('Old Striker Specialty is Basher, and a further old Role in a slot is rena
 
 // Conditions and Effects
 check('15 negative conditions (three ongoing, Removed as one) + 4 positive', [R.playConditions(D, false).length, R.playConditions(D, true).length], [19, 4]);
-check('14 Effect types + Healing', D.effects.length, 15);
+check('13 Effect types + Healing (Air merged into Force)', D.effects.length, 14);
 check('Old conditions merge', clean(D, { play: { conditions: ['dazed', 'stunned', 'exhausted', 'invisible', 'quickened'] } }).play.conditions, ['stunned', 'weakened', 'hidden', 'hasted']);
 check('Conditions with no new home are dropped', clean(D, { play: { conditions: ['confused', 'petrified', 'doomed', 'blessed'] } }).play.conditions, []);
 check('Old supplemental Effects map or clear', [clean(D, { signature: { offensive: 'gravity' } }).signature.offensive, clean(D, { signature: { offensive: 'shadow' } }).signature.offensive], ['force', '']);

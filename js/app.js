@@ -262,7 +262,7 @@ function renderCharacter() {
       <p><b>+1</b> ${Object.keys(aptRec.ability_bonuses).map(abilityName).join(', ')} ·
         <b>Bonus Focus Skills:</b> ${Array.isArray(aptRec.bonus_skills) ? aptRec.bonus_skills.map(skillName).join(', ') : 'any two'}
         · <b>Starting Wealth:</b> Tier ${aptRec.starting_wealth}</p>${pick}
-      <p><b>Signature Ability.</b> ${esc(aptRec.signature_ability)}</p>
+      <p><b>Talent.</b> ${esc(aptRec.talent)}</p>
       <p class="hint">${esc(aptRec.description)}</p></div>`;
   }
   const origin = D.originsById.get(c.origin);
@@ -384,7 +384,7 @@ function renderCharacter() {
       <label class="field">Opposed circle <span class="hint">(−1 there, minimum 0)</span>
         <input type="text" data-bind="repOpposed" value="${esc(c.repOpposed)}" placeholder="the city watch, a rival house" maxlength="80"></label>
     </div>
-    <p class="hint">${esc(D.core.wealth_tiers[wealth - 1].gear_ceiling)} · Cash on Hand ${R.cashOnHand(D, wealth)} · Default Tier ${R.startingWealth(D, c)}; one tier either way with GM approval</p>
+    <p class="hint">${esc(D.core.wealth_tiers[wealth - 1].gear_ceiling)} · Default Tier ${R.startingWealth(D, c)}; one tier either way with GM approval</p>
     <label class="field">Languages <span class="hint">(${D.core.creation.extra_languages} extra at creation)</span>
       <input type="text" data-bind="languages" value="${esc(c.languages)}"></label>
     <label class="field">Gear <textarea data-bind="gear" rows="3">${esc(c.gear)}</textarea></label>

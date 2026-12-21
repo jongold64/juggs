@@ -524,11 +524,13 @@ export function enhancements(c) {
   return out;
 }
 
-// Worn armor from its type: { name, dr, agilityPenalty } or null.
+// Worn armor: DR from its quality; Heavy (below Masterwork) adds 1 DR and −1 to Agility rolls.
+// { name, dr, agilityPenalty, heavy } or null.
 export function armorStats(D, armor) {
   const t = D.gear.armor_types.find(x => x.id === armor?.type);
   if (!t) return null;
-  return { name: armor.name || `${t.name} armor`, dr: t.dr, agilityPenalty: t.agility_penalty };
+  const heavy = armor.heavy === true && t.heavy_allowed;
+  return { name: armor.name || `${t.name}${heavy ? ' heavy' : ''} armor`, dr: t.dr + (heavy ? 1 : 0), agilityPenalty: heavy ? -1 : 0, heavy };
 }
 
 // Armor, shield, Defender Steps and Ward items (all DR count). DR comes off Stamina damage.
@@ -593,8 +595,6 @@ export function armorOverWealth(D, c, typeId) {
   return t ? t.min_wealth_tier > (c.wealth ?? startingWealth(D, c)) : false;
 }
 
-// Cash on Hand = Wealth Tier × the tier's multiplier (stored as "x8").
-export const cashOnHand = (D, wealth) => wealth * Number(D.core.wealth_tiers[wealth - 1].cash_on_hand.slice(1));
 
 export function startingWealth(D, c) {
   const apt = D.aptitudesById.get(c.aptitude);

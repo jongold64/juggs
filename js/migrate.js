@@ -10,7 +10,10 @@ export const APTITUDES = { duelist: 'weapon-master', polymath: 'jack-of-all-trad
 export const CONDITIONS = { dazed: 'stunned', routed: 'frightened', fascinated: 'charmed', exhausted: 'weakened',
                             enfeebled: 'weakened', sickened: 'weakened', concealed: 'hidden', invisible: 'hidden',
                             quickened: 'hasted', focused: 'inspired', rallied: 'inspired' };
-export const EFFECTS = { gravity: 'force', concussive: 'sonic', nature: 'earth' };
+export const EFFECTS = { gravity: 'force', concussive: 'sonic', nature: 'earth', air: 'force' };
+// Armor types before Heavy became a tag (2026-12-21): the same DR and a −1 Agility penalty at most.
+export const ARMOR = { medium: { type: 'light', heavy: true }, heavy: { type: 'standard', heavy: true },
+                       powered: { type: 'masterwork', heavy: false } };
 
 // The Feats that bought Specialty Abilities are gone (they arrive by tier now); the four Surge Disciplines are one Feat.
 const DROPPED_FEATS = new Set(['specialty-ability-2', 'specialty-ability-3', 'specialty-mastery-enhancement']);

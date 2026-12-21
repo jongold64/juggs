@@ -566,3 +566,43 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   abandoned goals); the One Page Advancement sheet. The builder keeps Milestones (0–3) and a Boon Token on the
   character, shows them on the Sheet's Status Trackers, and clears the count when the Level goes up. Backups end in
   `_Before_Milestones`.
+
+## Streamlining, second batch: say each rule once, conditions, smaller merges (decided 2026-12-21)
+
+- **Say each rule once.** The Player Book keeps one full copy of each rule and points to it from elsewhere: Boons and
+  Banes (the menus sit with the Chapter 1 rule), Advancement (Chapter 7 holds Milestones, tiers and the progression
+  table), Initiative (Chapter 1), the gear quality ladder (Chapter 9, Gear Quality), and Making a Power (Book of
+  Powers). The Wealth table's ceilings now match Gear Quality: Legendary from Wealth Tier 7 (already the builder's
+  rule).
+- **Conditions: duration by overage, clearing by Rank.**
+  - A condition from a Technique or Power lasts **rounds equal to the overage** of the roll that imposed it (at least
+    1). The Duration upgrade makes it the scene (+1 Rank) or hours (+2). A source that names its own duration (such as
+    "Weakened until a Full Rest") keeps it.
+  - **Clearing early:** the target, or anyone in Close range, spends 1 Action and rolls d20 + the Ability in the
+    condition's [Domain — Ability] tag against the DC for the Rank that imposed it: Rank 1 DC 13, Rank 2 DC 16,
+    Rank 3 DC 19, Rank 4–5 DC 23.
+  - A condition with no Technique behind it (a Feat, a Bane's Shaken, a free Signature condition, a hazard) counts as
+    **Rank 1** unless it says otherwise: the overage if there was a hit, else 1 round; DC 13. The GM may rank a hazard
+    higher.
+  - **Exceptions:** Stunned lasts until the end of the target's next turn, once per scene. Prone ends when you spend
+    1 Action or Reaction to stand. Removed stays narrative. Hidden ends when the concealment clears, an attacker comes
+    to Close range, or you attack. Weakened and Drained keep their levels (stacking) but follow the general duration.
+    The four positive conditions are unchanged.
+  - **Air merges into Force** (Force already pushes). Old Air Signatures become Force.
+- **Smaller merges.**
+  - **Wealth:** no Cash on Hand multipliers and no chit conversion. Buy at your ceiling freely; above it, roll; a miss
+    drops you a tier.
+  - **Armor:** quality sets DR (Light 1, Standard 2, Quality 3, Masterwork 4, Legendary 5, Wealth gates as gear). Armor
+    below Masterwork may be **Heavy: +1 DR and −1 Agility**. Medium and the −2 penalty are gone.
+  - **Assist:** one rule everywhere: free +2 or committed +4 (1 Action or Reaction), at most two helpers. Fix-It uses it.
+  - **Challenge Track** for extended tasks: 3 (Repair), 5 (Overhaul) or 7 (Epic) successes before 3 Complications
+    (Setback, Damage, Critical; the third ends the task). A one-roll job is a Task. Research is a 3-success track at
+    its tier's DC, each success giving 2 Lore clues. Fix-It's phases and exits become an optional GM note. **Chases keep
+    the five distance bands**, and their failures draw the same Complications.
+  - **Social Result Table: 4 bands**: Wavering 1–4, Concede 5–8, Disgrace 9–12, Enmity 13+.
+  - **Initiative:** the d20 + Deflect Ability roll is the rule; Pick Your Place, Sides and Seize the Moment move to the
+    GM Guide as options.
+  - **No Guard is cut.**
+  - The Background's "Signature Ability" is renamed **Talent**.
+- **Armor Training** (follows from the armor merge): Novice, Heavy armor costs you no Agility and armor never makes you
+  Encumbered; Seasoned, your Heavy armor gives +2 DR instead of +1. Veteran, Heroic and Legendary are unchanged.

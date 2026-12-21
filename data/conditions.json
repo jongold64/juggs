@@ -7,7 +7,7 @@
     "ability": "agi",
     "effect": "−2 to Attack. Melee attackers gain +2 against you.",
     "source": null,
-    "removed": "spend 1 Action or Reaction to stand. A Boss stands for free at the start of its turn."
+    "removed": "stand: 1 Action or Reaction, no roll. A Boss stands for free at the start of its turn."
   },
   {
     "id": "restrained",
@@ -17,7 +17,7 @@
     "ability": "str",
     "effect": "Cannot move. −2 to Defend and Deflect.",
     "source": null,
-    "removed": "Break Free (opposed Strength) or Slip Free (opposed Agility, with Legerdemain)."
+    "removed": null
   },
   {
     "id": "stunned",
@@ -25,9 +25,9 @@
     "positive": false,
     "domain": "body",
     "ability": "tou",
-    "effect": "Lose all Actions and Reactions. Deflect only. The target makes an opposed Toughness roll to avoid it, and can be Stunned only once per scene.",
+    "effect": "Lose all Actions and Reactions. Deflect only. The target makes an opposed Toughness roll to avoid it.",
     "source": null,
-    "removed": "end of your next turn."
+    "removed": "end of your next turn (never longer). Once per scene."
   },
   {
     "id": "blinded",
@@ -37,7 +37,7 @@
     "ability": "agi",
     "effect": "−4 to Attack and Observe rolls. Cannot target what you cannot see.",
     "source": null,
-    "removed": "end of your next turn, or healing."
+    "removed": null
   },
   {
     "id": "deafened",
@@ -47,7 +47,7 @@
     "ability": "acu",
     "effect": "−2 to Observe rolls. Automatically fails hearing-based checks. Cannot benefit from verbal commands, Lead, or social actions that need speech.",
     "source": null,
-    "removed": "end of effect, or Survive or Channel DC 10."
+    "removed": null
   },
   {
     "id": "frightened",
@@ -57,7 +57,7 @@
     "ability": "ser",
     "effect": "−2 to all rolls while the source is visible.",
     "source": null,
-    "removed": "source removed, or Lead or Concentrate vs DC 13."
+    "removed": null
   },
   {
     "id": "charmed",
@@ -67,7 +67,7 @@
     "ability": "wil",
     "effect": "Treats the source as a trusted ally. Cannot willingly attack the source. −4 to all social rolls made against it.",
     "source": null,
-    "removed": "the source attacks you, or Concentrate vs DC 13."
+    "removed": "also ends if the source attacks you."
   },
   {
     "id": "weakened",
@@ -77,7 +77,7 @@
     "ability": "tou",
     "effect": "−2 to all rolls. Stacks, to a maximum of −6.",
     "source": null,
-    "removed": "one level per Full Rest, or one level with Survive or Channel DC 10."
+    "removed": null
   },
   {
     "id": "slowed",
@@ -87,7 +87,7 @@
     "ability": "agi",
     "effect": "Movement costs 1 extra Action per range band, and you cannot use free movement.",
     "source": null,
-    "removed": "end of scene, or Survive or Channel DC 10."
+    "removed": null
   },
   {
     "id": "exposed",
@@ -97,7 +97,7 @@
     "ability": "ser",
     "effect": "All incoming attacks gain +2.",
     "source": null,
-    "removed": "take a Defend action."
+    "removed": null
   },
   {
     "id": "burning",
@@ -107,7 +107,7 @@
     "ability": "tou",
     "effect": "1 Stamina box per round. Separate from Bleeding and Poisoned.",
     "source": null,
-    "removed": "1 Action, or immersion in water.",
+    "removed": null,
     "group": "ongoing"
   },
   {
@@ -118,7 +118,7 @@
     "ability": "tou",
     "effect": "1 Stamina box per round. Separate from Burning and Poisoned.",
     "source": null,
-    "removed": "Survive DC 10, or a Full Rest.",
+    "removed": null,
     "group": "ongoing"
   },
   {
@@ -129,7 +129,7 @@
     "ability": "tou",
     "effect": "1 Stamina box per round. Separate from Burning and Bleeding.",
     "source": null,
-    "removed": "Survive DC 13 (requires a Full Rest to clear), or after one scene without exposure.",
+    "removed": null,
     "group": "ongoing"
   },
   {
@@ -140,7 +140,7 @@
     "ability": "wil",
     "effect": "Cannot speak. Using Powers requires Concentrate DC 10.",
     "source": null,
-    "removed": "end of effect, or Dispel."
+    "removed": null
   },
   {
     "id": "drained",
@@ -150,7 +150,7 @@
     "ability": "tou",
     "effect": "Pool maximum reduced by 2 per level (maximum Drained 3). Marked boxes remain; the ceiling drops.",
     "source": null,
-    "removed": "one level per Full Rest with magical healing."
+    "removed": null
   },
   {
     "id": "hidden",

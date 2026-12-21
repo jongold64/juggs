@@ -2322,7 +2322,7 @@
       "id": "gust-of-wind",
       "name": "Gust of Wind",
       "sources_text": "Arcane, Nature",
-      "effect_text": "Air",
+      "effect_text": "Force",
       "reskin": "pressure blast",
       "steps": [
         {

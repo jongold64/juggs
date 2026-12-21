@@ -74,8 +74,8 @@ export function renderGear(D, c, rollBtn) {
     ? `<span class="warn">Above your Wealth ceiling — needs a story reason or a Wealth check.</span>` : '');
 
   const wealthCard = `<section class="card wide"><h2>Wealth</h2>
-    <p>Tier ${wealth} · <b>${esc(tier.name)}</b> · Gear ceiling: ${esc(tier.gear_ceiling)} · Cash on Hand ${R.cashOnHand(D, wealth)}</p>
-    <p class="hint">Change the Wealth Tier on the Character tab. ${esc(D.gear.rules.weapons)}</p></section>`;
+    <p>Tier ${wealth} · <b>${esc(tier.name)}</b> · Gear ceiling: ${esc(tier.gear_ceiling)}</p>
+    <p class="hint">${esc(D.gear.rules.wealth)} Change the Wealth Tier on the Character tab. ${esc(D.gear.rules.weapons)}</p></section>`;
 
   // Weapons
   const pickWeapon = groupedOptions([
@@ -125,8 +125,10 @@ export function renderGear(D, c, rollBtn) {
     <div class="gear-main">
       <input type="text" data-bind="armor.name" value="${esc(a.name || '')}" placeholder="${esc(type ? type.examples.split(',')[0] : 'Armor name')}"
         aria-label="Armor name"${type ? '' : ' disabled'}>
-      <select data-bind="armor.type" aria-label="Armor type">${options(D.gear.armor_types.map(t => ({ value: t.id,
-        label: `${t.name} (DR ${t.dr}${t.agility_penalty ? `, Agility ${t.agility_penalty}` : ''})` })), a.type || '', 'No armor')}</select>
+      <select data-bind="armor.type" aria-label="Armor quality">${options(D.gear.armor_types.map(t => ({ value: t.id,
+        label: `${t.name} (DR ${t.dr})` })), a.type || '', 'No armor')}</select>
+      <label class="check"><input type="checkbox" data-bind="armor.heavy"${a.heavy && type?.heavy_allowed ? ' checked' : ''}${
+        type?.heavy_allowed ? '' : ' disabled'}> Heavy <span class="hint">(+1 DR, −1 Agility${type && !type.heavy_allowed ? '; not for Masterwork or Legendary' : ''})</span></label>
       <select data-bind="shield" aria-label="Shield">${options(D.gear.shields.map(s => ({ value: s.id,
         label: `${s.name} (DR ${s.dr})` })), c.shield, 'No shield')}</select>
     </div>

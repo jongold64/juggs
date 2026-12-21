@@ -143,9 +143,21 @@
       "per_level": 3,
       "rule": "No experience points. At the start of an adventure the GM names one to three story goals; when the party reaches one, every character gains a Milestone. Three Milestones make a level, at every tier; four levels make a tier, played as the climax of the arc.",
       "menu": [
-        {"id": "boon_token", "name": "A Boon Token", "effect": "Hold at most one, and keep it until you use it. Spend it after any roll to cancel a Bane, or on a success to take one Boon Menu choice as if you had rolled a Boon."},
-        {"id": "recovery", "name": "Recovery", "effect": "Clear one lasting Condition, one Affliction stage, or one Corruption point. Scars stay permanent."},
-        {"id": "story_asset", "name": "A story asset", "effect": "A contact, a favor, a secret, or gear within your Wealth tier, as the story offers."}
+        {
+          "id": "boon_token",
+          "name": "A Boon Token",
+          "effect": "Hold at most one, and keep it until you use it. Spend it after any roll to cancel a Bane, or on a success to take one Boon Menu choice as if you had rolled a Boon."
+        },
+        {
+          "id": "recovery",
+          "name": "Recovery",
+          "effect": "Clear one lasting Condition, one Affliction stage, or one Corruption point. Scars stay permanent."
+        },
+        {
+          "id": "story_asset",
+          "name": "A story asset",
+          "effect": "A contact, a favor, a secret, or gear within your Wealth tier, as the story offers."
+        }
       ]
     },
     "skill_ranks": {
@@ -256,19 +268,9 @@
         "id": "roll",
         "name": "Roll",
         "text": "d20 + primary Domain Deflect Ability. A tie with an enemy goes to the hero; between heroes, the higher Deflect Ability, then roll again."
-      },
-      {
-        "id": "pick-your-place",
-        "name": "Pick Your Place",
-        "text": "Pick from 30, 26, 22, 18, 14, 10, continuing down in fours. No duplicates. Feats that add to Initiative don't apply."
-      },
-      {
-        "id": "sides",
-        "name": "Sides",
-        "text": "The highest hero's Initiative against the enemies' best Initiative from the NPC table, or a Boss's roll. The winning side takes all its turns first, in any order. Ties go to the heroes."
       }
     ],
-    "seize_the_moment": "Any variant, only when the scene calls for it: at the start of a round the table may agree that one hero goes first, ahead of every enemy, even if an enemy rolled higher. The rest follow in the usual order. The hero can stay first while keeping the drama or a buff going. Heroes only."
+    "gm_options": "Pick Your Place, Sides and Seize the Moment are optional rules in the GM Guide."
   },
   "deflect": "10 + the Domain's Deflect Ability (Agility, Acuity, Serenity) + the tier bonus. Armor does not raise it: DR comes off the damage.",
   "boon_menu": [
@@ -382,6 +384,9 @@
     }
   ],
   "effects_rule": "An Effect type names the condition a Technique gives; declare it before rolling. A Technique's one small thing can be its Effect's condition; a second condition is the Major upgrade, and more targets are the Targets upgrade. Until a Technique carries it, an Effect type is description, and description is free. Non-Signature type: -1 to the roll. On a hit with Effort 2+, your Signature Effect's condition is free, if you choose, even on a Basic. A Healing Signature fires on a heal instead: heal with Effort 2+ and the target unmarks 1 more box, free.",
+  "conditions_rule": "A condition from a Technique or Power lasts rounds equal to the overage of the roll that imposed it (at least 1); the Duration upgrade makes it the scene or hours, and a source that names a duration keeps it. To clear one early, the target or anyone in Close range spends 1 Action and rolls d20 + the Ability in its tag against the DC for the Rank that imposed it: Rank 1 DC 13, Rank 2 DC 16, Rank 3 DC 19, Rank 4–5 DC 23. Anything else (a Feat, a Bane, a free Signature condition, a hazard) counts as Rank 1 unless it says otherwise.",
+  "assist_rule": "Declare before the roll. A free assist gives +2; a committed assist (1 Action or Reaction) gives +4. At most two helpers on one roll.",
+  "challenge_track": "An extended task needs 3 (Repair), 5 (Overhaul) or 7 (Epic) successes before 3 Complications: Setback (DC +2, time doubles), Damage (GM picks: DC +4, Stamina damage = overage, an alarm, an ally at risk), Critical (the task fails; the GM picks the disaster). A one-roll job is a Task.",
   "costs_rule": "Basic Attack, Basic Cast and Basic Press are free. A Technique costs 1 box, or 2 at your tier's highest Rank (at Legendary, always 1). Effort: not reduced except by Effort Discipline.",
   "object_dc": [
     {
@@ -413,57 +418,49 @@
     {
       "tier": 1,
       "name": "Destitute",
-      "cash_on_hand": "x1",
       "gear_ceiling": "Improvised only (+0)",
       "daily_life": "Survival mode. Homeless or completely cut off from resources."
     },
     {
       "tier": 2,
       "name": "Poor",
-      "cash_on_hand": "x4",
       "gear_ceiling": "Improvised or Light (+0–+1)",
       "daily_life": "Day-to-day survival. No savings. Basic needs barely met."
     },
     {
       "tier": 3,
       "name": "Struggling",
-      "cash_on_hand": "x8",
       "gear_ceiling": "Light or Standard (+1–+2)",
       "daily_life": "Working class. Functional but stretched. No financial cushion."
     },
     {
       "tier": 4,
       "name": "Average",
-      "cash_on_hand": "x16",
       "gear_ceiling": "Standard (+2)",
       "daily_life": "Stable income. Modest gear. Needs covered, small savings possible."
     },
     {
       "tier": 5,
       "name": "Comfortable",
-      "cash_on_hand": "x32",
       "gear_ceiling": "Standard or Quality (+2–+3)",
       "daily_life": "Professional class. Good equipment, socially respected."
     },
     {
       "tier": 6,
       "name": "Wealthy",
-      "cash_on_hand": "x64",
       "gear_ceiling": "Quality or Masterwork (+3–+4)",
       "daily_life": "Elite. Resources rarely a constraint. Doors open by default."
     },
     {
       "tier": 7,
       "name": "Very Wealthy",
-      "cash_on_hand": "x128",
-      "gear_ceiling": "Masterwork (+4)",
+      "gear_ceiling": "Masterwork or Legendary (+4–+5)",
       "daily_life": "Significant personal fortune. Institutional leverage available."
     },
     {
       "tier": 8,
       "name": "Filthy Rich",
-      "cash_on_hand": "x256",
-      "gear_ceiling": "Any — including Legendary (+5)",
+      "gear_ceiling": "Any (+5)",
       "daily_life": "Unlimited resources. Access is the only constraint."
     }
   ],

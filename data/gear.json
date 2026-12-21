@@ -1,7 +1,8 @@
 {
   "rules": {
     "weapons": "Weapons add +0 to +5 to Attack rolls. Melee uses Strength, ranged uses Agility, unless the fiction supports another Ability Score. Items stack with weapon quality.",
-    "armor": "Armor and shield DR comes off incoming Stamina damage, before the Hit Cap. It does not raise Defend or Deflect. Agility penalties apply to Agility rolls."
+    "armor": "Armor DR comes from its quality and comes off incoming Stamina damage, before the Hit Cap. It does not raise Defend or Deflect. Armor below Masterwork may be Heavy: +1 DR and −1 to Agility rolls.",
+    "wealth": "Buy at or below your Wealth ceiling freely. One tier above: Wealth check, d20 + Acuity or Intellect + Trade vs DC 13; on a miss you still get it, but your Wealth Tier drops one step until the debt is repaid."
   },
   "quality": [
     {
@@ -309,32 +310,6 @@
       "quality_text": "pouch"
     }
   ],
-  "armor_categories": [
-    {
-      "id": "light",
-      "name": "Light",
-      "dr": "1",
-      "text": "No Agility penalty. Leather, padded vest, light tactical gear."
-    },
-    {
-      "id": "medium",
-      "name": "Medium",
-      "dr": "2 to 3",
-      "text": "-1 Agility. Chain shirt, flak jacket, tactical vest."
-    },
-    {
-      "id": "heavy",
-      "name": "Heavy",
-      "dr": "3 to 4",
-      "text": "-2 Agility. Full plate, combat armor, blast suit."
-    },
-    {
-      "id": "powered-legendary",
-      "name": "Powered / Legendary",
-      "dr": "4 to 5",
-      "text": "No Agility penalty (technology negates it). Exo-suit, enchanted plate."
-    }
-  ],
   "shields": [
     {
       "id": "buckler",
@@ -493,7 +468,7 @@
       "id": "heavy-armor",
       "name": "Heavy armor (plate, full plate)",
       "dr": 3,
-      "agility_penalty": -2,
+      "agility_penalty": -1,
       "tech_level": "3+",
       "notes": "Significant restriction. +1 DR vs Physical only."
     },
@@ -541,50 +516,50 @@
       "id": "full-harness-rare",
       "name": "Full harness (rare)",
       "dr": 3,
-      "agility_penalty": -2,
+      "agility_penalty": -1,
       "tech_level": "4",
       "notes": "Obsolete by 1660s. Expensive. Treated as curiosity."
     }
   ],
-  "armor_examples_note": "Named armors from the SRD, for reference. The builder uses the five armor types.",
+  "armor_examples_note": "Named armors from the SRD, for reference. The builder uses the five quality types, with Heavy as a tag.",
   "armor_types": [
     {
       "id": "light",
       "name": "Light",
       "dr": 1,
-      "agility_penalty": 0,
+      "heavy_allowed": true,
       "min_wealth_tier": 2,
       "examples": "Leather, padded vest, buff coat, light tactical gear"
     },
     {
-      "id": "medium",
-      "name": "Medium",
+      "id": "standard",
+      "name": "Standard",
       "dr": 2,
-      "agility_penalty": -1,
+      "heavy_allowed": true,
       "min_wealth_tier": 3,
       "examples": "Chain shirt, brigandine, flak jacket, tactical vest"
     },
     {
-      "id": "heavy",
-      "name": "Heavy",
+      "id": "quality",
+      "name": "Quality",
       "dr": 3,
-      "agility_penalty": -2,
+      "heavy_allowed": true,
       "min_wealth_tier": 5,
       "examples": "Plate, full harness, combat armor, blast suit"
     },
     {
-      "id": "powered",
-      "name": "Powered or Masterwork",
+      "id": "masterwork",
+      "name": "Masterwork",
       "dr": 4,
-      "agility_penalty": 0,
+      "heavy_allowed": false,
       "min_wealth_tier": 6,
-      "examples": "Exo-suit, powered armor (technology negates the penalty)"
+      "examples": "Exo-suit, powered armor, master-forged plate"
     },
     {
       "id": "legendary",
       "name": "Legendary",
       "dr": 5,
-      "agility_penalty": 0,
+      "heavy_allowed": false,
       "min_wealth_tier": 7,
       "examples": "Artifact armor, enchanted plate, one-of-a-kind"
     }

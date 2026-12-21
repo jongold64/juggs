@@ -60,16 +60,6 @@
     "condition": "Silenced"
   },
   {
-    "id": "air",
-    "name": "Air",
-    "pools": [
-      "mana",
-      "stamina"
-    ],
-    "use": "Powers",
-    "condition": "Pushed 1 range band"
-  },
-  {
     "id": "toxic",
     "name": "Toxic",
     "pools": [

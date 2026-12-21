@@ -226,9 +226,9 @@ def main(folder):
     gear = ck.load('gear.json') or {}
     quality = ck.records('gear.json quality', gear.get('quality', []))
     for t in ck.records('gear.json armor_types', gear.get('armor_types', [])).values():
-        if not isinstance(t.get('dr'), int) or not isinstance(t.get('agility_penalty'), int):
-            ck.err(f'gear.json armor_types {t["id"]}', 'dr and agility_penalty must be whole numbers')
-    for key in ('weapons', 'period_equipment', 'armor_categories', 'armor_examples', 'shields'):
+        if not isinstance(t.get('dr'), int) or not isinstance(t.get('heavy_allowed'), bool):
+            ck.err(f'gear.json armor_types {t["id"]}', 'dr must be a whole number and heavy_allowed true or false')
+    for key in ('weapons', 'period_equipment', 'armor_examples', 'shields'):
         recs = ck.records(f'gear.json {key}', gear.get(key, []))
         for r in recs.values():
             if r.get('quality') is not None:
