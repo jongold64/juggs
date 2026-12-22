@@ -94,7 +94,7 @@ export function renderSheet(D, c) {
     ...c.weapons.map(w => {
       const atk = R.weaponAttack(D, c, w);
       const q = D.gear.quality.find(x => x.id === w.quality);
-      return `<tr><td><b>${esc(w.name)}</b> <span class="s-hint">${cap(w.kind)}</span></td><td>${esc(q.name)} ${signed(q.weapon_bonus)}</td>
+      return `<tr><td><b>${esc(w.name)}</b> <span class="s-hint">${cap(w.kind)}${w.notes ? ` · ${esc(w.notes)}` : ''}</span></td><td>${esc(q.name)} ${signed(q.weapon_bonus)}</td>
         <td>${esc(effName(w.effect))}</td><td class="s-atk"><b>${signed(atk.total)}</b> ${rollBtn(`${w.name} attack`, atk.total)}</td></tr>`;
     }),
     ...c.implements.map(m => {
@@ -180,7 +180,10 @@ export function renderSheet(D, c) {
     return `<li><b>L${lv}</b> ${f ? `${esc(f.name)} — ${esc(R.featNow(f, c.level))}` : sp ? `${esc(sp.name)} (Specialty)` : role ? `${esc(role.name)} (Role)` : ''}</li>`;
   }).join('') + (D.featsById.has(c.capstone) && c.level >= D.core.advancement.capstone.level
     ? `<li><b>Capstone</b> ${esc(D.featsById.get(c.capstone).name)} — ${esc(R.featNow(D.featsById.get(c.capstone), c.level))}${c.capstoneNote ? ` ${esc(c.capstoneNote)}` : ''}</li>` : '');
-  const features = `<section class="s-box s-wide"><h3>Features, Specialty Abilities &amp; Feats</h3>
+  const originList = [origin && `<li><b>Origin · ${esc(origin.name)}</b> ${esc(origin.trait)}</li>`,
+    apt && `<li><b>Background · ${esc(apt.name)}</b> Talent: ${esc(apt.talent)}</li>`].filter(Boolean).join('');
+  const features = `<section class="s-box s-wide"><h3>Origin, Background, Features &amp; Feats</h3>
+    ${originList ? `<h4>Origin &amp; Background</h4><ul class="s-list">${originList}</ul>` : ''}
     <h4>Role Features</h4><ul class="s-list">${roleList || '<li class="s-hint">—</li>'}</ul>
     <h4>Specialty Abilities</h4><ul class="s-list">${specList || '<li class="s-hint">—</li>'}</ul>
     <h4>Feats</h4><ul class="s-list">${featList}</ul></section>`;

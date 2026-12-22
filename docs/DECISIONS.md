@@ -937,3 +937,22 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   the Thread paragraph; Choose a Hero now starts a fresh page, so the roster and the key share one. Quick Start Guide
   15 pages (was 14); handouts 1 page each; PDFs re-exported. Backups end in `_Before_HeroLabels` (the handouts in
   `_Backups/Quick_Start_Heroes_Before_HeroLabels`).
+
+## Quick Start heroes: builder sheets, and out of the guide (decided 2026-12-22)
+
+- **The Quick Start Guide no longer prints the heroes.** "Choose a Hero" and the eight hero pages are gone (the guide
+  is 6 pages). The guide now says the heroes come as separate sheets; "hero page" reads "hero sheet" throughout, and
+  the combat example reads Brannoc's Longsword as +11 with Weapon Specialist, +12 while Healthy. The Thread rule (a
+  Thread brought in by the GM earns a Boon Token, at most once per session) moves up to "Your Hero in Nine Numbers".
+- **Each hero has two files:** the `.pdf` is the builder's Sheet tab (2 pages), and the `.docx` keeps the labeled
+  stat block (the author's choice: "the docx files can be stat-block style"). The sheet carries the hero's concept
+  (the trope), Thread, gear, and in Notes the hero's description, Techniques and "Playing" advice.
+- **Sheet tab (builder):** the Features page now opens with **Origin & Background** (the Origin's trait and the
+  Background's Talent); the box is titled "Origin, Background, Features & Feats". A weapon's notes print beside its
+  name. Print spacing is tighter (text 10.5px, smaller box gaps), so a Level 1 sheet prints on two pages; a fuller
+  high-level sheet can still run over.
+- **Known differences between the sheet and the stat block:** the builder does not add Feat bonuses to its numbers,
+  so Brannoc's Longsword shows +10 (his weapon note says +11 with Weapon Specialist) and Pip's Stealth shows +7
+  (Shadow Step's +1 is in his Feats); Listed spells show their top Step (Odo's Light shows Rank 2, 2 Mana, where his
+  stat block lists the free Step 1).
+- Backups end in `_Before_HeroSheets` (the hero PDFs in `_Backups/Quick_Start_Heroes_Before_HeroSheets`).

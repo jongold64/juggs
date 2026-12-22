@@ -332,7 +332,7 @@ details.example li { margin: 4px 0; }
   .no-print, .char-bar, .tabs, header, #loading { display: none !important; }
   .tab-panel { display: none !important; }
   #tab-sheet { display: block !important; }
-  .sheet-page { border: none; padding: 0; margin: 0; page-break-after: always; font-size: 11px; }
+  .sheet-page { border: none; padding: 0; margin: 0; page-break-after: always; font-size: 10.5px; }
   .sheet-page:last-child { page-break-after: auto; }
   .s-row { grid-template-columns: 1fr 1fr !important; }
   .s-three { grid-template-columns: 1fr 1fr 1fr !important; }
@@ -341,6 +341,13 @@ details.example li { margin: 4px 0; }
   .box { width: 12px; height: 12px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .s-pool-boxes .box { width: auto; height: auto; }
   .s-title, .s-box h3 { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Keep page 1 on one sheet of paper */
+  .s-title { margin-bottom: 6px; padding: 5px 10px; }
+  .s-box { margin-bottom: 6px; padding-bottom: 5px; }
+  .s-box h3 { margin-bottom: 5px; padding: 3px 10px; }
+  .s-skill { padding: 0; line-height: 1.25; }
+  .s-boon-line { line-height: 1.3; }
+  .sheet-page > :last-child, .sheet-page > .s-row:last-child > .s-box { margin-bottom: 0; }
 }
 
 /* Vehicles */
