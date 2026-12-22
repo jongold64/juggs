@@ -313,7 +313,7 @@ export function roleSteps(D, c, level = c.level) {
 }
 
 export const FEAT_GROUPS = [['universal', 'Universal'], ['body', 'Body'], ['mind', 'Mind'], ['spirit', 'Spirit'], ['social', 'Social'],
-                           ['magic', 'Magic'], ['mastery', 'Specialty Masteries'], ['cross', 'Cross-Specialty']];
+                           ['magic', 'Magic'], ['cross', 'Cross-Specialty']];
 
 // A Feat slot can hold a Feat id, a further Specialty as "specialty:<id>", or a further Role as "role:<id>".
 const SPECIALTY_SLOT = 'specialty:';

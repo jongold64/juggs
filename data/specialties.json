@@ -43,7 +43,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Apex Predator: Once per session, when you reduce a target to Broken with a melee attack, you may immediately make one additional free attack against a different target within Close range. This free attack counts as a separate action for Effort purposes but costs no Action. Apex Predator triggers on Broken — the target need not be unconscious.",
+        "text": "Apex Predator: Once per session, when you reduce a target to Broken with a melee attack, you may immediately make one additional free attack against a different target within Close range. This free attack counts as a separate action for Effort purposes but costs no Action. Apex Predator triggers on Broken — the target need not be unconscious. Also Frenzy: below half Stamina, +2 to attacks (+3 when Injured).",
         "at_the_table": ""
       }
     ]
@@ -141,7 +141,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "The Wall: Once per session, declare The Wall as a free action at the start of your turn. For that round, all attacks against allies within Close range are redirected to you instead — you are the only valid target. You cannot Defend or Deflect these attacks. Each hits automatically, for boxes equal to the attacker’s roll minus 10, after armor and up to the Hit Cap. Braced still counts. The Wall ends at the start of your next turn or when you are Broken. The Wall covers all attacks including ranged and Power effects.",
+        "text": "The Wall: Once per session, declare The Wall as a free action at the start of your turn. For that round, all attacks against allies within Close range are redirected to you instead — you are the only valid target. You cannot Defend or Deflect these attacks. Each hits automatically, for boxes equal to the attacker’s roll minus 10, after armor and up to the Hit Cap. Braced still counts. The Wall ends at the start of your next turn or when you are Broken. The Wall covers all attacks including ranged and Power effects. Also, while any ally is Injured or Broken, DR 2 (DR 4 if two or more are).",
         "at_the_table": ""
       }
     ]
@@ -190,7 +190,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Untouchable: Once per session, declare Untouchable as a free action. For the remainder of the scene, ranged attacks against you from targets at Far range or beyond automatically miss (no roll made). Close and Near attacks are unaffected. Untouchable does not apply to area effects or Power effects. Sniper now gives +3.",
+        "text": "Untouchable: Once per session, declare Untouchable as a free action. For the remainder of the scene, ranged attacks against you from targets at Far range or beyond automatically miss (no roll made). Close and Near attacks are unaffected. Untouchable does not apply to area effects or Power effects. Sniper now gives +3. Also Phantom: once per scene, after a ranged attack, move up to 2 range bands, free.",
         "at_the_table": ""
       }
     ]
@@ -239,7 +239,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Juggernaut: Once per scene, declare a Charge: move up to 3 range bands in a straight line and make an unarmed attack at the end of the movement. Every enemy in your path must make a Toughness DC 13 check or be pushed 1 range band aside and fall Prone. The final target of your attack takes double overage from the Charge strike, ignoring the Hit Cap. The Charge movement does not cost an Action. The attack at the end does.",
+        "text": "Juggernaut: Once per scene, declare a Charge: move up to 3 range bands in a straight line and make an unarmed attack at the end of the movement. Every enemy in your path must make a Toughness DC 13 check or be pushed 1 range band aside and fall Prone. The final target of your attack takes double overage from the Charge strike, ignoring the Hit Cap. The Charge movement does not cost an Action. The attack at the end does. Also Bone Crusher: unarmed and improvised weapons count as Standard (+2); once per scene per target, an unarmed hit at overage 3+ Stuns unless the target wins an opposed Toughness roll.",
         "at_the_table": ""
       }
     ]
@@ -340,7 +340,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Infinite Flow: Once per session, declare Infinite Flow. For one full scene, your Effort Transfer costs no boxes — you redirect Effort bonuses freely, as many times as you use Effort, to any allies within Near range. The scene ends normally or when you choose to close the Flow. If you are reduced to Broken while Infinite Flow is active, it closes immediately.",
+        "text": "Infinite Flow: Once per session, declare Infinite Flow. For one full scene, your Effort Transfer costs no boxes — you redirect Effort bonuses freely, as many times as you use Effort, to any allies within Near range. The scene ends normally or when you choose to close the Flow. If you are reduced to Broken while Infinite Flow is active, it closes immediately. Also Living Conduit: send pool damage you take to an adjacent willing ally at 2:1 (you take 2, they take 1).",
         "at_the_table": ""
       }
     ]
@@ -389,7 +389,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Grand Formula: Once per session, spend a Quick Rest to prepare a Grand Formula: a Power at Rank 6 or 7, beyond the standard ceiling. The Grand Formula is cast as a Prepared Formula (free action, no Effort required) and costs Mana equal to its Rank. The effect is determined by the Power's type at that extended level — the GM and player agree on the effect before preparation. Grand Formula requires the GM's advance approval for the specific effect.",
+        "text": "Grand Formula: Once per session, spend a Quick Rest to prepare a Grand Formula: a Power at Rank 6 or 7, beyond the standard ceiling. The Grand Formula is cast as a Prepared Formula (free action, no Effort required) and costs Mana equal to its Rank. The effect is determined by the Power's type at that extended level — the GM and player agree on the effect before preparation. Grand Formula requires the GM's advance approval for the specific effect. Also Anti-Magic Field: once per scene, 3 Mana: every Power cast in your zone costs 2 more for the scene.",
         "at_the_table": ""
       }
     ]
@@ -439,7 +439,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Architect of Reality: Once per session, when you cast a Power, you may freely choose its Effect type, Area, Range, and Duration without paying additional costs for each change. Every variable of the Power is under your control for this one cast. Mana cost is still the base Rank.",
+        "text": "Architect of Reality: Once per session, when you cast a Power, you may freely choose its Effect type, Area, Range, and Duration without paying additional costs for each change. Every variable of the Power is under your control for this one cast. Mana cost is still the base Rank. Also Reality Sculptor: once per scene, with Adaptive Range, also switch the Area (single target ↔ Close burst) for 1 Mana.",
         "at_the_table": ""
       }
     ]
@@ -489,7 +489,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Cataclysm: Once per session, spend 5 Mana to cast Cataclysm: a Rank 5 Area effect (Near range burst centered on a point you can see) that deals your normal Power damage to all targets in the area and every target gains the condition of one Effect type of your choice. Every target Defends or Deflects separately. Costs no additional Action beyond the cast. Cataclysm is always Arcane Magic regardless of your Power Source.",
+        "text": "Cataclysm: Once per session, spend 5 Mana to cast Cataclysm: a Rank 5 Area effect (Near range burst centered on a point you can see) that deals your normal Power damage to all targets in the area and every target gains the condition of one Effect type of your choice. Every target Defends or Deflects separately. Costs no additional Action beyond the cast. Cataclysm is always Arcane Magic regardless of your Power Source. Also Overwhelming Power: once per scene, a Power hit at overage 3+ Stuns unless the target makes Toughness or Willpower DC 10 + overage.",
         "at_the_table": ""
       }
     ]
@@ -637,7 +637,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Banner of Defiance: Once per session, you may spend 3 Resolve to plant your resolve as a Banner: for the rest of the scene, no ally within Near range can be reduced below 1 Stamina box by a single hit. Any hit that would reduce an ally to Broken reduces them to 1 box instead. You bear the remainder — your Stamina fills with the absorbed difference. Banner of Defiance does not prevent ongoing damage — only single-hit reduction.",
+        "text": "Banner of Defiance: Once per session, you may spend 3 Resolve to plant your resolve as a Banner: for the rest of the scene, no ally within Near range can be reduced below 1 Stamina box by a single hit. Any hit that would reduce an ally to Broken reduces them to 1 box instead. You bear the remainder — your Stamina fills with the absorbed difference. Banner of Defiance does not prevent ongoing damage — only single-hit reduction. Also War Cry: once per scene, 2 Resolve and an Action: allies in Near range +2 to their next attack this round.",
         "at_the_table": ""
       }
     ]
@@ -686,7 +686,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Oracle: Once per session, enter a trance (requires 10 minutes and 2 Resolve). The GM presents a vision of one future event in the campaign — a scene that will happen unless the characters act. The vision is accurate, specific, and complete — not symbolic or fragmented. The Seeker sees clearly, once. The Oracle's vision shows one event, not all possible futures. The event can still be prevented.",
+        "text": "Oracle: Once per session, enter a trance (requires 10 minutes and 2 Resolve). The GM presents a vision of one future event in the campaign — a scene that will happen unless the characters act. The vision is accurate, specific, and complete — not symbolic or fragmented. The Seeker sees clearly, once. The Oracle's vision shows one event, not all possible futures. The event can still be prevented. Also The Listener: once per scene, after 1 minute of quiet observation, ask three yes/no questions about something’s supernatural history.",
         "at_the_table": ""
       }
     ]
@@ -786,7 +786,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Deep Cover: Once per session, you may declare Deep Cover: for the rest of the session, all records, memories, and references to your true identity in the current setting are suppressed. NPCs who know you do not recognise you. Security systems do not flag you. This is not invisibility — it is a systematic erasure of your presence in this context. Ends if you reveal yourself, or at the start of the next session. Deep Cover affects the setting's information systems, not other PCs' player knowledge.",
+        "text": "Deep Cover: Once per session, you may declare Deep Cover: for the rest of the session, all records, memories, and references to your true identity in the current setting are suppressed. NPCs who know you do not recognise you. Security systems do not flag you. This is not invisibility — it is a systematic erasure of your presence in this context. Ends if you reveal yourself, or at the start of the next session. Deep Cover affects the setting's information systems, not other PCs' player knowledge. Also Burn the Asset: once per session, give up a Cover Story for one major piece of information, access or favor from it.",
         "at_the_table": ""
       }
     ]
@@ -836,7 +836,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "The Spider: Once per session, by spending a Quick Rest, you may leverage your information network to learn one secret the GM has established but not yet revealed — about any character, faction, or location in the current arc. The secret must be real and known by at least one NPC. You receive it as a confirmed fact, not a rumour. The Spider cannot reveal secrets that do not yet exist in the GM's notes.",
+        "text": "The Spider: Once per session, by spending a Quick Rest, you may leverage your information network to learn one secret the GM has established but not yet revealed — about any character, faction, or location in the current arc. The secret must be real and known by at least one NPC. You receive it as a confirmed fact, not a rumour. The Spider cannot reveal secrets that do not yet exist in the GM's notes. Also The Debt Web: once per session, an NPC you’ve met owes you a favor (never an enemy; never the same NPC twice).",
         "at_the_table": ""
       }
     ]
@@ -936,7 +936,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Masterpiece: Build one named item one Rank above your highest, or with one free Descriptor. It is yours, and it grows: it gains a Descriptor at the end of each later session, up to three. Your Jury-Rig gadgets no longer break.",
+        "text": "Masterpiece: Build one named item one Rank above your highest, or with one free Descriptor. It is yours, and it grows: it gains a Descriptor at the end of each later session, up to three. Your Jury-Rig gadgets no longer break. Also Masterwork: one item with a unique rule, which you can always rebuild in a Task Block.",
         "at_the_table": ""
       }
     ]

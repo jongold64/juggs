@@ -136,7 +136,12 @@ check('Old Element Source becomes Nature', clean(D, { powerSources: ['element'] 
 check('Second Stepped Feat instead of a free Specialty', R.featsTaken(D, make({ bonusFeat: 'toughened' })), ['toughened']);
 check('Not alongside a free Specialty', make({ bonusFeat: 'toughened', specialties: [{ id: 'basher', level: 1 }] }).bonusFeat, '');
 check('It must be Stepped', make({ bonusFeat: 'ghost' }).bonusFeat, '');
-check('Frenzy replaces the Berserker Feat', [D.featsById.has('frenzy'), D.featsById.has('berserker')], [true, false]);
+check('Frenzy is part of the Basher Specialty now', [D.featsById.has('frenzy'), D.specialtiesById.get('basher').steps[4].text.includes('Frenzy')], [false, true]);
+check('81 Feats: 56 Stepped, 25 Gated', [D.feats.length, D.feats.filter(f => f.kind === 'stepped').length], [81, 56]);
+check('No Feat requirement names a merged Feat', D.feats.some(f => /\b(Cleave|Rallying Cry|Unconquerable|Pharmacology|Neural Overload)\b/.test(f.prerequisite_text)), false);
+check('A merged Feat becomes its survivor', clean(D, { level: 3, feats: { 1: 'first-move', 3: 'cleave' } }).feats, { 1: 'danger-sense', 3: 'brutal-strike' });
+check('Two Feats merged into one empty a slot, with a note', (x => [x.feats, x.notes.includes('Danger Sense')])(clean(D, { level: 3, feats: { 1: 'first-move', 3: 'situational-awareness' } })), [{ 1: 'danger-sense' }, true]);
+check('A Specialty Mastery in a slot is emptied, with a note', (x => [x.capstone, x.notes.includes('Basher')])(clean(D, { level: 17, capstone: 'frenzy' })), ['', true]);
 check('Feat requiring a Role', R.checkRequirements(D.featsById.get('combat-triage').requires, R.requirementContext(D, make({ role: 'leader', focus: ['survive'] }), 1)).ok, true);
 
 // Requirements
@@ -157,7 +162,6 @@ check('A Feat taken at this level does not count for itself',
 // Feat slots
 const gated = D.feats.find(f => f.kind === 'gated');
 const stepped = D.feats.find(f => f.kind === 'stepped');
-check('Book counts: 90 Stepped and 46 Gated Feats (Dabbler took six; Radiant Authority went)', [D.feats.filter(f => f.kind === 'stepped').length, D.feats.filter(f => f.kind === 'gated').length], [90, 46]);
 check('Stepped Feats fit Level 1', R.slotAccepts(D, 1, stepped), true);
 check('Gated Feats wait for Level 11', [R.slotAccepts(D, 7, gated), R.slotAccepts(D, 11, gated)], [false, true]);
 check('A Stepped Feat shows its Steps by level', R.stepsAt(stepped, 9).length, 3);
@@ -178,7 +182,7 @@ check('Level 17 gives the Capstone, not a second Feat', [D.core.advancement.feat
 const old17 = clean(D, { level: 17, feats: { 1: 'toughened', 17: gated.id } });
 check('An old Gated Level 17 Feat becomes the Capstone', [old17.capstone, 17 in old17.feats], [gated.id, false]);
 check('An old Stepped Level 17 Feat moves to an open slot', clean(D, { level: 17, feats: { 1: 'toughened', 17: 'fleet' } }).feats, { 1: 'toughened', 3: 'fleet' });
-const full17 = clean(D, { level: 17, capstone: gated.id, feats: { 1: 'toughened', 3: 'fleet', 7: 'iron-will', 11: 'linguist', 15: 'light-sleeper', 17: 'first-move' } });
+const full17 = clean(D, { level: 17, capstone: gated.id, feats: { 1: 'toughened', 3: 'fleet', 7: 'iron-will', 11: 'linguist', 15: 'light-sleeper', 17: 'second-wind' } });
 check('No open slot: the old Level 17 Feat is noted', [17 in full17.feats, /Level 17 now gives one Feat/.test(full17.notes)], [false, true]);
 
 // Costs and standing

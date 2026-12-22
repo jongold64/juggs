@@ -795,3 +795,33 @@ No experience points. The GM tracks Milestones so the table can see how far the 
 - **Written in:** Player Book Lite (59 pages, was 58: a Specialties line under each Role), Book of Feats (63), Book of
   Powers (47), Quick Start Guide (14; PDF re-exported), the Build a Character and Advancement sheets (one page each).
   Backups end in `_Before_RoleSpecialties`.
+
+## Streamlining: near-twin Feats merged (C5) — 2026-12-21
+
+- **136 Feats → 81** (56 Stepped, 25 Gated). The author approved the merge groups, the folding of the Specialty
+  Masteries, "one Feat's worth" per merged Feat, and then the drafted text as written (`.scratch/C5_Feat_Merge_Drafts.md`,
+  not committed; the books hold the final words).
+- **26 Stepped merges**, each keeping the survivor's name: Danger Sense (← Situational Awareness, First Move), Iron
+  Will (← Unconquerable), Shrug It Off (← Mental Fortress), Versatile Training (← Sure Hands), Second Wind (← Rapid
+  Recovery), Pool Transfer (← Domain Adaptability, Spirit Over Flesh), Hard to Hit (← Serene Guard; pick the Domain),
+  Marked Prey (← Predator's Eye), Steady Aim (← Ricochet), Brutal Strike (← Cleave), Battle Fury (← Reckless Assault),
+  Fleet (← Skirmisher's Step), Weapon Specialist (← Finesse Fighter), Sharp Eye (← Analytical Eye, Field Analyst),
+  Read the Room (← Tactical Mind, Social Grace), Lore Master (← Deep Knowledge), Shadow Broker (← Network Runner,
+  Information Broker), Combat Triage (← Surgical Precision, Pharmacology), Net Diver (← Ghost Protocol, Adaptive
+  Countermeasures), System Exploit (← Neural Overload), Born Leader (← Rallying Cry), Steady Presence (← Courage Under
+  Fire), Silver Tongue (← Compelling Voice), Iron Negotiator (← Fear No One, Unreadable), Martial Training (← Combat
+  Conditioning), Unshakeable Faith (← Abjurer's Authority).
+- **7 Gated merges**: Legendary Endurance (← Berserker's Threshold), Unbreakable (← Resolve Incarnate), Uncanny
+  Reflexes (← Evasive Mastery), Ghost (← Ghost Step), Legendary Presence (← Untouchable Reputation), Social Supremacy
+  (← Ironclad Argument), Iron Body (← Arcane Warrior). Power Effort Mastery is gone: Effort Discipline already makes
+  every Effort cheaper.
+- **Specialty Masteries fold into Legendary Steps.** The 13 (Masterwork counted as the Artificer's) are no longer
+  Feats; each is added to its Specialty's Legendary Step ("Also …"). Guardian's addition is unnamed, because its
+  Veteran Step is already called Last Bastion.
+- **Requirements** that named a merged Feat point at the survivor: Titan Strike, Trauma Specialist, Warden of the
+  Group, Zero-Day, Master of Self. The Field Medic Archetype takes Second Wind (was Rapid Recovery).
+- **Builder.** Feats and Specialties re-imported from the books. Old saves: a merged Feat becomes its survivor; a slot
+  that would hold the same Feat twice is emptied, and a Mastery in a slot or as the Capstone is emptied, each with a
+  note.
+- **Written in:** Book of Feats Lite (43 pages, was 63), Book of Powers (45, was 47), Player Book Lite (59; Stepped
+  Feats at a Glance rebuilt, Field Medic's Feat). Backups end in `_Before_FeatMerge`.

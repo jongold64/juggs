@@ -98,6 +98,65 @@ function migrateFeats(feats) {
   return out;
 }
 
+// Near-twin Feats merged into one (2026-12-21), and Specialty Masteries folded into their Specialty's Legendary Step.
+export const MERGED_FEATS = {
+  'situational-awareness': 'danger-sense', 'first-move': 'danger-sense', unconquerable: 'iron-will',
+  'mental-fortress': 'shrug-it-off', 'sure-hands': 'versatile-training', 'rapid-recovery': 'second-wind',
+  'domain-adaptability': 'pool-transfer', 'spirit-over-flesh': 'pool-transfer', 'serene-guard': 'hard-to-hit',
+  'predators-eye': 'marked-prey', ricochet: 'steady-aim', cleave: 'brutal-strike', 'reckless-assault': 'battle-fury',
+  'skirmishers-step': 'fleet', 'finesse-fighter': 'weapon-specialist', 'analytical-eye': 'sharp-eye',
+  'field-analyst': 'sharp-eye', 'tactical-mind': 'read-the-room', 'social-grace': 'read-the-room',
+  'deep-knowledge': 'lore-master', 'network-runner': 'shadow-broker', 'information-broker': 'shadow-broker',
+  'surgical-precision': 'combat-triage', pharmacology: 'combat-triage', 'ghost-protocol': 'net-diver',
+  'adaptive-countermeasures': 'net-diver', 'neural-overload': 'system-exploit', 'rallying-cry': 'born-leader',
+  'courage-under-fire': 'steady-presence', 'compelling-voice': 'silver-tongue', 'fear-no-one': 'iron-negotiator',
+  unreadable: 'iron-negotiator', 'combat-conditioning': 'martial-training', 'abjurers-authority': 'unshakeable-faith',
+  'berserkers-threshold': 'legendary-endurance', 'resolve-incarnate': 'unbreakable', 'evasive-mastery': 'uncanny-reflexes',
+  'ghost-step': 'ghost', 'untouchable-reputation': 'legendary-presence', 'ironclad-argument': 'social-supremacy',
+  'arcane-warrior': 'iron-body', 'power-surge-mastery': 'surge-discipline',
+};
+export const MASTERIES = {
+  'last-bastion': 'Guardian', frenzy: 'Basher', phantom: 'Sharpshooter', 'bone-crusher': 'Brawler', 'war-cry': 'Warden',
+  'the-listener': 'Seeker', 'the-debt-web': 'Broker', 'burn-the-asset': 'Chameleon', 'living-conduit': 'Conduit',
+  'overwhelming-power': 'Invoker', 'reality-sculptor': 'Weaver', 'anti-magic-field': 'Theorist', masterwork: 'Artificer',
+};
+function mergeFeats(c, featById) {
+  const notes = [];
+  const name = id => featById(id)?.name || id;
+  const held = new Set();
+  if (isObj(c.feats)) {
+    for (const lv of Object.keys(c.feats).sort((a, b) => a - b)) {
+      const old = c.feats[lv];
+      if (old in MASTERIES) {
+        delete c.feats[lv];
+        notes.push(`Level ${lv}: that Specialty Mastery is now part of the ${MASTERIES[old]} Specialty's Legendary Step. The slot is open.`);
+        continue;
+      }
+      const f = MERGED_FEATS[old] || old;
+      if (held.has(f)) {
+        delete c.feats[lv];
+        notes.push(`Level ${lv}: that Feat merged into ${name(f)}, which you already have. The slot is open.`);
+        continue;
+      }
+      held.add(f);
+      c.feats[lv] = f;
+    }
+  }
+  if (c.bonusFeat in MERGED_FEATS) c.bonusFeat = MERGED_FEATS[c.bonusFeat];
+  if (c.bonusFeat && held.has(c.bonusFeat)) {
+    notes.push(`Your Stepped Feat in place of a Specialty merged into ${name(c.bonusFeat)}, which you already have. Choose another.`);
+    c.bonusFeat = '';
+  }
+  if (c.capstone in MASTERIES) {
+    notes.push(`Your Capstone, a Specialty Mastery, is now part of the ${MASTERIES[c.capstone]} Specialty's Legendary Step. Choose another.`);
+    c.capstone = '';
+  } else if (c.capstone in MERGED_FEATS) {
+    c.capstone = MERGED_FEATS[c.capstone];
+    if (held.has(c.capstone)) { notes.push(`Your Capstone merged into ${name(c.capstone)}, which you already have. Choose another.`); c.capstone = ''; }
+  }
+  if (notes.length) c.notes = [c.notes, ...notes.map(n => `Old save: ${n}`)].filter(Boolean).join('\n');
+}
+
 // The first open Feat slot from a level, then any open slot. Null when none is open.
 function openSlot(c, featLevels, from) {
   const level = Number.isInteger(c.level) ? c.level : 1;
@@ -239,6 +298,7 @@ export function migrate(raw, featLevels = [], featById = () => undefined) {
     if (isObj(c.feats)) for (const lv of Object.keys(c.feats)) if (c.feats[lv] in GONE_GATED) delete c.feats[lv];
     if (c.capstone in GONE_GATED) c.capstone = '';
   }
+  mergeFeats(c, featById);
   migrateRoles(c, featLevels);
   if (wasAscetic) keepAscetic(c, featLevels);
   moveSpecialties(c, featLevels);
