@@ -956,3 +956,17 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   (Shadow Step's +1 is in his Feats); Listed spells show their top Step (Odo's Light shows Rank 2, 2 Mana, where his
   stat block lists the free Step 1).
 - Backups end in `_Before_HeroSheets` (the hero PDFs in `_Backups/Quick_Start_Heroes_Before_HeroSheets`).
+
+## Glossary appendix (made 2026-12-22)
+
+The author asked for an appendix listing every JUGGS term with a short meaning and where to read the full rule.
+`WIP\JUGGS_Glossary.docx` (and `.pdf`, 14 pages) lists 231 rules terms from A to Z, each with its book, section
+heading and page. Filled in without a ruling (easy to change):
+
+- **Page numbers are the books' PDF pages**, since the books print no page numbers; the section heading is given too,
+  for printed copies. Pages will drift as the books change: rebuild the glossary after big edits.
+- **Long lists are not listed one by one.** Feats, Specialties, Origins, Backgrounds, Threads, skills, spells,
+  genres, monsters and vehicles point to their sections. Every Condition, Effect type, Boon and Bane option, Role,
+  tier, Ability Score and pool is listed.
+- Words with two meanings get two entries, marked: Morale (Ability) and Morale (tracker), Fear (situational) and
+  Fear (tracker), Exposed and Exposed (Bane), Force (Effect) and Force (upgrade).
