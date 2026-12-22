@@ -319,6 +319,36 @@
       "effect": "Ask the GM one question about the scene or a target, and get a true answer"
     },
     {
+      "id": "hinder",
+      "name": "Hinder",
+      "effect": "The target gains one Condition that fits the attack, until the end of its next turn"
+    },
+    {
+      "id": "disarm",
+      "name": "Disarm",
+      "effect": "Knock away or take one thing the target holds"
+    },
+    {
+      "id": "amplify",
+      "name": "Amplify",
+      "effect": "A Power cast with this roll gains one Reach, Targets or Duration upgrade, free (Near to Far, one target to several, instant to the scene)"
+    },
+    {
+      "id": "efficient",
+      "name": "Efficient",
+      "effect": "Unmark half the boxes you paid for this roll’s Effort and Technique, rounded down (at least 1)"
+    },
+    {
+      "id": "win-them-over",
+      "name": "Win Them Over",
+      "effect": "A successful social Press lands one band further on the Social Result Table, and you get +2 to your next social roll against that target this scene"
+    },
+    {
+      "id": "bank-it",
+      "name": "Bank It",
+      "effect": "Gain a Boon Token, if you hold none"
+    },
+    {
       "id": "grace",
       "name": "Grace",
       "effect": "Give any one of the above to an ally in Near range instead of taking it yourself"

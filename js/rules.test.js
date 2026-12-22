@@ -201,6 +201,7 @@ check('Deflect adds the tier bonus', R.deflectFor(D, make({ base: spread, level:
 check('No Cash on Hand multipliers left', D.core.wealth_tiers.some(t => 'cash_on_hand' in t), false);
 check('Legendary gear from Wealth Tier 7', D.core.wealth_tiers[6].gear_ceiling.includes('Legendary'), true);
 check('Boon Menu has no Tempo at Novice', R.boonMenu(D, 1).some(b => b.id === 'tempo'), false);
+check('Boon Menu has 16 options, Grace last', [R.boonMenu(D, 20).length, R.boonMenu(D, 20).at(-1).id], [16, 'grace']);
 check('Boon choices by tier', D.core.tiers.map(t => t.boon_choices), [1, 1, 2, 2, 3]);
 check('Bane Menu choices by tier', D.core.tiers.map(t => t.bane_choices), [0, 1, 2, 2, 3]);
 check('Maneuvers are Techniques: Rank = old cost', D.maneuvers.filter(m => m.rank).map(m => m.rank).every(r => r === 1 || r === 2), true);

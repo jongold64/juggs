@@ -825,3 +825,22 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   note.
 - **Written in:** Book of Feats Lite (43 pages, was 63), Book of Powers (45, was 47), Player Book Lite (59; Stepped
   Feats at a Glance rebuilt, Field Medic's Feat). Backups end in `_Before_FeatMerge`.
+
+## Boon Menu expanded: 10 options to 16 (decided 2026-12-22)
+
+- **Six new options**, placed before Grace (so Grace can hand any of them to an ally):
+  - **Hinder:** the target gains one Condition that fits the attack, until the end of its next turn.
+  - **Disarm:** knock away or take one thing the target holds.
+  - **Amplify:** a Power cast with this roll gains one Reach, Targets or Duration upgrade, free (Near to Far, one target
+    to several, instant to the scene). The author's own option ("a spell effect extends one rung").
+  - **Efficient:** unmark half the boxes you paid for this roll's Effort and Technique, rounded down (at least 1). Half,
+    not 1 box, so it is not weaker than Recovery.
+  - **Win Them Over:** a successful social Press lands one band further on the Social Result Table, and you get +2 to
+    your next social roll against that target this scene.
+  - **Bank It:** gain a Boon Token, if you hold none.
+- **Filled in without a ruling (easy to change):** an Amplify upgrade is free and doesn't count toward the Power's Rank;
+  in a chase, Hinder makes the opponent Slowed until the end of its next turn, Disarm makes it drop or lose one thing it
+  carries, Amplify, Efficient and Bank It work as written, and Win Them Over has no chase reading. On the GM Screen the
+  new options are spread over the tier rows of the Boon table, which only lays the menu out.
+- **Written in:** Player Book Lite (60 pages, was 59), Quick Start Guide (14; PDF re-exported), GM Screen (1). Backups
+  end in `_Before_BoonMenu`. Builder: `core.json` boon_menu, the sheet's Boon line and the Rules tab.
