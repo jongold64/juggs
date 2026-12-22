@@ -329,8 +329,8 @@
       "effect": "Knock away or take one thing the target holds"
     },
     {
-      "id": "amplify",
-      "name": "Amplify",
+      "id": "extend",
+      "name": "Extend",
       "effect": "A Power cast with this roll gains one Reach, Targets or Duration upgrade, free (Near to Far, one target to several, instant to the scene)"
     },
     {

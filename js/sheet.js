@@ -111,7 +111,7 @@ export function renderSheet(D, c) {
   const SHORT = { momentum: '+2 to all rolls until the end of your next turn', recovery: 'unmark 1 box', tempo: '+1 Action, once per round', clarity: 'clear a Condition on you',
                   guard: '+2 Deflect and Defend', opening: 'next ally on the target +2', 'break-through': 'hit ignores DR, once per round',
                   reset: 'regain a Reaction, once per round', 'keen-eye': 'one true answer', hinder: 'one fitting Condition on the target',
-                  disarm: 'knock away a held thing', amplify: 'one free Reach, Targets or Duration upgrade', efficient: 'half the paid boxes back',
+                  disarm: 'knock away a held thing', extend: 'one free Reach, Targets or Duration upgrade', efficient: 'half the paid boxes back',
                   'win-them-over': 'one band further, +2 next social roll', 'bank-it': 'gain a Boon Token', grace: 'give one to an ally in Near range' };
   const boonBox = `<section class="s-box s-wide s-compact"><h3>Boon <span class="s-hint">natural ${tier.boon_threshold === 20 ? '20' : `${tier.boon_threshold}–20`}</span></h3>
     <p class="s-boon-line">Pick <b>${tier.boon_choices === 1 ? 'one' : tier.boon_choices}</b> (never the same twice):

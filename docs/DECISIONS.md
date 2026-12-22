@@ -831,16 +831,36 @@ No experience points. The GM tracks Milestones so the table can see how far the 
 - **Six new options**, placed before Grace (so Grace can hand any of them to an ally):
   - **Hinder:** the target gains one Condition that fits the attack, until the end of its next turn.
   - **Disarm:** knock away or take one thing the target holds.
-  - **Amplify:** a Power cast with this roll gains one Reach, Targets or Duration upgrade, free (Near to Far, one target
-    to several, instant to the scene). The author's own option ("a spell effect extends one rung").
+  - **Extend:** a Power cast with this roll gains one Reach, Targets or Duration upgrade, free (Near to Far, one target
+    to several, instant to the scene). The author's own option ("a spell effect extends one rung"). First written as
+    Amplify; renamed (2026-12-22) because the Invoker's Novice ability is already called Amplify.
   - **Efficient:** unmark half the boxes you paid for this roll's Effort and Technique, rounded down (at least 1). Half,
     not 1 box, so it is not weaker than Recovery.
   - **Win Them Over:** a successful social Press lands one band further on the Social Result Table, and you get +2 to
     your next social roll against that target this scene.
   - **Bank It:** gain a Boon Token, if you hold none.
-- **Filled in without a ruling (easy to change):** an Amplify upgrade is free and doesn't count toward the Power's Rank;
+- **Filled in without a ruling (easy to change):** an Extend upgrade is free and doesn't count toward the Power's Rank;
   in a chase, Hinder makes the opponent Slowed until the end of its next turn, Disarm makes it drop or lose one thing it
-  carries, Amplify, Efficient and Bank It work as written, and Win Them Over has no chase reading. On the GM Screen the
+  carries, Extend, Efficient and Bank It work as written, and Win Them Over has no chase reading. On the GM Screen the
   new options are spread over the tier rows of the Boon table, which only lays the menu out.
 - **Written in:** Player Book Lite (60 pages, was 59), Quick Start Guide (14; PDF re-exported), GM Screen (1). Backups
   end in `_Before_BoonMenu`. Builder: `core.json` boon_menu, the sheet's Boon line and the Rules tab.
+
+## Quick Start heroes: Threads and a refresh (decided 2026-12-22)
+
+- **Threads:** Brannoc, Rival (the captain of his old company, who kept its colors and its contracts) · Hroth, Lost kin
+  (her longship crew, scattered when it sank) · Ysolt, Oath (to the Ashen Rose, to find the Crown) · Odo, Haunted (an
+  ancestor followed him out of Karrak Deep to collect the family debt) · Quillon, Debt (the Collegium bursar) · Pip,
+  Secret (a year of Velvet Hand dues covered by forged receipts) · Wren, Prophecy (a Greycloak seer says Wren will be
+  there when the Thornwood falls) · Lysander, Wanted (by the Saltmarch courts, over the ballad). Each hero page has a
+  Thread row, and the guide says a Thread brought in by the GM earns a Boon Token; the Boon table's Bank It explains
+  how to spend one.
+- **Empty Focus slots from the Cast merge:** Ysolt takes Lead, Quillon takes Ritual (+8).
+- **Wren:** Combat (Ranged) is a Focus Skill in place of Combat (Melee) (bow +8, knife +5, Evasion +5, Melee +4).
+- **Refreshed to the current rules** (checked in the builder: all eight are legal): one Specialty ability at Novice
+  (Hroth's Knockback, Odo's Effort Reading, Lysander's Presence Lock); Origin traits (Giantborn's Prone immunity,
+  Stoneborn's darkvision, Sylvan's Charm resistance); Pip's numbers after the move to Chameleon (Short sword +5,
+  Evasion +6, Melee +3); Lysander's Cast +5 and Basic Cast +6; Quillon's Adaptable pick is Cast.
+- **Written in:** Quick Start Guide (14 pages; PDF re-exported), the eight Quick Start Heroes handouts rebuilt from
+  the guide's pages (1 page each; PDFs re-exported), the Extend rename in the Player Book and GM Screen. Backups end in
+  `_Before_HeroThreads` (the old handouts are in `_Backups/Quick_Start_Heroes_Before_HeroThreads`).
