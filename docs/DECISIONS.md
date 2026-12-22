@@ -920,3 +920,20 @@ No experience points. The GM tracks Milestones so the table can see how far the 
 - **Builder:** `core.json` `free_rungs` (levels and ceilings) and the technique rule; the Extend Boon and the
   Controller's Step 1; the Power maker lowers a made Power's Rank by the free rungs it can use; the Powers tab, the
   rules cheat sheet and the sheet's Defenses line show the free rungs.
+
+## Quick Start heroes: labeled pages (decided 2026-12-22)
+
+- **Each hero page labels its parts.** The single "Who" line and the "What you can do" row are replaced by six labeled
+  rows, in this order: **Origin**, **Background**, **Role**, **Specialty**, **Feat**, **Thread**. Each row gives the
+  name in bold, then what it does. The rest of the page (Abilities, Pools, Track, Defenses, Attacks, Skills,
+  Techniques or Spells, Gear) is unchanged.
+- **Background Talents added.** They were missing from all eight pages: Brannoc (Soldier: a once-per-scene order that
+  moves an ally 1 band), Hroth (Savage), Ysolt (Temple Trained: the Ashen Rose), Odo (Celebrant), Quillon (Academic),
+  Pip (Outlaw), Wren (Trained by Nature), Lysander (Criminal), each shortened from the Background's Talent.
+- **Fixes:** Ysolt's Shield Bash moves from Spells to its own Techniques row; her Dragon's breath is marked
+  (Drakeblood). Odo's Feat reads in full instead of "as the Paladin", so his handout stands alone. Odo's Stoneborn
+  line is shortened (the hidden-space clause dropped) and his Sanctuary and Light share a line, so the page still fits.
+- **Guide:** a "Reading a hero page" key (Origin, Background, Role, Specialty, Feat, Thread, Techniques, Spells) after
+  the Thread paragraph; Choose a Hero now starts a fresh page, so the roster and the key share one. Quick Start Guide
+  15 pages (was 14); handouts 1 page each; PDFs re-exported. Backups end in `_Before_HeroLabels` (the handouts in
+  `_Backups/Quick_Start_Heroes_Before_HeroLabels`).
