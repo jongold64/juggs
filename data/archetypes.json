@@ -72,7 +72,7 @@
   {
     "id": "fighter",
     "name": "Fighter",
-    "role": "striker",
+    "role": "defender",
     "specialty": "guardian",
     "aptitude": "soldier",
     "signature_effect": "knockdown",
@@ -107,7 +107,7 @@
   {
     "id": "paladin",
     "name": "Paladin",
-    "role": "defender",
+    "role": "leader",
     "specialty": "warden",
     "aptitude": "celebrant",
     "signature_effect": "radiant",
@@ -128,7 +128,7 @@
   {
     "id": "wayfinder",
     "name": "Wayfinder",
-    "role": "infiltrator",
+    "role": "expert",
     "specialty": "seeker",
     "aptitude": "explorer",
     "signature_effect": "force",
@@ -145,7 +145,7 @@
   {
     "id": "rogue",
     "name": "Rogue",
-    "role": "infiltrator",
+    "role": "striker",
     "specialty": "duelist",
     "aptitude": "criminal",
     "signature_effect": "feint",
@@ -181,7 +181,7 @@
   {
     "id": "spy",
     "name": "Spy",
-    "role": "face",
+    "role": "infiltrator",
     "specialty": "chameleon",
     "aptitude": "criminal",
     "signature_effect": "psychic",
@@ -233,7 +233,7 @@
     "id": "polymath",
     "name": "Polymath",
     "role": "expert",
-    "specialty": "broker",
+    "specialty": "theorist",
     "aptitude": "jack-of-all-trades",
     "signature_effect": "force",
     "focus_skills": [
@@ -250,7 +250,7 @@
     "id": "netrunner",
     "name": "Netrunner",
     "role": "expert",
-    "specialty": "chameleon",
+    "specialty": "artificer",
     "aptitude": "operative",
     "signature_effect": "electric",
     "focus_skills": [
@@ -286,7 +286,7 @@
     "id": "combat-medic",
     "name": "Combat Medic",
     "role": "leader",
-    "specialty": "guardian",
+    "specialty": "warden",
     "aptitude": "soldier",
     "signature_effect": "knockdown",
     "focus_skills": [
@@ -304,7 +304,7 @@
     "id": "psion",
     "name": "Psion",
     "role": "controller",
-    "specialty": "anchor",
+    "specialty": "invoker",
     "aptitude": "academic",
     "signature_effect": "psychic",
     "focus_skills": [
@@ -384,7 +384,7 @@
     "id": "spirit-healer",
     "name": "Spirit Healer",
     "role": "leader",
-    "specialty": "anchor",
+    "specialty": "conduit",
     "aptitude": "shaman",
     "signature_effect": "healing",
     "focus_skills": [

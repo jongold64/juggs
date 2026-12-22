@@ -205,7 +205,7 @@
     },
     "governing_ability": "Any of the nine. Can be changed once per tier with GM approval.",
     "gated_from_level": 11,
-    "specialty_rule": "Your first Specialty is free at creation, and may instead be a second Stepped Feat. Any further Specialty uses a Feat slot. Its Abilities arrive by tier."
+    "specialty_rule": "Each Role has its own Specialties. Your first Specialty is free at creation and comes from your Role's list; it may instead be a second Stepped Feat. Any further Specialty uses a Feat slot and may come from any Role. Its Abilities arrive by tier."
   },
   "pools": {
     "start": 15,

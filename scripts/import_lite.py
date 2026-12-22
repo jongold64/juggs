@@ -181,7 +181,8 @@ def specialties_from(blocks):
                 m = re.fullmatch(r'(\w+) \(Level (\d+)\)', row[0])
                 text, table = split_table_text(row[1])
                 steps.append({'tier': m[1], 'level': int(m[2]), 'text': text, 'at_the_table': table})
-            cur = out[name] = {'steps': steps, 'summary': '', 'synergy': None, 'fallout': ''}
+            role = next((p[:-len(' Role')] for p in b.rows[0][0].split(' · ') if p.endswith(' Role')), None)
+            cur = out[name] = {'steps': steps, 'summary': '', 'synergy': None, 'fallout': '', 'role': role}
         elif cur and b.kind == 'p':
             if b.text.startswith('Fallout'):
                 cur['fallout'] = b.text.split(':', 1)[1].strip()
@@ -302,6 +303,7 @@ def main(books, data):
 
     feats = feats_from(feats_book, False) + feats_from(powers_book, True)
     specialties = load('specialties')
+    roles = {r['name']: r['id'] for r in load('roles')}
     reader = Reader({f['name']: f['id'] for f in feats}, {s['name']: s['id'] for s in specialties},
                     {r['name']: r['id'] for r in load('roles')}, {s['name']: s['id'] for s in load('skills')})
     for f in feats:
@@ -321,6 +323,8 @@ def main(books, data):
         s['steps'] = got['steps']
         s['summary'] = got['summary']
         s['fallout'] = got['fallout']
+        if got['role']:
+            s['role'] = roles[got['role']]
         # Synergies were folded into the Heroic Step (2026-12-21); a Synergy back in the books comes back here.
         s['synergy'] = ({**(s.get('synergy') or {}), 'condition_text': got['synergy'][0], 'effect': got['synergy'][1]}
                         if got['synergy'] else None)

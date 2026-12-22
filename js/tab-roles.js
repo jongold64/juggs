@@ -112,6 +112,7 @@ function renderRoleList(D, c) {
       <p>${role.requires.length ? reqStatus(D, startCheck) : '<span class="hint">No prerequisite.</span>'}
         ${role.prerequisite_text && role.prerequisite_text !== 'No prerequisite' ? `<span class="hint">(${esc(role.prerequisite_text)})</span>` : ''}</p>
       ${tierSteps(role, c.level)}
+      <p><b>Specialties:</b> ${D.specialties.filter(s => s.role === role.id).map(s => esc(s.name)).join(', ')}</p>
       ${preset ? `<p class="hint"><b>Suggested Build:</b> ${esc(D.specialtiesById.get(preset.specialty)?.name || '')} Specialty ·
         ${esc(D.aptitudesById.get(preset.aptitude)?.name || '')} Background · ${esc(D.effectsById.get(preset.signature_effect)?.name || '')} ·
         Focus: ${preset.focus_skills.map(s => esc(D.skillsById.get(s).name)).join(', ')}</p>` : ''}
@@ -136,15 +137,16 @@ function renderSpecialtyList(D, c) {
   const held = R.specialtiesHeld(D, c).map(s => s.id);
   const ctx = R.requirementContext(D, c, c.level);
   const openSlots = R.levelsUpTo(D.core.advancement.feat_levels, c.level).filter(lv => !c.feats[lv]);
-  const cards = D.specialties.map(sp => {
+  const byRole = D.roles.flatMap(r => D.specialties.filter(s => s.role === r.id));
+  const cards = byRole.map(sp => {
     const syn = sp.synergy?.requires ? R.checkClause(sp.synergy.requires, ctx) : null;
     const buttons = [];
     if (!held.includes(sp.id)) {
-      if (!c.specialties[0]) buttons.push(btn('Take as your free Specialty', 'take-spec', sp.id));
-      else for (const lv of openSlots) buttons.push(btn(`Take with the Level ${lv} Feat slot`, 'take-feat', `${lv}:specialty:${sp.id}`));
+      if (!c.specialties[0] && sp.role === c.role) buttons.push(btn('Take as your free Specialty', 'take-spec', sp.id));
+      if (c.specialties[0] || sp.role !== c.role) for (const lv of openSlots) buttons.push(btn(`Take with the Level ${lv} Feat slot`, 'take-feat', `${lv}:specialty:${sp.id}`));
     }
     return `<details class="rf-card"${held.includes(sp.id) ? ' open' : ''}><summary><b>${esc(sp.name)}</b>
-        <span class="hint">${esc(cap(sp.category))} · ${sp.governing.map(a => D.abilitiesById.get(a).name).join(' or ')} · ${cap(sp.pool)}</span>
+        <span class="hint">${esc(D.rolesById.get(sp.role).name)} · ${esc(cap(sp.category))} · ${sp.governing.map(a => D.abilitiesById.get(a).name).join(' or ')} · ${cap(sp.pool)}</span>
         ${held.includes(sp.id) ? '<span class="good">Yours</span>' : ''}</summary>
       <p class="hint">${esc(sp.summary || '')} Bonus Focus Skills: ${sp.bonus_skills.map(s => esc(D.skillsById.get(s)?.name || s)).join(', ')}.</p>
       ${tierSteps(sp, c.level)}

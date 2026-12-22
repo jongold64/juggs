@@ -311,6 +311,13 @@ check('Old Masterwork armor becomes Masterwork', clean(D, { armor: { weight: 'li
 check('Old Powered type becomes Masterwork', clean(D, { armor: { type: 'powered' } }).armor.type, 'masterwork');
 check('Old Air Signature becomes Force', clean(D, { signature: { offensive: 'air', extra: ['air'] } }).signature.offensive, 'force');
 check('Air is merged into Force', D.effectsById.has('air'), false);
+check('Every Specialty sits under one Role', D.roles.map(r => D.specialties.filter(s => s.role === r.id).length), [4, 2, 3, 2, 2, 3, 3]);
+check('Archetypes and Suggested Builds pair a Role with its own Specialty',
+  [...D.archetypes, ...D.presets].every(x => D.specialtiesById.get(x.specialty).role === x.role), true);
+check('A free Specialty from another Role is flagged',
+  R.featProblems(D, make({ role: 'striker', specialties: [{ id: 'guardian', level: 1 }] })).some(p => p.startsWith('Guardian is a Defender Specialty')), true);
+check('A Specialty from another Role is fine in a Feat slot',
+  R.featProblems(D, make({ role: 'striker', specialties: [{ id: 'basher', level: 1 }], feats: { 1: 'specialty:guardian' } })), []);
 check('Background Talent', typeof D.aptitudesById.get('soldier').talent, 'string');
 check('Old Legendary armor stays Legendary', clean(D, { armor: { weight: 'heavy', quality: 'legendary' } }).armor.type, 'legendary');
 check('No armor', clean(D, { armor: { type: '' } }).armor, null);

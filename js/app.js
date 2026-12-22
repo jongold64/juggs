@@ -345,8 +345,9 @@ function renderCharacter() {
     ${D.presetsById.has(role.id) ? `<button type="button" data-preset="${role.id}">Use the Suggested Build</button>
       <span class="hint">Sets Background, Specialty, Focus Skills, Signature Effect and Power Source.</span>` : ''}</div>` : '';
 
-  const specOpts = [...new Set(D.specialties.map(s => s.category))].map(cat => [cap(cat), D.specialties
-    .filter(s => s.category === cat).map(s => ({ value: s.id, label: s.name }))]);
+  // The free Specialty comes from the Role's list; a further one, in a Feat slot, may come from any Role.
+  const roleSpecs = D.specialties.filter(s => s.role === c.role || s.id === c.specialties[0]?.id);
+  const specOpts = [[role ? `${role.name} Specialties` : 'Choose a Role first', roleSpecs.map(s => ({ value: s.id, label: s.name }))]];
   const spec1 = c.specialties[0];
   const specInfo = s => {
     const sp = D.specialtiesById.get(s?.id);
@@ -371,7 +372,7 @@ function renderCharacter() {
     ${specInfo(spec1)}
     ${spec1 ? '' : `<label class="field">Or a second Stepped Feat instead <select data-bind="bonusFeat">${groupedOptions(R.FEAT_GROUPS.map(([dom, name]) =>
       [name, D.feats.filter(f => f.domain === dom && f.kind === 'stepped').map(f => ({ value: f.id, label: f.name }))]), c.bonusFeat, 'None')}</select></label>`}
-    <p class="hint">Any further Specialty uses a Feat slot: take it on the Advancement or Roles &amp; Feats tab.</p>
+    <p class="hint">Any further Specialty uses a Feat slot and may come from any Role: take it on the Advancement or Roles &amp; Feats tab.</p>
     ${problems(R.featProblems(D, c))}
     <label class="field">Signature <select data-bind="signature.offensive">${groupedOptions([['Effects', effectOpts],
       ['Maneuvers', D.maneuvers.map(m => ({ value: m.id, label: m.name }))]], c.signature.offensive, 'None')}</select></label>
@@ -469,7 +470,8 @@ function featOptions(level) {
     const check = R.checkRequirements(r.requires, ctx);
     return { value: `role:${r.id}`, label: `${mark(check)} ${r.name}`, disabled: check.ok === false && c.feats[level] !== `role:${r.id}` };
   })]);
-  groups.push(['A further Specialty', D.specialties.filter(s => !held.has(s.id)).map(s => ({ value: `specialty:${s.id}`, label: s.name }))]);
+  groups.push(['A further Specialty', D.specialties.filter(s => !held.has(s.id))
+    .map(s => ({ value: `specialty:${s.id}`, label: `${s.name} (${D.rolesById.get(s.role).name})` }))]);
   return groups;
 }
 

@@ -770,3 +770,28 @@ No experience points. The GM tracks Milestones so the table can see how far the 
 - **Written in:** Player Book Lite (58 pages; new Chapter 4c: Threads), GM Guide Lite (25), the Origins and Build a
   Character sheets (one page each). Backups end in `_Before_Threads`. Not updated: the Quick Start Guide heroes have
   no Thread yet, and the Quick Start Heroes handouts.
+
+## Streamlining: Specialties sit under Roles (C4) — 2026-12-21
+
+- **Each Specialty belongs to one Role.** Your free Specialty comes from your Role's list (still optional, and may
+  still be a second Stepped Feat instead). A further Specialty in a Feat slot may come from any Role. Roles and
+  Specialties keep their own Steps; a Specialty keeps its kind (Combat, Spiritual, Social, Technical, Magical) for
+  the Cross-Specialty Feats.
+- **The lists** (approved): Striker — Basher, Brawler, Duelist, Ascetic · Defender — Guardian, Anchor ·
+  Controller — Invoker, Weaver · Leader — Martyr, Warden, Conduit · Infiltrator — Sharpshooter, Chameleon ·
+  Face — Orator, Broker, Confidant · Expert — Artificer, Theorist, Seeker.
+- **Archetypes re-paired to fit** (approved in principle; the pairings are mine): Fighter Defender + Guardian,
+  Paladin Leader + Warden, Wayfinder Expert + Seeker, Rogue Striker + Duelist, Spy Infiltrator + Chameleon, Polymath
+  Expert + Theorist, Netrunner Expert + Artificer, Combat Medic Leader + Warden, Psion Controller + Invoker, Spirit
+  Healer Leader + Conduit. The Infiltrator's Suggested Build takes Chameleon instead of Duelist.
+- **Quick Start heroes** (filled in without a ruling; easy to change): they keep their Roles and change Specialty —
+  Brannoc Duelist (was Guardian), Ysolt Anchor (was Warden), Quillon Invoker (was Theorist), Pip Chameleon (was
+  Duelist), Wren Seeker (was Sharpshooter; the Longbow loses Sniper's +1 at Far). Their skill lines do not change:
+  the new Specialty's bonus skills overlap the same number of skills, and the lasting +1s land where the old Focus
+  ranks were. Each hero's Specialty line shows the new Novice ability; play tips follow.
+- **Builder.** Specialties carry `role`; the free Specialty list shows only your Role's; a mismatch (an old save)
+  is flagged, not changed; further Specialties are labeled with their Role. `import_lite.py` reads the Role from the
+  Specialty header ("Basher · Striker Role · Strength · Stamina").
+- **Written in:** Player Book Lite (59 pages, was 58: a Specialties line under each Role), Book of Feats (63), Book of
+  Powers (47), Quick Start Guide (14; PDF re-exported), the Build a Character and Advancement sheets (one page each).
+  Backups end in `_Before_RoleSpecialties`.

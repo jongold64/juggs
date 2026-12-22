@@ -168,6 +168,7 @@ def main(folder):
         ck.ref(w, s.get('governing', []), abilities, 'Ability Score')
         ck.ref(w, s.get('pool'), POOLS, 'pool')
         ck.ref(w, s.get('bonus_skills', []), skills, 'skill')
+        ck.ref(w, s.get('role'), ctx['roles'], 'Role')
         if len(s.get('bonus_skills', [])) != 2:
             ck.err(w, 'needs exactly 2 bonus skills')
         if [x.get('level') for x in s.get('steps', [])] != [1, 5, 9, 13, 17]:
@@ -196,6 +197,9 @@ def main(folder):
         w = f'presets.json {p["id"]}'
         ck.ref(w, p.get('role'), ctx['roles'], 'Role')
         ck.ref(w, p.get('specialty'), ctx['specialties'], 'Specialty')
+        sp = ctx['specialties'].get(p.get('specialty')) or {}
+        if sp.get('role') != p.get('role'):
+            ck.err(w, 'its Specialty belongs to another Role')
         ck.ref(w, p.get('aptitude'), aptitudes, 'Aptitude')
         ck.ref(w, p.get('signature_effect'), effects, 'Effect')
         ck.ref(w, p.get('power_sources') or [], sources, 'Power Source')
@@ -296,6 +300,9 @@ def main(folder):
         w = f'archetypes.json {a["id"]}'
         ck.ref(w, a.get('role'), ctx['roles'], 'Role')
         ck.ref(w, a.get('specialty'), ctx['specialties'], 'Specialty')
+        sp = ctx['specialties'].get(a.get('specialty')) or {}
+        if sp.get('role') != a.get('role'):
+            ck.err(w, 'its Specialty belongs to another Role')
         ck.ref(w, a.get('aptitude'), aptitudes, 'Background')
         ck.ref(w, a.get('focus_skills', []), skills, 'skill')
         ck.ref(w, a.get('power_sources', []), sources, 'Power Source')

@@ -356,6 +356,11 @@ export function featProblems(D, c) {
     const feat = D.featsById.get(f);
     if (feat && !slotAccepts(D, Number(lv), feat)) out.push(`Level ${lv}: ${feat.name} is a Gated Feat, available from Level ${D.core.advancement.gated_from_level}.`);
   }
+  const free = D.specialtiesById.get(c.specialties?.[0]?.id);
+  if (free && c.role && free.role !== c.role) {
+    out.push(`${free.name} is a ${D.rolesById.get(free.role).name} Specialty: your free Specialty comes from your Role's list. `
+      + 'Choose another, or take it in a Feat slot.');
+  }
   for (const s of (c.specialties || []).slice(1)) {
     const name = D.specialtiesById.get(s.id)?.name;
     if (name) out.push(`${name}: a further Specialty needs a Feat slot, and no slot is open.`);
