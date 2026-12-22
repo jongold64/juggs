@@ -20,7 +20,7 @@
       "Svirfneblin",
       "Duergar"
     ],
-    "trait": "See in any light short of total darkness. Once per scene, sense the shape and soundness of worked stone or raw earth you are touching.",
+    "trait": "See in total darkness, but not magical darkness. You can’t be knocked Prone while standing on stone or earth. Once per scene, sense the shape and soundness of worked stone or raw earth you are touching, and any hidden space in it.",
     "notes": "Thick-boned mountain folk. Slow, immovable, and hard to surprise underground."
   },
   {
@@ -85,7 +85,7 @@
       "Eladrin",
       "Sidhe"
     ],
-    "trait": "See in any light short of total darkness. Once per scene, the GM tells you one true thing about the natural environment you are standing in.",
+    "trait": "See in any light short of total darkness. Magic of Rank 1 or 2 can’t Charm you. Once per scene, the GM tells you one true thing about the natural environment you are standing in.",
     "notes": "Thin, wiry, and long-lived. Sharp senses paid for with a slighter frame."
   },
   {
@@ -97,7 +97,7 @@
       "Catfolk",
       "Beastkin"
     ],
-    "trait": "See in total darkness to Near range. Never suffer falling damage from two range bands or less. Sensitive to loud noise — Deafened DCs against you are 2 lower.",
+    "trait": "See in total darkness to Near range. Never suffer falling damage from two range bands or less. Once per scene, act first in a round, whatever the Initiative. Sensitive to loud noise — Deafened DCs against you are 2 lower.",
     "notes": "Feline and quick, with reflexes that fire before judgment does."
   },
   {
@@ -121,7 +121,7 @@
       "Kobold",
       "Ratfolk"
     ],
-    "trait": "See in any light short of total darkness. +2 to Stealth in crowded, cluttered, or underground environments.",
+    "trait": "See in total darkness, but not magical darkness. +2 to Stealth in crowded, cluttered, or underground environments. Once per scene, leave a Contested Zone with no Action and no Bane.",
     "notes": "Wiry scavengers built for tight spaces and quick exits."
   },
   {
@@ -134,7 +134,7 @@
       "Ogre",
       "Half-Giant"
     ],
-    "trait": "Count as one size larger for lifting, carrying, and grappling. Natural hide grants DR 1 against Physical damage.",
+    "trait": "Count as one size larger for lifting, carrying, and grappling. Natural hide grants DR 1 against Physical damage. Once per scene, a Maneuver that would move you or knock you Prone fails.",
     "notes": "Massive and thick-skinned. The world arrives slowly and is dealt with directly."
   },
   {
@@ -158,7 +158,7 @@
       "Treant-kin",
       "Plant folk"
     ],
-    "trait": "Need no food while you spend an hour in sunlight each day. Once per session, root in place — you cannot move, but gain DR 2 and immunity to Prone until you uproot. Fire Effects deal +2 to you.",
+    "trait": "Need no food while you spend an hour in sunlight each day. Once per scene, root in place — you cannot move, but gain DR 2 and immunity to Prone until you uproot. Fire Effects deal +2 to you.",
     "notes": "Bark-skinned and slow-growing. Patient in a way that unsettles people."
   },
   {
@@ -171,7 +171,7 @@
       "Sahuagin",
       "Locathah"
     ],
-    "trait": "Breathe water as easily as air. Immune to pressure and to Weakened from cold. Moving through water costs nothing; moving across dry ground in heat costs 1 extra Action per range band.",
+    "trait": "See in total darkness, but not magical darkness. Breathe water as easily as air. Immune to pressure and to Weakened from cold. Moving through water costs nothing; moving across dry ground in heat costs 1 extra Action per range band. Once per scene, move two range bands through water as a Free Action, bringing one willing ally.",
     "notes": "Pale, smooth-skinned, and built for depth. Relentless the way water is."
   },
   {
@@ -183,7 +183,7 @@
       "Shardmind",
       "Crystal-born"
     ],
-    "trait": "Your body refracts. Once per scene, split an incoming Effect — halve its damage and redirect the other half to one adjacent target. Sonic Effects deal +2 to you.",
+    "trait": "Your body refracts: DR 1 against Radiant and Fire Effects, because light passes through you. Once per scene, split an incoming Effect — halve its damage and redirect the other half to one adjacent target. Sonic Effects deal +2 to you.",
     "notes": "Grown rather than born. A conduit for things that need one."
   },
   {
@@ -195,7 +195,7 @@
       "Fungal kin",
       "Hivemind"
     ],
-    "trait": "Once per scene, touch a living thing and learn one true fact it knows. Immune to Poisoned and to all disease. Radiant Effects deal +2 to you.",
+    "trait": "See in total darkness, but not magical darkness. Immune to Poisoned and to all disease. Once per scene, touch a living thing and learn one true fact it knows. Radiant Effects deal +2 to you.",
     "notes": "Part of something larger that thinks slowly and remembers everything."
   },
   {
@@ -207,7 +207,7 @@
       "Aristocrat",
       "Blueblood"
     ],
-    "trait": "Start at Reputation 2. Once per session, invoke your family name for access or favorable terms without a roll.",
+    "trait": "Start at Reputation 2, with your house as your circle. Once per session, invoke your name or standing to gain access, an audience, or a resource without a roll.",
     "notes": "Raised to command and never taught to endure.",
     "starting_reputation": 2
   },
@@ -220,7 +220,7 @@
       "Half-anything",
       "Changeling"
     ],
-    "trait": "Once per scene, ask one yes/no question about your immediate environment. The GM answers truthfully. Not usable in combat.",
+    "trait": "+2 to Deceive and Network among either of your peoples. Once per scene, ask one yes/no question about your immediate environment. The GM answers truthfully. Not usable in combat.",
     "notes": "Something in the bloodline notices too much and belongs nowhere."
   },
   {
@@ -232,20 +232,8 @@
       "Ranger-raised",
       "Feral"
     ],
-    "trait": "Communicate basic intent with natural animals. Ignore difficult terrain in natural environments.",
+    "trait": "Communicate basic intent with natural animals. Ignore difficult terrain in natural environments. Once per scene, a non-hostile animal does one simple thing you ask.",
     "notes": "Raised closer to the treeline than the hearth."
-  },
-  {
-    "id": "voidtouched",
-    "name": "Voidtouched",
-    "kind": "circumstance",
-    "analogs": [
-      "Tiefling",
-      "Warlock-marked",
-      "Cursed"
-    ],
-    "trait": "Spend 1 Mana to detect supernatural presence at Near range. A Natural 1 on any Cast crosses 2 extra Mana boxes, whatever the Effort.",
-    "notes": "Something reached back. It has not entirely let go."
   },
   {
     "id": "augmented",
@@ -256,7 +244,7 @@
       "Chromed",
       "Enhanced"
     ],
-    "trait": "Choose a package at creation — Optical (+1 Observe), Neural (+1 Analyze), Skeletal (+1 Endure), or Combat (+1 to one Combat skill). Vulnerable to EMP effects.",
+    "trait": "Choose a package at creation — Optical (+1 Observe), Neural (+1 Analyze), Skeletal (+1 Endure), or Combat (+1 to one Combat skill). Once per scene, push it: +2 to one roll with its skill, then it is offline until a Quick Rest. Vulnerable to EMP effects.",
     "notes": "Improved on purpose, at a cost paid somewhere quieter.",
     "choice": {
       "name": "Package",
@@ -277,7 +265,7 @@
       "Wild talent",
       "Esper"
     ],
-    "trait": "Once per encounter, spend 1 Mana for a free Observe check at Near range reading surface emotion.",
+    "trait": "Sense strong emotion within Close range, no roll. Once per scene, spend 1 Mana to send one short thought to someone you can see.",
     "notes": "The talent arrived unasked and has not finished arriving."
   },
   {
@@ -289,32 +277,8 @@
       "Gutter-rat",
       "Scavenger"
     ],
-    "trait": "Never Surprised in urban environments. Once per session, find a useful mundane item anywhere a settlement exists.",
+    "trait": "Never Surprised in a settlement. Once per session, find a useful item, contact, or piece of information in any settlement without a roll.",
     "notes": "Learned in doorways and alleys. Faith was never on offer."
-  },
-  {
-    "id": "corporate-asset",
-    "name": "Corporate Asset",
-    "kind": "circumstance",
-    "analogs": [
-      "Company man",
-      "Salaryman",
-      "Indentured"
-    ],
-    "trait": "Begin each session with one corporate favor — a resource, a contact, or a piece of information. It creates an obligation the GM may invoke later.",
-    "notes": "Owned in a way that shows on no paperwork you have seen."
-  },
-  {
-    "id": "haunted",
-    "name": "Haunted",
-    "kind": "circumstance",
-    "analogs": [
-      "Reborn",
-      "Spirit-touched",
-      "Revenant"
-    ],
-    "trait": "Once per session the GM whispers a one-sentence omen. Fear check DCs against supernatural sources are reduced by 2.",
-    "notes": "Accompanied. Whether it means well has never been established."
   },
   {
     "id": "bloodline",
@@ -323,7 +287,7 @@
     "analogs": [
       "GM-defined heritage"
     ],
-    "trait": "The GM defines one setting-specific trait — narratively significant, mechanically minor, and carrying at least one complication.",
+    "trait": "The GM defines one always-on benefit and one once-per-scene use, sized like the other Origins, and at least one complication. The complication can be your Thread.",
     "notes": "Descended from something the setting has a name for."
   }
 ]

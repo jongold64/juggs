@@ -45,6 +45,7 @@ export function renderSheet(D, c) {
   const specs = R.specialtiesHeld(D, c);
   const apt = D.aptitudesById.get(c.aptitude);
   const origin = D.originsById.get(c.origin);
+  const thread = D.threadsById.get(c.thread);
   const genres = c.genres.map(g => D.genresById.get(g).name).join(', ');
 
   // Identity: two rows
@@ -52,7 +53,8 @@ export function renderSheet(D, c) {
     ${field('Character name', c.name, 'span2')}
     ${field('Player', c.player)}${field('Level', `${c.level} · ${tier.name}`)}${field('Genre', genres)}
     ${field('Concept', c.concept, 'span2')}${field('Role', roleNames)}${field('Specialty', specs.map(s => s.name).join(', '))}
-    ${field('Background', apt?.name)}${field('Origin', origin ? `${origin.name}${c.originChoice ? ` (${c.originChoice})` : ''}` : '')}</div></section>`;
+    ${field('Background', apt?.name)}${field('Origin', origin ? `${origin.name}${c.originChoice ? ` (${c.originChoice})` : ''}` : '')}
+    ${field('Thread', [thread?.id === 'custom' ? '' : thread?.name, c.threadText].filter(Boolean).join(': '), 'span-all')}</div></section>`;
 
   // Ability Scores: the three Domains side by side
   const abilityCols = R.DOMAINS.map(dom => {

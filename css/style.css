@@ -235,6 +235,7 @@ details.example li { margin: 4px 0; }
 .s-hint { color: #6b665e; font-size: .85em; font-weight: normal; }
 .sf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 10px; }
 .sf-grid .span2 { grid-column: span 2; }
+.sf-grid .span-all { grid-column: 1 / -1; }
 .sf-grid .span3 { grid-column: span 3; }
 .sf { display: flex; flex-direction: column; margin-bottom: 4px; }
 .sf-label { font-size: .8em; color: #6b665e; }

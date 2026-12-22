@@ -55,7 +55,18 @@ check('Tie goes to the chosen Domain',
   R.primaryDomain(make({ base: { str: 3, tou: 2, agi: 2, int: 3, wil: 2, acu: 2, bel: 2, mor: 2, ser: 2 },
                          primaryDomain: 'mind' })), 'mind');
 check('Aptitude bonuses add to scores', R.abilityScores(D, make({ base: spread, aptitude: 'soldier' })).str, 5);
-check('No creation problems for a valid spread', R.creationProblems(D, make({ base: spread })), []);
+const whole = { aptitude: 'soldier', origin: 'standard', thread: 'debt' };
+check('No creation problems for a valid spread', R.creationProblems(D, make({ base: spread, ...whole })), []);
+check('Origin, Background and Thread are all required', R.creationProblems(D, make({ base: spread })),
+  ['Choose a Background.', 'Choose an Origin.', 'Choose a Thread.']);
+check('A Thread of your own needs words', R.creationProblems(D, make({ base: spread, ...whole, thread: 'custom' })), ['Write your Thread.']);
+check('Threads: world and story examples, plus your own', ['world', 'story', undefined].map(t => D.threads.filter(x => x.tie === t).length), [7, 4, 1]);
+check('22 Origins and 23 Backgrounds', [D.origins.length, D.aptitudes.length], [22, 23]);
+check('Dark-place Origins see in total darkness, not magical darkness',
+  ['stoneborn', 'greenskin', 'deepkin', 'mycelian'].every(o => D.originsById.get(o).trait.startsWith('See in total darkness, but not magical darkness.')), true);
+check('Old Noble Background becomes the Highborn Origin', (x => [x.aptitude, x.origin, x.notes.includes('Highborn')])(clean(D, { aptitude: 'noble' })), ['', 'highborn', true]);
+check('Old Street Survivor Background keeps a chosen Origin', (x => [x.aptitude, x.origin])(clean(D, { aptitude: 'street-survivor', origin: 'smallfolk' })), ['', 'smallfolk']);
+check('Old Haunted Origin becomes a Thread', (x => [x.origin, x.thread])(clean(D, { origin: 'haunted' })), ['', 'haunted']);
 check('Aptitude can push a Score to 5 but not 6',
   R.creationProblems(D, make({ base: { ...spread, str: 5, tou: 2 }, aptitude: 'soldier' })).length > 0, true);
 check('Even-level increases count', R.abilityScores(D, make({ level: 4, base: spread,
@@ -192,9 +203,9 @@ check('Maneuvers are Techniques: Rank = old cost', D.maneuvers.filter(m => m.ran
 check('Deflect = 10 + Domain Deflect Score', R.deflect(spread, 'mind'), 12);
 check('Initiative bonus: Agility + Body Mastery', R.initiativeBonus(D, make({ base: spread })), 3);
 check('Starting Wealth defaults to Struggling', R.startingWealth(D, make()), 3);
-check('Noble starts Wealthy', R.startingWealth(D, make({ aptitude: 'noble' })), 6);
+check('Merchant starts Comfortable', R.startingWealth(D, make({ aptitude: 'merchant' })), 5);
 check('Reputation circles are kept and trimmed', (x => [x.repCircle, x.repOpposed.length])(clean(D, { repCircle: 'the docks', repOpposed: 'x'.repeat(120) })), ['the docks', 80]);
-check('Noble starts at Reputation 2', R.reputation(D, make({ aptitude: 'noble' })), 2);
+check('Highborn starts at Reputation 2', R.reputation(D, make({ origin: 'highborn' })), 2);
 check('Physical is always a Power Source', R.powerSources(D, make()), ['physical']);
 check('Cast Focus defaults to Arcane', R.powerSources(D, make({ genres: ['magic'], focus: ['cast'] })), ['physical', 'arcane']);
 check('Choosing another Source replaces Arcane', R.powerSources(D, make({ genres: ['magic'], focus: ['cast'], powerSources: ['divine'] })), ['physical', 'divine']);

@@ -736,3 +736,37 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   Casting, Conditions, Powers, Affliction Tracker and Social Conflict sheets (one page each). Backups end in
   `_Before_Skills`. Not updated: the eight Quick Start Heroes handouts (Dec 20), which were already behind the
   streamlining batches.
+
+## Streamlining: Power Sources (B5) and Origin, Background, Thread (C6) — 2026-12-21
+
+- **B5 stays as written.** The author kept each Source's paragraph and its own pay pools; no one-line rewrite, no
+  reskin table, no single "pay Mana" rule.
+- **Origin, Background and Thread, one of each, all required** — like Pathfinder's two traits from different
+  categories. Sorted the Pathfinder way: an **Origin** is what you are and how you were raised (Race, Regional,
+  Family), a **Background** is what you trained in (Combat, Social, Magic, Faith), a **Thread** is what ties you to
+  the world or the story (Campaign traits and drawbacks). Sizes do not shrink: a Background still gives +1 to three
+  Abilities, two Bonus Skills and a Talent; an Origin one trait.
+- **Moves.** The Noble Background folds into the Highborn Origin (Reputation 2, the once-per-session invoke). The
+  Street Survivor Background folds into the Street Survivor Origin. Corporate Asset, Haunted and Voidtouched leave
+  Origins and become Threads. Savage stays a Background. Result: 22 Origins (15 lineages, 7 upbringing and
+  circumstance), 23 Backgrounds. Noble's Wealth Tier 6 goes with it: Highborn gives standing, not money (the Gear
+  sheet's ruling), so no Background now starts at Tier 6.
+- **Threads.** Each ties to the world (a region, family, house, faction, institution) or to the story. Examples:
+  world — Corporate Asset, Debt, Wanted, Oath, Rival, Lost Kin, Ward; story — Haunted, Voidtouched, Prophecy,
+  Secret; or write your own with the GM at Session Zero (name what it ties to and how the GM calls it in). When the
+  GM calls in your Thread to complicate a scene you gain a Boon Token (hold at most one); at most once per session.
+  The old Haunted omen, Voidtouched detection and Corporate Asset favor are dropped: the Boon Token is the reward.
+- **Origins evened out** (approved draft): every Origin gives one always-on benefit and one use per scene or
+  session. Changed: Stoneborn, Sylvan, Feolin, Greenskin, Giantborn, Verdant (root once per scene), Deepkin,
+  Crystalline, Mycelian, Highborn, Edgeblood, Wyldkin, Augmented, Psionically Emergent, Street Survivor, Bloodline.
+  Unchanged: Standard, Forgeborn, Skyborn, Drakeblood, Smallfolk, Ironhide.
+- **Darkness.** Origins from dark places see in total darkness, but not magical darkness: Stoneborn, Greenskin,
+  Deepkin, Mycelian (chosen by me from "Stoneborn, Deepkin etc."; easy to change). Feolin keeps "total darkness to
+  Near"; Sylvan and Ironhide keep "any light short of total darkness".
+- **Builder.** New `data/threads.json`; the character gains `thread` and `threadText`; Origin, Background and Thread
+  each show a creation problem until chosen. Old saves: the Noble or Street Survivor Background is cleared (and
+  becomes the Origin if none was chosen); a Corporate Asset, Haunted or Voidtouched Origin becomes the Thread; a note
+  says so.
+- **Written in:** Player Book Lite (58 pages; new Chapter 4c: Threads), GM Guide Lite (25), the Origins and Build a
+  Character sheets (one page each). Backups end in `_Before_Threads`. Not updated: the Quick Start Guide heroes have
+  no Thread yet, and the Quick Start Heroes handouts.

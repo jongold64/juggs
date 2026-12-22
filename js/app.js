@@ -279,13 +279,27 @@ function renderCharacter() {
           .filter(s => s.value === c.originPicks[i] || !c.originPicks.includes(s.value)), c.originPicks[i] || '', 'Pick a skill…')}</select></label>`).join('')}
       <p class="hint">${esc(origin.notes || '')} (${esc(origin.analogs.join(', '))})</p></div>`;
   }
-  const background = card('Background and Origin', `
-    <label class="field">Background (optional) <select data-bind="aptitude">${groupedOptions(aptGroups, c.aptitude, 'None')}</select></label>
-    ${aptInfo}
-    <label class="field">Origin (optional) <select data-bind="origin">${groupedOptions([
+  const thread = D.threadsById.get(c.thread);
+  const threadInfo = thread ? `<div class="info">
+      <p>${esc(thread.text)}${thread.called_in ? ` <b>Called in:</b> ${esc(thread.called_in)}` : ''}</p>
+      <label class="field">${thread.id === 'custom' ? 'Your Thread' : 'In your own words (optional)'} <input type="text"
+        data-bind="threadText" value="${esc(c.threadText)}" maxlength="160"
+        placeholder="${thread.id === 'custom' ? 'What it ties to, and how the GM calls it in' : 'Whose debt, which oath, who is hunting you'}"></label>
+      <p class="hint">When the GM calls in your Thread to complicate a scene, you gain a Boon Token (at most once per session).</p></div>` : '';
+  const byTie = tie => D.threads.filter(t => t.tie === tie).map(t => ({ value: t.id, label: t.name }));
+  const background = card('Origin, Background and Thread', `
+    <p class="hint">Take one of each: an Origin is what you are and how you were raised, a Background what you trained in,
+      a Thread what ties you to the world or the story.</p>
+    <label class="field">Origin <select data-bind="origin">${groupedOptions([
       ['Lineage', D.origins.filter(o => o.kind === 'lineage').map(o => ({ value: o.id, label: o.name }))],
-      ['Circumstance', D.origins.filter(o => o.kind === 'circumstance').map(o => ({ value: o.id, label: o.name }))],
-    ], c.origin, 'None')}</select></label>${originInfo}`);
+      ['Upbringing and circumstance', D.origins.filter(o => o.kind === 'circumstance').map(o => ({ value: o.id, label: o.name }))],
+    ], c.origin, 'Choose…')}</select></label>${originInfo}
+    <label class="field">Background <select data-bind="aptitude">${groupedOptions(aptGroups, c.aptitude, 'Choose…')}</select></label>
+    ${aptInfo}
+    <label class="field">Thread <select data-bind="thread">${groupedOptions([
+      ['Tied to the world', byTie('world')], ['Tied to the story', byTie('story')],
+      ['Your own', D.threads.filter(t => !t.tie).map(t => ({ value: t.id, label: t.name }))],
+    ], c.thread, 'Choose…')}</select></label>${threadInfo}`);
 
   // Ability Scores
   const spent = R.bpSpent(c.base);

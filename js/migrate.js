@@ -170,6 +170,27 @@ function moveLevel17(c, featLevels, featById) {
     .filter(Boolean).join('\n');
 }
 
+// Noble and Street Survivor were Backgrounds that repeated an Origin: they are now the Highborn and Street Survivor
+// Origins. Corporate Asset, Haunted and Voidtouched were Origins and are now Threads.
+const BACKGROUND_TO_ORIGIN = { noble: ['highborn', 'Noble', 'Highborn'],
+                               'street-survivor': ['street-survivor', 'Street Survivor', 'Street Survivor'] };
+const ORIGIN_TO_THREAD = { 'corporate-asset': 'Corporate Asset', haunted: 'Haunted', voidtouched: 'Voidtouched' };
+function moveOriginsAndBackgrounds(c) {
+  const note = text => { c.notes = [c.notes, `Old save: ${text}`].filter(Boolean).join('\n'); };
+  if (c.origin in ORIGIN_TO_THREAD) {
+    const name = ORIGIN_TO_THREAD[c.origin];
+    if (!c.thread) c.thread = c.origin;
+    c.origin = '';
+    note(`${name} is a Thread now, not an Origin. Choose an Origin.`);
+  }
+  if (c.aptitude in BACKGROUND_TO_ORIGIN) {
+    const [origin, name, originName] = BACKGROUND_TO_ORIGIN[c.aptitude];
+    if (!c.origin) c.origin = origin;
+    c.aptitude = '';
+    c.aptitudeSkills = [];
+    note(`the ${name} Background is now part of the ${originName} Origin. Choose a new Background.`);
+  }
+}
 export function migrate(raw, featLevels = [], featById = () => undefined) {
   if (!isObj(raw)) return raw;
   const c = { ...raw };
@@ -199,6 +220,7 @@ export function migrate(raw, featLevels = [], featById = () => undefined) {
   }
   if (Array.isArray(c.powerSources)) c.powerSources = c.powerSources.map(s => rename(SOURCES, s));
   c.aptitude = rename(APTITUDES, c.aptitude);
+  moveOriginsAndBackgrounds(c);
   if (Array.isArray(c.specialties)) {
     c.specialties = c.specialties.map(s => (isObj(s) ? { ...s, id: rename(SPECIALTIES, s.id) } : s));
   }

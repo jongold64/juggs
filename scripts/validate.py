@@ -118,6 +118,7 @@ def main(folder):
     ctx['specialties'] = ck.records('specialties.json', ck.load('specialties.json') or [])
     aptitudes = ck.records('aptitudes.json', ck.load('aptitudes.json') or [])
     origins = ck.records('origins.json', ck.load('origins.json') or [])
+    threads = ck.records('threads.json', ck.load('threads.json') or [])
     presets = ck.records('presets.json', ck.load('presets.json') or [], required=('id',))
     effects = ck.records('effects.json', ck.load('effects.json') or [])
     conditions = ck.records('conditions.json', ck.load('conditions.json') or [])
@@ -186,6 +187,11 @@ def main(folder):
     for o in origins.values():
         if o.get('kind') not in ('lineage', 'circumstance'):
             ck.err(f'origins.json {o["id"]}', 'kind must be lineage or circumstance')
+    for t in threads.values():
+        if t.get('tie') not in ('world', 'story', None):
+            ck.err(f'threads.json {t["id"]}', 'tie must be world or story')
+    if 'custom' not in threads:
+        ck.err('threads.json', 'needs the custom Thread')
     for p in presets.values():
         w = f'presets.json {p["id"]}'
         ck.ref(w, p.get('role'), ctx['roles'], 'Role')

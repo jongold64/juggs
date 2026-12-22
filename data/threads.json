@@ -1,0 +1,85 @@
+[
+  {
+    "id": "corporate-asset",
+    "name": "Corporate Asset",
+    "tie": "world",
+    "text": "The company owns you, on paper you have never seen.",
+    "called_in": "An order arrives, or someone comes to collect."
+  },
+  {
+    "id": "debt",
+    "name": "Debt",
+    "tie": "world",
+    "text": "You owe someone dangerous: a family, a house, a guild, a boss.",
+    "called_in": "A payment comes due, in coin or a favor."
+  },
+  {
+    "id": "wanted",
+    "name": "Wanted",
+    "tie": "world",
+    "text": "The law of a region, or a faction, is hunting you.",
+    "called_in": "They find your trail."
+  },
+  {
+    "id": "oath",
+    "name": "Oath",
+    "tie": "world",
+    "text": "A vow to an order, a family, or a person that you will not break.",
+    "called_in": "Keeping it costs you now."
+  },
+  {
+    "id": "rival",
+    "name": "Rival",
+    "tie": "world",
+    "text": "Someone wants what you want.",
+    "called_in": "They get there first."
+  },
+  {
+    "id": "lost-kin",
+    "name": "Lost Kin",
+    "tie": "world",
+    "text": "Someone of your family you are searching for.",
+    "called_in": "A lead pulls you off course."
+  },
+  {
+    "id": "ward",
+    "name": "Ward",
+    "tie": "world",
+    "text": "Someone depends on you.",
+    "called_in": "They are in trouble."
+  },
+  {
+    "id": "haunted",
+    "name": "Haunted",
+    "tie": "story",
+    "text": "Something walks with you. Whether it means well has never been established.",
+    "called_in": "It shows itself at the worst moment, or wants something done."
+  },
+  {
+    "id": "voidtouched",
+    "name": "Voidtouched",
+    "tie": "story",
+    "text": "Something reached back. It has not entirely let go.",
+    "called_in": "It notices you: a cast slips, or something from beyond takes an interest."
+  },
+  {
+    "id": "prophecy",
+    "name": "Prophecy",
+    "tie": "story",
+    "text": "Something was foretold about you.",
+    "called_in": "A sign forces your hand."
+  },
+  {
+    "id": "secret",
+    "name": "Secret",
+    "tie": "story",
+    "text": "What you hide could ruin you.",
+    "called_in": "Someone gets close to it."
+  },
+  {
+    "id": "custom",
+    "name": "Write your own",
+    "text": "Write one with the GM at Session Zero: name what it ties to and how the GM calls it in.",
+    "called_in": ""
+  }
+]

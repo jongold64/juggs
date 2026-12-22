@@ -152,26 +152,6 @@
     "ability_notes": "Acuity (diagnosis, observation, spotting what others miss), Intellect (medical knowledge, pharmacology, anatomy, procedure), Serenity (the calm required to work on someone who is suffering)."
   },
   {
-    "id": "noble",
-    "name": "Noble",
-    "category": "Social and Influence",
-    "description": "You were born or elevated into a class that opens doors by name. The weight of expectation shaped everything.",
-    "ability_bonuses": {
-      "mor": 1,
-      "bel": 1,
-      "int": 1
-    },
-    "bonus_skills": [
-      "persuade",
-      "network"
-    ],
-    "talent": "You start at Reputation 2 instead of 1. Once per session, invoke your standing to gain access, an audience, or a resource that would normally require a roll.",
-    "genres_text": "Fantasy and any setting where the role fits.",
-    "starting_wealth": 6,
-    "ability_notes": "Morale (the confidence of lifelong social authority), Belief (the conviction that your position carries genuine moral weight), Intellect (formal education, languages, governance, and the theory of power).",
-    "starting_reputation": 2
-  },
-  {
     "id": "criminal",
     "name": "Criminal",
     "category": "Social and Influence",
@@ -437,25 +417,6 @@
     "genres_text": "Fantasy and any setting where the role fits.",
     "starting_wealth": 4,
     "ability_notes": "Acuity (surveillance, pattern recognition, situational awareness), Agility (movement through contested spaces without drawing attention), Willpower (holding cover under pressure, resisting interrogation)."
-  },
-  {
-    "id": "street-survivor",
-    "name": "Street Survivor",
-    "category": "Fringe and Underworld",
-    "description": "You grew up where the ground was harder and the rules were different. You learned by necessity what others never needed to know.",
-    "ability_bonuses": {
-      "agi": 1,
-      "acu": 1,
-      "wil": 1
-    },
-    "bonus_skills": [
-      "stealth",
-      "intimidate"
-    ],
-    "talent": "You are never Surprised in urban environments. Once per session, find a useful item, contact, or piece of information in any settlement without a roll.",
-    "genres_text": "All genres. Urchin, street tough, gang survivor, urban drifter.",
-    "starting_wealth": 2,
-    "ability_notes": "Agility (constant movement, threading crowds, knowing how to move without drawing attention), Acuity (reading danger before it arrives), Willpower (the mental toughness that comes from surviving without a safety net)."
   },
   {
     "id": "outlaw",

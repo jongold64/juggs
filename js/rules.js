@@ -113,6 +113,10 @@ export function creationProblems(D, c) {
   const out = [];
   const spent = bpSpent(c.base);
   if (spent !== cr.build_points) out.push(`${spent} of ${cr.build_points} Build Points spent.`);
+  if (!c.aptitude) out.push('Choose a Background.');
+  if (!c.origin) out.push('Choose an Origin.');
+  if (!c.thread) out.push('Choose a Thread.');
+  else if (c.thread === 'custom' && !c.threadText.trim()) out.push('Write your Thread.');
   const apt = aptitudeBonuses(D, c);
   for (const a of ABILITIES) {
     const v = c.base[a] || 0;
