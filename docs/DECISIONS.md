@@ -876,3 +876,17 @@ No experience points. The GM tracks Milestones so the table can see how far the 
 - The Bane option "you gain one condition that fits what you were doing" is now **Fumble**, so the Dread track keeps
   Steady · Uneasy · Shaken · Broken. Written in: Player Book Lite (Bane Menu, the condition-duration note, the chase
   Banes) and the GM Screen; the builder's `core.json` bane menu. Backups end in `_Before_Fumble`.
+
+## Full review of the current material (2026-12-22)
+
+- **Scanned:** the six Lite books, the 14 One Page Lite sheets, the 8 Quick Start Heroes handouts, the Auren world book
+  and the Vehicles book, for about 120 retired or renamed terms and for Feat and Specialty names that no longer exist.
+  The builder's Feats, Specialties and spells re-import from the books unchanged; its Origins, Backgrounds, Threads,
+  Boon and Bane Menus, Roles, Archetypes, skills and Genres all appear in the books. Older drafts in WIP (Player Book
+  v2, Core Rulebook, the non-Lite One Page folder, All 20 Roles and the rest) are superseded and were not edited.
+- **Fixed:** Book of Genres (Chi (Strike) is "an attack with Cast", not Cast (Attack); Epithet "works like Legend,
+  narrowed to the one quality the Epithet names", not Specialty Synergy); Affliction Tracker (overreach gives
+  Corruption +1, no Corruption check); Sheet Index (Origins: all 22, fifteen lineages and seven circumstances); Start
+  Here (notes the full Boon Menu has ten more options); Auren (Haunted leaves the Origins table and is named as a
+  Thread; the Grey Cough's Toughness roll is DC 13, on the one DC ladder; PDF re-exported, 18 pages). Page counts
+  unchanged. Backups end in `_Before_ReviewFixes`.
