@@ -870,3 +870,9 @@ No experience points. The GM tracks Milestones so the table can see how far the 
 - The Dread track's second stage (6–10 boxes, −1 Spirit) is now **Uneasy**: Steady · Uneasy · Shaken · Broken. The
   Thread keeps the name Haunted. Written in: Book of Genres (Dread Track table) and Book of Feats (one Specialty's
   Fallout, "If already at Uneasy"); the builder's Specialty data. Backups end in `_Before_Uneasy`.
+
+## Bane Menu: Shaken becomes Fumble (decided 2026-12-22)
+
+- The Bane option "you gain one condition that fits what you were doing" is now **Fumble**, so the Dread track keeps
+  Steady · Uneasy · Shaken · Broken. Written in: Player Book Lite (Bane Menu, the condition-duration note, the chase
+  Banes) and the GM Screen; the builder's `core.json` bane menu. Backups end in `_Before_Fumble`.

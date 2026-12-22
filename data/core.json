@@ -562,8 +562,8 @@
       "effect": "Lose the boxes you spent on this roll's Effort or Technique a second time. Spent doesn't repeat boxes already crossed by backlash."
     },
     {
-      "id": "shaken",
-      "name": "Shaken",
+      "id": "fumble",
+      "name": "Fumble",
       "effect": "You gain one condition that fits what you were doing."
     },
     {
