@@ -18,6 +18,7 @@ const CHEAT = [
   ['Action cap', 'no one, hero or NPC, ever has more than 5 Actions or 5 Reactions in a round; Tempo and Hasted stop at 5'],
   ['Basics', 'free: one plain use of a skill, in or out of combat (Basic Attack, Basic Cast, Basic Press, picking a lock); anyone who can cast also gets harmless tricks free (a light, a whisper, a spark)'],
   ['Techniques', 'a Basic with upgrades: Rank 1 + 1 per upgrade; costs 1 box, or 2 at your tier\'s highest Rank (Legendary: always 1); on a hit cross the overage or the Rank; highest Rank 2 / 3 / 4 / 5 / 5 by tier'],
+  ['Free rungs', 'one at each even level from 2 to 18; each use, place them on Reach, Targets, Duration or Force up to your ceiling (Far · Several · the scene · +1; from Level 10 Distant · hours · +2; from 16 anywhere · +3), with no Rank or cost; Basics take Reach and Force only; Impact and Everyone are never free'],
   ['Effort', '+1 to the roll and +1 Hit Cap per box, before the roll, paid win or lose; max 3 / 4 / 5 / 6 / 7 by tier'],
   ['Big Effort', '3+ boxes: on a hit the target can only Deflect; a natural 1 crosses the same boxes again'],
   ['Effects', 'an Effect type names the condition a Technique gives (its one small thing; a second condition is Major, more targets is Targets); off-Signature −1; your Signature condition is free on an Effort 2+ hit'],

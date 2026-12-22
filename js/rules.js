@@ -473,6 +473,19 @@ export function techniqueCost(D, rank, level) {
   return Math.max(1, rank - tierFor(D, level).technique_discount);
 }
 
+// Free rungs: one at each even level from 2 to 18. Each use, they go on Reach, Targets, Duration or Force, up to the
+// level's ceiling, and add no Rank and no cost. Impact and Everyone are never free.
+export const freeRungs = (D, level) => D.core.free_rungs.levels.filter(l => l <= level).length;
+export const freeCeiling = (D, level) => D.core.free_rungs.ceilings.filter(x => x.from_level <= level).pop();
+
+// How many of a made Power's upgrades the free rungs cover (placed to cover as many as they can).
+export function freeRungsUsed(D, level, p) {
+  const u = D.powers.upgrades, cap = freeCeiling(D, level);
+  const covered = track => Math.min(upgradePL(u[track], p[track]), upgradePL(u[track], cap[track]));
+  const room = covered('reach') + covered('targets') + covered('duration') + Math.min(p.force || 0, cap.force);
+  return Math.min(freeRungs(D, level), room);
+}
+
 // Conditions marked on the sheet. The appendix's supernatural conditions stay in the data as GM reference.
 export const playConditions = (D, positive) => D.conditions.filter(x => !x.supernatural && x.positive === positive);
 
@@ -508,9 +521,10 @@ function manaFor(D, c, powerLevel, trick) {
 }
 
 export function madePowerSummary(D, c, p) {
-  const rawLevel = madePowerLevel(D, p);
+  const free = freeRungsUsed(D, c.level, p);
+  const rawLevel = madePowerLevel(D, p) - free;
   const powerLevel = Math.min(5, rawLevel);
-  return { rawLevel, powerLevel, over: rawLevel > 5, ...manaFor(D, c, powerLevel, false) };
+  return { rawLevel, powerLevel, free, over: rawLevel > 5, ...manaFor(D, c, powerLevel, false) };
 }
 
 // A Step of a spell: { pl, reach, targets, ... } (pl is its Rank).

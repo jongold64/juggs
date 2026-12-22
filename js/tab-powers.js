@@ -105,6 +105,7 @@ function makeCard(D, c) {
       <div><span class="sb-rl">Mana for you</span><span class="sb-rv">${sum.mana}</span><span class="sb-rs">${esc(manaNote(sum))}</span></div>
       <div><span class="sb-rl">On a hit</span><span class="sb-rv">≥ ${sum.powerLevel}</span><span class="sb-rs">overage or Rank, up to the Hit Cap</span></div>
       <div class="sb-chips">${chips.map(([k, p]) => `<span class="sb-chip">${esc(k)} <b>+${p}</b></span>`).join('')}</div>
+      ${sum.free ? `<p class="hint">${sum.free} of your free rungs cover${sum.free === 1 ? 's' : ''} ${sum.free === 1 ? 'an upgrade' : 'upgrades'} here: no Rank, no cost.</p>` : ''}
       ${sum.over ? `<p class="warn">Rank ${sum.rawLevel} is above the maximum of 5: cut an upgrade.</p>` : ''}
       ${sum.powerLevel > R.rankCap(D, c.level) ? `<p class="warn">Above Rank ${R.rankCap(D, c.level)}, the highest you can use at ${esc(R.tierFor(D, c.level).name)} tier.</p>` : ''}
       <div class="sb-buttons">
@@ -126,6 +127,15 @@ function stepTable(D, c, spell) {
     }).join('')}</tbody></table></div>`;
 }
 
+// The free rungs line: how many, and the ceiling at this level.
+function freeNote(D, level) {
+  const n = R.freeRungs(D, level), cap = R.freeCeiling(D, level), u = D.powers.upgrades;
+  const name = (track, id) => u[track].find(o => o.id === id).name.split(/[,:]/)[0];
+  return n ? `You hold ${n} free rung${n === 1 ? '' : 's'}: each use, place them on Reach, Targets, Duration or Force, up to
+    ${esc(name('reach', cap.reach))} · ${esc(name('targets', cap.targets))} · ${esc(name('duration', cap.duration))} · Force +${cap.force}, with no Rank or cost.`
+    : 'Free rungs start at Level 2.';
+}
+
 function mineCard(D, c) {
   const rows = c.powers.map((p, i) => {
     const spell = D.spellsById.get(p.spell);
@@ -145,7 +155,7 @@ function mineCard(D, c) {
   }).join('');
   return `<section class="card wide"><h2>${esc(c.name || 'This character')}'s Powers</h2>
     <p class="hint">A shortcut list: casting is freeform, so any Power can be cast without being listed here.
-      At ${esc(R.tierFor(D, c.level).name)} tier you use Rank ${R.rankCap(D, c.level)} at most, and Techniques cost ${R.tierFor(D, c.level).technique_discount ? `${R.tierFor(D, c.level).technique_discount} less` : 'their Rank'}, minimum 1.</p>
+      At ${esc(R.tierFor(D, c.level).name)} tier you use Rank ${R.rankCap(D, c.level)} at most, and Techniques cost ${R.tierFor(D, c.level).technique_discount ? `${R.tierFor(D, c.level).technique_discount} less` : 'their Rank'}, minimum 1. ${freeNote(D, c.level)}</p>
     ${rows ? `<ul class="power-list">${rows}</ul>` : '<p class="hint">None yet. Make one above or add a spell below.</p>'}</section>`;
 }
 

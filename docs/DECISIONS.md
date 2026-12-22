@@ -890,3 +890,33 @@ No experience points. The GM tracks Milestones so the table can see how far the 
   Here (notes the full Boon Menu has ten more options); Auren (Haunted leaves the Origins table and is named as a
   Thread; the Grey Cough's Toughness roll is DC 13, on the one DC ladder; PDF re-exported, 18 pages). Page counts
   unchanged. Backups end in `_Before_ReviewFixes`.
+
+## Free rungs (decided 2026-12-22)
+
+- **Free rungs.** One at each even level from 2 to 18, nine in all. Each time you use a Technique (Maneuver, Power,
+  listed spell or social gambit), place them on Reach, Targets, Duration or Force, in order along each track, up to
+  the ceiling for your level. Nothing is locked in. A free rung adds no Rank and costs nothing, so it comes on top of
+  the highest-Rank cap. Impact and "Everyone" are never free. Ceilings: Far · Several · the scene · Force +1 (Levels
+  1–9); Distant · hours · +2 (10–15); anywhere you know · +3 (16–20). Fighters, casters and talkers all get them.
+- **Basics** take free rungs on Reach and Force only, so a Basic stays one target and instant. A Basic with Force
+  crosses at least that many boxes on a hit.
+- **Controller, Shaped Technique (Novice Step):** once per scene, one extra free rung that may go on Impact (Major),
+  Targets (Everyone you choose), or one rung past your ceiling. It adds no Rank, so the tough-target rule (Rank 3/4/5
+  against a Rival, Antagonist, Boss) still has to be paid for. Replaces "add one upgrade without raising its cost".
+- **Extend Boon:** one more free rung on Reach, Targets or Duration, on top of your own. "Within your ceilings" was
+  filled in without a ruling (easy to change); at Levels 18–20 a hero with every rung placed gains nothing from it.
+- **Listed spells:** free rungs go on top of the Step you cast. Filled in without a ruling (easy to change).
+- **NPC boxes, from the balance check** (exact d20 odds of a hero's Basic Attack at the Attack benchmark, Effort 0
+  and 2, before and after free Force): Veteran Antagonist 180 → 195, Boss 215 → 235; Heroic Rival 60 → 65,
+  Antagonist 290 → 330, Boss 290 → 335; Legendary Rival 60 → 65, Antagonist 335 → 405, Boss 335 → 430. Novice and
+  Seasoned are unchanged (free Force adds 0–2% there). Encounter Points are unchanged. Not checked by numbers: cheaper
+  area Techniques against Minions and Rivals (perhaps half a band easier), whole-scene conditions, and Legendary
+  stacking. Playtest these.
+- **Written in:** Player Book Lite (Tier Card row, Basics and Techniques with a ceiling table, Basic Cast, Extend,
+  Controller Step 1, What Every Level Grants, the Progression Table, Technique Rank and Cost, the NPC table), GM Guide
+  Lite (NPC table), Book of Powers (Making a Power, a Level 6 example, Free Casting, the Rank note), Book of Feats
+  (Maneuvers), Quick Start Guide and Quillon's handout (the Controller line), One Page Lite: Advancement, Combat and
+  Casting, Powers, GM Screen (NPC numbers). Page counts unchanged. Backups end in `_Before_FreeRungs`.
+- **Builder:** `core.json` `free_rungs` (levels and ceilings) and the technique rule; the Extend Boon and the
+  Controller's Step 1; the Power maker lowers a made Power's Rank by the free rungs it can use; the Powers tab, the
+  rules cheat sheet and the sheet's Defenses line show the free rungs.

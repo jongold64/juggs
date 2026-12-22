@@ -82,7 +82,7 @@ export function renderSheet(D, c) {
   }).join('');
   const defenses = `<section class="s-box s-compact"><h3>Defenses</h3>
     <div class="s-statline"><span>Initiative <b>${signed(init)}</b> ${rollBtn('Initiative', init)}</span>
-      <span>Actions / Reactions <b>${tier.actions} / ${tier.reactions}</b></span><span>Effort max <b>${tier.surge_max}</b></span><span>Hit Cap <b>${tier.hit_cap}</b></span></div>
+      <span>Actions / Reactions <b>${tier.actions} / ${tier.reactions}</b></span><span>Effort max <b>${tier.surge_max}</b></span><span>Hit Cap <b>${tier.hit_cap}</b></span><span>Free rungs <b>${R.freeRungs(D, c.level)}</b></span></div>
     <table class="s-def"><thead><tr><th></th><th>Deflect</th><th>Defend</th></tr></thead><tbody>${defRows}</tbody></table>
     <p class="s-armor"><b>DR ${armor.dr}</b> <span class="s-hint">off Stamina damage</span>${armor.parts.length ? ` <span class="s-hint">${armor.parts.map(([n, v]) => `${esc(n)} ${v}`).join(' + ')}</span>` : ''}${
       armor.agilityPenalty ? ` · <b>Agility rolls ${armor.agilityPenalty}</b>` : ''}

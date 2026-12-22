@@ -331,7 +331,7 @@
     {
       "id": "extend",
       "name": "Extend",
-      "effect": "A Power cast with this roll gains one Reach, Targets or Duration upgrade, free (Near to Far, one target to several, instant to the scene)"
+      "effect": "A Power cast with this roll gains one more free rung on Reach, Targets or Duration, on top of your own and within your ceilings (Near to Far, one target to several, instant to the scene)"
     },
     {
       "id": "efficient",
@@ -573,6 +573,43 @@
     }
   ],
   "bane_rule": "A natural 1 always triggers a Bane: -2 to all rolls until the end of your next turn. From Seasoned the GM also picks from the Bane Menu (tier bane_choices), never the same option twice. No Bane while one of your Boons is still active (until the end of your next turn after the Boon): it counts only as a roll of 1. A Big Effort's backlash and Fallout still apply.",
-  "technique_rule": "Basics are free: a Basic is one plain use of a skill, in or out of combat. A Technique is a Basic with upgrades: Rank 1 (one target, Near or closer, or Close for a melee weapon, instant, one small thing), +1 Rank per upgrade. Pay 1 box, or 2 at your tier's highest Rank (at Legendary, always 1), from the pool of the Domain you are using, hit or miss. On a hit, cross the overage or the Rank, whichever is higher, up to the Hit Cap. Highest Rank: Novice 2, Seasoned 3, Veteran 4, Heroic and Legendary 5.",
+  "technique_rule": "Basics are free: a Basic is one plain use of a skill, in or out of combat. A Technique is a Basic with upgrades: Rank 1 (one target, Near or closer, or Close for a melee weapon, instant, one small thing), +1 Rank per upgrade. Pay 1 box, or 2 at your tier's highest Rank (at Legendary, always 1), from the pool of the Domain you are using, hit or miss. On a hit, cross the overage or the Rank, whichever is higher, up to the Hit Cap. Highest Rank: Novice 2, Seasoned 3, Veteran 4, Heroic and Legendary 5. Free rungs: one at each even level from 2 to 18 (nine in all). Each time you use a Technique, place them on Reach, Targets, Duration or Force, up to your ceiling; they add no Rank and cost nothing. Impact and Everyone are never free. Basics take free rungs on Reach and Force only.",
+  "free_rungs": {
+    "levels": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+    ],
+    "ceilings": [
+      {
+        "from_level": 1,
+        "reach": "far",
+        "targets": "several",
+        "duration": "scene",
+        "force": 1
+      },
+      {
+        "from_level": 10,
+        "reach": "distant",
+        "targets": "several",
+        "duration": "hours",
+        "force": 2
+      },
+      {
+        "from_level": 16,
+        "reach": "anywhere",
+        "targets": "several",
+        "duration": "hours",
+        "force": 3
+      }
+    ],
+    "rule": "One free rung at each even level from 2 to 18. Each time you use a Technique, place your free rungs on its Reach, Targets, Duration or Force, in order along each track and no higher than your ceiling. A free rung adds no Rank and costs nothing. Impact and Everyone are never free. Free rungs work on Maneuvers, Powers, listed spells (on top of the Step you cast) and social gambits; Basics take them on Reach and Force only."
+  },
   "crafting_rule": "Making or repairing an ordinary thing is a Basic: d20 + Ability + Operate (or Craft) against the object’s quality DC (Improvised and Light 10, Standard 13, Quality 16, Masterwork 19, Legendary 23), with tools, materials and time by quality (one Action, minutes, a Task Block, a day, a week, a month). Gear can’t exceed what your Wealth Tier buys. Building an item with a Rating is a Technique: Rank = Rating, +1 per Descriptor, capped by your tier; roll d20 + Intellect + Operate (Craft, or Cast for magic) against its Rank’s quality DC (Rank 1 = Light ... Rank 5 = Legendary); pay 1 Mana, or 2 at your tier's highest Rank. Your Wealth Tier must reach the Rating + 2, and Rank 4–5 items need a rare component."
 }

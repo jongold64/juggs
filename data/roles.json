@@ -141,7 +141,7 @@
       {
         "step": 1,
         "level": 1,
-        "text": "Shaped Technique: Once per scene, add one upgrade to a Technique without raising its cost. Its Rank still rises and can’t pass your highest Rank.",
+        "text": "Shaped Technique: Once per scene, add one extra free rung to a Technique. It may go where free rungs never can: Impact (Major), Targets (Everyone you choose), or one rung past your ceiling. Like any free rung it adds no Rank and costs nothing.",
         "tier": "Novice"
       },
       {
