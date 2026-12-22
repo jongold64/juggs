@@ -864,3 +864,9 @@ No experience points. The GM tracks Milestones so the table can see how far the 
 - **Written in:** Quick Start Guide (14 pages; PDF re-exported), the eight Quick Start Heroes handouts rebuilt from
   the guide's pages (1 page each; PDFs re-exported), the Extend rename in the Player Book and GM Screen. Backups end in
   `_Before_HeroThreads` (the old handouts are in `_Backups/Quick_Start_Heroes_Before_HeroThreads`).
+
+## Dread track: Haunted becomes Uneasy (decided 2026-12-22)
+
+- The Dread track's second stage (6–10 boxes, −1 Spirit) is now **Uneasy**: Steady · Uneasy · Shaken · Broken. The
+  Thread keeps the name Haunted. Written in: Book of Genres (Dread Track table) and Book of Feats (one Specialty's
+  Fallout, "If already at Uneasy"); the builder's Specialty data. Backups end in `_Before_Uneasy`.
