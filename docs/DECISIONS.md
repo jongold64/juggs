@@ -1077,3 +1077,7 @@ the books; this records the plan.
   and rises over three rounds (Slowed, then Athletics DC 13 or 2 Stamina boxes); a Broken hero under water drowns
   three rounds later unless hauled out; the troll ignores the water; the thralls close the sluices when the revolt
   starts. The adventure is now 12 pages.
+- **No "Thane-Moot" (2026-12-23).** The author wants *thane* used only as a title before a name (Thane Sigrun
+  Halldottir, like Jarl Hrafnhild Ironsong). Vosk's assembly is now **the Assembly of Thanes** (filled in without a
+  ruling, easy to change) in the Auren book, the Vosk map sheet and Return to Sender. Karrak Deep's "Ancestor Moot"
+  is unchanged.
