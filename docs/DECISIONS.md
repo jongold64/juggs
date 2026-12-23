@@ -1000,3 +1000,14 @@ the books; this records the plan.
 - **Origins added to Auren's list:** Forgeborn, Wyldkin, Skyborn.
 - **Maps:** one navigational chart of the ring and one map per region, as HTML map sheets like Pantara's.
 - **The Pantara books move to `WIP\_Archive`** once Auren absorbs them (not deleted).
+
+### Aeroships and the moon-marked (decided 2026-12-23)
+
+- **Every aeroship needs moon-marked aboard to fly:** Light 1, Medium 1, Heavy 2, Massive 3, Capital 4 (one per
+  Section); a military ship carries one more. Each one short gives Handling −2; with none aboard the ship cannot
+  lift, and one already aloft starts to fall.
+- **Lesser marks.** Many children are lightly marked, enough to fly a ship; a true moon-marked like Lyric stays rare.
+  The author asked for a chart of five kinds of mark.
+- Filled in without a ruling (easy to change): aeroships rise on a keel of Verge-grown timber that lifts only under
+  a moon-marked hand; three ships per size, named with standard ship words (skiff, sloop, schooner, corvette,
+  frigate, man-of-war and so on).
