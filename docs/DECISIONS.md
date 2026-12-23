@@ -1064,3 +1064,7 @@ the books; this records the plan.
   Pit at the Midwinter Games (a sea-troll, an ice bear and two wolves, 48 points: Hard for six); the revolt is the
   thralls and western thanes against Jarl Hrafnhild Ironsong; the Stranger's identity is left open with three options;
   the ship is the Guild's Mail Packet *Patience*. Fights are built to 60 Encounter Points.
+- **Chance rolls are d20 (decided 2026-12-23, going forward).** Any roll for an open question or a random choice is a
+  d20, each face 5%, and higher is better for the heroes; where fate alone decides, it can be a Luck Roll (d20 +
+  Luck). In Return to Sender the gear roll is now a Luck Roll, 15 or higher (it was a d4 roll of 4), and the arena
+  monsters turn on each other on a d20 of 18 or higher (it was a d6 roll of 1).
