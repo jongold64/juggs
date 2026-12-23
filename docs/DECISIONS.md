@@ -970,3 +970,33 @@ heading and page. Filled in without a ruling (easy to change):
   tier, Ability Score and pool is listed.
 - Words with two meanings get two entries, marked: Morale (Ability) and Morale (tracker), Fear (situational) and
   Fear (tracker), Exposed and Exposed (Bane), Force (Effect) and Force (upgrade).
+
+## Auren absorbs Pantara (decided 2026-12-23)
+
+The author wants Auren to be more like Pantara: the two worlds merge and keep the Auren name. Not yet written into
+the books; this records the plan.
+
+- **The shape.** The night the Iron Crown vanished is the Sundering: Aurel, the Crownlands and the Empty Throne
+  became the Void at the center of a ring continent. Compasses point at the Void; people say rimward and outward.
+  The Verge, the band of slipping time around the rim, comes over from Pantara.
+- **The calendar stays 312 AC.** Pantara's events are fitted into Auren's 312 years.
+- **The Void swells and shrinks unpredictably**, with no pattern anyone can find (like the three-body problem).
+  Last year it pulled back for the first time in memory, uncovering ruins of the old Crownlands: new vaults for
+  Delvers, and a rush to claim them. The Verge grows staple crops remarkably well, not only wheat.
+- **Tone: mostly straight**, Pantara's way, with Auren's humor kept for the Revenue, the Guild and the tables.
+- **Castor IX is the Hour-King.** The Imperial Writ was his Ledger of Hours; he was cast into the Void, not dead.
+- **Two rival cults:** the Second Telling (bring the Emperor back) and the Cult of the Unpaid (pay the dragons).
+- **The Temple of Seers is an order of the Ninefold Church**, at Ilvar. It keeps the register of the moon-marked.
+- **The thirteenth moon:** twelve silver moons, one per god; the red thirteenth is the rumored thirteenth god.
+  A player can be moon-marked as a **Thread** (foresight flavor, no time powers).
+- **The Imperial Revenue** still tries to collect, in dwindling numbers from a shrinking base. Word that they collect
+  for nobody has them branded thieves and marked for death. In truth they are trying to pay the dragon arrears
+  and save Auren from another Wyrmfall, which can come at any time. Who else they might answer to stays open.
+- **Aeroships are common:** every nation has a fleet of some size; most hulls are privately owned, mostly for
+  trade, and most wealthy families keep one or more pleasure craft.
+- **The Scar** is a place the Void once reached and drew back from; Weird Magic stays there.
+- **Heroes start at Novice** as Fourth Class Delvers.
+- **Lyric's kidnapping is recent history**, so Lyric can make a cameo later.
+- **Origins added to Auren's list:** Forgeborn, Wyldkin, Skyborn.
+- **Maps:** one navigational chart of the ring and one map per region, as HTML map sheets like Pantara's.
+- **The Pantara books move to `WIP\_Archive`** once Auren absorbs them (not deleted).
