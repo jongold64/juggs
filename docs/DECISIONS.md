@@ -1011,3 +1011,8 @@ the books; this records the plan.
 - Filled in without a ruling (easy to change): aeroships rise on a keel of Verge-grown timber that lifts only under
   a moon-marked hand; three ships per size, named with standard ship words (skiff, sloop, schooner, corvette,
   frigate, man-of-war and so on).
+- **Approved 2026-12-23:** the five marks (Helmsense, Lodestar, Weathereye, Forewarned; Hour-stop the true mark,
+  NPCs only) as an Auren setting rule: any moon-marked character has one of the first four, and the Moon-marked
+  Thread stays an ordinary Thread. The fifteen-ship catalog (Sky Skiff, Courier Gig, Picket Kite; Pleasure Yacht,
+  Mail Packet, Revenue Cutter; Schooner, Brigantine, Corvette; Merchant Galleon, Sky Palace, Frigate; Grand Argosy,
+  Sky Carrier, Man-of-War) goes into the merged Auren book.
