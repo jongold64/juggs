@@ -1046,3 +1046,21 @@ the books; this records the plan.
   the Iron Veil; the Glade of First Graves north of the Undying Court; the Hall of the Ledger and the Lowest Mine east
   of the Furnace Gate; the Burning Grounds west of Stiltwater and the Sunken Baths on the delta coast north of it; the
   Whale Road drawn as a sea lane off Vosk's north coast, and the winter roads as a frozen river from Skarrheim south.
+
+### One-shot: Return to Sender (2026-12-23)
+
+- `WIP\Auren\Adventures\Auren_Return_to_Sender.docx` and `.pdf` (11 pages): a one-shot for six Quick Start heroes at
+  Level 1, the heroes' second job after the courier run that ended in a dungeon. The author's outline: escape the
+  cells (25% chance to find the gear: a d4 roll of 4), flee into a labyrinth marked "DANGER DO NOT ENTER", meet a lost
+  crew (fight or ally), an arena fight to the death, a revolt and a stranger's contract for a favor to be named, then
+  the dark streets back to the aeroship, one day lost.
+- **Wren is the moon-marked pilot** (author's pick). Wren's Thread is now Moon-marked (it was Prophecy) with the
+  Lodestar mark; aeroship skills are not Focus Skills: Navigate +7 (Lodestar +2) and Pilot (Airship) +5. Wren's .docx
+  and .pdf are updated; the old ones end in `_Before_MoonMark` in `_Backups`. The builder print lists the two skills in
+  Notes, because turning on the Steampunk genre adds a dozen skills and pushes the sheet to three pages.
+- Filled in without a ruling (easy to change): the hostile city is Skarrheim in Vosk; the employers are the Guild of
+  Delvers in Aerindale; the chest was a Marches peace gift swapped for a Revenue Writ of Arrears; the labyrinth is the
+  sealed Imperial Tithe Vaults under the harbor; the lost crew are the Red Lanterns of Port Veyl; the arena is the Bone
+  Pit at the Midwinter Games (a sea-troll, an ice bear and two wolves, 48 points: Hard for six); the revolt is the
+  thralls and western thanes against Jarl Hrafnhild Ironsong; the Stranger's identity is left open with three options;
+  the ship is the Guild's Mail Packet *Patience*. Fights are built to 60 Encounter Points.
