@@ -1037,3 +1037,12 @@ the books; this records the plan.
   Seers founded 24 AC and joined to the Church at the Concord, about 150 AC; the first keel at Duskspire about 160 AC;
   the Scar about 240 AC; Lyric taken in 310 AC and brought home from the Iron Veil, with the Second Telling's leader
   escaped; the Verge crops wheat, barley, oats, potatoes and rice.
+- **Map landmarks placed (2026-12-23).** Every landmark the book lists is now on its regional sheet. Ones inside a
+  town are noted under the town's name: Ilvar (the Twelve Cathedrals, the Observatory, the Lamp House), Hentara (the
+  Seer house), Salter's Cross (the Council Hall), Dunmere (the Counting House), Port Veyl (the Guildhall of Weights,
+  the River Record), Calla (the Marque Market), Merrow (Merrow Light), Duskspire (the Collegium), Kettering (the
+  Kettering Yards). Filled in without a ruling (easy to change): Ilvar's lake, with the Drowned Town, just north of the
+  city; the Hiring Fields southwest of Salter's Cross; the given-back ground marked on the rim between the Rim Gate and
+  the Iron Veil; the Glade of First Graves north of the Undying Court; the Hall of the Ledger and the Lowest Mine east
+  of the Furnace Gate; the Burning Grounds west of Stiltwater and the Sunken Baths on the delta coast north of it; the
+  Whale Road drawn as a sea lane off Vosk's north coast, and the winter roads as a frozen river from Skarrheim south.
