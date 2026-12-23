@@ -1016,3 +1016,24 @@ the books; this records the plan.
   Thread stays an ordinary Thread. The fifteen-ship catalog (Sky Skiff, Courier Gig, Picket Kite; Pleasure Yacht,
   Mail Packet, Revenue Cutter; Schooner, Brigantine, Corvette; Merchant Galleon, Sky Palace, Frigate; Grand Argosy,
   Sky Carrier, Man-of-War) goes into the merged Auren book.
+
+### The merge, written in (2026-12-23)
+
+- `WIP\Auren\Auren_A_JUGGS_World_Book.docx` and `.pdf` (version 0.2, 23 pages) are the merged book; the old one is in
+  `WIP\_Backups\Auren_A_JUGGS_World_Book_Before_Pantara_Merge.docx`/`.pdf`. New sections: The Language of Auren,
+  The Shape of the World (the Void, the Verge and its crops), the realms table, The Verge and the Rim Country,
+  Vosk (Skarnvald folded in), The Gods and the Moons, The Moon-marked, Aeroships with the catalog, the Second
+  Telling and the Cult of the Unpaid, Origins (Forgeborn, Wyldkin and Skyborn added) and Threads.
+- Maps: `WIP\Auren\Maps\Auren_Chart.html` (the whole ring, drawn from Pantara's chart) and seven regional sheets,
+  `Auren_Map_1_Crown_Marches` to `Auren_Map_7_Duskspire`. Each regional sheet lists its landmarks, who holds it and
+  the trouble, straight from the book.
+- The builder has a new story Thread, **Moon-marked** (`moon-marked`).
+- The Pantara folder moved to `WIP\_Archive\Pantara`. The ALT.Earth world book still names Pantara as its companion
+  volume; that line is left for the author.
+- Filled in without a ruling (easy to change): the place names on the map (Vosk's Skarrheim where Vorgast was, Ilvar
+  where Corveil was, Port Veyl and Calla where Anzhu and Lo Kaen were, Sethran Landing renamed Cinderford, Duskspire
+  near the west rim with the Scar beside it); Hethmoor in the northwestern forest; Karrak Deep in the mountain holds
+  above the Saltmarch; the Mirefen in the southeastern deltas; the Ember Peaks in the Vale's eastern mountains; the
+  Seers founded 24 AC and joined to the Church at the Concord, about 150 AC; the first keel at Duskspire about 160 AC;
+  the Scar about 240 AC; Lyric taken in 310 AC and brought home from the Iron Veil, with the Second Telling's leader
+  escaped; the Verge crops wheat, barley, oats, potatoes and rice.

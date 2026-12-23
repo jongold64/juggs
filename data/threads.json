@@ -63,6 +63,13 @@
     "called_in": "It notices you: a cast slips, or something from beyond takes an interest."
   },
   {
+    "id": "moon-marked",
+    "name": "Moon-marked",
+    "tie": "story",
+    "text": "You were born under the red moon. Time sits a little wrong on you, and the Seers have your name on their register.",
+    "called_in": "The register is opened, someone needs a pilot, or the red moon rises."
+  },
+  {
     "id": "prophecy",
     "name": "Prophecy",
     "tie": "story",

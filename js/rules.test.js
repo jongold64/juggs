@@ -60,7 +60,7 @@ check('No creation problems for a valid spread', R.creationProblems(D, make({ ba
 check('Origin, Background and Thread are all required', R.creationProblems(D, make({ base: spread })),
   ['Choose a Background.', 'Choose an Origin.', 'Choose a Thread.']);
 check('A Thread of your own needs words', R.creationProblems(D, make({ base: spread, ...whole, thread: 'custom' })), ['Write your Thread.']);
-check('Threads: world and story examples, plus your own', ['world', 'story', undefined].map(t => D.threads.filter(x => x.tie === t).length), [7, 4, 1]);
+check('Threads: world and story examples, plus your own', ['world', 'story', undefined].map(t => D.threads.filter(x => x.tie === t).length), [7, 5, 1]);
 check('22 Origins and 23 Backgrounds', [D.origins.length, D.aptitudes.length], [22, 23]);
 check('Dark-place Origins see in total darkness, not magical darkness',
   ['stoneborn', 'greenskin', 'deepkin', 'mycelian'].every(o => D.originsById.get(o).trait.startsWith('See in total darkness, but not magical darkness.')), true);
