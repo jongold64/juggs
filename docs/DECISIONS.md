@@ -1068,3 +1068,12 @@ the books; this records the plan.
   d20, each face 5%, and higher is better for the heroes; where fate alone decides, it can be a Luck Roll (d20 +
   Luck). In Return to Sender the gear roll is now a Luck Roll, 15 or higher (it was a d4 roll of 4), and the arena
   monsters turn on each other on a d20 of 18 or higher (it was a d6 roll of 1).
+- **Return to Sender, revised (2026-12-23, author's changes).** Past the Bilge the heroes choose one of four tunnels,
+  each marked with the warning; whichever they choose leads through the drowned Tithe Vaults, where the Red Lanterns
+  are just as lost (no map), and out onto the arena floor. They reach the middle in the dark, a gate closes behind
+  them, magical lights flood the dome and the crowd roars. The Bone Pit is now an underground dome hollowed by the
+  tides. Toward the end of the fight the sea comes in: a drowning hazard. Filled in without a ruling (easy to
+  change): what each tunnel seems to offer; the flood starts when either monster has 23 boxes marked or at round 5,
+  and rises over three rounds (Slowed, then Athletics DC 13 or 2 Stamina boxes); a Broken hero under water drowns
+  three rounds later unless hauled out; the troll ignores the water; the thralls close the sluices when the revolt
+  starts. The adventure is now 12 pages.
