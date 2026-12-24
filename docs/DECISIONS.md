@@ -1099,6 +1099,11 @@ the books; this records the plan.
   **Origin** (Highborn, Edgeblood, Wyldkin, Augmented, Psionically Emergent, Street Survivor, Bloodline), plus a
   Background and a Thread. Replaces "take one Origin, not one of each". In the builder since 2026-12-24 (old saves: a
   lineage Origin becomes the Race, with its choice and Standard's skill picks).
+- **Glossary in the Core Rulebook (2026-12-24).** The Glossary is now the rulebook's last section (220 pages in all):
+  the same 231 terms plus Race, Item, Descriptor and Universal item, with Origin reworded. Each entry gives the
+  section and its page in the Core Rulebook; Encounter Points, Afflictions and the supernatural conditions still point
+  to the GM Guide. The PDF now carries heading bookmarks. The separate `JUGGS_Glossary` file still describes the old
+  books and was left as it was.
 - **Quick Start heroes' Origins (author's picks, 2026-12-24).** Brannoc Street Survivor, Hroth Wyldkin, Ysolt Highborn
   (now Reputation 2), Odo Psionically Emergent, Quillon Edgeblood, Pip Street Survivor, Wren Wyldkin; Lysander keeps
   Highborn and takes Race Standard, with +1 Persuade and +1 Deceive (both now +7). Each card gained a Race row; the
