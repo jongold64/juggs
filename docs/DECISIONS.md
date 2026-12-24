@@ -1081,3 +1081,34 @@ the books; this records the plan.
   Halldottir, like Jarl Hrafnhild Ironsong). Vosk's assembly is now **the Assembly of Thanes** (filled in without a
   ruling, easy to change) in the Auren book, the Vosk map sheet and Return to Sender. Karrak Deep's "Ancestor Moot"
   is unchanged.
+
+## One Core Rulebook, reorganized (decided 2026-12-24)
+
+- **New name, last.** The game will be called **Boons & Banes: A Universal TTRPG**. The rename is the last step; until
+  then the books still say JUGGS.
+- **One book for players.** `WIP\JUGGS_Core_Rulebook.docx` (and .pdf, 207 pages) gathers the Player Book, Book of Feats,
+  Book of Powers, Book of Genres and Vehicles into one book. The GM Guide stays a separate book. The old books are left
+  as they were until the author approves the new one. The text of each section is copied unchanged; only
+  cross-references ("see the Book of Feats", "Chapter 8") were rewritten to name the new sections.
+- **Order:** Introduction (blank; the author will write it) · What You Need to Play (plus Boon Tokens, miniatures
+  recommended, and the setting chosen beforehand) · Character Creation (the four steps; Roles and Archetypes; Races;
+  Origins; Backgrounds; Threads; Domains and Ability Scores; Skills; Specialties; Feats; Advancement) · Settings and
+  Genres · Gear and Equipment (wealth and quality; tech levels and period equipment; items; items by setting; vehicles) ·
+  Core Mechanics (with Situational Rules) · Allies, Enemies and Monsters · Powers and Maneuvers · Quick Reference.
+- **Race and Origin are two picks.** A hero takes one **Race** (the 15 lineages: Standard to Mycelian) **and** one
+  **Origin** (Highborn, Edgeblood, Wyldkin, Augmented, Psionically Emergent, Street Survivor, Bloodline), plus a
+  Background and a Thread. Replaces "take one Origin, not one of each". Not yet in the builder or the Quick Start heroes.
+- **Placement (author's choice):** Skills follow Domains and Ability Scores; Feats follow Specialties; Advancement closes
+  Character Creation. The genre list and the genre rules (Dread, Corruption, Morale, Fear, Weird Magic) form a Settings
+  and Genres chapter before Gear.
+- **Filled in without a ruling (easy to change):**
+  - The Races table's "Typical genres and settings" column (for example Stoneborn: Fantasy, Mythic; Auren (Karrak Deep)).
+  - Magical Specialties sit with the other Specialties, and Magic Feats with the other Feats, not under Powers.
+  - Gear by setting comes from the builder's item data (the Items book): the item templates, descriptors and building
+    questions, then each setting's twelve universal items under local names plus its own items. Where a setting's own
+    item shares a universal item's name, its own numbers are shown once.
+  - Allies, Enemies and Monsters uses the GM Guide's NPC tier tables, Monstrous Abilities, Minion Groups and Bestiary;
+    Encounter Points and the GM advice stay in the GM Guide. A short Allies part says allies use the same tiers and
+    points to Animal Companion and Summon Creature.
+  - Left out of the new book (still in the old Player Book): the Design Philosophy's first paragraph, the Four Promises
+    and "Powers in Brief". The Design Philosophy's Primary Domain paragraph moved to Domains and Ability Scores.
