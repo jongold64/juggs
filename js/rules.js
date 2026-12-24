@@ -1,4 +1,4 @@
-// JUGGS rules as pure functions. Every function takes the loaded data (D) and/or a character (c) and returns a
+// Boons & Banes rules as pure functions. Every function takes the loaded data (D) and/or a character (c) and returns a
 // value; nothing here touches the page. See docs/DECISIONS.md for where each rule comes from.
 
 export const ABILITIES = ['str', 'tou', 'agi', 'int', 'wil', 'acu', 'bel', 'mor', 'ser'];

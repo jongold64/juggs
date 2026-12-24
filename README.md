@@ -1,6 +1,6 @@
-# JUGGS Character Builder
+# Boons & Banes Character Builder
 
-A character builder for JUGGS (Jon's Universal Genre Gaming System). Plain HTML, CSS and JavaScript: no
+A character builder for Boons & Banes: A Universal TTRPG (formerly JUGGS). Plain HTML, CSS and JavaScript: no
 installation beyond Python, which serves the files.
 
 ## Use it

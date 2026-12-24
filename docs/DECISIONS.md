@@ -1099,6 +1099,13 @@ the books; this records the plan.
   **Origin** (Highborn, Edgeblood, Wyldkin, Augmented, Psionically Emergent, Street Survivor, Bloodline), plus a
   Background and a Thread. Replaces "take one Origin, not one of each". In the builder since 2026-12-24 (old saves: a
   lineage Origin becomes the Race, with its choice and Standard's skill picks).
+- **Everything renamed Boons & Banes (2026-12-24).** The builder's title, sheet headers and messages now say
+  "Boons & Banes" ("A Universal TTRPG" on the sheet). Saved-character keys and the export format keep the old
+  `juggs-builder-…` names on purpose, so old saves and files still load. In WIP, every book, One Page Lite sheet,
+  world book, hero card and map now says Boons & Banes, and files named `JUGGS_…` are now `Boons_and_Banes_…`
+  (`scripts/import_lite.py` finds either name). Originals are in `WIP/_Backups/Before_Boons_and_Banes`. Not renamed:
+  `_Archive`, `JUGGS_Lite_Trim_Decisions.md` (a history log), the `JUGS` folder, `source/`, and this GitHub repo and
+  its address (renaming the repo would change the site's web address).
 - **Core Rulebook renamed Boons & Banes (2026-12-24).** The rulebook is now `Boons_and_Banes_Core_Rulebook` in WIP
   (221 pages), titled "Boons & Banes: A Universal TTRPG"; every "JUGGS" in its text reads "Boons & Banes". The old
   `JUGGS_Core_Rulebook` files are in `_Backups` (`_Before_Rename`). Not renamed yet: the builder site, this repo, the

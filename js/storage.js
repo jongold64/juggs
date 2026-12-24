@@ -1,6 +1,7 @@
 // Saved characters in the browser's localStorage: a list ("roster") of { id, label } plus one entry per character.
 // Storage can be blocked (private browsing), so reads return null and failed writes are ignored.
 
+// Keys and the export format keep the old name JUGGS, so saved characters and files still load.
 const LIST_KEY = 'juggs-builder-characters';
 const charKey = id => `juggs-builder-character:${id}`;
 

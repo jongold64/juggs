@@ -27,6 +27,12 @@ DOMAINS = {'Universal Feats': 'universal', 'Body Feats': 'body', 'Mind Feats': '
 KEEP_IDS = {'effort-discipline': 'surge-discipline', 'power-effort-mastery': 'power-surge-mastery'}
 
 
+def book_file(books, name):
+    """The book's file under its new name (Boons_and_Banes_…) or its old one (JUGGS_…)."""
+    new = books / f'Boons_and_Banes_{name}.docx'
+    return new if new.exists() else books / f'JUGGS_{name}.docx'
+
+
 def slug(name):
     return re.sub(r'[^a-z0-9]+', '-', name.lower().replace('’', '').replace("'", '')).strip('-')
 
@@ -298,8 +304,8 @@ def sources_from(blocks):
 def main(books, data):
     books, data = Path(books), Path(data)
     load = lambda n: json.loads((data / f'{n}.json').read_text(encoding='utf-8'))
-    feats_book = read_blocks(books / 'JUGGS_Book_of_Feats.docx')
-    powers_book = read_blocks(books / 'JUGGS_Book_of_Powers.docx')
+    feats_book = read_blocks(book_file(books, 'Book_of_Feats'))
+    powers_book = read_blocks(book_file(books, 'Book_of_Powers'))
 
     feats = feats_from(feats_book, False) + feats_from(powers_book, True)
     specialties = load('specialties')

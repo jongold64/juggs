@@ -166,7 +166,7 @@ export function renderSheet(D, c) {
       ${c.repCircle ? field(`Among ${c.repCircle}`, String(R.reputation(D, c) + 1)) : ''}
       ${c.repOpposed ? field(`Among ${c.repOpposed}`, String(Math.max(0, R.reputation(D, c) - 1))) : ''}</section>`;
 
-  const page1 = `<div class="sheet-page"><div class="s-title"><b>JUGGS</b> Jon's Universal Genre Gaming System · Character Sheet<span>d20 + Ability + Skill</span></div>
+  const page1 = `<div class="sheet-page"><div class="s-title"><b>Boons &amp; Banes</b> A Universal TTRPG · Character Sheet<span>d20 + Ability + Skill</span></div>
     ${identity}<div class="s-row">${abilities}${defenses}</div>${boonBox}${poolRow}${weaponBox}${skillBox}<div class="s-row s-three">${small}</div></div>`;
 
   // Page 2: features
@@ -237,7 +237,7 @@ export function renderSheet(D, c) {
       ${c.languages ? `<h4>Languages</h4><p>${esc(c.languages)}</p>` : ''}</section>
     <section class="s-box"><h3>Notes, Bonds &amp; Story Hooks</h3><p class="s-pre">${esc(c.notes)}</p></section>`;
 
-  const page2 = `<div class="sheet-page"><div class="s-title"><b>JUGGS</b> Features · Trackers · Gear · Notes<span>Page 2</span></div>
+  const page2 = `<div class="sheet-page"><div class="s-title"><b>Boons &amp; Banes</b> Features · Trackers · Gear · Notes<span>Page 2</span></div>
     ${features}${powers}<div class="s-row">${trackers}${conditions}</div><div class="s-row">${notes}</div></div>`;
   return page1 + page2 + vehiclePage(D, c);
 }
@@ -263,7 +263,7 @@ function vehiclePage(D, c) {
       ${v.capabilities.length ? `<p class="s-hint">${v.capabilities.map(k => `<b>${esc(k.name)}.</b> ${esc(k.text)}`).join(' ')}</p>` : ''}</section>`;
   }).join('');
   const hit = V.hit_table.map(h => `${h.low === h.high ? h.low : `${h.low}–${h.high}`} ${esc(h.text.split(',')[0].split(' (')[0])}`).join(' · ');
-  return `<div class="sheet-page"><div class="s-title"><b>JUGGS</b> Vehicles<span>Page 3</span></div>${blocks}
+  return `<div class="sheet-page"><div class="s-title"><b>Boons &amp; Banes</b> Vehicles<span>Page 3</span></div>${blocks}
     <section class="s-box s-wide s-compact"><h3>System hit <span class="s-hint">d20 when a hit crosses 3+ boxes</span></h3><p class="s-hint">${hit}</p>
     <p class="s-hint">Hurt −1 · Injured −2 to rolls that use that System · Broken: offline. Power is the vehicle’s Mana: Effort and strain mark it; it unmarks 2 in a quiet round.</p></section></div>`;
 }

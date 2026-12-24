@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Goals
 
-A character builder for JUGGS (Jon's Universal Genre Gaming System), a classless, narrative-forward TTRPG written
+A character builder for Boons & Banes: A Universal TTRPG (formerly JUGGS, Jon's Universal Genre Gaming System), a classless, narrative-forward TTRPG written
 by the user. It follows the same pattern as the user's Pathfinder builder (`C:\Users\jongo\Projects\pf1e-builder`):
 rules data in plain JSON, and a static web app that builds characters from it.
 

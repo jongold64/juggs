@@ -1,4 +1,4 @@
-"""Draft the JUGGS rules data from the source documents, once.
+"""Draft the Boons & Banes (formerly JUGGS) rules data from the source documents, once.
 
     python scripts/draft_data.py <source folder> <output folder>
 

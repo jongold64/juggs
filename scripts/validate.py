@@ -1,4 +1,4 @@
-"""Check the JUGGS data files after an edit.
+"""Check the Boons & Banes data files after an edit.
 
     python scripts/validate.py data
 

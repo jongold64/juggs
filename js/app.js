@@ -595,7 +595,7 @@ function initBar() {
     if (!file) return;
     let character = null;
     try { character = importData(JSON.parse(await file.text())); } catch { /* not JSON */ }
-    if (!character) { alert('That file is not a saved JUGGS character.'); return; }
+    if (!character) { alert('That file is not a saved Boons & Banes character.'); return; }
     const id = newId();
     const c = clean(D, character);
     roster.characters.push({ id, label: '' });
