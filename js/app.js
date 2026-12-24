@@ -265,20 +265,22 @@ function renderCharacter() {
       <p><b>Talent.</b> ${esc(aptRec.talent)}</p>
       <p class="hint">${esc(aptRec.description)}</p></div>`;
   }
-  const origin = D.originsById.get(c.origin);
-  let originInfo = '';
-  if (origin) {
-    const choice = origin.choice;
-    originInfo = `<div class="info">
-      <p>${origin.trait ? esc(origin.trait) : '<span class="warn">Trait to be decided.</span>'}</p>
-      ${choice?.options ? `<label class="row">${esc(choice.name)} <select data-bind="originChoice">${options(
-        choice.options.map(o => ({ value: o, label: cap(o) })), c.originChoice, 'Choose…')}</select></label>`
-        : choice ? `<label class="field">${esc(choice.name)} <input type="text" data-bind="originChoice" value="${esc(c.originChoice)}"></label>` : ''}
-      ${Array.from({ length: origin.skill_picks || 0 }, (_, i) => `<label class="row">+1 rank to <select data-bind="originPicks.${i}">${
+  // Race and Origin share a look: the trait, any choice it asks for, and Standard's two skill picks.
+  const traitInfo = (rec, key) => {
+    if (!rec) return '';
+    const choice = rec.choice, picks = c[`${key}Picks`] || [];
+    return `<div class="info">
+      <p>${rec.trait ? esc(rec.trait) : '<span class="warn">Trait to be decided.</span>'}</p>
+      ${choice?.options ? `<label class="row">${esc(choice.name)} <select data-bind="${key}Choice">${options(
+        choice.options.map(o => ({ value: o, label: cap(o) })), c[`${key}Choice`], 'Choose…')}</select></label>`
+        : choice ? `<label class="field">${esc(choice.name)} <input type="text" data-bind="${key}Choice" value="${esc(c[`${key}Choice`])}"></label>` : ''}
+      ${Array.from({ length: rec.skill_picks || 0 }, (_, i) => `<label class="row">+1 rank to <select data-bind="${key}Picks.${i}">${
         options(R.availableSkills(D, c).map(s => ({ value: s.id, label: s.name }))
-          .filter(s => s.value === c.originPicks[i] || !c.originPicks.includes(s.value)), c.originPicks[i] || '', 'Pick a skill…')}</select></label>`).join('')}
-      <p class="hint">${esc(origin.notes || '')} (${esc(origin.analogs.join(', '))})</p></div>`;
-  }
+          .filter(s => s.value === picks[i] || !picks.includes(s.value)), picks[i] || '', 'Pick a skill…')}</select></label>`).join('')}
+      <p class="hint">${esc(rec.notes || '')} (${esc(rec.analogs.join(', '))})</p></div>`;
+  };
+  const raceInfo = traitInfo(D.originsById.get(c.race), 'race');
+  const originInfo = traitInfo(D.originsById.get(c.origin), 'origin');
   const thread = D.threadsById.get(c.thread);
   const threadInfo = thread ? `<div class="info">
       <p>${esc(thread.text)}${thread.called_in ? ` <b>Called in:</b> ${esc(thread.called_in)}` : ''}</p>
@@ -287,13 +289,12 @@ function renderCharacter() {
         placeholder="${thread.id === 'custom' ? 'What it ties to, and how the GM calls it in' : 'Whose debt, which oath, who is hunting you'}"></label>
       <p class="hint">When the GM calls in your Thread to complicate a scene, you gain a Boon Token (at most once per session).</p></div>` : '';
   const byTie = tie => D.threads.filter(t => t.tie === tie).map(t => ({ value: t.id, label: t.name }));
-  const background = card('Origin, Background and Thread', `
-    <p class="hint">Take one of each: an Origin is what you are and how you were raised, a Background what you trained in,
-      a Thread what ties you to the world or the story.</p>
-    <label class="field">Origin <select data-bind="origin">${groupedOptions([
-      ['Lineage', D.origins.filter(o => o.kind === 'lineage').map(o => ({ value: o.id, label: o.name }))],
-      ['Upbringing and circumstance', D.origins.filter(o => o.kind === 'circumstance').map(o => ({ value: o.id, label: o.name }))],
-    ], c.origin, 'Choose…')}</select></label>${originInfo}
+  const ofKind = kind => D.origins.filter(o => o.kind === kind).map(o => ({ value: o.id, label: o.name }));
+  const background = card('Race, Origin, Background and Thread', `
+    <p class="hint">Take one of each: a Race is what you are, an Origin how you were raised or what marked you, a
+      Background what you trained in, a Thread what ties you to the world or the story.</p>
+    <label class="field">Race <select data-bind="race">${options(ofKind('lineage'), c.race, 'Choose…')}</select></label>${raceInfo}
+    <label class="field">Origin <select data-bind="origin">${options(ofKind('circumstance'), c.origin, 'Choose…')}</select></label>${originInfo}
     <label class="field">Background <select data-bind="aptitude">${groupedOptions(aptGroups, c.aptitude, 'Choose…')}</select></label>
     ${aptInfo}
     <label class="field">Thread <select data-bind="thread">${groupedOptions([

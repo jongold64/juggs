@@ -44,17 +44,19 @@ export function renderSheet(D, c) {
   const roleNames = Object.keys(steps).map(id => D.rolesById.get(id).name).join(', ');
   const specs = R.specialtiesHeld(D, c);
   const apt = D.aptitudesById.get(c.aptitude);
+  const race = D.originsById.get(c.race);
   const origin = D.originsById.get(c.origin);
   const thread = D.threadsById.get(c.thread);
   const genres = c.genres.map(g => D.genresById.get(g).name).join(', ');
 
-  // Identity: two rows
+  // Identity: three rows
   const identity = `<section class="s-box s-wide s-compact"><h3>Identity</h3><div class="sf-grid six">
     ${field('Character name', c.name, 'span2')}
-    ${field('Player', c.player)}${field('Level', `${c.level} · ${tier.name}`)}${field('Genre', genres)}
+    ${field('Player', c.player)}${field('Level', `${c.level} · ${tier.name}`)}${field('Genre', genres, 'span2')}
     ${field('Concept', c.concept, 'span2')}${field('Role', roleNames)}${field('Specialty', specs.map(s => s.name).join(', '))}
-    ${field('Background', apt?.name)}${field('Origin', origin ? `${origin.name}${c.originChoice ? ` (${c.originChoice})` : ''}` : '')}
-    ${field('Thread', [thread?.id === 'custom' ? '' : thread?.name, c.threadText].filter(Boolean).join(': '), 'span-all')}</div></section>`;
+    ${field('Race', race ? `${race.name}${c.raceChoice ? ` (${c.raceChoice})` : ''}` : '')}${field('Origin', origin ? `${origin.name}${c.originChoice ? ` (${c.originChoice})` : ''}` : '')}
+    ${field('Background', apt?.name)}
+    ${field('Thread', [thread?.id === 'custom' ? '' : thread?.name, c.threadText].filter(Boolean).join(': '), 'span5')}</div></section>`;
 
   // Ability Scores: the three Domains side by side
   const abilityCols = R.DOMAINS.map(dom => {
@@ -180,10 +182,11 @@ export function renderSheet(D, c) {
     return `<li><b>L${lv}</b> ${f ? `${esc(f.name)} — ${esc(R.featNow(f, c.level))}` : sp ? `${esc(sp.name)} (Specialty)` : role ? `${esc(role.name)} (Role)` : ''}</li>`;
   }).join('') + (D.featsById.has(c.capstone) && c.level >= D.core.advancement.capstone.level
     ? `<li><b>Capstone</b> ${esc(D.featsById.get(c.capstone).name)} — ${esc(R.featNow(D.featsById.get(c.capstone), c.level))}${c.capstoneNote ? ` ${esc(c.capstoneNote)}` : ''}</li>` : '');
-  const originList = [origin && `<li><b>Origin · ${esc(origin.name)}</b> ${esc(origin.trait)}</li>`,
+  const originList = [race && `<li><b>Race · ${esc(race.name)}</b> ${esc(race.trait)}</li>`,
+    origin && `<li><b>Origin · ${esc(origin.name)}</b> ${esc(origin.trait)}</li>`,
     apt && `<li><b>Background · ${esc(apt.name)}</b> Talent: ${esc(apt.talent)}</li>`].filter(Boolean).join('');
-  const features = `<section class="s-box s-wide"><h3>Origin, Background, Features &amp; Feats</h3>
-    ${originList ? `<h4>Origin &amp; Background</h4><ul class="s-list">${originList}</ul>` : ''}
+  const features = `<section class="s-box s-wide"><h3>Race, Origin, Background, Features &amp; Feats</h3>
+    ${originList ? `<h4>Race, Origin &amp; Background</h4><ul class="s-list">${originList}</ul>` : ''}
     <h4>Role Features</h4><ul class="s-list">${roleList || '<li class="s-hint">—</li>'}</ul>
     <h4>Specialty Abilities</h4><ul class="s-list">${specList || '<li class="s-hint">—</li>'}</ul>
     <h4>Feats</h4><ul class="s-list">${featList}</ul></section>`;

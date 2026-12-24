@@ -1097,7 +1097,8 @@ the books; this records the plan.
   Core Mechanics (with Situational Rules) · Allies, Enemies and Monsters · Powers and Maneuvers · Quick Reference.
 - **Race and Origin are two picks.** A hero takes one **Race** (the 15 lineages: Standard to Mycelian) **and** one
   **Origin** (Highborn, Edgeblood, Wyldkin, Augmented, Psionically Emergent, Street Survivor, Bloodline), plus a
-  Background and a Thread. Replaces "take one Origin, not one of each". Not yet in the builder or the Quick Start heroes.
+  Background and a Thread. Replaces "take one Origin, not one of each". In the builder since 2026-12-24 (old saves: a
+  lineage Origin becomes the Race, with its choice and Standard's skill picks). Not yet in the Quick Start heroes.
 - **Placement (author's choice):** Skills follow Domains and Ability Scores; Feats follow Specialties; Advancement closes
   Character Creation. The genre list and the genre rules (Dread, Corruption, Morale, Fear, Weird Magic) form a Settings
   and Genres chapter before Gear.

@@ -250,6 +250,17 @@ function moveOriginsAndBackgrounds(c) {
     note(`the ${name} Background is now part of the ${originName} Origin. Choose a new Background.`);
   }
 }
+// Races and Origins became two picks (2026-12-24): a hero takes a Race (one of the lineages) and an Origin (upbringing or
+// circumstance). An old save's lineage Origin becomes its Race, with its choice and Standard's skill picks.
+const LINEAGES = new Set(['standard', 'stoneborn', 'forgeborn', 'skyborn', 'drakeblood', 'sylvan', 'feolin', 'smallfolk',
+                          'greenskin', 'giantborn', 'ironhide', 'verdant', 'deepkin', 'crystalline', 'mycelian']);
+function splitRace(c) {
+  if (c.race !== undefined || !LINEAGES.has(c.origin)) return;
+  c.race = c.origin; c.raceChoice = c.originChoice || ''; c.racePicks = Array.isArray(c.originPicks) ? c.originPicks : [];
+  c.origin = ''; c.originChoice = ''; delete c.originPicks;
+  c.notes = [c.notes, 'Old save: Race and Origin are two picks now. Your old Origin is your Race; choose an Origin.']
+    .filter(Boolean).join('\n');
+}
 export function migrate(raw, featLevels = [], featById = () => undefined) {
   if (!isObj(raw)) return raw;
   const c = { ...raw };
@@ -280,6 +291,7 @@ export function migrate(raw, featLevels = [], featById = () => undefined) {
   if (Array.isArray(c.powerSources)) c.powerSources = c.powerSources.map(s => rename(SOURCES, s));
   c.aptitude = rename(APTITUDES, c.aptitude);
   moveOriginsAndBackgrounds(c);
+  splitRace(c);
   if (Array.isArray(c.specialties)) {
     c.specialties = c.specialties.map(s => (isObj(s) ? { ...s, id: rename(SPECIALTIES, s.id) } : s));
   }

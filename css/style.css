@@ -237,6 +237,7 @@ details.example li { margin: 4px 0; }
 .sf-grid .span2 { grid-column: span 2; }
 .sf-grid .span-all { grid-column: 1 / -1; }
 .sf-grid .span3 { grid-column: span 3; }
+.sf-grid .span5 { grid-column: span 5; }
 .sf { display: flex; flex-direction: column; margin-bottom: 4px; }
 .sf-label { font-size: .8em; color: #6b665e; }
 .sf-value { border-bottom: 1px solid #cfc8ba; min-height: 1.5em; }
@@ -322,6 +323,7 @@ details.example li { margin: 4px 0; }
 @media (max-width: 720px) {
   .s-row, .s-three, .s-pools { grid-template-columns: minmax(0, 1fr); }
   .sf-grid, .sf-grid.six { grid-template-columns: 1fr 1fr; }
+  .sf-grid .span5 { grid-column: 1 / -1; }
   .s-ab-grid { grid-template-columns: minmax(0, 1fr); }
 }
 

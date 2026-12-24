@@ -114,6 +114,7 @@ export function creationProblems(D, c) {
   const spent = bpSpent(c.base);
   if (spent !== cr.build_points) out.push(`${spent} of ${cr.build_points} Build Points spent.`);
   if (!c.aptitude) out.push('Choose a Background.');
+  if (!c.race) out.push('Choose a Race.');
   if (!c.origin) out.push('Choose an Origin.');
   if (!c.thread) out.push('Choose a Thread.');
   else if (c.thread === 'custom' && !c.threadText.trim()) out.push('Write your Thread.');
@@ -253,7 +254,7 @@ export function focusInfo(D, c, level = c.level) {
 }
 
 // Skill ranks are set by tier: Level 1 uses the creation ranks (Focus 2, other 1); from Level 2 a skill sits at its
-// tier's cap (Focus tier + 2, other tier + 1). Overlap and Standard Origin picks are lasting +1s on top (they can
+// tier's cap (Focus tier + 2, other tier + 1). Overlap and Standard Race picks are lasting +1s on top (they can
 // pass the cap).
 export function skillRank(D, c, skill, level = c.level) {
   const { focus, overlaps } = focusInfo(D, c, level);
@@ -262,8 +263,8 @@ export function skillRank(D, c, skill, level = c.level) {
     ? (focus.has(skill) ? cr.focus_skill_start : cr.other_skill_start)
     : skillCap(D, c, skill, level);
   rank += overlaps.filter((o, i) => (c.overlapPicks || [])[i] === skill).length;
-  const picks = D.originsById.get(c.origin)?.skill_picks || 0;
-  rank += (c.originPicks || []).slice(0, picks).filter(s => s === skill).length;
+  const picks = D.originsById.get(c.race)?.skill_picks || 0;
+  rank += (c.racePicks || []).slice(0, picks).filter(s => s === skill).length;
   return rank;
 }
 

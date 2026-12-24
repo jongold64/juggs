@@ -13,9 +13,10 @@ export function newCharacter() {
     primaryDomain: '',          // only used to break a tie in Build Points
     governing: '',              // the governing Ability Score (higher cap)
     aptitude: '', aptitudeSkills: [],   // aptitudeSkills: the two picks for Jack-of-All-Trades
-    origin: '', originChoice: '',
+    race: '', raceChoice: '',   // a lineage from data/origins.json (kind 'lineage')
+    origin: '', originChoice: '',   // upbringing or circumstance (kind 'circumstance')
     thread: '', threadText: '',     // threadText: the hook in your own words (required for 'custom')
-    originPicks: [],            // +1 rank to each, for an Origin with skill_picks (Standard's Adaptable)
+    racePicks: [],              // +1 rank to each, for a Race with skill_picks (Standard's Adaptable)
     focus: [],                  // the 6 chosen Focus Skills
     overlapPicks: [],           // lasting +1 skill for each bonus skill that was already a Focus Skill
     role: '',                   // the free Role; a further Role sits in a Feat slot
@@ -147,12 +148,15 @@ export function clean(D, raw) {
   c.governing = has(D.abilitiesById, raw.governing) ? raw.governing : '';
   c.aptitude = has(D.aptitudesById, raw.aptitude) ? raw.aptitude : '';
   c.aptitudeSkills = Array.isArray(raw.aptitudeSkills) ? raw.aptitudeSkills.map(s => (has(D.skillsById, s) ? s : '')).slice(0, 2) : [];
-  c.origin = has(D.originsById, raw.origin) ? raw.origin : '';
-  c.originChoice = str(raw.originChoice);
+  const ofKind = (id, kind) => (has(D.originsById, id) && D.originsById.get(id).kind === kind ? id : '');
+  c.race = ofKind(raw.race, 'lineage');
+  c.raceChoice = c.race ? str(raw.raceChoice) : '';
+  c.origin = ofKind(raw.origin, 'circumstance');
+  c.originChoice = c.origin ? str(raw.originChoice) : '';
   c.thread = has(D.threadsById, raw.thread) ? raw.thread : '';
   c.threadText = str(raw.threadText);
-  const picks = D.originsById.get(c.origin)?.skill_picks || 0;
-  c.originPicks = Array.isArray(raw.originPicks) ? raw.originPicks.map(s => (has(D.skillsById, s) ? s : '')).slice(0, picks) : [];
+  const picks = D.originsById.get(c.race)?.skill_picks || 0;
+  c.racePicks = Array.isArray(raw.racePicks) ? raw.racePicks.map(s => (has(D.skillsById, s) ? s : '')).slice(0, picks) : [];
   c.focus = Array.isArray(raw.focus) ? raw.focus.map(s => (has(D.skillsById, s) ? s : '')).slice(0, 6) : [];
   c.overlapPicks = Array.isArray(raw.overlapPicks) ? raw.overlapPicks.map(s => (has(D.skillsById, s) ? s : '')) : [];
   c.role = has(D.rolesById, raw.role) ? raw.role : '';

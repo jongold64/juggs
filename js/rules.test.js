@@ -55,17 +55,26 @@ check('Tie goes to the chosen Domain',
   R.primaryDomain(make({ base: { str: 3, tou: 2, agi: 2, int: 3, wil: 2, acu: 2, bel: 2, mor: 2, ser: 2 },
                          primaryDomain: 'mind' })), 'mind');
 check('Aptitude bonuses add to scores', R.abilityScores(D, make({ base: spread, aptitude: 'soldier' })).str, 5);
-const whole = { aptitude: 'soldier', origin: 'standard', thread: 'debt' };
+const whole = { aptitude: 'soldier', race: 'standard', origin: 'street-survivor', thread: 'debt' };
 check('No creation problems for a valid spread', R.creationProblems(D, make({ base: spread, ...whole })), []);
-check('Origin, Background and Thread are all required', R.creationProblems(D, make({ base: spread })),
-  ['Choose a Background.', 'Choose an Origin.', 'Choose a Thread.']);
+check('Race, Origin, Background and Thread are all required', R.creationProblems(D, make({ base: spread })),
+  ['Choose a Background.', 'Choose a Race.', 'Choose an Origin.', 'Choose a Thread.']);
+check('15 Races (lineages) and 7 Origins', ['lineage', 'circumstance'].map(k => D.origins.filter(o => o.kind === k).length), [15, 7]);
+check('A Race must be a lineage and an Origin a circumstance', (x => [x.race, x.origin])(clean(D, { race: 'highborn', origin: 'sylvan' })), ['', '']);
+check('Old save: a lineage Origin becomes the Race, with its choice and picks',
+  (x => [x.race, x.raceChoice, x.racePicks, x.origin, x.notes.includes('choose an Origin')])(
+    clean(D, { origin: 'standard', originPicks: ['trade', 'perform'] })), ['standard', '', ['trade', 'perform'], '', true]);
+check('Old save: a Drakeblood keeps its Effect choice as its Race choice',
+  (x => [x.race, x.raceChoice])(clean(D, { origin: 'drakeblood', originChoice: 'fire' })), ['drakeblood', 'fire']);
+check('Old save: an upbringing Origin stays the Origin, with no note', (x => [x.race, x.origin, x.notes])(clean(D, { origin: 'highborn' })), ['', 'highborn', '']);
+check('A saved Race is not split again', (x => [x.race, x.origin, x.notes])(clean(D, { race: 'sylvan', origin: 'wyldkin' })), ['sylvan', 'wyldkin', '']);
 check('A Thread of your own needs words', R.creationProblems(D, make({ base: spread, ...whole, thread: 'custom' })), ['Write your Thread.']);
 check('Threads: world and story examples, plus your own', ['world', 'story', undefined].map(t => D.threads.filter(x => x.tie === t).length), [7, 5, 1]);
 check('22 Origins and 23 Backgrounds', [D.origins.length, D.aptitudes.length], [22, 23]);
 check('Dark-place Origins see in total darkness, not magical darkness',
   ['stoneborn', 'greenskin', 'deepkin', 'mycelian'].every(o => D.originsById.get(o).trait.startsWith('See in total darkness, but not magical darkness.')), true);
 check('Old Noble Background becomes the Highborn Origin', (x => [x.aptitude, x.origin, x.notes.includes('Highborn')])(clean(D, { aptitude: 'noble' })), ['', 'highborn', true]);
-check('Old Street Survivor Background keeps a chosen Origin', (x => [x.aptitude, x.origin])(clean(D, { aptitude: 'street-survivor', origin: 'smallfolk' })), ['', 'smallfolk']);
+check('Old Street Survivor Background keeps a chosen Origin', (x => [x.aptitude, x.origin])(clean(D, { aptitude: 'street-survivor', origin: 'highborn' })), ['', 'highborn']);
 check('Old Haunted Origin becomes a Thread', (x => [x.origin, x.thread])(clean(D, { origin: 'haunted' })), ['', 'haunted']);
 check('Aptitude can push a Score to 5 but not 6',
   R.creationProblems(D, make({ base: { ...spread, str: 5, tou: 2 }, aptitude: 'soldier' })).length > 0, true);
@@ -241,9 +250,9 @@ check('A made Rank 1 Touch Power is never free, even for a caster', R.madePowerS
 const fireball = D.spellsById.get('fireball');
 check('110 spells with Abjure, 5 Steps each', [D.powers.spells.length, D.powers.spells.every(s => s.steps.length === 5)], [110, true]);
 check('Spell Steps open by Rank cap', [1, 5, 9, 13].map(level => R.spellStepsAt(D, fireball, level).length), [2, 3, 4, 5]);
-check('Standard Origin: +1 rank to each of two picked skills', [R.skillRank(D, make({ origin: 'standard', originPicks: ['trade', 'perform'] }), 'trade') - R.skillRank(D, make(), 'trade'),
-  R.skillRank(D, make({ origin: 'standard', originPicks: ['trade', 'perform'] }), 'perform') - R.skillRank(D, make(), 'perform')], [1, 1]);
-check('Other Origins keep no skill picks', clean(D, { origin: 'stoneborn', originPicks: ['trade'] }).originPicks, []);
+check('Standard Race: +1 rank to each of two picked skills', [R.skillRank(D, make({ race: 'standard', racePicks: ['trade', 'perform'] }), 'trade') - R.skillRank(D, make(), 'trade'),
+  R.skillRank(D, make({ race: 'standard', racePicks: ['trade', 'perform'] }), 'perform') - R.skillRank(D, make(), 'perform')], [1, 1]);
+check('Other Races keep no skill picks', clean(D, { race: 'stoneborn', racePicks: ['trade'] }).racePicks, []);
 check('Expanded Signature: 1 extra (Effect only) at Novice, Maneuvers from Seasoned, 2 at Legendary',
   [1, 5, 17].map(level => R.extraSignatureSlots(D, make({ level, feats: { 1: 'expanded-signature' } })))
     .map(s => [s.count, s.maneuvers]), [[1, false], [1, true], [2, true]]);
