@@ -1098,7 +1098,12 @@ the books; this records the plan.
 - **Race and Origin are two picks.** A hero takes one **Race** (the 15 lineages: Standard to Mycelian) **and** one
   **Origin** (Highborn, Edgeblood, Wyldkin, Augmented, Psionically Emergent, Street Survivor, Bloodline), plus a
   Background and a Thread. Replaces "take one Origin, not one of each". In the builder since 2026-12-24 (old saves: a
-  lineage Origin becomes the Race, with its choice and Standard's skill picks). Not yet in the Quick Start heroes.
+  lineage Origin becomes the Race, with its choice and Standard's skill picks).
+- **Quick Start heroes' Origins (author's picks, 2026-12-24).** Brannoc Street Survivor, Hroth Wyldkin, Ysolt Highborn
+  (now Reputation 2), Odo Psionically Emergent, Quillon Edgeblood, Pip Street Survivor, Wren Wyldkin; Lysander keeps
+  Highborn and takes Race Standard, with +1 Persuade and +1 Deceive (both now +7). Each card gained a Race row; the
+  cards' top and bottom margins went from 0.85 to 0.6 inch so all eight stay one page. The builder sheets were
+  reprinted (2 pages each). Backups end in `_Before_RaceOrigin`.
 - **Placement (author's choice):** Skills follow Domains and Ability Scores; Feats follow Specialties; Advancement closes
   Character Creation. The genre list and the genre rules (Dread, Corruption, Morale, Fear, Weird Magic) form a Settings
   and Genres chapter before Gear.
