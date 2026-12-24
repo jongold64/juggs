@@ -1099,6 +1099,10 @@ the books; this records the plan.
   **Origin** (Highborn, Edgeblood, Wyldkin, Augmented, Psionically Emergent, Street Survivor, Bloodline), plus a
   Background and a Thread. Replaces "take one Origin, not one of each". In the builder since 2026-12-24 (old saves: a
   lineage Origin becomes the Race, with its choice and Standard's skill picks).
+- **Core Rulebook renamed Boons & Banes (2026-12-24).** The rulebook is now `Boons_and_Banes_Core_Rulebook` in WIP
+  (221 pages), titled "Boons & Banes: A Universal TTRPG"; every "JUGGS" in its text reads "Boons & Banes". The old
+  `JUGGS_Core_Rulebook` files are in `_Backups` (`_Before_Rename`). Not renamed yet: the builder site, this repo, the
+  GM Guide, the Quick Start books and hero cards, and the separate Lite books.
 - **Glossary in the Core Rulebook (2026-12-24).** The Glossary is now the rulebook's last section (220 pages in all):
   the same 231 terms plus Race, Item, Descriptor and Universal item, with Origin reworded. Each entry gives the
   section and its page in the Core Rulebook; Encounter Points, Afflictions and the supernatural conditions still point
