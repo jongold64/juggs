@@ -1164,3 +1164,14 @@ Author's rulings, made to keep the game classless: any character may take any Fe
   Specialty Fallouts are retired.
 - Supersedes "Specialties sit under Roles (C4)", the free Specialty, and "Roles become Stepped" where it says a
   further Role starts with every Step its tier has reached. Rolled out books first, then the builder.
+
+## Resist and Immune; either one stops the Effect's Condition — 2026-12-27
+
+Author's ruling.
+
+- **Resist** an Effect type: its damage is halved. **Immune** to an Effect type: no damage from it. **Immune** to a
+  Condition: it can't be applied to you. Only Effects deal damage, so only Effects are resisted.
+- **Any resistance or immunity to an Effect type also stops the Condition that Effect gives**, for every character
+  and from any source (a Race, a Feat, a magic item, a spell). A Drakeblood who resists Fire takes half damage from a
+  Fire attack and is not Burning.
+- Open: whether DR against an Effect type (such as the Resist the Void Feat) counts as a resistance here.
