@@ -1134,3 +1134,33 @@ the books; this records the plan.
     points to Animal Companion and Summon Creature.
   - Left out of the new book (still in the old Player Book): the Design Philosophy's first paragraph, the Four Promises
     and "Powers in Brief". The Design Philosophy's Primary Domain paragraph moved to Domains and Ability Scores.
+
+## Specialties become Feats; every Feat is taken again to step up — 2026-12-27
+
+Author's rulings, made to keep the game classless: any character may take any Feat at the tier it becomes available.
+
+- **No more Specialties.** Each of the 19 Specialties (Basher to Artificer) is now an ordinary Feat. It keeps its
+  five Steps and its **bonus skills** (granted the first time you take it). It no longer belongs to a Role, and there
+  is no free Specialty at creation.
+- **Every Feat steps up by being taken again.** Taking a Feat gives its Novice Step; taking it again in a later Feat
+  slot gives its next Step, but only once your tier has reached that Step (Seasoned at Level 5, Veteran 9, Heroic 13,
+  Legendary 17). Nothing steps up on its own at a tier change except your **first, free Role**. A Feat taken late
+  starts at its first Step. Gated Feats have no Steps and are taken once. This replaces "Stepped Feats grow on their
+  own at Levels 5, 9, 13 and 17" and "a Feat always works at your current tier".
+- **Feats at every odd level, two at Level 1.** Eleven in a campaign: two at Level 1, then one at Levels 3, 5, 7, 9,
+  11, 13, 15, 17 and 19. Gated Feats still open at Level 11, and the Level 17 Feat is still the Capstone (any Gated
+  Feat, ignoring its requirements other than tier). Replaces seven Feats at Levels 1, 3, 7, 11, 15, 17, 19 plus a free
+  Specialty.
+- **A further Role is a Feat like any other.** It costs a Feat slot, starts at its first Step and is taken again to
+  step up. Only the first Role steps up on its own.
+- **No Feat requires a Role.** Requirements may ask for a Feat, a tier, an Ability Score or a skill, never a Role.
+  Combat Triage now needs Survive as a Focus Skill; Trauma Specialist needs Combat Triage, Intellect 4+ and Veteran
+  tier; Ghost and Titan Strike lose their "or … Role" alternative. Roles show who covers what in the group.
+- **One general Fallout.** A Natural 1 on a Big Effort (3 or more boxes) gives Fallout by the Pool you spent:
+  **Stamina:** you overcommit and are Exposed until the end of your next turn, or Prone if that fits better.
+  **Mana:** backlash; the Effect fails, you lose 2 Mana, and you are Silenced until the end of your next turn.
+  **Resolve:** it shows; the target and everyone watching sees what you tried, and the target moves one step toward
+  Hostile. (Drafted by Claude from the old Specialty Fallouts at the author's request; the author adopted it.) The 19
+  Specialty Fallouts are retired.
+- Supersedes "Specialties sit under Roles (C4)", the free Specialty, and "Roles become Stepped" where it says a
+  further Role starts with every Step its tier has reached. Rolled out books first, then the builder.
