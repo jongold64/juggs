@@ -1177,3 +1177,10 @@ Author's ruling.
   Fire attack and is not Burning.
 - **DR against a named Effect type counts** (such as Resist the Void's DR 2 against Void, Necrotic and Psychic): it
   stops that Effect's Condition. Plain DR from armor and shields, against all damage, does not.
+- **DV (Damage Vulnerability)** to an Effect type: the boxes it crosses are doubled (work out the hit as usual, the
+  overage or the Rank, then double it), and the doubled damage **ignores the Hit Cap**. The Effect's Condition applies
+  as normal.
+- **Resist (or DR against the type) and DV against the same Effect cancel out**: normal damage, and the Condition
+  applies. DI with DV: no rule yet.
+- **The old vulnerabilities become DV:** Verdant is DV against Fire, Mycelian against Radiant and Crystalline against Sonic (each was "+2 to
+  you"); Forgeborn's substrate sets one resistance and one DV.
