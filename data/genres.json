@@ -127,7 +127,7 @@
     "description": "The James Bond Genre is Modern with an emphasis on field intelligence work, social engineering, and tradecraft. Gadgets, cover identities, seduction, and the razor-thin line between sanctioned and illegal action define this genre. Enable alongside Modern for full espionage play.",
     "notes": [
       "Seduction and Cover are the two skills that most distinguish this Genre from base Modern. Both are social-engineering skills that operate at a different speed and scale than Persuade or Deceive.",
-      "The Espionage Genre pairs naturally with the Infiltrator Social Specialty. The Cover skill mechanically extends the Cover Story ability — they are designed to stack."
+      "The Espionage Genre pairs naturally with the Chameleon Feat. The Cover skill mechanically extends the Cover Story ability — they are designed to stack."
     ],
     "skills": [
       "investigate",

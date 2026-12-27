@@ -13,8 +13,6 @@ export function reqText(D, clause) {
   if (clause.genre) return `${clause.genre.map(g => D.genresById.get(g).name).join(' or ')} Genre`;
   if (clause.power_level_min) return `${D.core.tiers[clause.power_level_min - 1].name} tier or above`;
   if (clause.reputation_min) return `Reputation ${clause.reputation_min}+`;
-  if (clause.specialty) return `${clause.specialty.map(s => D.specialtiesById.get(s)?.name || s).join(' or ')} Specialty`;
-  if (clause.specialty_category) return `an active ${cap(clause.specialty_category)} Specialty`;
   if (clause.any) return clause.any.map(x => reqText(D, x)).join(' or ');
   return JSON.stringify(clause);
 }

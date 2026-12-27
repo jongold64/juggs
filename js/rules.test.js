@@ -126,32 +126,36 @@ check('Seven Roles and twenty-two Archetypes', [D.roles.length, D.archetypes.len
 check('Archetype Signatures are Effects or Maneuvers', D.archetypes.every(x => D.effectsById.has(x.signature_effect) || D.maneuversById.has(x.signature_effect)), true);
 check('Starting Role is Step 1', R.roleSteps(D, make({ role: 'striker' })), { striker: 1 });
 check('A Role has the Steps its tier has reached', R.roleSteps(D, make({ level: 13, role: 'striker' })), { striker: 4 });
-check('A further Role sits in a Feat slot at the current tier',
-  R.roleSteps(D, make({ level: 9, role: 'striker', feats: { 7: 'role:defender' } })), { striker: 3, defender: 3 });
+check('A further Role sits in a Feat slot and starts at Step 1',
+  R.roleSteps(D, make({ level: 9, role: 'striker', feats: { 7: 'role:defender' } })), { striker: 3, defender: 1 });
+check('Taking a further Role again gives its next Step',
+  R.roleSteps(D, make({ level: 9, role: 'striker', feats: { 7: 'role:defender', 9: 'role:defender' } })), { striker: 3, defender: 2 });
 check('Not before its slot', R.roleSteps(D, make({ level: 5, role: 'striker', feats: { 7: 'role:defender' } })), { striker: 2 });
 check('Old Role advancement: same Role just drops', clean(D, { level: 9, role: 'warrior', roleAdvances: { 5: 'warrior', 9: 'warrior' } }).feats, {});
-check('Old second Role takes an open slot', clean(D, { level: 9, role: 'warrior', roleAdvances: { 5: 'defender' } }).feats, { 7: 'role:defender' });
+check('Old second Role takes an open slot', clean(D, { level: 9, role: 'warrior', roleAdvances: { 5: 'defender' } }).feats, { 5: 'role:defender' });
 check('Cut Role becomes its core Role', clean(D, { role: 'investigator' }).role, 'expert');
 check('Artificer becomes Expert', clean(D, { role: 'artificer' }).role, 'expert');
 check('Cut Role keeps its Feat', (x => [x.role, x.feats[1]])(clean(D, { role: 'hunter' })), ['infiltrator', 'marked-prey']);
 check('No open slot: it goes in the notes', /battle-fury/.test(clean(D, { role: 'berserker', feats: { 1: 'toughened' } }).notes), true);
 check('Old warrior-mage Feats become one Dabbler', clean(D, { level: 9, genres: ['magic'], base: { ...newCharacter().base, int: 2 }, feats: { 1: 'cantrip-access', 3: 'power-access', 5: 'toughened' } }).feats, { 1: 'dabbler', 5: 'toughened' });
 check('Old Gated Power Unleashed leaves a note', /Dabbler/.test(clean(D, { level: 13, capstone: 'power-unleashed' }).notes), true);
-check('Specialties have no Synergy now', D.specialties.every(s => !s.synergy), true);
-check('Basher keeps one ability at Novice', /^Knockback/.test(D.specialtiesById.get('basher').steps[0].text), true);
+check('The 19 former Specialties are Stepped Feats with two bonus skills', D.feats.filter(f => f.bonus_skills).map(f => [f.kind, f.bonus_skills.length].join()).filter(x => x === 'stepped,2').length, 19);
+check('Basher keeps one ability at Novice', /^Knockback/.test(D.featsById.get('basher').steps[0].text), true);
 check('Paladin Archetype takes Dabbler', D.archetypes.find(a => a.id === 'paladin')?.feat, 'dabbler');
 check('A second clean changes nothing', (x => clean(D, x))(clean(D, { level: 9, role: 'hunter', roleAdvances: { 5: 'defender' } })).feats, clean(D, { level: 9, role: 'hunter', roleAdvances: { 5: 'defender' } }).feats);
 check('Old Element Source becomes Nature', clean(D, { powerSources: ['element'] }).powerSources, ['nature']);
-check('Second Stepped Feat instead of a free Specialty', R.featsTaken(D, make({ bonusFeat: 'toughened' })), ['toughened']);
-check('Not alongside a free Specialty', make({ bonusFeat: 'toughened', specialties: [{ id: 'basher', level: 1 }] }).bonusFeat, '');
-check('It must be Stepped', make({ bonusFeat: 'ghost' }).bonusFeat, '');
-check('Frenzy is part of the Basher Specialty now', [D.featsById.has('frenzy'), D.specialtiesById.get('basher').steps[4].text.includes('Frenzy')], [false, true]);
-check('81 Feats: 56 Stepped, 25 Gated', [D.feats.length, D.feats.filter(f => f.kind === 'stepped').length], [81, 56]);
+check('Two Feats at Level 1', R.featsTaken(D, make({ feats: { 1: 'fleet' }, bonusFeat: 'toughened' })), ['fleet', 'toughened']);
+check('The second Level 1 Feat must be Stepped', make({ bonusFeat: 'ghost' }).bonusFeat, '');
+check('The same Feat twice at Level 1 is flagged', R.featProblems(D, make({ feats: { 1: 'duelist' }, bonusFeat: 'duelist' })).length, 1);
+check('Frenzy is part of the Basher Feat now', [D.featsById.has('frenzy'), D.featsById.get('basher').steps[4].text.includes('Frenzy')], [false, true]);
+check('100 Feats: 75 Stepped, 25 Gated', [D.feats.length, D.feats.filter(f => f.kind === 'stepped').length], [100, 75]);
 check('No Feat requirement names a merged Feat', D.feats.some(f => /\b(Cleave|Rallying Cry|Unconquerable|Pharmacology|Neural Overload)\b/.test(f.prerequisite_text)), false);
 check('A merged Feat becomes its survivor', clean(D, { level: 3, feats: { 1: 'first-move', 3: 'cleave' } }).feats, { 1: 'danger-sense', 3: 'brutal-strike' });
 check('Two Feats merged into one empty a slot, with a note', (x => [x.feats, x.notes.includes('Danger Sense')])(clean(D, { level: 3, feats: { 1: 'first-move', 3: 'situational-awareness' } })), [{ 1: 'danger-sense' }, true]);
 check('A Specialty Mastery in a slot is emptied, with a note', (x => [x.capstone, x.notes.includes('Basher')])(clean(D, { level: 17, capstone: 'frenzy' })), ['', true]);
-check('Feat requiring a Role', R.checkRequirements(D.featsById.get('combat-triage').requires, R.requirementContext(D, make({ role: 'leader', focus: ['survive'] }), 1)).ok, true);
+check('No Feat requires a Role: Combat Triage needs only Survive', R.checkRequirements(D.featsById.get('combat-triage').requires, R.requirementContext(D, make({ role: 'striker', focus: ['survive'] }), 1)).ok, true);
+check('Combination Feats name the Feats they need', R.checkRequirements(D.featsById.get('battle-meditation').requires,
+  R.requirementContext(D, make({ level: 5, feats: { 1: 'duelist', 3: 'anchor' } }), 5)).ok, true);
 
 // Requirements
 const ctx = R.requirementContext(D, make({ base: spread, focus, level: 7, role: 'striker', feats: { 1: 'toughened' } }), 7);
@@ -171,27 +175,36 @@ check('A Feat taken at this level does not count for itself',
 // Feat slots
 const gated = D.feats.find(f => f.kind === 'gated');
 const stepped = D.feats.find(f => f.kind === 'stepped');
-check('Stepped Feats fit Level 1', R.slotAccepts(D, 1, stepped), true);
-check('Gated Feats wait for Level 11', [R.slotAccepts(D, 7, gated), R.slotAccepts(D, 11, gated)], [false, true]);
-check('A Stepped Feat shows its Steps by level', R.stepsAt(stepped, 9).length, 3);
-check('Toughened grows by tier', [1, 5, 13].map(level => R.pools(D, make({ level: level, feats: { 1: 'toughened' } })).mana.size - R.pools(D, make({ level })).mana.size), [1, 2, 3]);
+check('Stepped Feats fit Level 1', R.slotProblem(D, make(), 1, stepped.id, 0), '');
+check('Gated Feats wait for Level 11', [!!R.slotProblem(D, make(), 7, gated.id, 0), R.slotProblem(D, make(), 11, gated.id, 0)], [true, '']);
+check('A Gated Feat is taken once', !!R.slotProblem(D, make(), 13, gated.id, 1), true);
+check('Taking a Feat again gives its next Step once the tier allows', [!!R.slotProblem(D, make(), 3, 'duelist', 1), R.slotProblem(D, make(), 5, 'duelist', 1)], [true, '']);
+check('Steps held count the times taken', [R.stepsHeld(D, make({ level: 9, feats: { 1: 'duelist', 5: 'duelist', 9: 'duelist' } }), 'duelist'),
+  R.stepsHeld(D, make({ level: 9, feats: { 7: 'duelist' } }), 'duelist')], [3, 1]);
+check('A retake too early is flagged', R.featProblems(D, make({ level: 3, feats: { 1: 'duelist', 3: 'duelist' } })).length, 1);
+check('Requirements count only the first time', R.takenBefore(D, make({ feats: { 1: 'duelist', 5: 'duelist' } }), 5, 'feats.5', 'duelist'), 1);
+check('A Role shows its Steps by level', R.stepsAt(D.rolesById.get('striker'), 9).length, 3);
+check('Toughened grows by being taken again, not by tier', [R.pools(D, make({ level: 13, feats: { 1: 'toughened' } })).mana.size - R.pools(D, make({ level: 13 })).mana.size,
+  R.pools(D, make({ level: 5, feats: { 3: 'toughened', 5: 'toughened' } })).mana.size - R.pools(D, make({ level: 5 })).mana.size], [1, 2]);
+check('A former Specialty gives its bonus skills the first time', R.bonusSkills(D, make({ bonusFeat: 'duelist' })).filter(b => b.from === 'Duelist').length, 2);
 const oldSave = { level: 9, specialties: [{ id: 'striker', level: 1 }, { id: 'empath', level: 5 }],
   feats: { 1: 'toughened', 3: 'specialty-ability-2', 7: 'surge-discipline-1' }, featChoices: { 3: 'striker' } };
-check('Old unlock Feats drop and a second Specialty takes the open slot', clean(D, oldSave).feats, { 1: 'toughened', 3: 'specialty:martyr', 7: 'surge-discipline' });
-check('The slot Specialty counts as held', R.specialtiesHeld(D, clean(D, oldSave)).map(s => s.id), ['basher', 'martyr']);
+check('Old unlock Feats drop and a second Specialty takes the open slot as a Feat', clean(D, oldSave).feats, { 1: 'toughened', 5: 'martyr', 7: 'surge-discipline' });
+check('The old free Specialty becomes the second Level 1 Feat', [clean(D, oldSave).bonusFeat, 'specialties' in clean(D, oldSave)], ['basher', false]);
 check('Its bonus skills arrive with the slot', R.bonusSkills(D, clean(D, oldSave)).some(b => b.from === 'Martyr'), true);
-const noRoom = clean(D, { level: 5, specialties: [{ id: 'striker', level: 1 }, { id: 'guardian', level: 5 }], feats: { 1: 'toughened', 3: 'fleet' } });
-check('No open slot: the Specialty stays, with a warning', [R.specialtiesHeld(D, noRoom).length, R.featProblems(D, noRoom).length], [2, 1]);
+const noRoom = clean(D, { level: 3, specialties: [{ id: 'striker', level: 1 }, { id: 'guardian', level: 3 }], feats: { 1: 'toughened', 3: 'fleet' } });
+check('No open slot: the extra Specialty goes in the notes', [noRoom.bonusFeat, /guardian/.test(noRoom.notes)], ['basher', true]);
+check('An old Specialty in a Feat slot is that Feat now', clean(D, { level: 3, feats: { 3: 'specialty:guardian' } }).feats, { 3: 'guardian' });
 check('An old Gated Feat below Level 11 stays, with a warning', R.featProblems(D, clean(D, { level: 7, feats: { 7: 'ghost' } })).length, 1);
-check('Old Expert crafting Feats become the Artificer Specialty', clean(D, { level: 7, role: 'expert', feats: { 1: 'toughened', 3: 'overclock', 7: 'modular-design' } }).feats, { 1: 'toughened', 3: 'specialty:artificer' });
-check('Artificer is a technical Specialty paid in Mana', [D.specialtiesById.get('artificer').category, D.specialtiesById.get('artificer').pool], ['technical', 'mana']);
+check('Old Expert crafting Feats become the Artificer Specialty', clean(D, { level: 7, role: 'expert', feats: { 1: 'toughened', 3: 'overclock', 7: 'modular-design' } }).feats, { 1: 'toughened', 3: 'artificer' });
+check('Artificer is a Mind Feat', D.featsById.get('artificer').domain, 'mind');
 check('Two old Surge Disciplines become one Feat', clean(D, { level: 7, feats: { 1: 'surge-discipline-1', 3: 'surge-discipline-2' } }).feats, { 1: 'surge-discipline' });
 check('Capstone is a Gated Feat, from Level 17', [clean(D, { capstone: 'toughened' }).capstone, R.featsTaken(D, make({ level: 17, capstone: gated.id })).includes(gated.id), R.featsTaken(D, make({ level: 16, capstone: gated.id })).includes(gated.id)], ['', true, false]);
-check('Level 17 gives the Capstone, not a second Feat', [D.core.advancement.feat_levels.includes(17), D.core.advancement.feat_levels.length], [false, 6]);
+check('Level 17 gives the Capstone, not a second Feat', [D.core.advancement.feat_levels.includes(17), D.core.advancement.feat_levels.length], [false, 9]);
 const old17 = clean(D, { level: 17, feats: { 1: 'toughened', 17: gated.id } });
 check('An old Gated Level 17 Feat becomes the Capstone', [old17.capstone, 17 in old17.feats], [gated.id, false]);
 check('An old Stepped Level 17 Feat moves to an open slot', clean(D, { level: 17, feats: { 1: 'toughened', 17: 'fleet' } }).feats, { 1: 'toughened', 3: 'fleet' });
-const full17 = clean(D, { level: 17, capstone: gated.id, feats: { 1: 'toughened', 3: 'fleet', 7: 'iron-will', 11: 'linguist', 15: 'light-sleeper', 17: 'second-wind' } });
+const full17 = clean(D, { level: 17, capstone: gated.id, feats: { 1: 'toughened', 3: 'fleet', 5: 'duelist', 7: 'iron-will', 9: 'anchor', 11: 'linguist', 13: 'broker', 15: 'light-sleeper', 17: 'second-wind' } });
 check('No open slot: the old Level 17 Feat is noted', [17 in full17.feats, /Level 17 now gives one Feat/.test(full17.notes)], [false, true]);
 
 // Costs and standing
@@ -253,9 +266,11 @@ check('Spell Steps open by Rank cap', [1, 5, 9, 13].map(level => R.spellStepsAt(
 check('Standard Race: +1 rank to each of two picked skills', [R.skillRank(D, make({ race: 'standard', racePicks: ['trade', 'perform'] }), 'trade') - R.skillRank(D, make(), 'trade'),
   R.skillRank(D, make({ race: 'standard', racePicks: ['trade', 'perform'] }), 'perform') - R.skillRank(D, make(), 'perform')], [1, 1]);
 check('Other Races keep no skill picks', clean(D, { race: 'stoneborn', racePicks: ['trade'] }).racePicks, []);
-check('Expanded Signature: 1 extra (Effect only) at Novice, Maneuvers from Seasoned, 2 at Legendary',
-  [1, 5, 17].map(level => R.extraSignatureSlots(D, make({ level, feats: { 1: 'expanded-signature' } })))
+const es = { 1: 'expanded-signature', 5: 'expanded-signature', 9: 'expanded-signature', 13: 'expanded-signature', 19: 'expanded-signature' };
+check('Expanded Signature: 1 extra (Effect only) at its Novice Step, Maneuvers from Seasoned, 2 at Legendary',
+  [1, 5, 19].map(level => R.extraSignatureSlots(D, make({ level, feats: es })))
     .map(s => [s.count, s.maneuvers]), [[1, false], [1, true], [2, true]]);
+check('Taken once, it stays at its Novice Step', R.extraSignatureSlots(D, make({ level: 19, feats: { 1: 'expanded-signature' } })).maneuvers, false);
 check('No extra Signatures without the Feat', R.extraSignatureSlots(D, make()).count, 0);
 check('A Maneuver can be the Signature', [clean(D, { signature: { offensive: 'knockdown' } }).signature.offensive, clean(D, { signature: { offensive: 'nonsense' } }).signature.offensive], ['knockdown', '']);
 check('Signature DR is the tier number', [1, 5, 9, 13, 17].map(level => R.signatureDR(D, make({ level }))), [1, 2, 3, 4, 5]);
@@ -263,7 +278,7 @@ check('Signature DR is the tier number', [1, 5, 9, 13, 17].map(level => R.signat
   const sig = { offensive: 'knockdown', extra: ['fire', 'cold'] };
   const novice = make({ level: 1, feats: { 1: 'expanded-signature' }, signature: sig });
   check('Signature Effects: a Maneuver is not one, an Expanded Signature Effect is', R.signatureEffects(D, novice), ['fire']);
-  check('Second Expanded Signature counts at Legendary', R.signatureEffects(D, make({ level: 17, feats: { 1: 'expanded-signature' }, signature: sig })), ['fire', 'cold']);
+  check('Second Expanded Signature counts at Legendary', R.signatureEffects(D, make({ level: 19, feats: es, signature: sig })), ['fire', 'cold']);
   check('Off-Signature −1: not for an Expanded Signature Effect or Void, yes for others',
     ['fire', 'void', 'cold', ''].map(e => R.offSignature(D, novice, e)), [false, false, true, false]);
 }
@@ -303,7 +318,7 @@ check('Armor DR', R.armorInfo(D, make({ armor: 'medium-armor', shield: 'buckler'
 check('Old medium armor: Agility rolls -1', R.armorInfo(D, make({ armor: 'medium-armor' })).agilityPenalty, -1);
 check('Armor penalty lowers Agility skills', R.skillTotal(D, make({ base: spread, armor: 'heavy-armor' }), 'stealth')
   - R.skillTotal(D, make({ base: spread }), 'stealth'), -1);
-check('Ascetic ignores armor penalty', R.armorInfo(D, make({ specialties: [{ id: 'ascetic', level: 1 }], armor: 'heavy-armor' })).agilityPenalty, 0);
+check('Ascetic ignores armor penalty', R.armorInfo(D, make({ feats: { 1: 'ascetic' }, armor: 'heavy-armor' })).agilityPenalty, 0);
 check('Defender Step 1 adds DR 1', R.armorInfo(D, make({ role: 'defender' })).dr, 1);
 check('Ward item adds DR', R.armorInfo(D, make({ items: [{ template: 'ward', rating: 2, appliesTo: 'dr' }] })).dr, 2);
 check('Deflect Enhancement raises Deflect', R.deflectFor(D, make({ base: spread,
@@ -324,7 +339,7 @@ check('No Agility penalty unless Heavy', qualities.map(t => wear(t).agilityPenal
 check('Heavy: +1 DR and -1 Agility below Masterwork', qualities.map(t => [wear(t, true).dr, wear(t, true).agilityPenalty]),
   [[2, -1], [3, -1], [4, -1], [4, 0], [5, 0]]);
 check('Masterwork cannot be saved as Heavy', clean(D, { armor: { type: 'masterwork', heavy: true } }).armor.heavy, false);
-check('Ascetic gets no DR from armor', R.armorInfo(D, make({ specialties: [{ id: 'ascetic', level: 1 }], armor: { type: 'quality', heavy: true } })).dr, 0);
+check('Ascetic gets no DR from armor', R.armorInfo(D, make({ feats: { 1: 'ascetic' }, armor: { type: 'quality', heavy: true } })).dr, 0);
 check('Old saved armor id: plate becomes Standard Heavy', (a => [a.type, a.heavy])(clean(D, { armor: 'heavy-armor' }).armor), ['standard', true]);
 check('Old Medium type becomes Light Heavy (DR 2, -1)', (a => [a.type, a.heavy])(clean(D, { armor: { type: 'medium' } }).armor), ['light', true]);
 check('Old Heavy type becomes Standard Heavy (DR 3, -1)', (a => [a.type, a.heavy])(clean(D, { armor: { type: 'heavy' } }).armor), ['standard', true]);
@@ -333,13 +348,9 @@ check('Old Masterwork armor becomes Masterwork', clean(D, { armor: { weight: 'li
 check('Old Powered type becomes Masterwork', clean(D, { armor: { type: 'powered' } }).armor.type, 'masterwork');
 check('Old Air Signature becomes Force', clean(D, { signature: { offensive: 'air', extra: ['air'] } }).signature.offensive, 'force');
 check('Air is merged into Force', D.effectsById.has('air'), false);
-check('Every Specialty sits under one Role', D.roles.map(r => D.specialties.filter(s => s.role === r.id).length), [4, 2, 3, 2, 2, 3, 3]);
-check('Archetypes and Suggested Builds pair a Role with its own Specialty',
-  [...D.archetypes, ...D.presets].every(x => D.specialtiesById.get(x.specialty).role === x.role), true);
-check('A free Specialty from another Role is flagged',
-  R.featProblems(D, make({ role: 'striker', specialties: [{ id: 'guardian', level: 1 }] })).some(p => p.startsWith('Guardian is a Defender Specialty')), true);
-check('A Specialty from another Role is fine in a Feat slot',
-  R.featProblems(D, make({ role: 'striker', specialties: [{ id: 'basher', level: 1 }], feats: { 1: 'specialty:guardian' } })), []);
+check('Each Role suggests the Feats that were its Specialties', D.roles.map(r => r.suggested_feats.length), [4, 2, 3, 2, 2, 3, 3]);
+check('Archetypes and Suggested Builds name a Feat', [...D.archetypes, ...D.presets].every(x => D.featsById.get(x.core_feat)?.kind === 'stepped'), true);
+check('Any Role may take any Feat', R.featProblems(D, make({ role: 'striker', feats: { 1: 'guardian' }, bonusFeat: 'conduit' })), []);
 check('Background Talent', typeof D.aptitudesById.get('soldier').talent, 'string');
 check('Old Legendary armor stays Legendary', clean(D, { armor: { weight: 'heavy', quality: 'legendary' } }).armor.type, 'legendary');
 check('No armor', clean(D, { armor: { type: '' } }).armor, null);
@@ -358,8 +369,8 @@ check('Faculty items have no Rating', clean(D, { items: [{ template: 'faculty', 
 check('Roles use the current band names', JSON.stringify(D.roles).match(/Battered|Wounded range|Fresh range|Impaired/), null);
 check('Seven Roles', D.roles.map(r => r.id), ['striker', 'defender', 'leader', 'controller', 'infiltrator', 'face', 'expert']);
 check('Old Roles become their job', ['warrior', 'scout', 'speaker', 'caster', 'channeler', 'medic'].map(role => clean(D, { role }).role), ['striker', 'infiltrator', 'face', 'controller', 'leader', 'leader']);
-check('Old Ascetic becomes Striker with the Ascetic Specialty', (x => [x.role, x.specialties.map(s => s.id)])(clean(D, { role: 'ascetic' })), ['striker', ['ascetic']]);
-check('Old Striker Specialty is Basher, and a further old Role in a slot is renamed', (x => [x.specialties[0].id, x.feats[3]])(clean(D, { level: 3, role: 'warrior', specialties: [{ id: 'striker', level: 1 }], feats: { 3: 'role:scout' } })), ['basher', 'role:infiltrator']);
+check('Old Ascetic becomes Striker with the Ascetic Specialty', (x => [x.role, x.bonusFeat])(clean(D, { role: 'ascetic' })), ['striker', 'ascetic']);
+check('Old Striker Specialty is Basher, and a further old Role in a slot is renamed', (x => [x.bonusFeat, x.feats[3]])(clean(D, { level: 3, role: 'warrior', specialties: [{ id: 'striker', level: 1 }], feats: { 3: 'role:scout' } })), ['basher', 'role:infiltrator']);
 
 // Conditions and Effects
 check('16 negative conditions with Surprised (three ongoing, Removed as one) + 4 positive', [R.playConditions(D, false).length, R.playConditions(D, true).length], [20, 4]);
@@ -385,7 +396,7 @@ const oldRadiant = clean(D, { level: 13, feats: { 1: 'toughened', 11: 'radiant-a
 check('Radiant Authority is gone, with a note', [11 in oldRadiant.feats, /Radiant Authority is gone/.test(oldRadiant.notes)], [false, true]);
 check('Abjure is a spell', D.powers.spells.some(s => s.id === 'abjure'), true);
 check('Old Enhancement target is renamed', clean(D, { items: [{ template: 'enhancement', rating: 1, appliesTo: 'skill:pilot' }] }).items[0].appliesTo, 'skill:operate');
-check('Old Specialty ids are renamed', clean(D, { specialties: [{ id: 'empath', level: 1 }] }).specialties[0].id, 'martyr');
+check('Old Specialty ids are renamed', clean(D, { specialties: [{ id: 'empath', level: 1 }] }).bonusFeat, 'martyr');
 check('Old Aptitude ids are renamed', [clean(D, { aptitude: 'duelist' }).aptitude, clean(D, { aptitude: 'polymath' }).aptitude], ['weapon-master', 'jack-of-all-trades']);
 check('Pilot Aptitude now gives Operate and Observe', D.aptitudesById.get('pilot').bonus_skills, ['operate', 'observe']);
 check('Unknown ids are dropped', clean(D, { role: 'no-such-role', feats: { 3: 'nope', 1: 'toughened' } }).feats, { 1: 'toughened' });

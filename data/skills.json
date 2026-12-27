@@ -681,7 +681,7 @@
     "genres": [
       "espionage"
     ],
-    "description": "Constructing, maintaining, and inhabiting a false identity over extended time. Covers backstory consistency, accent and mannerism adoption, and detecting when the cover is being probed. Extends the Infiltrator Specialty’s Cover Story ability."
+    "description": "Constructing, maintaining, and inhabiting a false identity over extended time. Covers backstory consistency, accent and mannerism adoption, and detecting when the cover is being probed. Extends the Chameleon Feat’s Cover Story ability."
   },
   {
     "id": "seduction",
@@ -1504,7 +1504,7 @@
     "genres": [
       "mythic"
     ],
-    "description": "The specific Homeric tradition of using a defined title that carries its own power. A character’s Epithet is a fixed phrase (“the Cunning”, “Breaker of Shields”, “the God-Touched”) that provides a mechanical bonus when the character acts in accordance with their defining characteristic. Works like a combination of Legend and Specialty Synergy in practice."
+    "description": "The specific Homeric tradition of using a defined title that carries its own power. A character’s Epithet is a fixed phrase (“the Cunning”, “Breaker of Shields”, “the God-Touched”) that provides a mechanical bonus when the character acts in accordance with their defining characteristic."
   },
   {
     "id": "fate-read",

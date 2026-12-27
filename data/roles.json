@@ -40,7 +40,13 @@
         "tier": "Legendary"
       }
     ],
-    "design_note": "Striker gets stronger when fresh. The Basher Specialty and the Battle Fury Feat lean the other way, toward fighting hurt."
+    "design_note": "Striker gets stronger when fresh. The Basher Feat and the Battle Fury Feat lean the other way, toward fighting hurt.",
+    "suggested_feats": [
+      "basher",
+      "duelist",
+      "brawler",
+      "ascetic"
+    ]
   },
   {
     "id": "defender",
@@ -83,7 +89,11 @@
         "tier": "Legendary"
       }
     ],
-    "design_note": "Defender is outward-facing — protects others. Survivor is inward-facing — cannot be stopped. Both are defensive identities but mechanically and narratively distinct."
+    "design_note": "Defender is outward-facing — protects others. Survivor is inward-facing — cannot be stopped. Both are defensive identities but mechanically and narratively distinct.",
+    "suggested_feats": [
+      "guardian",
+      "anchor"
+    ]
   },
   {
     "id": "leader",
@@ -126,7 +136,12 @@
         "tier": "Legendary"
       }
     ],
-    "design_note": "Leader keeps others going. It works with or without magic: a field medic, a priest and a ship’s captain are all Leaders."
+    "design_note": "Leader keeps others going. It works with or without magic: a field medic, a priest and a ship’s captain are all Leaders.",
+    "suggested_feats": [
+      "conduit",
+      "martyr",
+      "warden"
+    ]
   },
   {
     "id": "controller",
@@ -169,7 +184,11 @@
         "tier": "Legendary"
       }
     ],
-    "design_note": "Controller was the Caster: now any Technique counts, so a trapper or a tactician fits as well as a wizard."
+    "design_note": "Controller was the Caster: now any Technique counts, so a trapper or a tactician fits as well as a wizard.",
+    "suggested_feats": [
+      "weaver",
+      "invoker"
+    ]
   },
   {
     "id": "infiltrator",
@@ -212,7 +231,11 @@
         "tier": "Legendary"
       }
     ],
-    "design_note": "Infiltrator was the Scout, widened to thieves and burglars. The spy is a Face with the Chameleon Specialty."
+    "design_note": "Infiltrator was the Scout, widened to thieves and burglars. The spy is a Face with the Chameleon Feat.",
+    "suggested_feats": [
+      "sharpshooter",
+      "chameleon"
+    ]
   },
   {
     "id": "face",
@@ -255,7 +278,12 @@
         "tier": "Legendary"
       }
     ],
-    "design_note": "Face was the Speaker. Its free Lead action moved to the Leader."
+    "design_note": "Face was the Speaker. Its free Lead action moved to the Leader.",
+    "suggested_feats": [
+      "orator",
+      "broker",
+      "confidant"
+    ]
   },
   {
     "id": "expert",
@@ -306,6 +334,11 @@
         "tier": "Legendary"
       }
     ],
-    "design_note": "Expert replaces Artificer, Investigator and Polymath. The Archetypes show how to lean toward one of them."
+    "design_note": "Expert replaces Artificer, Investigator and Polymath. The Archetypes show how to lean toward one of them.",
+    "suggested_feats": [
+      "theorist",
+      "seeker",
+      "artificer"
+    ]
   }
 ]

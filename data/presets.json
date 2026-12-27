@@ -2,7 +2,7 @@
   {
     "id": "striker",
     "role": "striker",
-    "specialty": "basher",
+    "core_feat": "basher",
     "aptitude": "soldier",
     "power_sources": [],
     "signature_effect": "force",
@@ -19,7 +19,7 @@
   {
     "id": "defender",
     "role": "defender",
-    "specialty": "guardian",
+    "core_feat": "guardian",
     "aptitude": "sentinel",
     "power_sources": [],
     "signature_effect": "force",
@@ -36,7 +36,7 @@
   {
     "id": "leader",
     "role": "leader",
-    "specialty": "martyr",
+    "core_feat": "martyr",
     "aptitude": "healer",
     "power_sources": [],
     "signature_effect": "healing",
@@ -53,7 +53,7 @@
   {
     "id": "controller",
     "role": "controller",
-    "specialty": "invoker",
+    "core_feat": "invoker",
     "aptitude": "academic",
     "power_sources": [
       "arcane"
@@ -72,7 +72,7 @@
   {
     "id": "infiltrator",
     "role": "infiltrator",
-    "specialty": "chameleon",
+    "core_feat": "chameleon",
     "aptitude": "operative",
     "power_sources": [],
     "signature_effect": "force",
@@ -89,7 +89,7 @@
   {
     "id": "face",
     "role": "face",
-    "specialty": "orator",
+    "core_feat": "orator",
     "aptitude": "diplomat",
     "power_sources": [],
     "signature_effect": "psychic",
@@ -106,7 +106,7 @@
   {
     "id": "expert",
     "role": "expert",
-    "specialty": "seeker",
+    "core_feat": "seeker",
     "aptitude": "engineer",
     "power_sources": [],
     "signature_effect": "force",

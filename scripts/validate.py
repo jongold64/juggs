@@ -83,7 +83,6 @@ class Checker:
         known = {
             'ability': ('abilities', 'Ability Score'), 'skill': ('skills', 'skill'), 'focus': ('skills', 'skill'),
             'role': ('roles', 'Role'), 'feat': ('feats', 'Feat'), 'genre': ('genres', 'Genre'),
-            'specialty': ('specialties', 'Specialty'),
         }
         for key, val in c.items():
             if key in known:
@@ -92,8 +91,6 @@ class Checker:
             elif key == 'any':
                 for sub in val:
                     self.clause(where, sub, ctx)
-            elif key == 'specialty_category':
-                self.ref(where, val, {'combat', 'magical', 'spiritual', 'social'}, 'Specialty category')
             elif key in ('min', 'rank_min', 'step', 'power_level_min', 'reputation_min'):
                 if not isinstance(val, int):
                     self.err(where, f'"{key}" must be a whole number')
@@ -115,7 +112,6 @@ def main(folder):
     ctx['skills'] = skills
     ctx['roles'] = ck.records('roles.json', ck.load('roles.json') or [])
     ctx['feats'] = ck.records('feats.json', ck.load('feats.json') or [])
-    ctx['specialties'] = ck.records('specialties.json', ck.load('specialties.json') or [])
     aptitudes = ck.records('aptitudes.json', ck.load('aptitudes.json') or [])
     origins = ck.records('origins.json', ck.load('origins.json') or [])
     threads = ck.records('threads.json', ck.load('threads.json') or [])
@@ -163,19 +159,14 @@ def main(folder):
         if f.get('kind') == 'stepped' and [s.get('level') for s in f.get('steps', [])] != [1, 5, 9, 13, 17]:
             ck.err(w, 'a Stepped Feat needs Steps at Levels 1, 5, 9, 13, 17')
         ck.requires(w, f.get('requires', []), ctx)
-    for s in ctx['specialties'].values():
-        w = f'specialties.json {s["id"]}'
-        ck.ref(w, s.get('governing', []), abilities, 'Ability Score')
-        ck.ref(w, s.get('pool'), POOLS, 'pool')
-        ck.ref(w, s.get('bonus_skills', []), skills, 'skill')
-        ck.ref(w, s.get('role'), ctx['roles'], 'Role')
-        if len(s.get('bonus_skills', [])) != 2:
-            ck.err(w, 'needs exactly 2 bonus skills')
-        if [x.get('level') for x in s.get('steps', [])] != [1, 5, 9, 13, 17]:
-            ck.err(w, 'a Specialty needs Steps at Levels 1, 5, 9, 13, 17')
-        syn = s.get('synergy') or {}
-        if 'requires' in syn:
-            ck.clause(w + ' synergy', syn['requires'], ctx)
+        if 'bonus_skills' in f:
+            ck.ref(w, f['bonus_skills'], skills, 'skill')
+            if len(f['bonus_skills']) != 2:
+                ck.err(w, 'needs exactly 2 bonus skills')
+        if any('"role":' in json.dumps(c) for c in f.get('requires', [])):
+            ck.err(w, 'no Feat may require a Role (DECISIONS.md, 2026-12-27)')
+    for r in ctx['roles'].values():
+        ck.ref(f'roles.json {r["id"]}', r.get('suggested_feats', []), ctx['feats'], 'Feat')
     for a in aptitudes.values():
         w = f'aptitudes.json {a["id"]}'
         ck.ref(w, list(a.get('ability_bonuses', {})), abilities, 'Ability Score')
@@ -196,10 +187,7 @@ def main(folder):
     for p in presets.values():
         w = f'presets.json {p["id"]}'
         ck.ref(w, p.get('role'), ctx['roles'], 'Role')
-        ck.ref(w, p.get('specialty'), ctx['specialties'], 'Specialty')
-        sp = ctx['specialties'].get(p.get('specialty')) or {}
-        if sp.get('role') != p.get('role'):
-            ck.err(w, 'its Specialty belongs to another Role')
+        ck.ref(w, p.get('core_feat'), ctx['feats'], 'Feat')
         ck.ref(w, p.get('aptitude'), aptitudes, 'Aptitude')
         ck.ref(w, p.get('signature_effect'), effects, 'Effect')
         ck.ref(w, p.get('power_sources') or [], sources, 'Power Source')
@@ -299,10 +287,7 @@ def main(folder):
     for a in ck.records('archetypes.json', ck.load('archetypes.json') or []).values():
         w = f'archetypes.json {a["id"]}'
         ck.ref(w, a.get('role'), ctx['roles'], 'Role')
-        ck.ref(w, a.get('specialty'), ctx['specialties'], 'Specialty')
-        sp = ctx['specialties'].get(a.get('specialty')) or {}
-        if sp.get('role') != a.get('role'):
-            ck.err(w, 'its Specialty belongs to another Role')
+        ck.ref(w, a.get('core_feat'), ctx['feats'], 'Feat')
         ck.ref(w, a.get('aptitude'), aptitudes, 'Background')
         ck.ref(w, a.get('focus_skills', []), skills, 'skill')
         ck.ref(w, a.get('power_sources', []), sources, 'Power Source')

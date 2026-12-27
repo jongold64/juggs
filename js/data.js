@@ -1,6 +1,6 @@
 // Loads data/*.json once and adds lookup maps (D.skillsById and so on). Every module gets the same object.
 
-const FILES = ['core', 'abilities', 'skills', 'genres', 'roles', 'presets', 'aptitudes', 'origins', 'specialties',
+const FILES = ['core', 'abilities', 'skills', 'genres', 'roles', 'presets', 'aptitudes', 'origins',
                'archetypes', 'feats', 'effects', 'conditions', 'powers', 'maneuvers', 'concepts', 'gear', 'items', 'vehicles', 'threads'];
 
 export function prepare(raw) {
@@ -8,7 +8,7 @@ export function prepare(raw) {
   const index = list => new Map(list.map(x => [x.id, x]));
   D.abilitiesById = index(raw.abilities.abilities);
   D.domainsById = index(raw.abilities.domains);
-  for (const name of ['skills', 'genres', 'roles', 'presets', 'aptitudes', 'origins', 'specialties', 'feats',
+  for (const name of ['skills', 'genres', 'roles', 'presets', 'aptitudes', 'origins', 'feats',
                       'effects', 'conditions', 'maneuvers', 'concepts', 'archetypes', 'threads']) {
     D[`${name}ById`] = index(raw[name]);
   }

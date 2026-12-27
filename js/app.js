@@ -172,7 +172,7 @@ function applyPreset(id) {
   if (!p) return;
   state.role = p.role;
   state.aptitude = p.aptitude;
-  state.specialties = [{ id: p.specialty, level: 1 }];
+  if (state.feats[1] !== p.core_feat) state.bonusFeat = p.core_feat;
   state.focus = [...p.focus_skills];
   state.signature = { ...state.signature, offensive: p.signature_effect };
   state.powerSources = p.power_sources || [];
@@ -335,7 +335,7 @@ function renderCharacter() {
     <p class="hint">The governing Ability's cap rises each tier (5 → 13); every other Score stops at 5, or 6 from Veteran in the governing Ability's Domain.</p>
     <p>Domain Mastery: ${R.DOMAINS.map(d => `${cap(d)} ${signed(mastery[d])}`).join(' · ')}</p>`);
 
-  // Role, Specialty, Signature Effects, Power Sources, Wealth
+  // Role, the two Level 1 Feats, Signature Effects, Power Sources, Wealth
   const roleCtx = R.requirementContext(D, c, 1);
   const roleGroups = [...new Set(D.roles.map(r => r.category))].map(cat => [cap(cat), D.roles.filter(r => r.category === cat)
     .map(r => ({ value: r.id, label: `${mark(R.checkRequirements(r.requires, roleCtx))} ${r.name}` }))]);
@@ -344,17 +344,8 @@ function renderCharacter() {
     ${role.prerequisite_text && role.prerequisite_text !== 'No prerequisite' ? `<p class="hint">Prerequisite: ${esc(role.prerequisite_text)}</p>` : ''}
     <p class="hint">${esc(role.summary)}</p>
     ${D.presetsById.has(role.id) ? `<button type="button" data-preset="${role.id}">Use the Suggested Build</button>
-      <span class="hint">Sets Background, Specialty, Focus Skills, Signature Effect and Power Source.</span>` : ''}</div>` : '';
-
-  // The free Specialty comes from the Role's list; a further one, in a Feat slot, may come from any Role.
-  const roleSpecs = D.specialties.filter(s => s.role === c.role || s.id === c.specialties[0]?.id);
-  const specOpts = [[role ? `${role.name} Specialties` : 'Choose a Role first', roleSpecs.map(s => ({ value: s.id, label: s.name }))]];
-  const spec1 = c.specialties[0];
-  const specInfo = s => {
-    const sp = D.specialtiesById.get(s?.id);
-    return sp ? `<div class="info"><p><b>Novice.</b> ${esc(sp.steps[0].text)}</p>
-      <p class="hint">Bonus Focus Skills: ${sp.bonus_skills.map(skillName).join(', ')} · ${esc(sp.summary || '')} New Abilities arrive at Levels 5, 9, 13 and 17.</p></div>` : '';
-  };
+      <span class="hint">Sets Background, a Feat, Focus Skills, Signature Effect and Power Source.</span>` : ''}
+    ${role?.suggested_feats?.length ? `<p class="hint">Suggested Feats: ${role.suggested_feats.map(id => esc(D.featsById.get(id).name)).join(', ')}. Any character may take any Feat.</p>` : ''}</div>` : '';
 
   const effectOpts = D.effects.map(e => ({ value: e.id, label: e.name }));
   // Cast as a Focus Skill gives Arcane until another Source is chosen.
@@ -369,11 +360,9 @@ function renderCharacter() {
   const doing = card('What can you do?', `
     <label class="field">Starting Role <select data-bind="role">${groupedOptions(roleGroups, c.role, 'Choose a Role…')}</select></label>
     ${roleInfo}
-    <label class="field">Specialty (optional, free) <select data-bind="specialties.0.id">${groupedOptions(specOpts, spec1?.id || '', 'None')}</select></label>
-    ${specInfo(spec1)}
-    ${spec1 ? '' : `<label class="field">Or a second Stepped Feat instead <select data-bind="bonusFeat">${groupedOptions(R.FEAT_GROUPS.map(([dom, name]) =>
-      [name, D.feats.filter(f => f.domain === dom && f.kind === 'stepped').map(f => ({ value: f.id, label: f.name }))]), c.bonusFeat, 'None')}</select></label>`}
-    <p class="hint">Any further Specialty uses a Feat slot and may come from any Role: take it on the Advancement or Roles &amp; Feats tab.</p>
+    ${featSlot(1, 'feats.1', 'First Level 1 Feat')}
+    ${featSlot(1, 'bonusFeat', 'Second Level 1 Feat')}
+    <p class="hint">Two different Feats at Level 1, then one at every odd level. Take a Feat again in a later slot for its next Step.</p>
     ${problems(R.featProblems(D, c))}
     <label class="field">Signature <select data-bind="signature.offensive">${groupedOptions([['Effects', effectOpts],
       ['Maneuvers', D.maneuvers.map(m => ({ value: m.id, label: m.name }))]], c.signature.offensive, 'None')}</select></label>
@@ -454,26 +443,54 @@ function renderSkills() {
 // Advancement tab
 // ---------------------------------------------------------------------------------------------------------------
 
-function featOptions(level) {
+// The choices for one Feat slot: every Feat (and further Role) that can go there, given what was taken before it.
+// A Feat taken before shows the Step it would give; requirements apply only the first time.
+function featOptions(level, slot) {
   const c = state;
   const ctx = R.requirementContext(D, c, level);
-  const taken = new Set(Object.entries(c.feats).filter(([lv]) => Number(lv) !== level).map(([, f]) => f));
-  const held = new Set(R.specialtiesHeld(D, { ...c, feats: Object.fromEntries(Object.entries(c.feats).filter(([lv]) => Number(lv) !== level)) }).map(s => s.id));
-  const eligible = D.feats.filter(f => R.slotAccepts(D, level, f) && !taken.has(f.id));
+  const current = getPath(c, slot);
+  // The two Level 1 Feats must differ.
+  const other = level === 1 ? getPath(c, slot === 'bonusFeat' ? 'feats.1' : 'bonusFeat') : null;
+  const opt = (id, name, requires) => {
+    if (id === other && current !== id) return null;
+    const before = R.takenBefore(D, c, level, slot, id);
+    if (R.slotProblem(D, c, level, id, before) && current !== id) return null;
+    const check = before ? { ok: true } : R.checkRequirements(requires, ctx);
+    return { value: id, label: `${before ? '↑' : mark(check)} ${name}${before ? ` (Step ${before + 1})` : ''}`,
+             disabled: check.ok === false && current !== id };
+  };
   const groups = R.FEAT_GROUPS.map(([dom, name]) => [name,
-    eligible.filter(f => f.domain === dom).sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name))
-      .map(f => {
-        const check = R.checkRequirements(f.requires, ctx);
-        return { value: f.id, label: `${mark(check)} ${f.name}${f.kind === 'gated' ? ' (Gated)' : ''}`, disabled: check.ok === false && c.feats[level] !== f.id };
-      })]);
-  const roles = R.roleSteps(D, { ...c, feats: Object.fromEntries(Object.entries(c.feats).filter(([lv]) => Number(lv) !== level)) });
-  groups.push(['A further Role', D.roles.filter(r => !roles[r.id]).map(r => {
-    const check = R.checkRequirements(r.requires, ctx);
-    return { value: `role:${r.id}`, label: `${mark(check)} ${r.name}`, disabled: check.ok === false && c.feats[level] !== `role:${r.id}` };
-  })]);
-  groups.push(['A further Specialty', D.specialties.filter(s => !held.has(s.id))
-    .map(s => ({ value: `specialty:${s.id}`, label: `${s.name} (${D.rolesById.get(s.role).name})` }))]);
-  return groups;
+    D.feats.filter(f => f.domain === dom && (f.kind === 'stepped' || slot.startsWith('feats.')))
+      .sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name))
+      .map(f => opt(f.id, `${f.name}${f.kind === 'gated' ? ' (Gated)' : ''}`, f.requires)).filter(Boolean)]);
+  if (slot.startsWith('feats.')) {
+    groups.push(['A further Role', D.roles.filter(r => r.id !== c.role)
+      .map(r => opt(`role:${r.id}`, r.name, r.requires)).filter(Boolean)]);
+  }
+  return groups.filter(([, xs]) => xs.length);
+}
+
+// One Feat slot: the choice, and what the pick gives at this point.
+function featSlot(level, slot, label) {
+  const c = state;
+  const id = getPath(c, slot) || '';
+  const before = id ? R.takenBefore(D, c, level, slot, id) : 0;
+  const f = D.featsById.get(id);
+  const role = D.rolesById.get(R.slotRole(id));
+  let info = '';
+  if (f) {
+    const check = before ? null : R.checkRequirements(f.requires, R.requirementContext(D, c, level));
+    const step = f.steps?.[before];
+    info = `<div class="info">${check ? `<p>${reqStatus(check)}</p>` : ''}
+      <p>${step ? `<b>${esc(step.tier)} Step.</b> ${esc(R.stepText(f, step))}` : esc(R.featNow(f))}</p>
+      ${!before && f.bonus_skills ? `<p class="hint">Bonus Focus Skills: ${f.bonus_skills.map(skillName).join(', ')}.</p>` : ''}</div>`;
+  } else if (role) {
+    const step = role.steps[before];
+    info = step ? `<div class="info"><p><b>${esc(role.name)} · Step ${before + 1}.</b> ${esc(step.text)}</p></div>` : '';
+  }
+  const kinds = slot === 'bonusFeat' || level < D.core.advancement.gated_from_level ? 'Stepped' : 'Stepped or Gated';
+  return `<label class="field">${esc(label)} <span class="hint">(${kinds})</span>
+    <select data-bind="${slot}">${groupedOptions(featOptions(level, slot), id, 'Choose a Feat…')}</select></label>${info}`;
 }
 
 function levelCard(level) {
@@ -481,23 +498,17 @@ function levelCard(level) {
   const tier = R.tierFor(D, level);
   const parts = [];
   if (R.isTierChange(D, level)) {
-    const held = Object.keys(R.roleSteps(D, c, level)).map(id => D.rolesById.get(id));
-    const steps = held.map(r => { const s = R.stepsAt(r, level).pop(); return `<p class="info"><b>${esc(r.name)} · ${esc(s.tier)}.</b> ${esc(s.text)}</p>`; });
-    parts.push(steps.join(''));
+    const r = D.rolesById.get(c.role);
+    const s = r && R.stepsAt(r, level).pop();
+    if (s) parts.push(`<p class="info"><b>${esc(r.name)} · ${esc(s.tier)}.</b> ${esc(s.text)}</p>`);
   }
   if (R.isAbilityLevel(D, level)) {
     parts.push(`<label class="field">+1 Ability Score <select data-bind="abilityIncreases.${level}">${options(
       R.ABILITIES.map(a => ({ value: a, label: `${abilityName(a)} (cap ${R.abilityCap(D, c, a, level)})` })), c.abilityIncreases[level] || '', 'Choose…')}</select></label>`);
   }
   if (R.isFeatLevel(D, level)) {
-    const f = D.featsById.get(c.feats[level]);
-    const check = f ? R.checkRequirements(f.requires, R.requirementContext(D, c, level)) : null;
-    const sp = D.specialtiesById.get(R.slotSpecialty(c.feats[level]));
-    parts.push(`<label class="field">Feat <span class="hint">(${level >= D.core.advancement.gated_from_level ? 'Stepped or Gated' : 'Stepped'})</span>
-      <select data-bind="feats.${level}">${groupedOptions(featOptions(level), c.feats[level] || '', 'Choose a Feat…')}</select></label>
-      ${f ? `<div class="info"><p>${reqStatus(check)}</p><p>${esc(R.featNow(f, c.level))}</p></div>` : ''}
-      ${sp ? `<div class="info"><p class="hint">Bonus Focus Skills: ${sp.bonus_skills.map(skillName).join(', ')}.</p></div>` : ''}
-      ${D.rolesById.has(R.slotRole(c.feats[level])) ? `<div class="info"><p class="hint">A further Role starts at your current tier.</p></div>` : ''}`);
+    parts.push(featSlot(level, `feats.${level}`, level === 1 ? 'First Level 1 Feat' : 'Feat'));
+    if (level === 1) parts.push(featSlot(1, 'bonusFeat', 'Second Level 1 Feat'));
   }
   if (level === D.core.advancement.capstone.level) {
     const f = D.featsById.get(c.capstone);

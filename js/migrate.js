@@ -132,8 +132,9 @@ function mergeFeats(c, featById) {
         notes.push(`Level ${lv}: that Specialty Mastery is now part of the ${MASTERIES[old]} Specialty's Legendary Step. The slot is open.`);
         continue;
       }
+      // Taking a Feat again is allowed now (2026-12-27); only a Feat merged into one already held empties its slot.
       const f = MERGED_FEATS[old] || old;
-      if (held.has(f)) {
+      if (f !== old && held.has(f)) {
         delete c.feats[lv];
         notes.push(`Level ${lv}: that Feat merged into ${name(f)}, which you already have. The slot is open.`);
         continue;
@@ -142,11 +143,11 @@ function mergeFeats(c, featById) {
       c.feats[lv] = f;
     }
   }
-  if (c.bonusFeat in MERGED_FEATS) c.bonusFeat = MERGED_FEATS[c.bonusFeat];
-  if (c.bonusFeat && held.has(c.bonusFeat)) {
+  if (c.bonusFeat in MERGED_FEATS && held.has(MERGED_FEATS[c.bonusFeat])) {
+    c.bonusFeat = MERGED_FEATS[c.bonusFeat];
     notes.push(`Your Stepped Feat in place of a Specialty merged into ${name(c.bonusFeat)}, which you already have. Choose another.`);
     c.bonusFeat = '';
-  }
+  } else if (c.bonusFeat in MERGED_FEATS) c.bonusFeat = MERGED_FEATS[c.bonusFeat];
   if (c.capstone in MASTERIES) {
     notes.push(`Your Capstone, a Specialty Mastery, is now part of the ${MASTERIES[c.capstone]} Specialty's Legendary Step. Choose another.`);
     c.capstone = '';
@@ -212,6 +213,28 @@ function moveSpecialties(c, featLevels) {
     if (slot && s?.id) c.feats[slot] = `specialty:${s.id}`; else kept.push(s);
   }
   c.specialties = kept;
+}
+
+// Specialties became Stepped Feats with the same ids (2026-12-27). A Specialty in a Feat slot is that Feat now; the
+// free Specialty becomes the second Level 1 Feat (bonusFeat), unless that was already taken.
+function specialtiesToFeats(c) {
+  if (isObj(c.feats)) {
+    for (const lv of Object.keys(c.feats)) {
+      const f = c.feats[lv];
+      if (typeof f === 'string' && f.startsWith('specialty:')) c.feats[lv] = f.slice(10);
+    }
+  }
+  const specs = Array.isArray(c.specialties) ? c.specialties.filter(s => isObj(s) && typeof s.id === 'string') : [];
+  const lost = [];
+  for (const s of specs) {
+    if (!c.bonusFeat) c.bonusFeat = s.id;
+    else lost.push(s.id);
+  }
+  if (lost.length) {
+    c.notes = [c.notes, `Old save: Specialties are Feats now, and ${lost.join(', ')} had no Feat slot to go to.`]
+      .filter(Boolean).join('\n');
+  }
+  delete c.specialties;
 }
 
 // Level 17 gives one Feat, the Capstone (2026-12-21). An old Level 17 Feat becomes the Capstone when it is Gated and no
@@ -315,6 +338,7 @@ export function migrate(raw, featLevels = [], featById = () => undefined) {
   if (wasAscetic) keepAscetic(c, featLevels);
   moveSpecialties(c, featLevels);
   moveLevel17(c, featLevels, featById);
+  specialtiesToFeats(c);
   if (typeof c.originChoice === 'string') c.originChoice = c.originChoice.replace('(+1 Tactics)', '(+1 Analyze)');
   return c;
 }

@@ -30,11 +30,12 @@ export const tierNumber = (D, level) => D.core.tiers.indexOf(tierFor(D, level)) 
 // A Luck Roll, called by the GM when fate alone decides: d20 + Serenity, no skill.
 export const luckBonus = (D, c, level = c.level) => abilityScores(D, c, level).ser;
 
-// Extra Signatures from the Expanded Signature Feat: one from Novice (an Effect only until Seasoned, with no free condition),
-// a second at Legendary. Returns how many slots and whether Maneuvers may fill them.
+// Extra Signatures from the Expanded Signature Feat: one from its Novice Step (an Effect only until its Seasoned Step,
+// with no free condition), a second at its Legendary Step. Returns how many slots and whether Maneuvers may fill them.
 export function extraSignatureSlots(D, c, level = c.level) {
-  if (!featsTaken(D, c, level).includes('expanded-signature')) return { count: 0, maneuvers: false };
-  return { count: level >= 17 ? 2 : 1, maneuvers: level >= 5 };
+  const n = stepsHeld(D, c, 'expanded-signature', level);
+  if (!n) return { count: 0, maneuvers: false };
+  return { count: n >= 5 ? 2 : 1, maneuvers: n >= 2 };
 }
 
 // Each Signature Effect type gives DR equal to the tier number against damage of that type; a Healing Signature
@@ -159,15 +160,15 @@ export function domainMastery(D, scores) {
 // Pools
 // ---------------------------------------------------------------------------------------------------------------
 
-// Toughened (by tier) and Iron Body add boxes that follow the normal growth order; Defender Step 2 adds one Healthy
+// Toughened (by its Steps held) and Iron Body add boxes that follow the normal growth order; Defender Step 2 adds one Healthy
 // Stamina box; Legendary Endurance adds two Stamina boxes at the end of Injured (DECISIONS.md).
-const TOUGHENED_BY_TIER = { novice: 1, seasoned: 2, veteran: 2, heroic: 3, legendary: 3 };
+const TOUGHENED_BY_STEP = [0, 1, 2, 2, 3, 3];
 export function poolExtras(D, c, level = c.level) {
   const feats = new Set(featsTaken(D, c, level));
   const steps = roleSteps(D, c, level);
   const extra = { stamina: { grow: 0, healthy: 0, injured: 0 }, mana: { grow: 0, healthy: 0, injured: 0 },
                   resolve: { grow: 0, healthy: 0, injured: 0 } };
-  if (feats.has('toughened')) for (const p of Object.values(extra)) p.grow += TOUGHENED_BY_TIER[tierFor(D, level).id];
+  if (feats.has('toughened')) for (const p of Object.values(extra)) p.grow += TOUGHENED_BY_STEP[stepsHeld(D, c, 'toughened', level)];
   if (feats.has('iron-body')) extra.stamina.grow += 3;
   if ((steps.defender || 0) >= 2) extra.stamina.healthy += 1;
   if (feats.has('legendary-endurance')) extra.stamina.injured += 2;
@@ -226,8 +227,8 @@ export function availableSkills(D, c) {
   return D.skills.filter(s => !s.gm_only && (!s.genres.length || s.genres.some(g => on.has(g))));
 }
 
-// Bonus Focus Skills from the Background and Specialties held at a level, with where each came from. A Specialty
-// taken later gives its bonus skills from the level it is taken.
+// Bonus Focus Skills from the Background and the Feats held at a level, with where each came from. A Feat with
+// bonus skills gives them from the level it is first taken.
 export function bonusSkills(D, c, level = c.level) {
   const out = [];
   const apt = D.aptitudesById.get(c.aptitude);
@@ -235,8 +236,9 @@ export function bonusSkills(D, c, level = c.level) {
     const list = Array.isArray(apt.bonus_skills) ? apt.bonus_skills : (c.aptitudeSkills || []).slice(0, 2);
     for (const s of list) if (s) out.push({ skill: s, from: apt.name });
   }
-  for (const sp of specialtiesHeld(D, c, level)) {
-    for (const s of sp.bonus_skills) out.push({ skill: s, from: sp.name });
+  for (const id of featsTaken(D, c, level)) {
+    const f = D.featsById.get(id);
+    for (const s of f?.bonus_skills || []) out.push({ skill: s, from: f.name });
   }
   return out;
 }
@@ -300,71 +302,106 @@ export function skillTotal(D, c, skill, level = c.level) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Roles, Specialties, Feats
+// Roles and Feats
 // ---------------------------------------------------------------------------------------------------------------
 
-// Role Steps held at a level: { roleId: steps }. Roles work as Stepped Feats: the first is free, a further one sits in
-// a Feat slot, and every Role held has the Steps its tier has reached.
+// Role Steps held at a level: { roleId: steps }. Your first Role is free and gains a Step at each tier change, on its
+// own. A further Role sits in a Feat slot ("role:<id>") and works like a Stepped Feat: one Step per slot it fills.
 export function roleSteps(D, c, level = c.level) {
-  const steps = D.core.tiers.indexOf(tierFor(D, level)) + 1;
   const out = {};
-  if (c.role) out[c.role] = steps;
-  for (const [, f] of byLevel(c.feats, level)) if (slotRole(f)) out[slotRole(f)] = steps;
+  if (c.role) out[c.role] = tierNumber(D, level);
+  for (const [, f] of byLevel(c.feats, level)) {
+    const r = slotRole(f);
+    if (r && r !== c.role) out[r] = Math.min((out[r] || 0) + 1, 5);
+  }
   return out;
 }
 
 export const FEAT_GROUPS = [['universal', 'Universal'], ['body', 'Body'], ['mind', 'Mind'], ['spirit', 'Spirit'], ['social', 'Social'],
-                           ['magic', 'Magic'], ['cross', 'Cross-Specialty']];
+                           ['magic', 'Magic'], ['cross', 'Combination']];
 
-// A Feat slot can hold a Feat id, a further Specialty as "specialty:<id>", or a further Role as "role:<id>".
-const SPECIALTY_SLOT = 'specialty:';
+// A Feat slot holds a Feat id, or a further Role as "role:<id>".
 const ROLE_SLOT = 'role:';
-export const slotSpecialty = value => (typeof value === 'string' && value.startsWith(SPECIALTY_SLOT) ? value.slice(SPECIALTY_SLOT.length) : null);
 export const slotRole = value => (typeof value === 'string' && value.startsWith(ROLE_SLOT) ? value.slice(ROLE_SLOT.length) : null);
 
-// The free Specialty (c.specialties), plus any taken in a Feat slot.
-export function specialtiesHeld(D, c, level = c.level) {
-  const ids = (c.specialties || []).filter(s => s && s.id && (s.level || 1) <= level).map(s => s.id);
-  for (const [, f] of byLevel(c.feats, level)) if (slotSpecialty(f)) ids.push(slotSpecialty(f));
-  return [...new Set(ids)].map(id => D.specialtiesById.get(id)).filter(Boolean);
+// The levels a Step arrives at: Novice 1, Seasoned 5, Veteran 9, Heroic 13, Legendary 17.
+const STEP_LEVELS = [1, 5, 9, 13, 17];
+
+// Every pick up to a level, in the order taken: [{ level, id, slot }]. Level 1 has two Feats (c.feats[1] and
+// c.bonusFeat); Level 17's Feat is the Capstone. `slot` is the data-bind path that holds the pick.
+export function featPicks(D, c, level = c.level) {
+  const out = [];
+  if (c.bonusFeat) out.push({ level: 1, id: c.bonusFeat, slot: 'bonusFeat' });
+  for (const [lv, f] of byLevel(c.feats, level)) if (f) out.push({ level: Number(lv), id: f, slot: `feats.${lv}` });
+  const cap = D.core.advancement.capstone.level;
+  if (c.capstone && level >= cap) out.push({ level: cap, id: c.capstone, slot: 'capstone' });
+  return out.sort((a, b) => a.level - b.level || (a.slot === 'bonusFeat') - (b.slot === 'bonusFeat'));
 }
 
-// Feats in the character's slots, the Stepped Feat taken instead of a free Specialty, and the Capstone (Level 17's Feat).
-export function featsTaken(D, c, level = c.level) {
-  const out = byLevel(c.feats, level).map(([, f]) => f).filter(f => f && !slotSpecialty(f) && !slotRole(f));
-  if (c.bonusFeat) out.push(c.bonusFeat);
-  if (c.capstone && level >= D.core.advancement.capstone.level) out.push(c.capstone);
-  return out;
+// How many times each Feat has been taken by a level: Map id -> count. Roles in slots are left out (see roleSteps).
+export function featCounts(D, c, level = c.level) {
+  const n = new Map();
+  for (const p of featPicks(D, c, level)) if (!slotRole(p.id)) n.set(p.id, (n.get(p.id) || 0) + 1);
+  return n;
 }
 
-// The Steps of a Stepped Feat or a Specialty that have arrived by a level.
+// The Feats held at a level (each once).
+export const featsTaken = (D, c, level = c.level) => [...featCounts(D, c, level).keys()];
+
+// The Steps of a Feat held: one per time it was taken (a Gated Feat has none).
+export const stepsHeld = (D, c, id, level = c.level) =>
+  Math.min(featCounts(D, c, level).get(id) || 0, D.featsById.get(id)?.steps?.length || 0);
+
+// The Steps of a Role that have arrived by a level.
 export const stepsAt = (record, level) => (record.steps || []).filter(s => s.level <= level);
 
-// What a Feat does now: its latest Step's words, or for a Gated Feat its own.
-export function featNow(f, level) {
-  const step = stepsAt(f, level).pop();
+// A Step's words. A Novice Step that says "As written above" means the Feat's own text.
+export const stepText = (f, step) => (/^As written above/.test(step.text) ? f.at_the_table || f.text : step.text);
+
+// What a Feat does with `steps` Steps held: its latest Step's words, or for a Gated Feat its own.
+export function featNow(f, steps = 1) {
+  const all = f.steps || [];
+  const step = all[Math.min(steps, all.length) - 1];
   if (!step || /^As written above/.test(step.text)) return f.at_the_table || f.text;
   return step.text;
 }
 
-// Gated Feats wait for Level 11. Stepped Feats fit every slot.
-export const slotAccepts = (D, level, feat) => feat.kind !== 'gated' || level >= D.core.advancement.gated_from_level;
+// Can `id` go in a slot at `level`, when it was taken `before` times already? Returns '' or the reason it can't.
+// A Stepped Feat (or a further Role) taken again gives its next Step, once the tier has reached that Step. A Gated
+// Feat waits for Level 11 (the Capstone at 17 is any Gated Feat) and is taken once.
+export function slotProblem(D, c, level, id, before) {
+  const role = D.rolesById.get(slotRole(id));
+  if (role) {
+    if (role.id === c.role) return `${role.name} is already your first Role.`;
+    if (before >= 5) return `${role.name} already has all five Steps.`;
+    return STEP_LEVELS[before] > level ? `Taking ${role.name} again gives its next Step, from Level ${STEP_LEVELS[before]}.` : '';
+  }
+  const feat = D.featsById.get(id);
+  if (!feat) return '';
+  if (feat.kind === 'gated') {
+    if (before) return `${feat.name} is a Gated Feat, taken once.`;
+    return level < D.core.advancement.gated_from_level
+      ? `${feat.name} is a Gated Feat, available from Level ${D.core.advancement.gated_from_level}.` : '';
+  }
+  const next = feat.steps[before];
+  if (!next) return `${feat.name} already has all ${feat.steps.length} Steps.`;
+  return next.level > level ? `Taking ${feat.name} again gives its ${next.tier} Step, from Level ${next.level}.` : '';
+}
+
+// How many times `id` was taken before the slot `slot` at `level` (at Level 1, feats.1 comes before bonusFeat).
+export function takenBefore(D, c, level, slot, id) {
+  return featPicks(D, c, 20).filter(p => p.id === id && p.slot !== slot
+    && (p.level < level || (p.level === level && slot === 'bonusFeat' && p.slot === 'feats.1'))).length;
+}
 
 // Things in a save that the rules no longer allow. The builder keeps them and says so.
 export function featProblems(D, c) {
   const out = [];
-  for (const [lv, f] of byLevel(c.feats, c.level)) {
-    const feat = D.featsById.get(f);
-    if (feat && !slotAccepts(D, Number(lv), feat)) out.push(`Level ${lv}: ${feat.name} is a Gated Feat, available from Level ${D.core.advancement.gated_from_level}.`);
-  }
-  const free = D.specialtiesById.get(c.specialties?.[0]?.id);
-  if (free && c.role && free.role !== c.role) {
-    out.push(`${free.name} is a ${D.rolesById.get(free.role).name} Specialty: your free Specialty comes from your Role's list. `
-      + 'Choose another, or take it in a Feat slot.');
-  }
-  for (const s of (c.specialties || []).slice(1)) {
-    const name = D.specialtiesById.get(s.id)?.name;
-    if (name) out.push(`${name}: a further Specialty needs a Feat slot, and no slot is open.`);
+  const seen = new Map();
+  for (const p of featPicks(D, c, c.level)) {
+    const why = slotProblem(D, c, p.level, p.id, seen.get(p.id) || 0);
+    if (why) out.push(`${p.slot === 'capstone' ? 'Capstone' : `Level ${p.level}`}: ${why}`);
+    seen.set(p.id, (seen.get(p.id) || 0) + 1);
   }
   return out;
 }
@@ -377,8 +414,7 @@ export function requirementContext(D, c, level) {
   return {
     scores, skills, focus: focusInfo(D, c, level).focus, roles: roleSteps(D, c, level),
     feats: new Set(featsTaken(D, c, level - 1)), genres: enabledGenres(D, c), powerLevel: tierFor(D, level).power_level,
-    reputation: reputation(D, c), specialties: new Set(specialtiesHeld(D, c, level).map(s => s.id)),
-    specialtyCategories: new Set(specialtiesHeld(D, c, level).map(s => s.category)),
+    reputation: reputation(D, c),
   };
 }
 
@@ -395,8 +431,6 @@ export function checkClause(clause, ctx) {
       case 'genre': results.push(val.some(g => ctx.genres.has(g))); break;
       case 'power_level_min': results.push(ctx.powerLevel >= val); break;
       case 'reputation_min': results.push(ctx.reputation >= val); break;
-      case 'specialty': results.push(val.some(s => ctx.specialties.has(s))); break;
-      case 'specialty_category': results.push(ctx.specialtyCategories.has(val)); break;
       case 'any': {
         const r = val.map(sub => checkClause(sub, ctx));
         results.push(r.includes(true) ? true : r.includes(null) ? null : false);
@@ -563,7 +597,7 @@ export function armorStats(D, armor) {
 // Armor, shield, Defender Steps and Ward items (all DR count). DR comes off Stamina damage.
 // The Ascetic gains no benefit and no penalty from armor.
 export function armorInfo(D, c, level = c.level) {
-  const ascetic = specialtiesHeld(D, c, level).some(s => s.id === 'ascetic');
+  const ascetic = featsTaken(D, c, level).includes('ascetic');
   const armor = ascetic ? null : armorStats(D, c.armor);
   const shield = D.gear.shields.find(s => s.id === c.shield);
   const steps = roleSteps(D, c, level).defender || 0;

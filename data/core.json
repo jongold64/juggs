@@ -135,8 +135,8 @@
     "level": 1,
     "aptitude_ability_bonus": 1,
     "aptitude_bonus_skills": 2,
-    "specialty_bonus_skills": 2,
-    "bonus_skill_overlap": "If a bonus skill is already a Focus Skill, take a lasting +1 to any other skill instead (it can pass the cap)."
+    "bonus_skill_overlap": "If a bonus skill is already a Focus Skill, take a lasting +1 to any other skill instead (it can pass the cap).",
+    "feat_bonus_skills": 2
   },
   "advancement": {
     "milestones": {
@@ -189,13 +189,16 @@
       13,
       17
     ],
-    "role_advancement": "Every Role you hold gains its next Step at each tier change, with nothing to choose. A further Role uses a Feat slot and starts at your current tier.",
+    "role_advancement": "Your first Role gains its next Step at each tier change, with nothing to choose. A further Role uses a Feat slot like a Feat: it starts at its Novice Step, and you take it again for its next Step.",
     "focus_skill_swap": "At each tier change you may replace one Focus Skill with another.",
     "feat_levels": [
       1,
       3,
+      5,
       7,
+      9,
       11,
+      13,
       15,
       19
     ],
@@ -205,7 +208,8 @@
     },
     "governing_ability": "Any of the nine. Can be changed once per tier with GM approval.",
     "gated_from_level": 11,
-    "specialty_rule": "Each Role has its own Specialties. Your first Specialty is free at creation and comes from your Role's list; it may instead be a second Stepped Feat. Any further Specialty uses a Feat slot and may come from any Role. Its Abilities arrive by tier."
+    "level1_feats": 2,
+    "feat_rule": "Two Feats at Level 1, then one at every odd level from 3 to 19 (Level 17 is the Capstone). Taking a Stepped Feat gives its Novice Step; taking it again in a later Feat slot gives its next Step, once your tier has reached it. Nothing steps up on its own except your first Role. Some Feats also give two bonus skills the first time you take them."
   },
   "pools": {
     "start": 15,
@@ -381,35 +385,35 @@
       "roll_bonus": "+3",
       "hit_cap_rise": 3,
       "big_surge": true,
-      "backlash": "3 more boxes, and your Specialty's Fallout"
+      "backlash": "3 more boxes, and Fallout for the Pool you spent"
     },
     {
       "boxes": 4,
       "roll_bonus": "+4",
       "hit_cap_rise": 4,
       "big_surge": true,
-      "backlash": "4 more boxes, and your Specialty's Fallout"
+      "backlash": "4 more boxes, and Fallout for the Pool you spent"
     },
     {
       "boxes": 5,
       "roll_bonus": "+5",
       "hit_cap_rise": 5,
       "big_surge": true,
-      "backlash": "5 more boxes, and your Specialty's Fallout"
+      "backlash": "5 more boxes, and Fallout for the Pool you spent"
     },
     {
       "boxes": 6,
       "roll_bonus": "+6",
       "hit_cap_rise": 6,
       "big_surge": true,
-      "backlash": "6 more boxes, and your Specialty's Fallout"
+      "backlash": "6 more boxes, and Fallout for the Pool you spent"
     },
     {
       "boxes": 7,
       "roll_bonus": "+7",
       "hit_cap_rise": 7,
       "big_surge": true,
-      "backlash": "7 more boxes, and your Specialty's Fallout"
+      "backlash": "7 more boxes, and Fallout for the Pool you spent"
     }
   ],
   "effects_rule": "An Effect type names the condition a Technique gives; declare it before rolling. A Technique's one small thing can be its Effect's condition; a second condition is the Major upgrade, and more targets are the Targets upgrade. Until a Technique carries it, an Effect type is description, and description is free. Non-Signature type: -1 to the roll. On a hit with Effort 2+, your Signature Effect's condition is free, if you choose, even on a Basic. A Healing Signature fires on a heal instead: heal with Effort 2+ and the target unmarks 1 more box, free.",
@@ -611,5 +615,11 @@
     ],
     "rule": "One free rung at each even level from 2 to 18. Each time you use a Technique, place your free rungs on its Reach, Targets, Duration or Force, in order along each track and no higher than your ceiling. A free rung adds no Rank and costs nothing. Impact and Everyone are never free. Free rungs work on Maneuvers, Powers, listed spells (on top of the Step you cast) and social gambits; Basics take them on Reach and Force only."
   },
-  "crafting_rule": "Making or repairing an ordinary thing is a Basic: d20 + Ability + Operate (or Craft) against the object’s quality DC (Improvised and Light 10, Standard 13, Quality 16, Masterwork 19, Legendary 23), with tools, materials and time by quality (one Action, minutes, a Task Block, a day, a week, a month). Gear can’t exceed what your Wealth Tier buys. Building an item with a Rating is a Technique: Rank = Rating, +1 per Descriptor, capped by your tier; roll d20 + Intellect + Operate (Craft, or Cast for magic) against its Rank’s quality DC (Rank 1 = Light ... Rank 5 = Legendary); pay 1 Mana, or 2 at your tier's highest Rank. Your Wealth Tier must reach the Rating + 2, and Rank 4–5 items need a rare component."
+  "crafting_rule": "Making or repairing an ordinary thing is a Basic: d20 + Ability + Operate (or Craft) against the object’s quality DC (Improvised and Light 10, Standard 13, Quality 16, Masterwork 19, Legendary 23), with tools, materials and time by quality (one Action, minutes, a Task Block, a day, a week, a month). Gear can’t exceed what your Wealth Tier buys. Building an item with a Rating is a Technique: Rank = Rating, +1 per Descriptor, capped by your tier; roll d20 + Intellect + Operate (Craft, or Cast for magic) against its Rank’s quality DC (Rank 1 = Light ... Rank 5 = Legendary); pay 1 Mana, or 2 at your tier's highest Rank. Your Wealth Tier must reach the Rating + 2, and Rank 4–5 items need a rare component.",
+  "fallout": {
+    "rule": "A natural 1 on a Big Effort (3 or more boxes) crosses the boxes again, and you suffer Fallout for the Pool you spent.",
+    "stamina": "You overcommit: Exposed until the end of your next turn, or Prone if that fits better.",
+    "mana": "Backlash: the Effect fails, you lose 2 Mana, and you are Silenced until the end of your next turn.",
+    "resolve": "It shows: the target and everyone watching sees what you tried, and the target moves one step toward Hostile."
+  }
 }

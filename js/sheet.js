@@ -42,7 +42,7 @@ export function renderSheet(D, c) {
   const primary = R.primaryDomain(c);
   const steps = R.roleSteps(D, c);
   const roleNames = Object.keys(steps).map(id => D.rolesById.get(id).name).join(', ');
-  const specs = R.specialtiesHeld(D, c);
+  const firstFeats = [c.feats[1], c.bonusFeat].map(id => D.featsById.get(id)?.name).filter(Boolean);
   const apt = D.aptitudesById.get(c.aptitude);
   const race = D.originsById.get(c.race);
   const origin = D.originsById.get(c.origin);
@@ -53,7 +53,7 @@ export function renderSheet(D, c) {
   const identity = `<section class="s-box s-wide s-compact"><h3>Identity</h3><div class="sf-grid six">
     ${field('Character name', c.name, 'span2')}
     ${field('Player', c.player)}${field('Level', `${c.level} · ${tier.name}`)}${field('Genre', genres, 'span2')}
-    ${field('Concept', c.concept, 'span2')}${field('Role', roleNames)}${field('Specialty', specs.map(s => s.name).join(', '))}
+    ${field('Concept', c.concept, 'span2')}${field('Role', roleNames)}${field('Level 1 Feats', firstFeats.join(', '))}
     ${field('Race', race ? `${race.name}${c.raceChoice ? ` (${c.raceChoice})` : ''}` : '')}${field('Origin', origin ? `${origin.name}${c.originChoice ? ` (${c.originChoice})` : ''}` : '')}
     ${field('Background', apt?.name)}
     ${field('Thread', [thread?.id === 'custom' ? '' : thread?.name, c.threadText].filter(Boolean).join(': '), 'span5')}</div></section>`;
@@ -172,24 +172,25 @@ export function renderSheet(D, c) {
   // Page 2: features
   const roleList = Object.entries(steps).map(([id, n]) => {
     const role = D.rolesById.get(id);
-    return R.stepsAt(role, c.level).map(s => `<li><b>${esc(role.name)} · ${esc(s.tier)}</b> ${esc(s.text)}</li>`).join('');
+    return role.steps.slice(0, n).map(s => `<li><b>${esc(role.name)} · ${esc(s.tier)}</b> ${esc(s.text)}</li>`).join('');
   }).join('');
-  const specList = specs.map(sp => R.stepsAt(sp, c.level).map(s => `<li><b>${esc(sp.name)} · ${esc(s.tier)}</b> ${esc(s.text)}</li>`).join('')).join('');
-  const featList = R.levelsUpTo(D.core.advancement.feat_levels, c.level).map(lv => {
-    const f = D.featsById.get(c.feats[lv]);
-    const sp = D.specialtiesById.get(R.slotSpecialty(c.feats[lv]));
-    const role = D.rolesById.get(R.slotRole(c.feats[lv]));
-    return `<li><b>L${lv}</b> ${f ? `${esc(f.name)} — ${esc(R.featNow(f, c.level))}` : sp ? `${esc(sp.name)} (Specialty)` : role ? `${esc(role.name)} (Role)` : ''}</li>`;
-  }).join('') + (D.featsById.has(c.capstone) && c.level >= D.core.advancement.capstone.level
-    ? `<li><b>Capstone</b> ${esc(D.featsById.get(c.capstone).name)} — ${esc(R.featNow(D.featsById.get(c.capstone), c.level))}${c.capstoneNote ? ` ${esc(c.capstoneNote)}` : ''}</li>` : '');
+  // Each Feat once, with every Step taken; a Gated Feat with its text.
+  const featList = R.featsTaken(D, c).map(id => {
+    const f = D.featsById.get(id);
+    if (!f) return '';
+    if (f.kind === 'gated') {
+      const cap = id === c.capstone && c.capstoneNote ? ` ${esc(c.capstoneNote)}` : '';
+      return `<li><b>${esc(f.name)}${id === c.capstone ? ' (Capstone)' : ''}</b> ${esc(R.featNow(f))}${cap}</li>`;
+    }
+    return f.steps.slice(0, R.stepsHeld(D, c, id)).map(s => `<li><b>${esc(f.name)} · ${esc(s.tier)}</b> ${esc(R.stepText(f, s))}</li>`).join('');
+  }).join('');
   const originList = [race && `<li><b>Race · ${esc(race.name)}</b> ${esc(race.trait)}</li>`,
     origin && `<li><b>Origin · ${esc(origin.name)}</b> ${esc(origin.trait)}</li>`,
     apt && `<li><b>Background · ${esc(apt.name)}</b> Talent: ${esc(apt.talent)}</li>`].filter(Boolean).join('');
   const features = `<section class="s-box s-wide"><h3>Race, Origin, Background, Features &amp; Feats</h3>
     ${originList ? `<h4>Race, Origin &amp; Background</h4><ul class="s-list">${originList}</ul>` : ''}
     <h4>Role Features</h4><ul class="s-list">${roleList || '<li class="s-hint">—</li>'}</ul>
-    <h4>Specialty Abilities</h4><ul class="s-list">${specList || '<li class="s-hint">—</li>'}</ul>
-    <h4>Feats</h4><ul class="s-list">${featList}</ul></section>`;
+    <h4>Feats</h4><ul class="s-list">${featList || '<li class="s-hint">—</li>'}</ul></section>`;
 
   const powerRows = c.powers.map(p => {
     const spell = D.spellsById.get(p.spell);

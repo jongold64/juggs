@@ -3,7 +3,7 @@
     "id": "skirmisher",
     "name": "Skirmisher",
     "role": "infiltrator",
-    "specialty": "sharpshooter",
+    "core_feat": "sharpshooter",
     "aptitude": "weapon-master",
     "signature_effect": "force",
     "focus_skills": [
@@ -20,7 +20,7 @@
     "id": "hunter",
     "name": "Hunter",
     "role": "infiltrator",
-    "specialty": "sharpshooter",
+    "core_feat": "sharpshooter",
     "aptitude": "explorer",
     "signature_effect": "force",
     "focus_skills": [
@@ -38,7 +38,7 @@
     "id": "berserker",
     "name": "Berserker",
     "role": "striker",
-    "specialty": "basher",
+    "core_feat": "basher",
     "aptitude": "savage",
     "signature_effect": "force",
     "focus_skills": [
@@ -56,7 +56,7 @@
     "id": "survivor",
     "name": "Survivor",
     "role": "defender",
-    "specialty": "guardian",
+    "core_feat": "guardian",
     "aptitude": "nomad",
     "signature_effect": "force",
     "focus_skills": [
@@ -73,7 +73,7 @@
     "id": "fighter",
     "name": "Fighter",
     "role": "defender",
-    "specialty": "guardian",
+    "core_feat": "guardian",
     "aptitude": "soldier",
     "signature_effect": "knockdown",
     "focus_skills": [
@@ -91,7 +91,7 @@
     "id": "monk",
     "name": "Monk",
     "role": "striker",
-    "specialty": "ascetic",
+    "core_feat": "ascetic",
     "aptitude": "temple-trained",
     "signature_effect": "force",
     "focus_skills": [
@@ -108,7 +108,7 @@
     "id": "paladin",
     "name": "Paladin",
     "role": "leader",
-    "specialty": "warden",
+    "core_feat": "warden",
     "aptitude": "celebrant",
     "signature_effect": "radiant",
     "focus_skills": [
@@ -129,7 +129,7 @@
     "id": "wayfinder",
     "name": "Wayfinder",
     "role": "expert",
-    "specialty": "seeker",
+    "core_feat": "seeker",
     "aptitude": "explorer",
     "signature_effect": "force",
     "focus_skills": [
@@ -146,7 +146,7 @@
     "id": "rogue",
     "name": "Rogue",
     "role": "striker",
-    "specialty": "duelist",
+    "core_feat": "duelist",
     "aptitude": "criminal",
     "signature_effect": "feint",
     "focus_skills": [
@@ -164,7 +164,7 @@
     "id": "ranger",
     "name": "Ranger",
     "role": "infiltrator",
-    "specialty": "sharpshooter",
+    "core_feat": "sharpshooter",
     "aptitude": "trained-by-nature",
     "signature_effect": "aimed-shot",
     "focus_skills": [
@@ -182,7 +182,7 @@
     "id": "spy",
     "name": "Spy",
     "role": "infiltrator",
-    "specialty": "chameleon",
+    "core_feat": "chameleon",
     "aptitude": "criminal",
     "signature_effect": "psychic",
     "focus_skills": [
@@ -199,7 +199,7 @@
     "id": "empath",
     "name": "Empath",
     "role": "face",
-    "specialty": "confidant",
+    "core_feat": "confidant",
     "aptitude": "diplomat",
     "signature_effect": "psychic",
     "focus_skills": [
@@ -216,7 +216,7 @@
     "id": "investigator",
     "name": "Investigator",
     "role": "expert",
-    "specialty": "seeker",
+    "core_feat": "seeker",
     "aptitude": "academic",
     "signature_effect": "psychic",
     "focus_skills": [
@@ -233,7 +233,7 @@
     "id": "polymath",
     "name": "Polymath",
     "role": "expert",
-    "specialty": "theorist",
+    "core_feat": "theorist",
     "aptitude": "jack-of-all-trades",
     "signature_effect": "force",
     "focus_skills": [
@@ -250,7 +250,7 @@
     "id": "netrunner",
     "name": "Netrunner",
     "role": "expert",
-    "specialty": "artificer",
+    "core_feat": "artificer",
     "aptitude": "operative",
     "signature_effect": "electric",
     "focus_skills": [
@@ -268,7 +268,7 @@
     "id": "field-medic",
     "name": "Field Medic",
     "role": "leader",
-    "specialty": "martyr",
+    "core_feat": "martyr",
     "aptitude": "healer",
     "signature_effect": "force",
     "focus_skills": [
@@ -286,7 +286,7 @@
     "id": "combat-medic",
     "name": "Combat Medic",
     "role": "leader",
-    "specialty": "warden",
+    "core_feat": "warden",
     "aptitude": "soldier",
     "signature_effect": "knockdown",
     "focus_skills": [
@@ -304,7 +304,7 @@
     "id": "psion",
     "name": "Psion",
     "role": "controller",
-    "specialty": "invoker",
+    "core_feat": "invoker",
     "aptitude": "academic",
     "signature_effect": "psychic",
     "focus_skills": [
@@ -323,7 +323,7 @@
     "id": "shaper",
     "name": "Shaper",
     "role": "controller",
-    "specialty": "weaver",
+    "core_feat": "weaver",
     "aptitude": "trained-by-nature",
     "signature_effect": "cold",
     "focus_skills": [
@@ -342,7 +342,7 @@
     "id": "weird",
     "name": "Weird",
     "role": "controller",
-    "specialty": "weaver",
+    "core_feat": "weaver",
     "aptitude": "shaman",
     "signature_effect": "void",
     "focus_skills": [
@@ -363,7 +363,7 @@
     "id": "cleric",
     "name": "Cleric",
     "role": "leader",
-    "specialty": "martyr",
+    "core_feat": "martyr",
     "aptitude": "celebrant",
     "signature_effect": "healing",
     "focus_skills": [
@@ -384,7 +384,7 @@
     "id": "spirit-healer",
     "name": "Spirit Healer",
     "role": "leader",
-    "specialty": "conduit",
+    "core_feat": "conduit",
     "aptitude": "shaman",
     "signature_effect": "healing",
     "focus_skills": [

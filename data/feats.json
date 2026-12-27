@@ -1094,12 +1094,264 @@
     ]
   },
   {
+    "id": "basher",
+    "name": "Basher",
+    "kind": "stepped",
+    "domain": "body",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Force and impact — the brawler, berserker, heavy hitter.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Knockback (free): On any hit, spend 1 Stamina (no Effort) to push the target 1 range band."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Reckless: When you take Stamina damage, your next attack this round gains +1. Unstoppable Force: When you succeed on an attack with overage 5 or higher, the target is pushed 1 range band AND gains Stunned until end of their next turn. Both effects apply without an additional Stamina cost. This replaces Knockback’s separate cost for high-overage hits. At the table: Triggers automatically on any melee or unarmed hit with overage 5+. No declaration needed. Knockback (1 Stamina) still available for hits below that threshold."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Berserk Threshold: When your Stamina enters the Injured range (boxes 11-14) for the first time in an encounter, immediately gain +2 to all Attack and damage rolls for the rest of the encounter. This bonus does not reduce when you recover Stamina boxes — once crossed, it holds. Additionally, while in Injured range, you cannot be Stunned (Stamina damage still applies). At the table: Triggers once per encounter on first crossing into Injured. The bonus is permanent for that encounter. Stunned immunity is conditional on remaining in Injured range."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Brutal Effort: 3-box Effort grants +2 additional Stamina damage on hit, on top of normal overage, or +3 on a Boon. It stacks with Reckless, and your Reckless bonus rises to +2."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Apex Predator: Once per session, when you reduce a target to Broken with a melee attack, you may immediately make one additional free attack against a different target within Close range. This free attack counts as a separate action for Effort purposes but costs no Action. Apex Predator triggers on Broken — the target need not be unconscious. Also Frenzy: below half Stamina, +2 to attacks (+3 when Injured)."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "combat-melee",
+      "athletics"
+    ]
+  },
+  {
+    "id": "duelist",
+    "name": "Duelist",
+    "kind": "stepped",
+    "domain": "body",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Precision and positioning — the fencer, knife-fighter, mobile combatant.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Riposte: On a successful Defend, make a free attack at -2 immediately. Uses your Reaction."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Footwork: Once per round, move 1 range band as a free action. Blade Dance: Once per encounter, after any successful melee attack, immediately make a Footwork move AND make one additional attack against a different target in the new position — at no Action or Stamina cost. The sequence is: attack, move, attack. Both attacks use normal rolls. At the table: Declare at the moment of the first successful hit. Move immediately after, then resolve the second attack. Cannot target the same character with both attacks in this sequence."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Perfect Opening: When you successfully Defend against a melee attack (not Deflect — you must spend the Reaction), your next Riposte this round deals full damage with no -2 penalty AND applies one Condition of your choice without requiring overage. Declare the Condition after seeing the Riposte roll result. At the table: Requires a successful Defend (Reaction spent, you won the opposed roll). The Riposte that follows removes both the -2 penalty and the overage requirement for one Condition. Once per Defend."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Precise Strike: Declare a target location before rolling. On overage 3+, apply one Condition for free. Footwork now moves you 2 range bands, and Riposte after Footwork gains +1 to the attack roll for each band you moved."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Master of the Blade: Once per scene, you may declare a Duel. The target must accept or suffer −2 to all rolls for the scene (they refused an honourable challenge). During the Duel, both parties cannot be targeted by outside attacks until one is Broken or concedes. Your Boon threshold during the Duel is treated as one tier higher. The Duel is a social and mechanical declaration. NPCs may refuse — suffering the penalty. PCs must consent."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "combat-melee",
+      "evasion"
+    ]
+  },
+  {
+    "id": "guardian",
+    "name": "Guardian",
+    "kind": "stepped",
+    "domain": "body",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Protection and control — the shield-bearer, bodyguard, last line of defense.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Interpose: Once per round, take a hit meant for any adjacent ally without spending a Reaction; each further Interpose that round costs 1 Reaction. You receive all damage and conditions."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Brace: Spend 1 Stamina to ignore the first Condition applied to you this round. Bulwark: While you are in a Contested Zone with an enemy, all allies within Close range gain DR 2 against attacks from that enemy. This is passive — no Action, no cost, no declaration. It applies automatically whenever you occupy the same zone as an attacker. Ends when you or the enemy leaves the zone. At the table: Passive. Tracks per-enemy: if two enemies are in your zone, the DR applies against both. Does not stack with your own DR — only protects allies."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Last Bastion: Once per session, when any ally within Near range would reach Broken, spend 2 Stamina as a Reaction. Their Broken threshold is treated as 2 boxes higher for that single hit — the damage that would have broken them instead stops 2 boxes short. The ally is at Injured, not Broken. You absorb the conceptual weight of that hit into your own willingness to continue. At the table: Declare after the attacker’s roll but before the ally marks the breaking box. The ally marks boxes normally up to the point where they would have gone Broken — those 2 final boxes simply are not marked. You do not take damage. Once per session."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Hold the Line: If you did not move this round, your Deflect threshold increases by +2 until your next turn. When you Interpose, you take half the damage (round up) instead of all of it, and the ally you protect clears 1 Fear level (or Frightened, without the Fear tracker)."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "The Wall: Once per session, declare The Wall as a free action at the start of your turn. For that round, all attacks against allies within Close range are redirected to you instead — you are the only valid target. You cannot Defend or Deflect these attacks. Each hits automatically, for boxes equal to the attacker’s roll minus 10, after armor and up to the Hit Cap. Braced still counts. The Wall ends at the start of your next turn or when you are Broken. The Wall covers all attacks including ranged and Power effects. Also, while any ally is Injured or Broken, DR 2 (DR 4 if two or more are)."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "endure",
+      "combat-melee"
+    ]
+  },
+  {
+    "id": "sharpshooter",
+    "name": "Sharpshooter",
+    "kind": "stepped",
+    "domain": "body",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Range and mobility — the archer, scout, hit-and-run fighter.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Sniper: Ranged attacks at Far range or beyond gain +1 to the attack roll."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Disengage: May exit a Contested Zone once per round without spending an Action. Mobile Platform: Once per round, when you make a ranged attack, you may also close or open two zones (Far to Near, or Near to Far) without spending the Action. When you Disengage and attack on the same turn, your first attack that turn gains +1. The bonus applies once per turn regardless of how many attacks you make. At the table: One free two-zone move with a ranged attack, once per round. The +1 on the first attack after Disengaging applies to melee or ranged and stacks with Sniper if the attack is at Far range."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Ghost Shot: Once per encounter, make a ranged attack that cannot be Defended against — the target may only Deflect. Declare before rolling. The attack resolves normally against their Deflect threshold. If you are Hidden when you declare Ghost Shot, the target also cannot Deflect — only apply their pool boxes to absorb the overage directly. At the table: Once per encounter. Declare before rolling. Against a Hidden shooter: no defense at all — overage goes straight to pool. The Concealment/Invisibility version requires you to actually be in that condition."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Covering Fire: Spend 1 Stamina to force up to two enemies to spend an Action to move toward you this round. Sniper now gives +2 instead of +1."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Untouchable: Once per session, declare Untouchable as a free action. For the remainder of the scene, ranged attacks against you from targets at Far range or beyond automatically miss (no roll made). Close and Near attacks are unaffected. Untouchable does not apply to area effects or Power effects. Sniper now gives +3. Also Phantom: once per scene, after a ranged attack, move up to 2 range bands, free."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "evasion",
+      "combat-ranged"
+    ]
+  },
+  {
+    "id": "brawler",
+    "name": "Brawler",
+    "kind": "stepped",
+    "domain": "body",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Control and dominance — the grappler, wrestler, street fighter.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Grapple: On a successful hit, may apply Restrained instead of Stamina damage. Opposed Strength DC 13 to break each round."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Improvised Master: Improvised weapons are Light (+1) for this character, not +0. Submission Hold: While you have a target Restrained via Grapple, once per round as a free action you may choose one: apply Stunned (spend 1 Stamina), deal 1 Stamina damage directly (no roll), or force them to drop a held item. No roll for any of these — the Restrained condition is the prerequisite. At the table: Free action, once per round. Requires target to already be Restrained through your Grapple ability. The three effects are mutually exclusive on any one round."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Walking Weapon: Your unarmed strikes deal damage as Standard quality weapons (+2). If you already have Improvised Master (making unarmed Light), this upgrades to Standard. Additionally, your unarmed attacks ignore the first point of DR on any target — the precision of a trained striker transmits through the first layer of protection. At the table: Passive. Unarmed strikes now function as +2 attack bonus weapons. DR bypass of 1 is always active, stacking with any other DR bypass the character has."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Wear Down: Each consecutive hit on the same target adds +1 overage, stacking to +5. Resets on a different target. When the stack reaches +5, the target is Weakened until they leave the encounter or the stack resets."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Juggernaut: Once per scene, declare a Charge: move up to 3 range bands in a straight line and make an unarmed attack at the end of the movement. Every enemy in your path must make a Toughness DC 13 check or be pushed 1 range band aside and fall Prone. The final target of your attack takes double overage from the Charge strike, ignoring the Hit Cap. The Charge movement does not cost an Action. The attack at the end does. Also Bone Crusher: unarmed and improvised weapons count as Standard (+2); once per scene per target, an unarmed hit at overage 3+ Stuns unless the target wins an opposed Toughness roll."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "athletics",
+      "combat-melee"
+    ]
+  },
+  {
+    "id": "ascetic",
+    "name": "Ascetic",
+    "kind": "stepped",
+    "domain": "body",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Physical and spiritual perfection — unarmed and unarmored by choice, the body as the instrument. You gain no benefit from armor, and no penalty.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Unarmed strikes use the higher of Strength or Agility as their Attack bonus — equivalent to a Standard weapon. Never treated as Improvised. Deflect uses the higher of Toughness or Agility."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Once per round, after any unarmed attack — hit or miss — make one additional unarmed strike as a free action against the same or an adjacent target. Declare after seeing the first result."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Once per encounter, when you would gain a Condition from a physical source, negate it entirely. Stamina damage still applies. Works against Stunned, Prone, Bleeding, Burning, Poisoned, Slowed, Restrained, Exposed. Does not work against supernatural or social Conditions."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Unarmed strikes ignore DR entirely. Passive, always on. Additionally, the Step 2 free strike can now target any creature in Close range. Choose one when you reach this Step: the Seasoned free strike gains +1 to the roll; or Deflect uses the highest of Toughness, Agility or Serenity; or the free strike may come after moving 1 range band."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Once per session, enter a state of perfect stillness for one full round. You cannot be targeted by any attack, Power, or effect. You take no actions. At the end of that round, your next attack ignores all active Conditions on the target and cannot be Deflected — only Defended against."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "athletics",
+      "concentrate"
+    ]
+  },
+  {
     "id": "combat-triage",
     "name": "Combat Triage",
     "kind": "stepped",
     "domain": "mind",
     "magic": false,
-    "prerequisite_text": "Leader Role, Survive as a Focus Skill",
+    "prerequisite_text": "Survive as a Focus Skill",
     "text": "Field medicine: in the fight, during a rest, and from a prepared kit.",
     "at_the_table": "",
     "steps": [
@@ -1130,12 +1382,6 @@
       }
     ],
     "requires": [
-      {
-        "role": [
-          "leader"
-        ],
-        "step": 1
-      },
       {
         "focus": [
           "survive"
@@ -1466,6 +1712,48 @@
           "weird-magic"
         ]
       }
+    ]
+  },
+  {
+    "id": "artificer",
+    "name": "Artificer",
+    "kind": "stepped",
+    "domain": "mind",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Builder and tinkerer — the inventor, the field engineer, the gadgeteer, the one who makes the tool the job needs.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Tinker: Repair an item of Standard quality or below in one Action, as a Basic; it works for the scene, then drops to Flimsy until repaired properly."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Jury-Rig: Once per scene, build a Rank 1 gadget from whatever is lying around, free: a smoke puff, a lockpick, a light, a noise-maker, a tripwire. It works once. Modifications: Keep two modifications going at once (each a +1 to one item, GM-approved), and swap which is active as a Free Action once per round."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Overclock: Once per scene, push an item, weapon or vehicle for the scene: +2 to its Rating or output. Afterwards, Operate DC 13, or it drops one quality tier."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Salvage Eye: Once per session, the GM tells you one useful, non-obvious thing a broken object could do. Jury-Rig gadgets now last until the end of the scene. Master Builder: Items with a Rating take you half the time to build, and you may share one modification with an ally’s gear. Scavenged materials count as Quality."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Masterpiece: Build one named item one Rank above your highest, or with one free Descriptor. It is yours, and it grows: it gains a Descriptor at the end of each later session, up to three. Your Jury-Rig gadgets no longer break. Also Masterwork: one item with a unique rule, which you can always rebuild in a Task Block."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "operate",
+      "analyze"
     ]
   },
   {
@@ -1995,6 +2283,174 @@
     ]
   },
   {
+    "id": "anchor",
+    "name": "Anchor",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Presence and stability — the confessor, the one whose calm is structurally load-bearing.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Steady the Ground: When any ally within Near range fails a Horror Check or Morale roll, spend 1 Resolve as a Reaction to let them re-roll. They take the new result."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Last Stand: When your Resolve drops below half its maximum, gain +1 to all Spirit rolls until restored. Fortress of Calm: Once per scene, establish an aura of supernatural stillness centered on you. For the rest of the scene, allies within Near range gain DR 2 against all Resolve damage — social, spiritual, or supernatural. This does not affect Dread directly but does protect the Resolve pool from which Dread-clearing resources are drawn. Cost: 1 Resolve. Passive once established. At the table: Declared as an Action. 1 Resolve cost. Applies to all Resolve damage for all allies in Near range for the rest of the scene. Does not move with you — the aura is centered on your position when declared, and Near range is measured from that point."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Immovable: Once per session, for one full encounter, you cannot be moved against your will — no Push, Knockback, Prone, Restrained, Frightened, or Forced Movement of any kind applies to you. You also cannot be reduced below 5 Resolve boxes by any single hit (each hit can push you toward 5, but no single hit takes you below it). Declare at the start of any round. Lasts until end of encounter. At the table: Once per session, declared at the start of any round. Lasts the full encounter. Forced movement immunity is absolute — supernatural teleportation effects may still apply at GM discretion. The 5-box floor means accumulated damage across multiple hits can still reach 5 and below; the cap is per-hit."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Unshakeable: Once per scene, when you would become Frightened, spend 2 Resolve to negate it. Steady the Ground now gives the ally a re-roll at +2, and clears 1 Fear level (or Frightened, without the Fear tracker) from them."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Lighthouse: Once per session, spend a Quick Rest in quiet presence with your allies. Every ally who can see or hear you clears 3 Dread boxes. This requires no roll. The Anchor's calm simply reaches."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "cast",
+      "endure"
+    ]
+  },
+  {
+    "id": "martyr",
+    "name": "Martyr",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Deep attunement — the healer, the one who reads what others cannot hide.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Effort Reading: As a free action, read one target within Near range — current pool levels and any Conditions."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Reflected Pain: When an ally within Close range takes Stamina damage, you may take 1 of those boxes yourself. No roll, no cost. Shared Burden: When any ally within Near range takes pool damage of any kind, you may absorb up to 2 of those boxes into your own Resolve instead — regardless of which pool the ally was losing. A fighter taking Stamina damage, a caster losing Mana, or a frightened ally losing Resolve — you absorb up to 2 boxes into your Resolve. Declare immediately when the damage is applied. Once per round. At the table: Cross-pool absorption: ally marks 0-2 fewer boxes in their pool; you mark that number in your Resolve. One round maximum of 2 absorbed. Declare immediately after damage is calculated, before boxes are marked."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Full Empathy: Once per session, choose one ally within Near range. Until end of scene: you know their exact pool states at all times without Effort Reading, any Condition applied to them is also applied to you at half severity (round down), and once during the scene you may negate one instance of damage to them entirely by spending 3 Resolve yourself. No roll. The negation must be declared before the damage boxes are marked. At the table: Once per session. Three effects: automatic pool awareness (passive), shared Condition at half severity (automatic), and one complete damage negation (3 Resolve, declared before marking). The Condition sharing is involuntary — you cannot opt out of it once Full Empathy is active."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Commune: Once per scene, spend 10 minutes with a willing person to clear one persistent Condition (Drained 3, Charmed). Resolve DC 13 for tier 2+. Reflected Pain now absorbs up to 2 Stamina boxes per instance and reaches Near range. Effort Reading also tells you each Condition’s source and remaining duration."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "One With All: Once per session, spend 10 minutes in meditation with your group. You establish a Shared Awareness: for the rest of the session, you and all consenting allies within Near range always know each other's current pool levels and Conditions without needing Effort Reading. The awareness persists even when separated."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "observe",
+      "persuade"
+    ]
+  },
+  {
+    "id": "warden",
+    "name": "Warden",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Leadership and collective will — the banner-carrier, the one who keeps the line from breaking.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Rally: Spend 1 Resolve as an Action to clear 1 Fear level (or Frightened, if your table does not use the Fear tracker) from all allies within Near range who can hear you. No roll."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Hold Together: When a party member would become Frightened, spend 2 Resolve as a Reaction. They ignore it instead. Once per scene per character. Battlecry: Once per encounter, as an Action, make a Morale-based Lead roll (no target DC — this is an area effect). Every ally who can hear you gains +1 to all rolls until end of their next turn. Allies who are currently Frightened also clear 1 Fear level (or Frightened, without the Fear tracker). This is not a social action — it cannot be Deflected or Defended against. Cost: 1 Resolve. At the table: Once per encounter. Costs 1 Resolve and 1 Action. Affects all allies in Near range who can hear — no roll needed, no DC. Frightened allies get +1 AND clear 1 Fear level (or Frightened). Cannot be countered socially."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Standard: Once per session, for one full encounter, you become the group’s anchor point. Allies within Near range who can see you may use your Morale score instead of their own for any Spirit roll. They still make their own roll — they just add your Morale rather than theirs as the Ability modifier. Declare at the start of any round. Does not cost Resolve to use but costs the Action to declare. At the table: Once per session, declared as an Action. Lasts the full encounter. Allies use YOUR Morale as their Ability modifier for Spirit rolls — their own Skill bonus still applies. They choose per roll whether to use their Morale or yours."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Voice of Conviction: Your Lead rolls affect up to three additional targets at no cost, and once per scene one use of Lead may affect all allies in Near range. Rally also grants Resolute to each ally for 1 round."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Banner of Defiance: Once per session, you may spend 3 Resolve to plant your resolve as a Banner: for the rest of the scene, no ally within Near range can be reduced below 1 Stamina box by a single hit. Any hit that would reduce an ally to Broken reduces them to 1 box instead. You bear the remainder — your Stamina fills with the absorbed difference. Banner of Defiance does not prevent ongoing damage — only single-hit reduction. Also War Cry: once per scene, 2 Resolve and an Action: allies in Near range +2 to their next attack this round."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "cast",
+      "lead"
+    ]
+  },
+  {
+    "id": "seeker",
+    "name": "Seeker",
+    "kind": "stepped",
+    "domain": "spirit",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Connection to the otherworldly — the mystic, the one who listens to things that do not speak in words.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Liminal Sense: As a free action, sense supernatural entities, active Powers, and Void-touched objects within Near range."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Resist the Void: DR 2 against Void, Necrotic, and Psychic Effects. At Veteran+ (Level 9+), increases to DR 4. Name the Thing: Once per scene, when you have used Liminal Sense to detect a supernatural entity or object, spend 2 Resolve and make a Belief roll (DC 13). On success, the GM tells you exactly what it is — its nature, general Rank, and any special vulnerabilities or immunities it has. On failure, you learn one true thing about it. This information is accurate; the GM cannot withhold or distort it. At the table: Requires prior Liminal Sense detection of the same entity or object this scene. Belief roll DC 13. Success: full nature, power, vulnerabilities. Failure: one accurate fact. The GM must be honest."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Veil Walk: Once per session, for up to 10 minutes of in-game time, you partially phase into the space between the material and supernatural worlds. While Veil Walking: you are immune to all mundane physical damage (supernatural sources still apply), you can see and interact with supernatural entities as if they were material, and you cannot take Actions or be targeted by ally abilities. You may end this state as a Free Action at any time. Cost: 3 Resolve. At the table: Once per session. 3 Resolve. Lasts up to 10 in-game minutes. While active: immune to mundane physical damage, supernatural damage normal, cannot Act or be buffed by allies, can interact with supernatural entities. Ends as Free Action."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Ask the Dark: Once per scene, spend 2 Resolve to ask the GM one yes/no question about the current situation. The answer is accurate but may be literal, symbolic, or fragmented. Resist the Void is now DR 4, and once per scene when you take Void, Necrotic or Psychic damage, 1 box reflects back to the source. Liminal Sense reaches Far range."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Oracle: Once per session, enter a trance (requires 10 minutes and 2 Resolve). The GM presents a vision of one future event in the campaign — a scene that will happen unless the characters act. The vision is accurate, specific, and complete — not symbolic or fragmented. The Seeker sees clearly, once. The Oracle's vision shows one event, not all possible futures. The event can still be prevented. Also The Listener: once per scene, after 1 minute of quiet observation, ask three yes/no questions about something’s supernatural history."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "observe",
+      "survive"
+    ]
+  },
+  {
     "id": "command-presence",
     "name": "Command Presence",
     "kind": "stepped",
@@ -2311,6 +2767,174 @@
     ]
   },
   {
+    "id": "orator",
+    "name": "Orator",
+    "kind": "stepped",
+    "domain": "social",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Presence and command — the commander, the preacher, the trial lawyer.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Presence Lock: On a successful Persuade or Lead with overage 5+, the target cannot take hostile action against you until end of scene unless attacked first."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Effort Momentum: When you roll a Boon on a social roll, the next social roll by any ally in the scene gains +2. Commanding Presence: Once per encounter, as an Action, make a Morale roll (DC = the highest Morale in the room, minimum 13). On success, one of the following occurs immediately at no further cost: all hostile NPCs pause their current action (they hold, they do not act this round), or one NPC changes their immediate attitude one step toward Friendly, or all allies in Near range may re-roll their next social check with +2. Declare which effect before rolling. Cost: 1 Resolve. At the table: Once per encounter. 1 Resolve + 1 Action. Declare which of three effects before rolling. Hostile NPC pause: they hold this round — they take no actions. One attitude shift: immediate, lasts the scene. Ally re-roll: applies to each ally’s next social check individually."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "The Speech: Once per session, deliver a prepared or improvised address. This is an Action. Make a Persuade or Lead roll (no DC — this is a narrative moment). All NPCs and PCs who can hear you must engage with what you said — they cannot simply ignore it. Each NPC’s attitude shifts one step in the direction most consistent with the content of the speech. Hostile NPCs do not become Friendly, but they must explain why they remain hostile. The GM narrates the room’s response honestly. At the table: Once per session. One Action, one Persuade or Lead roll (any result). All listeners must respond. Attitude shifts one step based on speech content. The GM narrates truthfully — this is not mind control, it is the room reacting honestly to what was said."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Address the Room: Once per scene, spend 1 Resolve to make your next social roll affect all NPCs in the scene. Each resists separately, and allied PCs gain +1 to their next social roll. Effort Momentum now grants +3 and may benefit up to two allies."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Legendary Rhetoric: Once per session, deliver an Address that affects an entire faction, organisation, or city-district simultaneously — not just the NPCs in the current scene. The GM determines the scale of the effect (disposition shift, political consequence, morale change) proportional to the content and delivery. Requires 1 full scene to execute."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "persuade",
+      "lead"
+    ]
+  },
+  {
+    "id": "chameleon",
+    "name": "Chameleon",
+    "kind": "stepped",
+    "domain": "social",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Deception and misdirection — the spy, the con artist, the one who is never quite who they appear to be.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Cover Story: Maintain one false identity indefinitely. Deceive rolls against those not briefed start at +2. Suspicion resets at the start of each new scene."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Read the Target: Before any social roll, spend 1 Action to observe the target. GM tells you one thing they want most. +2 to next roll addressing that want. Assumed Identity: Once per scene, you may fully assume a specific social role — a guard, a servant, a dignitary, a physician. While in this assumed role: all social rolls to question your presence or authority gain +3 from your Deceive skill, and casual inspection by anyone not specifically investigating you auto-fails. This role must be consistent with your appearance and available props. Cost: 0 Resolve — the preparation was done before you arrived. At the table: Once per scene, no cost. Must be consistent with available appearance/props. Casual inspection auto-fails. Specific investigation still rolls normally at -3 to find the deception."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "The Other Person: Once per session, assume the specific identity of a named individual you have previously observed for at least 10 minutes. While active: all social rolls as that person use their Reputation score (not yours), and you have access to any social authority they hold in the current context. Duration: the rest of the scene. The illusion is purely social — you cannot physically impersonate someone of a different body type, species, or with obvious distinguishing physical features. At the table: Once per session. Requires 10+ min prior observation of the specific target. Active for the rest of the scene. Reputation used is the target’s, not yours. Physical inconsistencies still expose the deception."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Social Exit: Once per scene, declare a Social Exit as a free action when a situation is going wrong. You and willing allies leave without triggering social consequences for this session. Cover Story now keeps two false identities, switching between them as a free action. Read the Target also reveals the target’s current mechanical disposition."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Deep Cover: Once per session, you may declare Deep Cover: for the rest of the session, all records, memories, and references to your true identity in the current setting are suppressed. NPCs who know you do not recognise you. Security systems do not flag you. This is not invisibility — it is a systematic erasure of your presence in this context. Ends if you reveal yourself, or at the start of the next session. Deep Cover affects the setting's information systems, not other PCs' player knowledge. Also Burn the Asset: once per session, give up a Cover Story for one major piece of information, access or favor from it."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "stealth",
+      "deceive"
+    ]
+  },
+  {
+    "id": "broker",
+    "name": "Broker",
+    "kind": "stepped",
+    "domain": "social",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Exchange and leverage — the trader, the fixer, the one who always has something you need.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "The Deal: Once per scene, offer a target something they concretely want. If real and plausible, next social roll against them gains +3."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Market Read: In any commercial or political negotiation, automatically know the fair value of what is being traded. Cannot be deceived about price or worth. The Leverage: Once per scene, when you know a debt, secret, or weakness belonging to a target (through Market Read, The Deal, or other means), spend 1 Resolve to apply that knowledge directly. The target’s next social roll against you is made at -3. Additionally, if they would take a hostile action against you this scene, they must first succeed on a Willpower check DC 13 or delay that action one round. At the table: Requires known leverage (debt, secret, weakness) on the target. 1 Resolve cost. -3 to their next social roll vs you. Hostile action delay: Willpower DC 13 or hold for 1 round. Once per scene per target."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "The Network: Once per session, declare that you have had someone in place. Name one NPC in the current scene or immediately adjacent context who has been receiving your payments or favors for the past [session’s worth of in-game time]. That NPC is yours — not an enemy. They will not act against you, will pass you one piece of accurate intelligence about the scene when you contact them, and will provide one service consistent with their position. The GM cannot contradict that they exist in this capacity. At the table: Once per session. Declare any NPC present or reachable. That NPC has been on your payroll or in your favor network. They will not act against you, provide one accurate intelligence item, and perform one position-appropriate service. GM determines the NPC’s precise knowledge and capabilities but cannot make them non-existent or hostile."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Call In: Once per session, call in one favor owed to you. The GM determines assistance proportional to the favor given. Market Read now also reveals what the other party actually needs from a deal, versus what they pretend to need. The Deal also reveals one debt or leverage point the target holds."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "The Spider: Once per session, by spending a Quick Rest, you may leverage your information network to learn one secret the GM has established but not yet revealed — about any character, faction, or location in the current arc. The secret must be real and known by at least one NPC. You receive it as a confirmed fact, not a rumour. The Spider cannot reveal secrets that do not yet exist in the GM's notes. Also The Debt Web: once per session, an NPC you’ve met owes you a favor (never an enemy; never the same NPC twice)."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "trade",
+      "network"
+    ]
+  },
+  {
+    "id": "confidant",
+    "name": "Confidant",
+    "kind": "stepped",
+    "domain": "social",
+    "magic": false,
+    "prerequisite_text": "None",
+    "text": "Deep personal connection — the therapist, the one people tell things to without meaning to.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Open Door: Spend 1 minute in quiet conversation with a willing character. They may share one thing they have not told anyone. No roll — a social fact."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Trust Bond: Choose one character per session. Social rolls targeting each other gain +2 (mutual, voluntary). One character at a time. Safe Harbor: Once per scene, when an NPC is about to take an action that would damage you or your allies, you may spend 1 Resolve and speak to them directly — one sentence. Make no roll. The NPC must pause and genuinely consider what you said before acting. If they continue, they do so with -2 to their first roll in that action. If they do not continue, the action is abandoned for this round. This cannot prevent supernatural compulsions or already-committed actions. At the table: Once per scene. 1 Resolve. Must be able to speak to the NPC. They pause and reconsider — the GM plays this honestly. If they continue: -2 to first roll. If they stop: action abandoned this round (may try next round). Cannot interrupt mid-action or supernatural compulsion."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "The Whole Truth: Once per session, spend 3 Resolve and spend 5 minutes in genuine conversation with a willing NPC. At the end of those 5 minutes, they tell you everything they know that is relevant to the current situation — not a summary, not a fragment, but everything they actually know. They cannot lie, omit, or misdirect. The GM narrates the full content honestly. This is not magic — it is the result of someone feeling, perhaps for the first time, completely heard. At the table: Once per session. 3 Resolve. 5 minutes of in-game conversation. NPC must be willing (Trust Bond or established relationship helps). Full disclosure of everything they know relevant to the situation. The GM must narrate honestly — no selective omission."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Word Gets Around: NPCs who have heard of you from a trusted source start at Friendly rather than Neutral where your reputation is known. Trust Bond now covers up to two characters at once, and its +2 becomes +3 while either of you is Injured or worse in any pool. Open Door also gives a free Cast or Survive roll to clear 1 Condition from a social or emotional source."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "The Confessor: Once per session, by spending one full scene in private conversation with any willing character (PC or NPC), you may permanently resolve one of their persistent motivations — a long-standing fear, a held grudge, a moral conflict. The character is not controlled; they choose resolution freely. But the Confidant's presence makes it possible when nothing else could. The GM narrates what changes. The Confessor cannot be used to make a character do something against their core nature."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "persuade",
+      "network"
+    ]
+  },
+  {
     "id": "legendary-endurance",
     "name": "Legendary Endurance",
     "kind": "gated",
@@ -2348,13 +2972,13 @@
     "kind": "gated",
     "domain": "universal",
     "magic": false,
-    "prerequisite_text": "Fleet or Shadow Step, Stealth as a Focus Skill, Agility 4+, Veteran tier, or Infiltrator Role at Veteran",
+    "prerequisite_text": "Fleet or Shadow Step, Stealth as a Focus Skill, Agility 4+, Veteran tier",
     "text": "Once per scene, become Hidden as a Free Action until you attack. Twice per session, reroll a failed Stealth roll and take the higher.",
     "at_the_table": "",
     "steps": [],
     "requires": [
       {
-        "text": "Fleet or Shadow Step, Stealth as a Focus Skill, Agility 4+, Veteran tier, or Infiltrator Role at Veteran"
+        "text": "Fleet or Shadow Step, Stealth as a Focus Skill, Agility 4+, Veteran tier"
       }
     ]
   },
@@ -2401,13 +3025,13 @@
     "kind": "gated",
     "domain": "body",
     "magic": false,
-    "prerequisite_text": "Brutal Strike at Veteran tier or above, Strength 4+, or Striker Role at Veteran tier",
+    "prerequisite_text": "Brutal Strike at Veteran tier or above, Strength 4+",
     "text": "Your melee attacks ignore Damage Reduction entirely. DR from armor, shields, natural toughness, magical protection, and any other physical source does not apply against your strikes. This is not a bypass activated by spending resources — it is the permanent result of technique and force refined to the point where physical protection becomes conceptually irrelevant.",
     "at_the_table": "All your melee attacks ignore all DR from all sources. Passive, permanent, always on. Does not affect pool-based damage resistance or supernatural protection that is not listed as DR.",
     "steps": [],
     "requires": [
       {
-        "text": "Brutal Strike at Veteran tier or above, Strength 4+, or Striker Role at Veteran tier"
+        "text": "Brutal Strike at Veteran tier or above, Strength 4+"
       }
     ]
   },
@@ -2489,7 +3113,7 @@
     "kind": "gated",
     "domain": "mind",
     "magic": false,
-    "prerequisite_text": "Combat Triage, Leader Role at Veteran tier, Intellect 4+, Veteran tier",
+    "prerequisite_text": "Combat Triage, Intellect 4+, Veteran tier",
     "text": "Once per scene, clear the Broken condition from one ally without a Full Rest — requires one uninterrupted minute of treatment and a Survive Check vs DC 13. On success: the ally is restored to Injured range (boxes 11–14 unmarked) and clears one Condition. On overage 3+: they are restored to Hurt range instead. This is the non-magical equivalent of magical restoration.",
     "at_the_table": "",
     "steps": [],
@@ -2498,15 +3122,6 @@
         "feat": [
           "combat-triage"
         ]
-      },
-      {
-        "role": [
-          "leader"
-        ],
-        "step": 1
-      },
-      {
-        "power_level_min": 3
       },
       {
         "ability": [
@@ -2692,16 +3307,28 @@
     "kind": "gated",
     "domain": "cross",
     "magic": false,
-    "prerequisite_text": "A Combat Specialty and a Social Specialty, Seasoned tier",
+    "prerequisite_text": "One of Ascetic, Basher, Brawler, Duelist, Guardian or Sharpshooter, and one of Broker, Chameleon, Confidant or Orator; Seasoned tier",
     "text": "Your combat reputation precedes you. When making an Intimidate roll, you may substitute your Attack Ability for the Social roll's Ability. You fight the social battle the way you fight everything else.",
     "at_the_table": "",
     "steps": [],
     "requires": [
       {
-        "specialty_category": "combat"
+        "feat": [
+          "ascetic",
+          "basher",
+          "brawler",
+          "duelist",
+          "guardian",
+          "sharpshooter"
+        ]
       },
       {
-        "specialty_category": "social"
+        "feat": [
+          "broker",
+          "chameleon",
+          "confidant",
+          "orator"
+        ]
       },
       {
         "power_level_min": 2
@@ -2714,16 +3341,28 @@
     "kind": "gated",
     "domain": "cross",
     "magic": false,
-    "prerequisite_text": "A Combat Specialty and a Spiritual Specialty, Seasoned tier",
+    "prerequisite_text": "One of Ascetic, Basher, Brawler, Duelist, Guardian or Sharpshooter, and one of Anchor, Martyr, Seeker or Warden; Seasoned tier",
     "text": "Once per scene, spend 1 Resolve to enter Battle Meditation as a free action. For that round, all your Attack rolls gain +2 and you are immune to Fear effects. The calm and the violence occupy the same space.",
     "at_the_table": "",
     "steps": [],
     "requires": [
       {
-        "specialty_category": "combat"
+        "feat": [
+          "ascetic",
+          "basher",
+          "brawler",
+          "duelist",
+          "guardian",
+          "sharpshooter"
+        ]
       },
       {
-        "specialty_category": "spiritual"
+        "feat": [
+          "anchor",
+          "martyr",
+          "seeker",
+          "warden"
+        ]
       },
       {
         "power_level_min": 2
@@ -2736,13 +3375,26 @@
     "kind": "gated",
     "domain": "cross",
     "magic": false,
-    "prerequisite_text": "Chameleon and a Magical Specialty, Veteran tier",
-    "text": "Your Cover Story now includes a false Power Source and Specialty — when opponents attempt to identify your magical abilities (via Observe, Analyze, or magical detection), your Cover Story presents a different set of Powers and a different Specialty than the real ones.",
+    "prerequisite_text": "Chameleon, and one of Conduit, Invoker, Theorist or Weaver; Veteran tier",
+    "text": "Your Cover Story now includes a false Power Source and Feats — when opponents attempt to identify your magical abilities (via Observe, Analyze, or magical detection), your Cover Story presents a different set of Powers and Feats than the real ones.",
     "at_the_table": "",
     "steps": [],
     "requires": [
       {
-        "text": "Chameleon and a Magical Specialty, Veteran tier"
+        "feat": [
+          "chameleon"
+        ]
+      },
+      {
+        "feat": [
+          "conduit",
+          "invoker",
+          "theorist",
+          "weaver"
+        ]
+      },
+      {
+        "power_level_min": 3
       }
     ]
   },
@@ -2768,13 +3420,28 @@
     "kind": "gated",
     "domain": "cross",
     "magic": false,
-    "prerequisite_text": "Martyr and a Combat Specialty, Veteran tier",
+    "prerequisite_text": "Martyr, and one of Ascetic, Basher, Brawler, Duelist, Guardian or Sharpshooter; Veteran tier",
     "text": "When an ally within Close range is hit in combat, you may use your Reaction to make a free attack against the attacker at −2. Shared pain becomes shared purpose. Empathic Warrior and Reflected Pain (Martyr ability) can trigger in the same round.",
     "at_the_table": "",
     "steps": [],
     "requires": [
       {
-        "text": "Martyr and a Combat Specialty, Veteran tier"
+        "feat": [
+          "martyr"
+        ]
+      },
+      {
+        "feat": [
+          "ascetic",
+          "basher",
+          "brawler",
+          "duelist",
+          "guardian",
+          "sharpshooter"
+        ]
+      },
+      {
+        "power_level_min": 3
       }
     ]
   },
@@ -2922,7 +3589,7 @@
     "kind": "stepped",
     "domain": "magic",
     "magic": true,
-    "prerequisite_text": "Any Magical Specialty, Intellect 2+ or Belief 2+",
+    "prerequisite_text": "Conduit, Invoker, Theorist or Weaver; Intellect 2+ or Belief 2+",
     "text": "When one of your Powers would affect an area, you may designate up to three creatures within the effect as excluded — they receive no damage, no Condition, and no effect even if physically within the area of effect. You must name the exclusions before the roll is made. This is the mark of a caster who controls their power with surgical precision.",
     "at_the_table": "Before rolling an area Power: name up to three creatures as excluded. Exclusions receive no effect. Must be declared before the roll. Does not affect the Power’s cost or roll.",
     "steps": [
@@ -2954,7 +3621,19 @@
     ],
     "requires": [
       {
-        "text": "Any Magical Specialty, Intellect 2+ or Belief 2+"
+        "feat": [
+          "conduit",
+          "invoker",
+          "theorist",
+          "weaver"
+        ]
+      },
+      {
+        "ability": [
+          "int",
+          "bel"
+        ],
+        "min": 2
       }
     ]
   },
@@ -3001,18 +3680,195 @@
     ]
   },
   {
+    "id": "conduit",
+    "name": "Conduit",
+    "kind": "stepped",
+    "domain": "magic",
+    "magic": true,
+    "prerequisite_text": "None",
+    "text": "Direct channeling — the vessel, the one who lets power flow through rather than shaping it.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Effort Transfer: When you use Effort (3+ boxes), redirect the Effort bonus to an adjacent ally’s next roll this round."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Resonance: Cast with the same Effect type as your last successful cast this scene: pool cost -1 (min 0). Shared Vessel: When you cast a Power, you may designate one ally within Close range as a co-channel. That ally may spend Mana boxes to contribute to the cast’s Effort — at a 2:1 rate (they spend 2, you gain 1 Effort). The ally’s Effort boxes come from their own Mana pool. Combined Effort cannot exceed your tier maximum. No Action cost to the ally — this is a free choice they make when you declare the cast. At the table: The ally contributes voluntarily when the cast is declared. They pay 2 Mana per 1 Effort box contributed. Your cap is still your tier maximum. The ally does not roll."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Overflow Conduit: Once per session, when you cast at 5 Effort boxes, the Power does not consume those Effort boxes from your pool — they are refunded after the cast resolves. Additionally, this cast triggers no Fallout. The sheer volume of power passing through you simply moves on. At the table: Once per session. Must declare at 5 Effort boxes before rolling. Boxes are refunded after the roll resolves — they are spent for the roll and then returned. No Fallout on the same cast."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Channel Overflow: When you cast at Rank 5, spend 1 additional Mana to extend duration by 1 step at no Rank cost. Resonance now applies on the first cast of any scene, and consecutive casts with the same Effect reduce cost by 1 each time, to a minimum of 1. Effort Transfer also clears 1 Stamina box from the ally."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Infinite Flow: Once per session, declare Infinite Flow. For one full scene, your Effort Transfer costs no boxes — you redirect Effort bonuses freely, as many times as you use Effort, to any allies within Near range. The scene ends normally or when you choose to close the Flow. If you are reduced to Broken while Infinite Flow is active, it closes immediately. Also Living Conduit: send pool damage you take to an adjacent willing ally at 2:1 (you take 2, they take 1)."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "cast",
+      "concentrate"
+    ]
+  },
+  {
+    "id": "theorist",
+    "name": "Theorist",
+    "kind": "stepped",
+    "domain": "magic",
+    "magic": true,
+    "prerequisite_text": "None",
+    "text": "Systematic and precise — the scholar, the one who understands the mechanics of what they are doing.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Counterspell: Spend 1 Mana and make an opposed Intellect roll when an opponent casts. On success, the Power fails."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Prepared Formula: Once per scene, cast one pre-prepared Power as a free action. Declare during any rest. Analytical Strike: Once per encounter, before making a casting roll, declare that you are analyzing the target’s defenses. Make a free Analyze check (DC 13). On success, your next cast against that target this scene ignores their Defend roll entirely — they may only Deflect. On failure, the cast proceeds normally. No Mana cost for the Analyze check. At the table: Free Analyze check (DC 13) declared before the casting roll. Success: target cannot Defend (Reaction-based) against this specific cast — Deflect still applies. Failure: normal cast, no penalty. Once per encounter."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Perfect Recall: Once per session, you may cast any Power you know that you have successfully cast in a previous session — at its exact previous specifications (same Rank, same Effect) — at no Mana cost. The Power fires from memory as if the formula had never been more natural. Additionally, for the rest of the scene after using Perfect Recall, your Prepared Formula slot recharges — you may prepare a new Power during any lull in action (no rest required). At the table: Once per session. The recalled Power must have been successfully cast at some point in a prior session — not this session. After using Perfect Recall, Prepared Formula recharges for the rest of the scene (usable once more)."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Reduce Fallout: When you would suffer Fallout, make Intellect DC 13. On success, you suffer none. Counterspell now auto-succeeds against Rank 3 or below, and on a successful Counterspell you may send the Power back at its caster at half Rank (round down), with no roll or Mana: the original roll is used against the caster’s own Deflect."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Grand Formula: Once per session, spend a Quick Rest to prepare a Grand Formula: a Power at Rank 6 or 7, beyond the standard ceiling. The Grand Formula is cast as a Prepared Formula (free action, no Effort required) and costs Mana equal to its Rank. The effect is determined by the Power's type at that extended level — the GM and player agree on the effect before preparation. Grand Formula requires the GM's advance approval for the specific effect. Also Anti-Magic Field: once per scene, 3 Mana: every Power cast in your zone costs 2 more for the scene."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "cast",
+      "knowledge"
+    ]
+  },
+  {
+    "id": "weaver",
+    "name": "Weaver",
+    "kind": "stepped",
+    "domain": "magic",
+    "magic": true,
+    "prerequisite_text": "None",
+    "text": "Flexible and adaptive — the improviser, the one who bends what power does rather than simply launching it.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Redirect: After a Power hits, spend 1 Mana to change the Effect type before applying the result. Same Rank and cost."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Adaptive Range: Once per scene, cast at one range band beyond stated range at no added cost. Environmental Shaping: Once per scene, you may declare a persistent environmental Effect covering one range band — difficult terrain, obscuring fog, an area of intense heat or cold, a zone of silence. The Effect lasts until end of scene. The specific Effect is defined when declared and must be consistent with an available Effect type in the active Genre. Cost: 2 Mana. No attack roll — this targets the environment, not creatures. At the table: Environmental Effect lasts the scene. It covers one range band (Close, Near, Far as defined by the zone’s center). Creatures entering the zone are subject to it. Cost is 2 Mana paid when declared."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Shape Reality: Once per session, cast any Power you know with the following changes simultaneously applied: any range band, any Effect type available in the Genre, any combination of targets you can legally affect. Mana cost is the Power’s base Rank cost plus 3. Effort is available normally. This is the Weaver’s defining moment — the moment when all the flexibility resolves into a single perfectly composed effect. At the table: Once per session. Cost: Rank + 3 Mana. All three modifications (range, Effect type, targeting) apply simultaneously. Effort available as normal. The Power still uses its base roll and resolves normally."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Layered Effect: Once per round, a Power may carry the conditions of two Effect types without the Major upgrade. Redirect becomes a free action once per round."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Architect of Reality: Once per session, when you cast a Power, you may freely choose its Effect type, Area, Range, and Duration without paying additional costs for each change. Every variable of the Power is under your control for this one cast. Mana cost is still the base Rank. Also Reality Sculptor: once per scene, with Adaptive Range, also switch the Area (single target ↔ Close burst) for 1 Mana."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "cast",
+      "survive"
+    ]
+  },
+  {
+    "id": "invoker",
+    "name": "Invoker",
+    "kind": "stepped",
+    "domain": "magic",
+    "magic": true,
+    "prerequisite_text": "None",
+    "text": "Raw force and escalation — the blaster, the one who hits harder rather than smarter.",
+    "at_the_table": "",
+    "steps": [
+      {
+        "tier": "Novice",
+        "level": 1,
+        "text": "Amplify: Spend 1 additional Mana before rolling to increase Rank by 1. Once per cast."
+      },
+      {
+        "tier": "Seasoned",
+        "level": 5,
+        "text": "Penetrate: Your Powers ignore DR from mundane armor. At Veteran+ (Level 9+), also reduce magical DR by 2. Cascade: When a target is reduced to Broken by your Power, that Power’s remaining overage (above what was needed to break them) carries over to an adjacent target of your choice. The adjacent target takes the remaining overage as pool damage from the same Effect type. No additional roll, no additional Mana. The power simply keeps moving. At the table: Triggers automatically when a Power Broken a target and there is remaining overage. You choose the adjacent target. The same Effect type and pool applies. Overage carryover is the exact remainder after Broken."
+      },
+      {
+        "tier": "Veteran",
+        "level": 9,
+        "text": "Total Output: Once per session, when you cast a Power, pay no Effort cost for up to 5 Effort boxes. The boxes are declared and the roll benefits from the full Effort bonus, but no Mana boxes are crossed for those Effort boxes. The Power’s base Mana cost still applies. Fallout rules still apply on a Natural 1 — the power was that large regardless of the cost. At the table: Once per session. Up to 5 Effort boxes declared free. Base Mana cost paid normally. Fallout triggers on Natural 1 as if the Effort boxes had been paid — the risk is real. Cannot be combined with Overflow Conduit on the same cast."
+      },
+      {
+        "tier": "Heroic",
+        "level": 13,
+        "text": "Overcharge: When you roll a Boon on a casting roll, immediately cast the same Power again at no Mana cost, same Effect and Rank, as a Reaction (once per scene). Amplify now raises Rank by 2 for its 1 Mana (still at most Rank 5), and allies in Near range also benefit on their next cast."
+      },
+      {
+        "tier": "Legendary",
+        "level": 17,
+        "text": "Cataclysm: Once per session, spend 5 Mana to cast Cataclysm: a Rank 5 Area effect (Near range burst centered on a point you can see) that deals your normal Power damage to all targets in the area and every target gains the condition of one Effect type of your choice. Every target Defends or Deflects separately. Costs no additional Action beyond the cast. Cataclysm is always Arcane Magic regardless of your Power Source. Also Overwhelming Power: once per scene, a Power hit at overage 3+ Stuns unless the target makes Toughness or Willpower DC 10 + overage."
+      }
+    ],
+    "requires": [],
+    "bonus_skills": [
+      "cast",
+      "concentrate"
+    ]
+  },
+  {
     "id": "arcane-supremacy",
     "name": "Arcane Supremacy",
     "kind": "gated",
     "domain": "magic",
     "magic": true,
-    "prerequisite_text": "Dabbler or any Magical Specialty, Legendary tier+",
+    "prerequisite_text": "Dabbler, Conduit, Invoker, Theorist or Weaver; Legendary tier+",
     "text": "Once per session, cast any Power you know at any Rank with no Mana cost. Effort costs still apply if you choose to use Effort. This is the warrior-mage’s single moment of unrestricted magical expression — the culmination of a career spent practicing something you were told was not yours. You were wrong. The cost (Effort, if any) remains because commitment to power is its own price.",
     "at_the_table": "Once per session: cast any known Power at any Rank, 0 Mana cost. Effort costs apply if declared. One use resets each session. Cannot exceed Rank 5 regardless of this Feat.",
     "steps": [],
     "requires": [
       {
-        "text": "Dabbler or any Magical Specialty, Legendary tier+"
+        "feat": [
+          "dabbler",
+          "conduit",
+          "invoker",
+          "theorist",
+          "weaver"
+        ]
+      },
+      {
+        "power_level_min": 5
       }
     ]
   },
@@ -3076,13 +3932,13 @@
     "kind": "gated",
     "domain": "magic",
     "magic": true,
-    "prerequisite_text": "Martial Training, or a Combat and a Magical Specialty; Strength or Agility 4+, Veteran tier",
+    "prerequisite_text": "Martial Training, or one of Ascetic, Basher, Brawler, Duelist, Guardian or Sharpshooter and one of Conduit, Invoker, Theorist or Weaver; Strength or Agility 4+, Veteran tier",
     "text": "+3 Stamina boxes. Once per round, cast a Rank 1 or 2 Power as a Free Action right before or after a melee attack, at its usual Mana cost.",
     "at_the_table": "",
     "steps": [],
     "requires": [
       {
-        "text": "Martial Training, or a Combat and a Magical Specialty; Strength or Agility 4+, Veteran tier"
+        "text": "Martial Training, or one of Ascetic, Basher, Brawler, Duelist, Guardian or Sharpshooter and one of Conduit, Invoker, Theorist or Weaver; Strength or Agility 4+, Veteran tier"
       }
     ]
   }

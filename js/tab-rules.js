@@ -22,7 +22,7 @@ const CHEAT = [
   ['Effort', '+1 to the roll and +1 Hit Cap per box, before the roll, paid win or lose; max 3 / 4 / 5 / 6 / 7 by tier'],
   ['Big Effort', '3+ boxes: on a hit the target can only Deflect; a natural 1 crosses the same boxes again'],
   ['Effects', 'an Effect type names the condition a Technique gives (its one small thing; a second condition is Major, more targets is Targets); off-Signature −1; your Signature condition is free on an Effort 2+ hit'],
-  ['Fallout', 'natural 1 on Big Effort (3+): the backlash, and your Specialty\'s Fallout (Weird Fallout with Weird Magic)'],
+  ['Fallout', 'natural 1 on Big Effort (3+): the backlash, and Fallout for the Pool you spent (Weird Fallout with Weird Magic): Stamina, Exposed until the end of your next turn or Prone · Mana, the Effect fails, lose 2 Mana, Silenced until the end of your next turn · Resolve, everyone sees what you tried and the target moves one step toward Hostile'],
   ['Boon', 'natural 20 (wider at higher tiers): pick from the Boon Menu, 1 / 1 / 2 / 2 / 3 choices by tier'],
   ['Boon Menu', 'never the same twice: Momentum, +2 to all rolls until the end of your next turn · Recovery, unmark 1 box · Tempo (Seasoned+), +1 Action, once per round, never above 5 · Clarity, clear a Condition on you · Guard, +2 to Deflect and Defend until your next turn · Opening, next ally to attack the same target this round gets +2 · Break Through, this hit ignores armor DR, once per round · Reset, regain one spent Reaction, once per round · Keen Eye, one true answer from the GM · Hinder, the target gains a fitting Condition · Disarm, knock away or take a held thing · Extend, a free Reach, Targets or Duration upgrade on a Power · Efficient, half the boxes paid for Effort and Technique back · Win Them Over, one band further on the Social Result Table and +2 to your next social roll against them · Bank It, gain a Boon Token if you hold none · Grace, give one of these to an ally in Near range'],
   ['Bane', 'natural 1: −2 to all rolls until the end of your next turn; from Seasoned the GM also picks from the Bane Menu; no Bane while your Boon is still active'],
@@ -36,7 +36,7 @@ const CHEAT = [
   ['Movement', 'next zone free; farther 1 Action; leaving a Contested zone without an Action = Bane'],
   ['Social', 'pick an approach; Press / Hold / Deflect; total overage sets the result'],
   ['Milestones', 'the GM names 1–3 goals per adventure; each one reached is a Milestone: pick a Boon Token, Recovery or a story asset; 3 Milestones make a level'],
-  ['Levels', 'skill ranks rise with tier, +1 Score on even levels, Feats at 1 / 3 / 7 / 11 / 15 / 17 / 19, Roles, Specialties and Stepped Feats grow at 5 / 9 / 13 / 17'],
+  ['Levels', 'skill ranks rise with tier, +1 Score on even levels, two Feats at Level 1, then one at every odd level (17 is the Capstone); take a Feat again for its next Step (Seasoned 5, Veteran 9, Heroic 13, Legendary 17); your first Role steps up by tier on its own'],
 ];
 
 const table = (head, rows, cls = '') => `<div class="table-wrap"><table class="qr-table ${cls}">
