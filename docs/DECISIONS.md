@@ -1169,9 +1169,11 @@ Author's rulings, made to keep the game classless: any character may take any Fe
 
 Author's ruling.
 
-- **Resist** an Effect type: its damage is halved. **Immune** to an Effect type: no damage from it. **Immune** to a
-  Condition: it can't be applied to you. Only Effects deal damage, so only Effects are resisted.
+- **Resist** an Effect type: its damage is halved. **DI (Damage Immunity)** to an Effect type: no damage from it.
+  **Immune** to a Condition: it can't be applied to you. Only Effects deal damage, so only Effects are resisted.
+- **DR stays Damage Reduction**: a flat number off the damage (armor, shields, Feats).
 - **Any resistance or immunity to an Effect type also stops the Condition that Effect gives**, for every character
   and from any source (a Race, a Feat, a magic item, a spell). A Drakeblood who resists Fire takes half damage from a
   Fire attack and is not Burning.
-- Open: whether DR against an Effect type (such as the Resist the Void Feat) counts as a resistance here.
+- **DR against a named Effect type counts** (such as Resist the Void's DR 2 against Void, Necrotic and Psychic): it
+  stops that Effect's Condition. Plain DR from armor and shields, against all damage, does not.
