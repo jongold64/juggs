@@ -7,7 +7,7 @@
       "Human",
       "Baseline"
     ],
-    "trait": "Adaptable: +1 rank in any two skills at creation, under the normal caps. Once per session, treat any one Skill as a Focus Skill for a single roll.",
+    "trait": "Adaptable: a lasting +1 to any two skills (it can pass the cap). Once per session, treat any one Skill as a Focus Skill for a single roll.",
     "notes": "The adaptable baseline. No specialization and no ceiling.",
     "skill_picks": 2
   },
