@@ -114,6 +114,7 @@ export const MERGED_FEATS = {
   'berserkers-threshold': 'legendary-endurance', 'resolve-incarnate': 'unbreakable', 'evasive-mastery': 'uncanny-reflexes',
   'ghost-step': 'ghost', 'untouchable-reputation': 'legendary-presence', 'ironclad-argument': 'social-supremacy',
   'arcane-warrior': 'iron-body', 'power-surge-mastery': 'surge-discipline',
+  paragon: 'inevitable',  // renamed 2026-12-28: "Paragon" now names Level 20
 };
 export const MASTERIES = {
   'last-bastion': 'Guardian', frenzy: 'Basher', phantom: 'Sharpshooter', 'bone-crusher': 'Brawler', 'war-cry': 'Warden',

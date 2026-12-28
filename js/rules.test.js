@@ -158,6 +158,7 @@ check('Two Feats at Level 1', R.featsTaken(D, make({ feats: { 1: 'fleet' }, bonu
 check('The second Level 1 Feat must be Stepped', make({ bonusFeat: 'ghost' }).bonusFeat, '');
 check('The same Feat twice at Level 1 is flagged', R.featProblems(D, make({ feats: { 1: 'duelist' }, bonusFeat: 'duelist' })).length, 1);
 check('Frenzy is part of the Basher Feat now', [D.featsById.has('frenzy'), D.featsById.get('basher').steps[4].text.includes('Frenzy')], [false, true]);
+check('Paragon is now Inevitable, and old saves follow', [D.featsById.has('paragon'), D.featsById.get('inevitable')?.name, clean(D, { level: 17, capstone: 'paragon' }).capstone], [false, 'Inevitable', 'inevitable']);
 check('100 Feats: 75 Stepped, 25 Gated', [D.feats.length, D.feats.filter(f => f.kind === 'stepped').length], [100, 75]);
 check('No Feat requirement names a merged Feat', D.feats.some(f => /\b(Cleave|Rallying Cry|Unconquerable|Pharmacology|Neural Overload)\b/.test(f.prerequisite_text)), false);
 check('A merged Feat becomes its survivor', clean(D, { level: 3, feats: { 1: 'first-move', 3: 'cleave' } }).feats, { 1: 'danger-sense', 3: 'brutal-strike' });

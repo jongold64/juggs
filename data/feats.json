@@ -3004,8 +3004,8 @@
     ]
   },
   {
-    "id": "paragon",
-    "name": "Paragon",
+    "id": "inevitable",
+    "name": "Inevitable",
     "kind": "gated",
     "domain": "universal",
     "magic": false,

@@ -1236,3 +1236,4 @@ Elemental sign lists were drafted by Claude at the author's request). Analogs: A
   holds exactly nine rungs, so the tenth needs room (Force 4, Impact or Targets were offered). Until it is defined,
   Level 20 plays with nine free rungs; the builder and the "2 to 18" text elsewhere are unchanged.
 - **"Paragon" means Level 20 only** (author, same day): Tiers and Levels now calls Levels 17–20 Legendary play and Level 20 the Paragon level; the tier table's "Paragon play" is gone.
+- **The Gated Feat Paragon is renamed Inevitable** (author's pick, same day), so "Paragon" names only Level 20. Old saves follow through `js/migrate.js`.
