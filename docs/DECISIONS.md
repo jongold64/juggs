@@ -1221,3 +1221,4 @@ Elemental sign lists were drafted by Claude at the author's request). Analogs: A
   −1). **Lysander**, governing Morale, becomes Spirit-primary: Initiative +2 (Serenity), and Persuade, Deceive,
   Perform, Network and Streetwise +1 each (Morale 5). The other six are unchanged; Ysolt becomes Spirit-primary with
   the same numbers.
+- Books updated the same day: Player Book Lite (60 pages), Core Rulebook, Glossary, the One Page Advancement and Social Conflict sheets, Quillon's and Lysander's stat blocks, and all eight hero sheet PDFs (the Sheet tab no longer shows a Mastery corner).
