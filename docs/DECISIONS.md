@@ -1222,3 +1222,16 @@ Elemental sign lists were drafted by Claude at the author's request). Analogs: A
   Perform, Network and Streetwise +1 each (Morale 5). The other six are unchanged; Ysolt becomes Spirit-primary with
   the same numbers.
 - Books updated the same day: Player Book Lite (60 pages), Core Rulebook, Glossary, the One Page Advancement and Social Conflict sheets, Quillon's and Lysander's stat blocks, and all eight hero sheet PDFs (the Sheet tab no longer shows a Mastery corner).
+
+## Progression chart; Level 20 is the Paragon level — 2026-12-28
+
+- The Player Book Lite and Core Rulebook's "Full Progression Table — Levels 1 through 20" is replaced by a fuller
+  chart (the author's pick from a chat mock-up): Lvl, Tier, Act / React, Feat, Ability +1 (total), Pools, Free rung,
+  Skill rank (Focus / other), Gov. cap, Role Step, Deflect bonus, Hit cap, Effort max, Boon on, in tier color bands
+  with each new gain in bold. A new "Reading the Progression Table" explains each column.
+- **Capstone\***: the note says the Capstone is the Level 17 Feat, not an extra one (eleven Feats). The author kept
+  this rule as is.
+- **Level 20 is the Paragon level†.** It adds a **tenth free rung** and further gains, **all to be defined later**
+  (the author: "create a Paragon level but define all its elements at a later date"). Open: the Legendary ceiling
+  holds exactly nine rungs, so the tenth needs room (Force 4, Impact or Targets were offered). Until it is defined,
+  Level 20 plays with nine free rungs; the builder and the "2 to 18" text elsewhere are unchanged.
