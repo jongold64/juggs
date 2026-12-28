@@ -97,10 +97,9 @@ check('Governing Ability cap at Seasoned is 7', R.abilityCap(D, make({ governing
 check('Other Ability cap stays 5', R.abilityCap(D, make({ governing: 'str' }), 'int', 20), 5);
 check('Other two Scores in the governing Domain cap at 6 from Veteran',
   [R.abilityCap(D, make({ governing: 'str' }), 'tou', 8), R.abilityCap(D, make({ governing: 'str' }), 'tou', 9)], [5, 6]);
-check('Domain Mastery: below 4 gives nothing', R.domainMastery(D, spread), { body: 0, mind: 0, spirit: 0 });
 const allAt = n => Object.fromEntries(R.ABILITIES.map(a => [a, n]));
-check('Domain Mastery +1 at all 4+', R.domainMastery(D, allAt(4)).body, 1);
-check('Domain Mastery +2 at all 6+', R.domainMastery(D, allAt(6)).mind, 2);
+check('Domain Mastery is gone', typeof R.domainMastery, 'undefined');
+check('The governing Ability sets the Primary Domain', R.primaryDomain(make({ base: spread, governing: 'bel' })), 'spirit');
 
 // Skills
 const focus = ['combat-melee', 'endure', 'athletics', 'analyze', 'observe', 'evasion'];
@@ -116,7 +115,7 @@ check('From Level 2 another skill sits at its tier cap', R.skillRank(D, make({ l
 check('Legendary ranks are 7 and 6', [R.skillRank(D, make({ level: 17, focus }), 'endure'), R.skillRank(D, make({ level: 20, focus }), 'stealth')], [7, 6]);
 check('An overlap +1 is a lasting bonus past the cap',
   R.skillRank(D, make({ level: 9, focus, aptitude: 'savage', overlapPicks: ['stealth'] }), 'stealth'), 5);
-check('Skill total = Ability + rank + Domain Mastery', R.skillTotal(D, fighter, 'combat-melee'), 4 + 2);
+check('Skill total = Ability + rank', R.skillTotal(D, fighter, 'combat-melee'), 4 + 2);
 check('Persuade uses the best Score in the Primary Domain', R.skillAbility(D, fighter, 'persuade', spread), 'str');
 const agile = { ...spread, str: 2, agi: 5 };
 check('Every social skill follows the Primary Domain, Deceive too',
@@ -239,7 +238,7 @@ check('Boon choices by tier', D.core.tiers.map(t => t.boon_choices), [1, 1, 2, 2
 check('Bane Menu choices by tier', D.core.tiers.map(t => t.bane_choices), [0, 1, 2, 2, 3]);
 check('Maneuvers are Techniques: Rank = old cost', D.maneuvers.filter(m => m.rank).map(m => m.rank).every(r => r === 1 || r === 2), true);
 check('Deflect = 10 + Domain Deflect Score', R.deflect(spread, 'mind'), 12);
-check('Initiative bonus: Agility + Body Mastery', R.initiativeBonus(D, make({ base: spread })), 3);
+check('Initiative bonus: Agility', R.initiativeBonus(D, make({ base: spread })), 3);
 check('Starting Wealth defaults to Struggling', R.startingWealth(D, make()), 3);
 check('Merchant starts Comfortable', R.startingWealth(D, make({ aptitude: 'merchant' })), 5);
 check('Reputation circles are kept and trimmed', (x => [x.repCircle, x.repOpposed.length])(clean(D, { repCircle: 'the docks', repOpposed: 'x'.repeat(120) })), ['the docks', 80]);
@@ -338,9 +337,6 @@ const belt = make({ base: spread, level: 2, abilityIncreases: { 2: 'str' },
   items: [{ template: 'enhancement', rating: 2, appliesTo: 'ability:str' }] });
 check('Ability Score Enhancement adds to the Score', R.abilityScores(D, belt).str, 4 + 1 + 2);
 check('Item bonus does not count against the advancement cap', R.increaseProblems(D, belt), []);
-check('Without the item, no Spirit Mastery', R.domainMastery(D, { ...allAt(4), bel: 3 }).spirit, 0);
-check('Ability Score Enhancement counts for Domain Mastery', R.domainMastery(D, R.abilityScores(D, make({ base: { ...allAt(2), mor: 4, ser: 4 },
-  items: [{ template: 'enhancement', rating: 2, appliesTo: 'ability:bel' }] }))).spirit, 1);
 check('Legendary quality from Very Wealthy (Tier 7)', R.overWealth(D, make({ wealth: 7 }), 'legendary'), false);
 const armored = make({ base: spread, armor: 'medium-armor', shield: 'buckler' });  // old save: DR 2 + 1, Agility -1
 const qualities = ['light', 'standard', 'quality', 'masterwork', 'legendary'];

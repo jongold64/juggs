@@ -338,20 +338,21 @@ function renderCharacter() {
       }).join('');
   }).join('');
   const top = R.topDomains(c.base);
-  const mastery = R.domainMastery(D, scores);
+  const primary = R.primaryDomain(c);
   const abilities = card('Ability Scores', `
     <p class="points${spent !== D.core.creation.build_points ? ' over' : ''}">Build Points: ${spent} / ${D.core.creation.build_points}</p>
     <table class="abilities"><thead><tr><th class="left">Score</th><th>BP</th><th>Apt</th><th>Levels</th><th>Items</th><th>Total</th><th>Cap</th></tr></thead>
     <tbody>${rows}</tbody></table>
     ${problems([...R.creationProblems(D, c), ...R.increaseProblems(D, c)])}
-    <label class="row">Primary Domain ${top.length > 1
+    <label class="row">Primary Domain ${c.governing
+      ? `<b>${cap(primary)}</b> <span class="hint">(your governing Ability's Domain)</span>`
+      : top.length > 1
       ? `<select data-bind="primaryDomain">${options(top.map(d => ({ value: d, label: cap(d) })), R.primaryDomain(c))}</select>
          <span class="hint">(tied — your choice)</span>`
       : `<b>${cap(top[0])}</b>`}</label>
     <label class="row">Governing Ability <select data-bind="governing">${options(
       R.ABILITIES.map(a => ({ value: a, label: abilityName(a) })), c.governing, 'Choose…')}</select></label>
-    <p class="hint">The governing Ability's cap rises each tier (5 → 13); every other Score stops at 5, or 6 from Veteran in the governing Ability's Domain.</p>
-    <p>Domain Mastery: ${R.DOMAINS.map(d => `${cap(d)} ${signed(mastery[d])}`).join(' · ')}</p>`);
+    <p class="hint">Your governing Ability sets your Primary Domain. Its cap rises each tier (5 → 13); every other Score stops at 5, or 6 from Veteran in your Primary Domain.</p>`);
 
   // Role, the two Level 1 Feats, Signature Effects, Power Sources, Wealth
   const roleCtx = R.requirementContext(D, c, 1);
@@ -451,7 +452,7 @@ function renderSkills() {
         <td><b>${ab ? signed(R.skillTotal(D, c, s.id)) : ''}</b></td></tr>`;
     }).join('')).join('');
   const list = card('Skills', `
-    <p class="hint">Total = Ability Score + rank + Domain Mastery. Ranks rise with tier on their own.</p>
+    <p class="hint">Total = Ability Score + rank. Ranks rise with tier on their own.</p>
     <div class="table-wrap"><table class="skills"><thead><tr><th class="left">Skill</th><th>Ability</th><th>Rank</th>
       <th>Total</th></tr></thead><tbody>${table}</tbody></table></div>`, 'wide');
   return picks + list;

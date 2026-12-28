@@ -74,7 +74,10 @@ export function topDomains(base) {
   return totals.filter(t => t[1] === best).map(t => t[0]);
 }
 
+// The Primary Domain is the governing Ability's Domain (decided 2026-12-28; Domain Mastery was dropped the same day). Before one is chosen, it is the Domain with
+// the most Build Points, and a tie goes to the player's pick.
 export function primaryDomain(c) {
+  if (DOMAIN_OF[c.governing]) return DOMAIN_OF[c.governing];
   const top = topDomains(c.base);
   return top.length === 1 ? top[0] : (top.includes(c.primaryDomain) ? c.primaryDomain : top[0]);
 }
@@ -104,7 +107,7 @@ export function abilityScores(D, c, level = c.level, { withGear = true } = {}) {
 export function abilityCap(D, c, ability, level = c.level) {
   const tier = tierFor(D, level);
   if (ability === c.governing) return tier.governing_ability_cap;
-  // From Veteran, the other two Scores in the governing Ability's Domain cap at 6, so Superior Mastery can be reached.
+  // From Veteran, the other two Scores in the governing Ability's Domain cap at 6.
   return DOMAIN_OF[ability] === DOMAIN_OF[c.governing] ? tier.governing_domain_cap : tier.other_ability_cap;
 }
 
@@ -145,16 +148,6 @@ export function increaseProblems(D, c) {
   return out;
 }
 
-// Domain Mastery: +1 / +2 when all three Scores in a Domain reach 4 / 6.
-export function domainMastery(D, scores) {
-  const out = {};
-  for (const d of DOMAINS) {
-    const low = Math.min(...Object.values(SLOT_ABILITY[d]).map(a => scores[a]));
-    const reached = D.core.domain_mastery.filter(m => low >= m.all_at_least);
-    out[d] = reached.length ? reached[reached.length - 1].bonus : 0;
-  }
-  return out;
-}
 
 // ---------------------------------------------------------------------------------------------------------------
 // Veilborn
@@ -334,13 +327,12 @@ export function skillAbility(D, c, skill, scores) {
   return options.reduce((best, a) => (scores[a] > scores[best] ? a : best), options[0]);
 }
 
-// d20 + Ability + Skill rank + Domain Mastery for the Ability's Domain + gear (Enhancements, armor penalty).
+// d20 + Ability + Skill rank + gear (Enhancements, armor penalty).
 export function skillTotal(D, c, skill, level = c.level) {
   const scores = abilityScores(D, c, level);
   const ability = skillAbility(D, c, skill, scores);
   if (!ability) return null;
-  const mastery = domainMastery(D, scores)[DOMAIN_OF[ability]];
-  return scores[ability] + skillRank(D, c, skill, level) + mastery + gearRollBonus(D, c, ability, skill);
+  return scores[ability] + skillRank(D, c, skill, level) + gearRollBonus(D, c, ability, skill);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -512,15 +504,11 @@ export const boonMenu = (D, level) => D.core.boon_menu.filter(b => b.id !== 'tem
 // One hit crosses at most this many boxes, after armor. Each Effort box raises it for that hit.
 export const hitCap = (D, level, surge = 0) => tierFor(D, level).hit_cap + surge;
 
-// Bonus added to d20 for a roll with an Ability Score: the Score plus its Domain's Mastery bonus.
-export function rollBonus(D, scores, ability) {
-  return scores[ability] + domainMastery(D, scores)[DOMAIN_OF[ability]];
-}
 
 export function initiativeBonus(D, c, level = c.level) {
   const scores = abilityScores(D, c, level);
   const ability = SLOT_ABILITY[primaryDomain(c)].deflect;
-  return rollBonus(D, scores, ability) + gearRollBonus(D, c, ability);
+  return scores[ability] + gearRollBonus(D, c, ability);
 }
 
 // Enhancements to Defend or Deflect: "defend" / "deflect" cover all three Domains, "defend:mind" one Domain.
@@ -529,11 +517,11 @@ const domainEnh = (c, kind, domain) => {
   return Math.max(enh[kind] || 0, enh[`${kind}:${domain}`] || 0);
 };
 
-// Defend roll for a Domain: Defend Ability + Domain Mastery + Defend Enhancement + gear on the Ability.
+// Defend roll for a Domain: Defend Ability + Defend Enhancement + gear on the Ability.
 export function defendBonus(D, c, domain) {
   const scores = abilityScores(D, c);
   const ability = SLOT_ABILITY[domain].defend;
-  return rollBonus(D, scores, ability) + domainEnh(c, 'defend', domain) + gearRollBonus(D, c, ability);
+  return scores[ability] + domainEnh(c, 'defend', domain) + gearRollBonus(D, c, ability);
 }
 
 // Deflect threshold for a Domain: 10 + Deflect Ability + tier bonus + a Deflect Enhancement. Armor does not change
@@ -662,7 +650,7 @@ export function gearRollBonus(D, c, ability, skill = null) {
   return bonus;
 }
 
-// A weapon attack: d20 + Strength (melee) or Agility (ranged) + Combat skill rank + Domain Mastery + quality
+// A weapon attack: d20 + Strength (melee) or Agility (ranged) + Combat skill rank + quality
 // + Enhancements (items stack with weapon quality).
 export function weaponAttack(D, c, w) {
   const scores = abilityScores(D, c);
@@ -671,18 +659,18 @@ export function weaponAttack(D, c, w) {
   const enh = enhancements(c);
   return {
     ability, skill,
-    total: rollBonus(D, scores, ability) + skillRank(D, c, skill) + qualityBonus(D, w.quality)
+    total: scores[ability] + skillRank(D, c, skill) + qualityBonus(D, w.quality)
       + (enh.attack || 0) + gearRollBonus(D, c, ability, skill),
   };
 }
 
 // A Basic Cast with an implement: d20 + the best Attack Ability for Cast (Intellect or Belief) + Cast rank
-// + Domain Mastery + implement quality.
+// + implement quality.
 export function basicCast(D, c, implement) {
   const scores = abilityScores(D, c);
   const ability = scores.bel > scores.int ? 'bel' : 'int';
   const skill = 'cast';
-  return { ability, skill, total: rollBonus(D, scores, ability) + skillRank(D, c, skill)
+  return { ability, skill, total: scores[ability] + skillRank(D, c, skill)
     + qualityBonus(D, implement?.quality) + gearRollBonus(D, c, ability, skill) };
 }
 
@@ -785,11 +773,11 @@ export function vehicleTracks(D, v) {
                                system: s, bands: vehicleBands(D, systemBoxes(size, s)) }));
 }
 
-// A crew station's roll for this character: the station's Ability + skill rank + that Domain's Mastery + gear.
+// A crew station's roll for this character: the station's Ability + skill rank + gear.
 // The vehicle adds Handling (Pilot) or the Weapon's Rating (Gunner) on top.
 export function stationRoll(D, c, station, level = c.level) {
   const scores = abilityScores(D, c, level);
   const { ability, skill } = station.roll;
-  return scores[ability] + skillRank(D, c, skill, level) + domainMastery(D, scores)[DOMAIN_OF[ability]]
+  return scores[ability] + skillRank(D, c, skill, level)
     + gearRollBonus(D, c, ability, skill);
 }

@@ -252,18 +252,6 @@
     },
     "band_penalty_applies_to": "rolls in that pool's Domain"
   },
-  "domain_mastery": [
-    {
-      "name": "Expert",
-      "all_at_least": 4,
-      "bonus": 1
-    },
-    {
-      "name": "Superior",
-      "all_at_least": 6,
-      "bonus": 2
-    }
-  ],
   "initiative": {
     "roll": "d20 + the primary Domain's Deflect Ability. Minions, Rivals and Antagonists act at a fixed Initiative (Deflect - tier bonus, on the NPC table); a Boss rolls d20 + (Deflect - 10 - tier bonus).",
     "methods": [

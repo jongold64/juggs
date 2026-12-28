@@ -38,7 +38,6 @@ function trackerBoxes(c, key, max) {
 export function renderSheet(D, c) {
   const tier = R.tierFor(D, c.level);
   const scores = R.abilityScores(D, c);
-  const mastery = R.domainMastery(D, scores);
   const primary = R.primaryDomain(c);
   const steps = R.roleSteps(D, c);
   const roleNames = Object.keys(steps).map(id => D.rolesById.get(id).name).join(', ');
@@ -61,14 +60,13 @@ export function renderSheet(D, c) {
   // Ability Scores: the three Domains side by side
   const abilityCols = R.DOMAINS.map(dom => {
     const d = D.domainsById.get(dom);
-    return `<div class="s-ab-col dom-${dom}"><div class="s-ab-head">${esc(d.name)}${dom === primary ? ' ★' : ''}
-        <span class="s-ab-mastery">${mastery[dom] ? signed(mastery[dom]) : '—'}</span></div>
+    return `<div class="s-ab-col dom-${dom}"><div class="s-ab-head">${esc(d.name)}${dom === primary ? ' ★' : ''}</div>
       ${d.abilities.map(a => {
         const ab = D.abilitiesById.get(a);
         return `<div class="s-ab-row"><span>${esc(ab.name)}${a === c.governing ? ' ◆' : ''} <span class="s-hint">${cap(ab.slot)}</span></span><b>${scores[a]}</b></div>`;
       }).join('')}</div>`;
   }).join('');
-  const abilities = `<section class="s-box s-compact"><h3>Ability Scores <span class="s-hint">★ Primary · ◆ governing · top right: Mastery</span></h3>
+  const abilities = `<section class="s-box s-compact"><h3>Ability Scores <span class="s-hint">★ Primary · ◆ governing</span></h3>
     <div class="s-ab-grid">${abilityCols}</div></section>`;
 
   // Defenses: one stats line, then Deflect / Defend per Domain
@@ -141,7 +139,7 @@ export function renderSheet(D, c) {
       <span class="s-rank">${R.skillRank(D, c, s.id)}</span><span class="s-total">${total === null ? '' : signed(total)}</span>
       ${total === null ? '' : rollBtn(s.name, total)}</div>`;
   }).join('');
-  const skillBox = `<section class="s-box s-wide"><h3>Skills <span class="s-hint">★ Focus · rank · total (Ability + rank + Mastery)</span></h3>
+  const skillBox = `<section class="s-box s-wide"><h3>Skills <span class="s-hint">★ Focus · rank · total (Ability + rank)</span></h3>
     <div class="s-skills">${skills}</div></section>`;
 
   // Signature, sources, standing

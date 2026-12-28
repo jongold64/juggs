@@ -80,7 +80,7 @@ design, with Pilot and Tactics station rolls moved to Operate and Analyze. Gunne
 - **Starting Wealth** is Tier 3 Struggling, unless the Aptitude sets a tier (Player Book Ch 9 Aptitude defaults).
   Trained by Nature and Temple Trained have no Ch 9 default, so they start at Struggling.
   The "move one tier for 1 BP" option is dropped (it may return as a Feat).
-- The **governing Ability** can be any of the nine Ability Scores.
+- The **governing Ability** can be any of the nine Ability Scores, and its Domain is your **Primary Domain** (2026-12-28).
 - **Presets**: the Suggested Builds only (one per Role).
 
 ## Advancement
@@ -90,9 +90,8 @@ design, with Pilot and Tactics station rolls moved to Operate and Analyze. Gunne
   Caps by tier — Focus Skills 3 / 4 / 5 / 6 / 7, other skills 2 / 3 / 4 / 5 / 6.
 - **Specialties** are Stepped: their Abilities arrive at Levels 1, 5, 9, 13, 17. The first is free; any further one
   uses a Feat slot and gives its 2 bonus Focus Skills from that level.
-- **Domain Mastery**: all three Scores at 4+ = +1, at 6+ = +2 (Basic dropped). Added to rolls (skills, Initiative,
-  Defend), not to the fixed Deflect number. From Veteran, the other two Scores in the governing Ability's Domain cap
-  at 6.
+- ~~Domain Mastery~~ is **gone** (2026-12-28). From Veteran, the other two Scores in the governing Ability's Domain
+  (your Primary Domain) cap at 6.
 - **Feats** are **Stepped** (a Level 1 version that grows at 5, 9, 13, 17; requirements apply only when taken) or
   **Gated** (no Steps, a requirement, available from Level 11). Ranks A–D are gone.
 - **Feat slots**: Levels 1, 3, 7, 11, 15, 17, 19.
@@ -209,11 +208,11 @@ design, with Pilot and Tactics station rolls moved to Operate and Analyze. Gunne
   (+1 to +5), a Ward gives DR equal to its Rating (DR 1 to 5), a Reservoir holds Rating charges at PL Rating.
 - Armor and shield tables come from the SRD (the Player Book's armor section stops after "Light").
 - How the builder uses gear (interim — see Open):
-  - Weapon attack = Strength (melee) or Agility (ranged) + Combat (Melee / Ranged) rank + Domain Mastery + quality
-    bonus + Enhancements. Basic Cast with an implement = Intellect or Belief + Cast (Attack) or Channel + Mastery +
+  - Weapon attack = Strength (melee) or Agility (ranged) + Combat (Melee / Ranged) rank + quality
+    bonus + Enhancements. Basic Cast with an implement = Intellect or Belief + Cast (Attack) or Channel +
     implement quality.
   - An Enhancement names a roll: Attack, Defend, Deflect, or one skill — or an Ability Score, where it **adds to the
-    Score itself** (so it counts for every roll with that Score and for Domain Mastery; the advancement caps apply to
+    Score itself** (so it counts for every roll with that Score; the advancement caps apply to
     the Score without items). The highest Enhancement per target counts.
   - **Ward items stack** with armor and shield DR.
   - **Legendary** quality is available from Wealth Tier 7 (Very Wealthy), per the Gear Quality list.
@@ -1209,3 +1208,16 @@ Elemental sign lists were drafted by Claude at the author's request). Analogs: A
 | Wyrd | Picked at creation (any but Healing); the GM names a new one at each Full Rest | — | Use one Technique with your Effect of the day, with no off-Signature −1 | a different sign every day |
 
 - Wyrd's second, chosen Effect stays fixed; only its own Effect changes.
+
+## One choice for your Primary Domain; Domain Mastery is gone — 2026-12-28
+
+- **Your governing Ability sets your Primary Domain** (the C2 streamlining item). Choose the governing Ability, and
+  its Domain is your Primary Domain: Initiative, the default social approach and Persuade follow it. Build Points no
+  longer decide it. The builder falls back to the most-BP Domain only until a governing Ability is picked.
+- **Domain Mastery is dropped entirely**, with no Feat to replace it: no bonus for three high Scores in a Domain. A
+  Domain Mastery Feat was drafted and set aside the same day as more complicated, not less.
+- The **Veteran cap raise stays as it is**: from Veteran, the other two Scores in your Primary Domain cap at 6.
+- Quick Start heroes: **Quillon** loses his Mind +1 (Initiative +4, Mind Defend +4, Basic Cast +10, each Mind skill
+  −1). **Lysander**, governing Morale, becomes Spirit-primary: Initiative +2 (Serenity), and Persuade, Deceive,
+  Perform, Network and Streetwise +1 each (Morale 5). The other six are unchanged; Ysolt becomes Spirit-primary with
+  the same numbers.

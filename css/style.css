@@ -302,7 +302,6 @@ details.example li { margin: 4px 0; }
 .s-ab-col.dom-body .s-ab-head { color: var(--body); }
 .s-ab-col.dom-mind .s-ab-head { color: var(--mind); }
 .s-ab-col.dom-spirit .s-ab-head { color: var(--spirit); }
-.s-ab-mastery { margin-left: auto; color: #1f1d1a; border: 1px solid #cfc8ba; padding: 0 4px; font-size: .9em; }
 .s-ab-row { display: flex; justify-content: space-between; gap: 4px; line-height: 1.35; }
 .s-statline { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 4px; }
 .s-def td, .s-def th { padding: 1px 4px; }
