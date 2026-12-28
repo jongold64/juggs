@@ -1181,7 +1181,9 @@ Author's ruling.
   overage or the Rank, then double it), and the doubled damage **ignores the Hit Cap**. The Effect's Condition applies
   as normal.
 - **Resist (or DR against the type) and DV against the same Effect cancel out**: normal damage, and the Condition
-  applies. DI with DV: no rule yet.
+  applies.
+- **DI and DV against the same Effect: DI wins** (2026-12-28): no damage and no Condition. A Verdant with a Fire
+  Ward or a Feat giving DI to Fire takes nothing from Fire.
 - **The old vulnerabilities become DV:** Verdant is DV against Fire, Mycelian against Radiant and Crystalline against Sonic (each was "+2 to
   you"); Forgeborn's substrate sets one resistance and one DV.
 
