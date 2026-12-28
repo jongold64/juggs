@@ -1235,3 +1235,4 @@ Elemental sign lists were drafted by Claude at the author's request). Analogs: A
   (the author: "create a Paragon level but define all its elements at a later date"). Open: the Legendary ceiling
   holds exactly nine rungs, so the tenth needs room (Force 4, Impact or Targets were offered). Until it is defined,
   Level 20 plays with nine free rungs; the builder and the "2 to 18" text elsewhere are unchanged.
+- **"Paragon" means Level 20 only** (author, same day): Tiers and Levels now calls Levels 17–20 Legendary play and Level 20 the Paragon level; the tier table's "Paragon play" is gone.
