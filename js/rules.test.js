@@ -59,7 +59,18 @@ const whole = { aptitude: 'soldier', race: 'standard', origin: 'street-survivor'
 check('No creation problems for a valid spread', R.creationProblems(D, make({ base: spread, ...whole })), []);
 check('Race, Origin, Background and Thread are all required', R.creationProblems(D, make({ base: spread })),
   ['Choose a Background.', 'Choose a Race.', 'Choose an Origin.', 'Choose a Thread.']);
-check('15 Races (lineages) and 7 Origins', ['lineage', 'circumstance'].map(k => D.origins.filter(o => o.kind === k).length), [15, 7]);
+check('16 Races (lineages) and 7 Origins', ['lineage', 'circumstance'].map(k => D.origins.filter(o => o.kind === k).length), [16, 7]);
+{
+  const cel = make({ race: 'veilborn', raceChoice: 'celestial', veil: { second: 'fire', sign: 'halo light' } });
+  check('Veilborn Celestial resists Radiant and its chosen Effect at Level 1', [R.veilborn(D, cel).resist, R.veilborn(D, cel).di], [['radiant', 'fire'], []]);
+  check('DI to its own Effect at Level 7, to the chosen one at 15', [7, 15].map(level => R.veilborn(D, cel, level).di), [['radiant'], ['radiant', 'fire']]);
+  check('Celestial can\'t choose Void, Necrotic or Healing', ['void', 'necrotic', 'healing', 'radiant'].map(e => R.veilSecondChoices(D, cel).includes(e)), [false, false, false, false]);
+  check('An opposed second choice is ignored', R.veilborn(D, make({ race: 'veilborn', raceChoice: 'fiendish', veil: { second: 'radiant' } })).second, '');
+  const ele = make({ race: 'veilborn', raceChoice: 'elemental', veil: { effect: 'fire', second: 'cold', gift: 'surge' } });
+  check('Elemental picks its element; its opposite is out', [R.veilborn(D, ele).own, R.veilborn(D, ele).second, R.veilSecondChoices(D, ele).includes('water')], ['fire', '', false]);
+  check('A line with one gift has it; a line with three uses the pick', [R.veilborn(D, cel).gift.id, R.veilborn(D, ele).gift.id], ['flare', 'surge']);
+  check('Veilborn picks are dropped for other Races', clean(D, { race: 'stoneborn', veil: { second: 'fire' } }).veil.second, '');
+}
 check('A Race must be a lineage and an Origin a circumstance', (x => [x.race, x.origin])(clean(D, { race: 'highborn', origin: 'sylvan' })), ['', '']);
 check('Old save: a lineage Origin becomes the Race, with its choice and picks',
   (x => [x.race, x.raceChoice, x.racePicks, x.origin, x.notes.includes('choose an Origin')])(
@@ -70,7 +81,7 @@ check('Old save: an upbringing Origin stays the Origin, with no note', (x => [x.
 check('A saved Race is not split again', (x => [x.race, x.origin, x.notes])(clean(D, { race: 'sylvan', origin: 'wyldkin' })), ['sylvan', 'wyldkin', '']);
 check('A Thread of your own needs words', R.creationProblems(D, make({ base: spread, ...whole, thread: 'custom' })), ['Write your Thread.']);
 check('Threads: world and story examples, plus your own', ['world', 'story', undefined].map(t => D.threads.filter(x => x.tie === t).length), [7, 5, 1]);
-check('22 Origins and 23 Backgrounds', [D.origins.length, D.aptitudes.length], [22, 23]);
+check('23 Origins and 23 Backgrounds', [D.origins.length, D.aptitudes.length], [23, 23]);
 check('Dark-place Origins see in total darkness, not magical darkness',
   ['stoneborn', 'greenskin', 'deepkin', 'mycelian'].every(o => D.originsById.get(o).trait.startsWith('See in total darkness, but not magical darkness.')), true);
 check('Old Noble Background becomes the Highborn Origin', (x => [x.aptitude, x.origin, x.notes.includes('Highborn')])(clean(D, { aptitude: 'noble' })), ['', 'highborn', true]);

@@ -54,7 +54,7 @@ export function renderSheet(D, c) {
     ${field('Character name', c.name, 'span2')}
     ${field('Player', c.player)}${field('Level', `${c.level} · ${tier.name}`)}${field('Genre', genres, 'span2')}
     ${field('Concept', c.concept, 'span2')}${field('Role', roleNames)}${field('Level 1 Feats', firstFeats.join(', '))}
-    ${field('Race', race ? `${race.name}${c.raceChoice ? ` (${c.raceChoice})` : ''}` : '')}${field('Origin', origin ? `${origin.name}${c.originChoice ? ` (${c.originChoice})` : ''}` : '')}
+    ${field('Race', race ? `${race.name}${c.raceChoice ? ` (${R.veilLine(D, c)?.name || c.raceChoice})` : ''}` : '')}${field('Origin', origin ? `${origin.name}${c.originChoice ? ` (${c.originChoice})` : ''}` : '')}
     ${field('Background', apt?.name)}
     ${field('Thread', [thread?.id === 'custom' ? '' : thread?.name, c.threadText].filter(Boolean).join(': '), 'span5')}</div></section>`;
 
@@ -91,7 +91,7 @@ export function renderSheet(D, c) {
       · <b>Luck ${signed(luck)}</b> ${rollBtn('Luck', luck)} <span class="s-hint">GM calls it</span></p></section>`;
 
   // Weapons and implements: one line each
-  const effName = id => D.effectsById.get(id)?.name || '';
+  const effName = id => D.effectsById.get(id)?.name || id || '';
   const weaponRows = [
     ...c.weapons.map(w => {
       const atk = R.weaponAttack(D, c, w);
@@ -184,7 +184,11 @@ export function renderSheet(D, c) {
     }
     return f.steps.slice(0, R.stepsHeld(D, c, id)).map(s => `<li><b>${esc(f.name)} · ${esc(s.tier)}</b> ${esc(R.stepText(f, s))}</li>`).join('');
   }).join('');
-  const originList = [race && `<li><b>Race · ${esc(race.name)}</b> ${esc(race.trait)}</li>`,
+  const veil = R.veilborn(D, c);
+  const raceText = veil
+    ? `${veil.line.name} line. Resist ${veil.resist.map(effName).join(', ') || '—'}${veil.di.length ? `; DI ${veil.di.map(effName).join(', ')}` : ''} (half damage or none, and no Condition from it).${veil.gift ? ` Once per scene, ${veil.gift.name}: ${veil.gift.text}` : ''}${veil.sign ? ` Sign: ${veil.sign}.` : ''}`
+    : race?.trait;
+  const originList = [race && `<li><b>Race · ${esc(race.name)}</b> ${esc(raceText)}</li>`,
     origin && `<li><b>Origin · ${esc(origin.name)}</b> ${esc(origin.trait)}</li>`,
     apt && `<li><b>Background · ${esc(apt.name)}</b> Talent: ${esc(apt.talent)}</li>`].filter(Boolean).join('');
   const features = `<section class="s-box s-wide"><h3>Race, Origin, Background, Features &amp; Feats</h3>

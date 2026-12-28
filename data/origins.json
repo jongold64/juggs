@@ -199,6 +199,247 @@
     "notes": "Part of something larger that thinks slowly and remembers everything."
   },
   {
+    "id": "veilborn",
+    "name": "Veilborn",
+    "kind": "lineage",
+    "analogs": [
+      "Aasimar",
+      "Tiefling",
+      "Genasi"
+    ],
+    "trait": "Choose your line at creation. Resist your line’s Effect and one other Effect of your choice (not Healing, and not one your line opposes): half damage, and its Condition doesn’t apply. At Level 7 you gain DI to your line’s Effect; at Level 15, DI to your chosen Effect as well. Once per scene, use your line’s gift. The veil marks you with one sign of your line, which can be covered but never removed.",
+    "notes": "Born of a mortal line touched by a realm beyond the veil. Most people can tell, and few are at ease with it.",
+    "choice": {
+      "name": "Line",
+      "options": [
+        "celestial",
+        "fiendish",
+        "undead",
+        "astral",
+        "elemental",
+        "starless",
+        "wyrd"
+      ]
+    },
+    "lines": [
+      {
+        "id": "celestial",
+        "name": "Celestial",
+        "effect": "radiant",
+        "opposed": [
+          "void",
+          "necrotic"
+        ],
+        "gifts": [
+          {
+            "id": "flare",
+            "name": "Flare",
+            "text": "You and allies in your zone see through magical darkness until your next turn; one ally there unmarks 1 Resolve box."
+          }
+        ],
+        "signs": [
+          "faint glow",
+          "metallic hair",
+          "jewel eyes",
+          "halo light"
+        ]
+      },
+      {
+        "id": "fiendish",
+        "name": "Fiendish",
+        "effect": "fire",
+        "opposed": [
+          "radiant"
+        ],
+        "gifts": [
+          {
+            "id": "hellfire",
+            "name": "Hellfire strike",
+            "text": "Wreathe one attack in hellfire: on a hit, the target is also Burning."
+          }
+        ],
+        "signs": [
+          "horns",
+          "tail",
+          "late shadow",
+          "ember eyes",
+          "brimstone scent"
+        ]
+      },
+      {
+        "id": "undead",
+        "name": "Undead",
+        "effect": "necrotic",
+        "opposed": [],
+        "gifts": [
+          {
+            "id": "deathless",
+            "name": "Deathless",
+            "text": "When you would become Broken, stay standing with 1 box unmarked instead."
+          }
+        ],
+        "signs": [
+          "cold skin",
+          "slow heartbeat",
+          "grave pallor",
+          "no breath fog"
+        ]
+      },
+      {
+        "id": "astral",
+        "name": "Astral",
+        "effect": "psychic",
+        "opposed": [
+          "void",
+          "force"
+        ],
+        "gifts": [
+          {
+            "id": "hear-a-thought",
+            "name": "Hear a thought",
+            "text": "Hear one surface thought from a creature in your zone. It doesn’t know you heard."
+          },
+          {
+            "id": "dream-step",
+            "name": "Dream-step",
+            "text": "Move to any zone you can see without crossing the zones between."
+          },
+          {
+            "id": "mind-shield",
+            "name": "Mind shield",
+            "text": "An ally in your zone ignores the next Condition from a Mind attack this round."
+          }
+        ],
+        "signs": [
+          "drifting eyes",
+          "silver-grey irises",
+          "a shimmer about the head",
+          "a half-heard whisper"
+        ]
+      },
+      {
+        "id": "elemental",
+        "name": "Elemental",
+        "effect": null,
+        "effect_choices": [
+          "fire",
+          "cold",
+          "electric",
+          "earth",
+          "water",
+          "acid",
+          "sonic"
+        ],
+        "opposed_by_effect": {
+          "fire": [
+            "cold",
+            "water"
+          ],
+          "cold": [
+            "fire"
+          ],
+          "water": [
+            "fire"
+          ],
+          "electric": [
+            "earth"
+          ],
+          "earth": [
+            "electric"
+          ],
+          "acid": [
+            "water"
+          ],
+          "sonic": [
+            "earth"
+          ]
+        },
+        "opposed": [],
+        "gifts": [
+          {
+            "id": "burst",
+            "name": "Elemental burst",
+            "text": "After you hit, one creature next to the target takes 1 box of your element and its Condition."
+          },
+          {
+            "id": "surge",
+            "name": "Elemental surge",
+            "text": "Your next attack with your element this turn gets +2 and ignores DR against it."
+          },
+          {
+            "id": "form",
+            "name": "Elemental form",
+            "text": "Until your next turn, anyone who hits you in melee takes 1 box of your element."
+          }
+        ],
+        "signs": [
+          "smoky skin",
+          "frost-rimmed hair",
+          "static-lifted hair",
+          "stone-flecked skin",
+          "damp skin",
+          "green-tinged veins",
+          "a hum in the voice"
+        ]
+      },
+      {
+        "id": "starless",
+        "name": "Starless",
+        "effect": "void",
+        "opposed": [
+          "radiant"
+        ],
+        "gifts": [
+          {
+            "id": "into-the-dark",
+            "name": "Into the dark",
+            "text": "You are Hidden until the end of your next turn, even in plain sight."
+          }
+        ],
+        "signs": [
+          "dimming light",
+          "night-sky eyes"
+        ]
+      },
+      {
+        "id": "wyrd",
+        "name": "Wyrd",
+        "effect": null,
+        "effect_choices": [
+          "fire",
+          "electric",
+          "cold",
+          "force",
+          "earth",
+          "water",
+          "toxic",
+          "acid",
+          "psychic",
+          "sonic",
+          "radiant",
+          "void",
+          "necrotic"
+        ],
+        "changes": "At each Full Rest the GM names a new Effect for your line (any but Healing). Your second, chosen Effect stays fixed.",
+        "opposed": [],
+        "gifts": [
+          {
+            "id": "wyrd-cast",
+            "name": "Wyrd casting",
+            "text": "Use one Technique with your Effect of the day, with no off-Signature −1."
+          }
+        ],
+        "signs": [
+          "a different sign every day"
+        ]
+      }
+    ],
+    "veil_di_levels": [
+      7,
+      15
+    ]
+  },
+  {
     "id": "highborn",
     "name": "Highborn",
     "kind": "circumstance",

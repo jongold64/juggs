@@ -265,6 +265,23 @@ function renderCharacter() {
       <p><b>Talent.</b> ${esc(aptRec.talent)}</p>
       <p class="hint">${esc(aptRec.description)}</p></div>`;
   }
+  // Veilborn: the line's Effect (Elemental, Wyrd), the second resistance, the gift (Astral, Elemental) and the sign.
+  const effName = id => D.effectsById.get(id)?.name || id;
+  const veilPicks = () => {
+    const v = R.veilborn(D, c);
+    if (!v) return '';
+    const { line } = v;
+    const sel = (label, key, items, blank) => `<label class="row">${label} <select data-bind="veil.${key}">${options(items, c.veil[key], blank)}</select></label>`;
+    const di = D.originsById.get('veilborn').veil_di_levels;
+    return `${line.effect_choices ? sel('Line Effect', 'effect', line.effect_choices.map(e => ({ value: e, label: effName(e) })), 'Choose…') : ''}
+      ${sel('Second resistance', 'second', R.veilSecondChoices(D, c).map(e => ({ value: e, label: effName(e) })), 'Choose…')}
+      ${line.gifts.length > 1 ? sel('Gift', 'gift', line.gifts.map(g => ({ value: g.id, label: g.name })), 'Choose…') : ''}
+      ${line.signs.length > 1 ? sel('Sign', 'sign', line.signs.map(x => ({ value: x, label: cap(x) })), 'Choose…') : ''}
+      <p><b>Own Effect:</b> ${v.own ? esc(effName(v.own)) : '—'} · <b>Resist:</b> ${v.resist.map(effName).map(esc).join(', ') || '—'}
+        · <b>DI:</b> ${v.di.map(effName).map(esc).join(', ') || `from Level ${di[0]}`}</p>
+      ${v.gift ? `<p><b>Gift: ${esc(v.gift.name)}</b> (once per scene). ${esc(v.gift.text)}</p>` : ''}
+      ${line.changes ? `<p class="hint">${esc(line.changes)}</p>` : ''}`;
+  };
   // Race and Origin share a look: the trait, any choice it asks for, and Standard's two skill picks.
   const traitInfo = (rec, key) => {
     if (!rec) return '';
@@ -274,6 +291,7 @@ function renderCharacter() {
       ${choice?.options ? `<label class="row">${esc(choice.name)} <select data-bind="${key}Choice">${options(
         choice.options.map(o => ({ value: o, label: cap(o) })), c[`${key}Choice`], 'Choose…')}</select></label>`
         : choice ? `<label class="field">${esc(choice.name)} <input type="text" data-bind="${key}Choice" value="${esc(c[`${key}Choice`])}"></label>` : ''}
+      ${rec.lines ? veilPicks() : ''}
       ${Array.from({ length: rec.skill_picks || 0 }, (_, i) => `<label class="row">+1 rank to <select data-bind="${key}Picks.${i}">${
         options(R.availableSkills(D, c).map(s => ({ value: s.id, label: s.name }))
           .filter(s => s.value === picks[i] || !picks.includes(s.value)), picks[i] || '', 'Pick a skill…')}</select></label>`).join('')}

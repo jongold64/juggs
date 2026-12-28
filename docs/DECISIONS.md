@@ -1184,3 +1184,26 @@ Author's ruling.
   applies. DI with DV: no rule yet.
 - **The old vulnerabilities become DV:** Verdant is DV against Fire, Mycelian against Radiant and Crystalline against Sonic (each was "+2 to
   you"); Forgeborn's substrate sets one resistance and one DV.
+
+## Veilborn, a new Race — 2026-12-27
+
+Author's design, built up line by line with Claude (gift and sign wording drafted by Claude; the Astral and
+Elemental sign lists were drafted by Claude at the author's request). Analogs: Aasimar, Tiefling, Genasi.
+
+- **One Race, seven lines**, chosen at creation: Celestial, Fiendish, Undead, Astral, Elemental, Starless, Wyrd.
+- **Every line:** at Level 1, Resist its own Effect and one other Effect of your choice (not Healing, and not one
+  your line opposes). At **Level 7**, DI to your line's own Effect. At **Level 15**, DI to your chosen Effect as well.
+  No Condition immunities. Once per scene, the line's **gift**. One visible **sign**, picked from the line's list,
+  which can be covered but never removed.
+
+| Line | Own Effect | Can't choose | Gift (once per scene) | Signs (pick one) |
+|---|---|---|---|---|
+| Celestial | Radiant | Void, Necrotic | Flare: you and allies in your zone see through magical darkness until your next turn; one ally there unmarks 1 Resolve box | faint glow, metallic hair, jewel eyes, halo light |
+| Fiendish | Fire | Radiant | Hellfire strike: on a hit, the target is also Burning | horns, tail, late shadow, ember eyes, brimstone scent |
+| Undead | Necrotic | — | When you would become Broken, stay standing with 1 box unmarked | cold skin, slow heartbeat, grave pallor, no breath fog |
+| Astral | Psychic | Void, Force | Pick one at creation: hear a thought (one surface thought from a creature in your zone; it doesn't know) · dream-step (move to any zone you can see without crossing the zones between) · mind shield (an ally in your zone ignores the next Condition from a Mind attack this round) | drifting eyes, silver-grey irises, a shimmer about the head, a half-heard whisper |
+| Elemental | Pick: Fire, Cold, Electric, Earth, Water, Acid or Sonic | its opposite: Fire: Cold, Water · Cold: Fire · Water: Fire · Electric: Earth · Earth: Electric · Acid: Water · Sonic: Earth | Pick one at creation: burst (after you hit, one creature next to the target takes 1 box of your element and its Condition) · surge (your next attack with your element this turn gets +2 and ignores DR against it) · form (until your next turn, anyone who hits you in melee takes 1 box of your element) | smoky skin, frost-rimmed hair, static-lifted hair, stone-flecked skin, damp skin, green-tinged veins, a hum in the voice |
+| Starless | Void | Radiant | Step into the dark: you are Hidden until the end of your next turn, even in plain sight | dimming light, night-sky eyes |
+| Wyrd | Picked at creation (any but Healing); the GM names a new one at each Full Rest | — | Use one Technique with your Effect of the day, with no off-Signature −1 | a different sign every day |
+
+- Wyrd's second, chosen Effect stays fixed; only its own Effect changes.

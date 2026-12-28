@@ -157,6 +157,48 @@ export function domainMastery(D, scores) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Veilborn
+// ---------------------------------------------------------------------------------------------------------------
+
+// The Veilborn Race: a line (c.raceChoice) sets its own Effect (Elemental and Wyrd pick it, in c.veil.effect),
+// the Effects it can't take as its second resistance, its gift(s) and its signs.
+export function veilLine(D, c) {
+  if (c.race !== 'veilborn') return null;
+  return D.originsById.get('veilborn')?.lines.find(l => l.id === c.raceChoice) || null;
+}
+
+// The line's own Effect: fixed, or picked at creation from the line's list.
+export function veilOwnEffect(D, c) {
+  const line = veilLine(D, c);
+  if (!line) return '';
+  return line.effect || (line.effect_choices.includes(c.veil?.effect) ? c.veil.effect : '');
+}
+
+// Effects that may be the second resistance: any Effect but Healing, the line's own, and the ones it opposes.
+export function veilSecondChoices(D, c) {
+  const line = veilLine(D, c);
+  if (!line) return [];
+  const own = veilOwnEffect(D, c);
+  const opposed = new Set([...(line.opposed || []), ...((line.opposed_by_effect || {})[own] || [])]);
+  return D.effects.map(e => e.id).filter(id => id !== 'healing' && id !== own && !opposed.has(id));
+}
+
+// What a Veilborn has at a level: { line, own, second, resist: [ids], di: [ids], gift, sign }. Resist from Level 1;
+// DI to the own Effect at Level 7 and to the second at Level 15 (DI replaces Resist).
+export function veilborn(D, c, level = c.level) {
+  const line = veilLine(D, c);
+  if (!line) return null;
+  const own = veilOwnEffect(D, c);
+  const second = veilSecondChoices(D, c).includes(c.veil?.second) ? c.veil.second : '';
+  const [diOwn, diSecond] = D.originsById.get('veilborn').veil_di_levels;
+  const di = [own && level >= diOwn && own, second && level >= diSecond && second].filter(Boolean);
+  const resist = [own, second].filter(e => e && !di.includes(e));
+  const gift = line.gifts.length === 1 ? line.gifts[0] : line.gifts.find(g => g.id === c.veil?.gift) || null;
+  const sign = line.signs.includes(c.veil?.sign) ? c.veil.sign : '';
+  return { line, own, second, resist, di, gift, sign };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Pools
 // ---------------------------------------------------------------------------------------------------------------
 

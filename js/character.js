@@ -14,6 +14,7 @@ export function newCharacter() {
     governing: '',              // the governing Ability Score (higher cap)
     aptitude: '', aptitudeSkills: [],   // aptitudeSkills: the two picks for Jack-of-All-Trades
     race: '', raceChoice: '',   // a lineage from data/origins.json (kind 'lineage')
+    veil: { effect: '', second: '', gift: '', sign: '' },   // Veilborn picks; the line is raceChoice
     origin: '', originChoice: '',   // upbringing or circumstance (kind 'circumstance')
     thread: '', threadText: '',     // threadText: the hook in your own words (required for 'custom')
     racePicks: [],              // +1 rank to each, for a Race with skill_picks (Standard's Adaptable)
@@ -150,6 +151,9 @@ export function clean(D, raw) {
   const ofKind = (id, kind) => (has(D.originsById, id) && D.originsById.get(id).kind === kind ? id : '');
   c.race = ofKind(raw.race, 'lineage');
   c.raceChoice = c.race ? str(raw.raceChoice) : '';
+  if (c.race === 'veilborn' && isObj(raw.veil)) {
+    for (const k of Object.keys(c.veil)) c.veil[k] = str(raw.veil[k]);
+  }
   c.origin = ofKind(raw.origin, 'circumstance');
   c.originChoice = c.origin ? str(raw.originChoice) : '';
   c.thread = has(D.threadsById, raw.thread) ? raw.thread : '';
