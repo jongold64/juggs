@@ -1253,3 +1253,6 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
 - **The rest of the Signature moves to Effort 1 too** (author, same day): the Signature Maneuver is free on an Effort
   1+ hit, the Healing Signature unmarks 1 more box on an Effort 1+ heal, and Relentless counts as Effort 1.
   Open: Relentless still adds 2 free Effort boxes; whether that drops to 1 is not decided.
+- **The Rank floor stays** (author: "you should at least get something for your effort"). A hit crosses the overage or
+  the Rank, whichever is higher, up to the Hit Cap, so a paid Technique always crosses at least its Rank. Force stays
+  as it is.
