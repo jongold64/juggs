@@ -1238,3 +1238,17 @@ Elemental sign lists were drafted by Claude at the author's request). Analogs: A
 - **"Paragon" means Level 20 only** (author, same day): Tiers and Levels now calls Levels 17–20 Legendary play and Level 20 the Paragon level; the tier table's "Paragon play" is gone.
 - **The Gated Feat Paragon is renamed Inevitable** (author's pick, same day), so "Paragon" names only Level 20. Old saves follow through `js/migrate.js`.
 - **Paragon set aside** (author, 2026-12-29): every level stays as it is. Level 20 as it stands, the tenth-rung problem and the ideas for it and for Levels 21+ are collected in `WIP/Paragon.docx` for later. Nothing changes in the books or the builder.
+
+## Spell builder streamlining, first rulings — 2026-12-29
+
+Not applied yet: the books and the builder change once the rest of the spell-builder redesign is settled.
+
+- **Ties are unchanged and equal for everyone.** A tie (overage 0) crosses no boxes and gives the hero the Upper Hand
+  (the enemy takes −2 on its next roll), for a Basic Attack, a Basic Cast and a Press alike. A condition already lasts
+  rounds equal to the overage (at least 1), so the proposed "overage in rounds" baseline duration is the written rule.
+- **Signature condition at Effort 1.** On a hit with Effort 1+ (was 2+), your Signature Effect's condition is free.
+- **Effort is refunded on a Boon.** When a roll gives a Boon, every Effort box spent on it comes back, automatically;
+  you still choose from the Boon Menu as usual. Efficient ("half the paid boxes back") now covers a Technique's cost
+  only. A Boon never happens on a natural 1, so Big Effort's backlash is untouched.
+- **Open:** whether the Signature Maneuver (free on an Effort 2+ hit), the Healing Signature (1 more box on an Effort
+  2+ heal) and Relentless ("counts as Effort 2") move to 1 as well.
