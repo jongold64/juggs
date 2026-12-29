@@ -394,120 +394,122 @@
       ]
     },
     {
-      "id": "acid-arrow",
-      "name": "Acid Arrow",
-      "sources_text": "Arcane, Weird Science",
-      "effect_text": "Acid",
-      "reskin": "corrosive round",
-      "recipe": {
-        "rank": 3,
-        "build": "Far · One · Instant · Force 1",
-        "text": "At least 3 boxes now, and 1 box more on its next turn."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: its armor loses 1 DR until repaired.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Longer range; at least 2 boxes.",
-          "build": "Far · One · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "At least 3 boxes now, and 1 box more on its next turn.",
-          "build": "Far · One · Instant · Force 1",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "At least 4 boxes, and 1 box each round until it spends 1 Action to clean it.",
-          "build": "Far · One · the scene · Force 1",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 2",
-          "duration": "Scene",
-          "text": "As Rank 4, two targets; at least 5 boxes each.",
-          "build": "Far · Several · the scene · Force 1",
-          "adds": "+ Several"
-        }
-      ]
-    },
-    {
-      "id": "animate-dead",
-      "name": "Animate Dead",
-      "sources_text": "Arcane, Divine, Demonic",
-      "effect_text": "Necrotic",
-      "reskin": "corpse rig",
+      "id": "aegis",
+      "name": "Aegis",
+      "analog": "Shield of Faith",
+      "sources_text": "Divine, Spirit",
+      "effect_text": "Radiant",
+      "reskin": "kinetic barrier",
       "recipe": {
         "rank": 2,
         "build": "Near · One · the scene",
-        "text": "One undead Minion serves you for the scene."
+        "text": "+1 Deflect for the scene."
       },
       "steps": [
         {
           "pl": 1,
           "reach": "Touch",
-          "targets": "One corpse",
+          "targets": "One",
           "duration": "1 round",
-          "text": "A corpse twitches and takes one simple action.",
+          "text": "+1 Deflect until the end of the target’s next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
           "reach": "Touch",
-          "targets": "One corpse",
+          "targets": "One",
           "duration": "Scene",
-          "text": "One undead Minion serves you for the scene.",
+          "text": "+1 Deflect for the scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
         {
           "pl": 3,
           "reach": "Near",
-          "targets": "Up to 3 corpses",
+          "targets": "One",
           "duration": "Scene",
-          "text": "Three undead Minions.",
-          "build": "Near · Several · the scene",
-          "adds": "+ Several"
+          "text": "+2 Deflect for the scene, at range.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 6 corpses",
+          "targets": "Up to 3",
           "duration": "Scene",
-          "text": "Six undead Minions, or one Rival.",
+          "text": "+2 Deflect for up to three allies.",
           "build": "Near · Several · the scene · Major",
-          "adds": "+ Major"
+          "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Near",
-          "targets": "Up to 6 corpses",
-          "duration": "Hours",
-          "text": "They serve for hours, and include one Antagonist-level servant, with GM approval.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ hours"
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "+3 Deflect for up to six allies.",
+          "build": "Near · Several · the scene · Scene-changing",
+          "adds": "+ Scene-changing"
+        }
+      ]
+    },
+    {
+      "id": "arc-lightning",
+      "name": "Arc Lightning",
+      "analog": "Chain Lightning",
+      "sources_text": "Arcane",
+      "effect_text": "Electric",
+      "reskin": "tesla coil",
+      "recipe": {
+        "rank": 3,
+        "build": "Far · Several · Instant",
+        "text": "Chains automatically between targets; at least 3 boxes each."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "A single bolt; at least 1 box. On a hit the target also takes its Effect’s condition, free: Stunned, for overage rounds.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "Up to 2",
+          "duration": "Instant",
+          "text": "Arcs to a second target automatically; at least 2 boxes each.",
+          "build": "Near · Several · Instant",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "Up to 4",
+          "duration": "Instant",
+          "text": "Chains automatically between targets; at least 3 boxes each.",
+          "build": "Far · Several · Instant",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Conductive surfaces spread it further; at least 4 boxes each.",
+          "build": "Far · Several · Instant · Force 1",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 5,
+          "reach": "Sight",
+          "targets": "Everyone you choose",
+          "duration": "Instant",
+          "text": "Metal armor doubles the damage; at least 5 boxes each.",
+          "build": "Distant · Everyone · Instant",
+          "adds": "Rebuilt: Distant · Everyone · Instant"
         }
       ]
     },
@@ -689,6 +691,66 @@
       ]
     },
     {
+      "id": "beast-tongue",
+      "name": "Beast Tongue",
+      "analog": "Speak with Animals",
+      "sources_text": "Nature, Spirit, Innate",
+      "effect_text": "",
+      "reskin": "bio-translator",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "Talk with one animal for the scene."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "Understand one animal’s mood and simple intent.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Talk with one animal for the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "Talk with several animals, and ask them for a small favor.",
+          "build": "Near · Several · the scene",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Hours",
+          "text": "Talk for hours, and call nearby animals to you.",
+          "build": "Near · Several · hours",
+          "adds": "+ hours"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Hours",
+          "text": "Also talk with plants and fungi, and animals will fight for you once.",
+          "build": "Far · Several · hours",
+          "adds": "+ Far"
+        }
+      ]
+    },
+    {
       "id": "bless",
       "name": "Bless",
       "sources_text": "Divine, Spirit",
@@ -807,15 +869,136 @@
       ]
     },
     {
-      "id": "burning-hands",
-      "name": "Burning Hands",
+      "id": "borrowed-face",
+      "name": "Borrowed Face",
+      "analog": "Disguise Self",
       "sources_text": "Arcane, Innate",
-      "effect_text": "Fire",
-      "reskin": "flamethrower",
+      "effect_text": "",
+      "reskin": "holo-mask",
       "recipe": {
         "rank": 2,
-        "build": "Near · Several · Instant",
-        "text": "A fan of flame hits everyone in front of you in Close range; at least 2 boxes each."
+        "build": "Near · One · Instant · Major",
+        "text": "Look like anyone of similar build. Observe DC 10 + strength to doubt it."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Change your clothes and features slightly. Free for casters: a harmless trick.",
+          "build": "Harmless trick (free)",
+          "adds": "A harmless trick: free for casters"
+        },
+        {
+          "pl": 2,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Look like anyone of similar build. Observe DC 10 + strength to doubt it.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Disguise someone else, including voice and scent.",
+          "build": "Near · One · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Scene",
+          "text": "Disguise up to three people. Observe DC 10 + strength to doubt it.",
+          "build": "Near · Several · Instant · Scene-changing",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Lasts for hours, and you can take a specific person’s appearance.",
+          "build": "Near · Several · hours · Major",
+          "adds": "Rebuilt: Near · Several · hours · Major"
+        }
+      ]
+    },
+    {
+      "id": "borrowed-vigor",
+      "name": "Borrowed Vigor",
+      "analog": "False Life",
+      "sources_text": "Arcane, Blood Magic",
+      "effect_text": "Necrotic",
+      "reskin": "adrenal booster",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "Ignore the next 2 boxes of Stamina damage this scene."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "1 round",
+          "text": "Ignore the next 1 box of Stamina damage.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Ignore the next 2 boxes of Stamina damage this scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Ignore the next 3 boxes.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Hours",
+          "text": "Ignore the next 4 boxes, for hours; can be given to another.",
+          "build": "Near · One · hours · Major",
+          "adds": "+ hours"
+        },
+        {
+          "pl": 5,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Ignore the next 5 boxes; up to three people.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ Several"
+        }
+      ]
+    },
+    {
+      "id": "call-back",
+      "name": "Call Back",
+      "analog": "Raise the Dead",
+      "sources_text": "Divine, Spirit",
+      "effect_text": "",
+      "reskin": "full neural restore",
+      "recipe": {
+        "rank": 3,
+        "build": "Near · One · Instant · Scene-changing",
+        "text": "Call back someone who died within the last round. They gain a Soul Scar."
       },
       "steps": [
         {
@@ -823,58 +1006,59 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning, for overage rounds.",
+          "text": "A dying target stops dying.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
           "reach": "Touch",
-          "targets": "Up to 6",
+          "targets": "One",
           "duration": "Instant",
-          "text": "A fan of flame hits everyone in front of you in Close range; at least 2 boxes each.",
-          "build": "Near · Several · Instant",
-          "adds": "+ Several"
+          "text": "A Broken target can act again, Weakened until a Full Rest.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 3,
           "reach": "Touch",
-          "targets": "Up to 6",
+          "targets": "One",
           "duration": "Instant",
-          "text": "At least 3 boxes each.",
-          "build": "Near · Several · Instant · Force 1",
-          "adds": "+ Force 1"
+          "text": "Call back someone who died within the last round. They gain a Soul Scar.",
+          "build": "Near · One · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
         },
         {
           "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "A long jet of flame reaches Far; at least 4 boxes each.",
-          "build": "Far · Several · Instant · Force 1",
-          "adds": "+ Far"
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Someone who died within the scene. They gain a Soul Scar.",
+          "build": "Near · One · the scene · Scene-changing",
+          "adds": "+ the scene"
         },
         {
           "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "At least 5 boxes each, and the area keeps burning.",
-          "build": "Far · Several · Instant · Force 2",
-          "adds": "+ Force 1"
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Hours",
+          "text": "With GM approval: someone who died within hours. They gain a Soul Scar.",
+          "build": "Near · One · hours · Scene-changing",
+          "adds": "+ hours"
         }
       ]
     },
     {
-      "id": "call-lightning",
-      "name": "Call Lightning",
-      "sources_text": "Spirit, Divine, Nature",
-      "effect_text": "Electric",
-      "reskin": "orbital arc",
+      "id": "caustic-bolt",
+      "name": "Caustic Bolt",
+      "analog": "Acid Arrow",
+      "sources_text": "Arcane, Weird Science",
+      "effect_text": "Acid",
+      "reskin": "corrosive round",
       "recipe": {
-        "rank": 2,
-        "build": "Far · One · Instant",
-        "text": "Indoors, needs a gap to the sky. At least 2 boxes."
+        "rank": 3,
+        "build": "Far · One · Instant · Force 1",
+        "text": "At least 3 boxes now, and 1 box more on its next turn."
       },
       "steps": [
         {
@@ -882,7 +1066,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Needs open sky or a storm. At least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: its armor loses 1 DR until repaired.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -891,160 +1075,43 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Instant",
-          "text": "Indoors, needs a gap to the sky. At least 2 boxes.",
+          "text": "Longer range; at least 2 boxes.",
           "build": "Far · One · Instant",
           "adds": "+ Far"
         },
         {
           "pl": 3,
           "reach": "Far",
-          "targets": "Up to 3",
-          "duration": "Instant",
-          "text": "The storm builds, and the area becomes difficult terrain. At least 3 boxes each.",
-          "build": "Far · Several · Instant",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 4,
-          "reach": "Sight",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Metal armor doubles the damage. At least 4 boxes each.",
-          "build": "Distant · Several · Instant",
-          "adds": "+ Distant"
-        },
-        {
-          "pl": 5,
-          "reach": "Sight",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "A continuous storm: strike again each round for the scene as a free action.",
-          "build": "Distant · Several · Instant · Major",
-          "adds": "+ Major"
-        }
-      ]
-    },
-    {
-      "id": "calm-emotions",
-      "name": "Calm Emotions",
-      "sources_text": "Divine, Psionic, Spirit",
-      "effect_text": "Psychic",
-      "reskin": "sedative mist",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "They stay calm for the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
           "targets": "One",
           "duration": "1 round",
-          "text": "Opposed Morale. Remove Frightened or anger from one person for a moment.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "They stay calm for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Calm a whole group. Attacking them ends it.",
-          "build": "Near · Several · the scene",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Works at range, and calm targets won’t start a fight.",
-          "build": "Far · Several · the scene",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Everyone you choose",
-          "duration": "Scene",
-          "text": "Calm an entire crowd or riot.",
-          "build": "Far · Everyone · the scene",
-          "adds": "+ Everyone"
-        }
-      ]
-    },
-    {
-      "id": "chain-lightning",
-      "name": "Chain Lightning",
-      "sources_text": "Arcane",
-      "effect_text": "Electric",
-      "reskin": "tesla coil",
-      "recipe": {
-        "rank": 3,
-        "build": "Far · Several · Instant",
-        "text": "Chains automatically between targets; at least 3 boxes each."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "A single bolt; at least 1 box. On a hit the target also takes its Effect’s condition, free: Stunned, for overage rounds.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "Up to 2",
-          "duration": "Instant",
-          "text": "Arcs to a second target automatically; at least 2 boxes each.",
-          "build": "Near · Several · Instant",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "Up to 4",
-          "duration": "Instant",
-          "text": "Chains automatically between targets; at least 3 boxes each.",
-          "build": "Far · Several · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Conductive surfaces spread it further; at least 4 boxes each.",
-          "build": "Far · Several · Instant · Force 1",
+          "text": "At least 3 boxes now, and 1 box more on its next turn.",
+          "build": "Far · One · Instant · Force 1",
           "adds": "+ Force 1"
         },
         {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "At least 4 boxes, and 1 box each round until it spends 1 Action to clean it.",
+          "build": "Far · One · the scene · Force 1",
+          "adds": "+ the scene"
+        },
+        {
           "pl": 5,
-          "reach": "Sight",
-          "targets": "Everyone you choose",
-          "duration": "Instant",
-          "text": "Metal armor doubles the damage; at least 5 boxes each.",
-          "build": "Distant · Everyone · Instant",
-          "adds": "Rebuilt: Distant · Everyone · Instant"
+          "reach": "Far",
+          "targets": "Up to 2",
+          "duration": "Scene",
+          "text": "As Rank 4, two targets; at least 5 boxes each.",
+          "build": "Far · Several · the scene · Force 1",
+          "adds": "+ Several"
         }
       ]
     },
     {
-      "id": "charm-person",
-      "name": "Charm Person",
+      "id": "charm",
+      "name": "Charm",
+      "analog": "Charm Person",
       "sources_text": "Arcane, Psionic, Innate",
       "effect_text": "Psychic",
       "reskin": "pheromones",
@@ -1098,6 +1165,66 @@
           "text": "As Rank 4, at range.",
           "build": "Far · Several · hours",
           "adds": "+ Far"
+        }
+      ]
+    },
+    {
+      "id": "cleanse",
+      "name": "Cleanse",
+      "analog": "Lesser Restoration",
+      "sources_text": "Divine, Nature, Spirit",
+      "effect_text": "Healing",
+      "reskin": "antidote",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "Also remove Blinded, Deafened, Slowed or one level of Weakened, or cure an ordinary disease."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Remove Bleeding or Poisoned.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Also remove Blinded, Deafened, Slowed or one level of Weakened, or cure an ordinary disease.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "As Rank 2, at range.",
+          "build": "Far · One · Instant · Major",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Up to six people.",
+          "build": "Far · Several · Instant · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "Each is also immune to poison for the scene.",
+          "build": "Far · Several · the scene · Major",
+          "adds": "+ the scene"
         }
       ]
     },
@@ -1161,124 +1288,6 @@
       ]
     },
     {
-      "id": "comprehend-languages",
-      "name": "Comprehend Languages",
-      "sources_text": "Arcane, Divine",
-      "effect_text": "",
-      "reskin": "translator app",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Understand any spoken or written language for the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "You",
-          "duration": "Scene",
-          "text": "Understand one piece of writing, including magical writing. Free for casters: a harmless trick.",
-          "build": "Harmless trick (free)",
-          "adds": "A harmless trick: free for casters"
-        },
-        {
-          "pl": 2,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Scene",
-          "text": "Understand any spoken or written language for the scene.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Hours",
-          "text": "Understand all languages for hours.",
-          "build": "Near · One · hours",
-          "adds": "Rebuilt: Near · One · hours"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "Grant it to up to three allies, who can also be understood.",
-          "build": "Near · Several · hours",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Hours",
-          "text": "Your whole party speaks and reads every language, including codes.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ Major"
-        }
-      ]
-    },
-    {
-      "id": "cone-of-cold",
-      "name": "Cone of Cold",
-      "sources_text": "Arcane, Nature",
-      "effect_text": "Cold",
-      "reskin": "cryo-blast",
-      "recipe": {
-        "rank": 4,
-        "build": "Far · Several · Instant · Force 1",
-        "text": "The classic Cone: at least 4 boxes each."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Slowed, for overage rounds.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "A cone of frost hits everyone in front of you; at least 2 boxes each.",
-          "build": "Near · Several · Instant",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Longer reach; at least 3 boxes each.",
-          "build": "Far · Several · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "The classic Cone: at least 4 boxes each.",
-          "build": "Far · Several · Instant · Force 1",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "At least 5 boxes each, and water and ground freeze over.",
-          "build": "Far · Several · Instant · Force 2",
-          "adds": "+ Force 1"
-        }
-      ]
-    },
-    {
       "id": "confuse",
       "name": "Confuse",
       "sources_text": "Psionic, Arcane",
@@ -1334,6 +1343,66 @@
           "text": "As Rank 4, at range.",
           "build": "Far · Several · the scene · Major",
           "adds": "+ Far"
+        }
+      ]
+    },
+    {
+      "id": "corpse-puppet",
+      "name": "Corpse Puppet",
+      "analog": "Animate Dead",
+      "sources_text": "Arcane, Divine, Demonic",
+      "effect_text": "Necrotic",
+      "reskin": "corpse rig",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "One undead Minion serves you for the scene."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One corpse",
+          "duration": "1 round",
+          "text": "A corpse twitches and takes one simple action.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One corpse",
+          "duration": "Scene",
+          "text": "One undead Minion serves you for the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Near",
+          "targets": "Up to 3 corpses",
+          "duration": "Scene",
+          "text": "Three undead Minions.",
+          "build": "Near · Several · the scene",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "Up to 6 corpses",
+          "duration": "Scene",
+          "text": "Six undead Minions, or one Rival.",
+          "build": "Near · Several · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 5,
+          "reach": "Near",
+          "targets": "Up to 6 corpses",
+          "duration": "Hours",
+          "text": "They serve for hours, and include one Antagonist-level servant, with GM approval.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ hours"
         }
       ]
     },
@@ -1397,65 +1466,6 @@
       ]
     },
     {
-      "id": "create-food-and-water",
-      "name": "Create Food and Water",
-      "sources_text": "Divine, Nature, Weird Science",
-      "effect_text": "",
-      "reskin": "matter printer",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · Several · Instant",
-        "text": "Feed up to six people for a day."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One meal",
-          "duration": "Scene",
-          "text": "Purify or conjure one meal and a drink.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Feed up to six people for a day.",
-          "build": "Near · Several · Instant",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 3,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Also purify a well or a wagon of supplies.",
-          "build": "Near · Several · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "The food is rich: each person also unmarks 1 box.",
-          "build": "Near · Several · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Everyone you choose",
-          "duration": "Instant",
-          "text": "Feed a whole village.",
-          "build": "Far · Everyone · Instant · Major",
-          "adds": "Rebuilt: Far · Everyone · Instant · Major"
-        }
-      ]
-    },
-    {
       "id": "curse",
       "name": "Curse",
       "sources_text": "Divine, Arcane, Spirit",
@@ -1508,7 +1518,7 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Hours",
-          "text": "Lasts for hours, until a condition you name is met or Remove Curse is cast.",
+          "text": "Lasts for hours, until a condition you name is met or Lift Curse is cast.",
           "build": "Near · Several · hours · Major",
           "adds": "+ hours"
         }
@@ -1574,360 +1584,6 @@
       ]
     },
     {
-      "id": "death-ward",
-      "name": "Death Ward",
-      "sources_text": "Divine, Spirit",
-      "effect_text": "",
-      "reskin": "emergency stabilizer",
-      "recipe": {
-        "rank": 3,
-        "build": "Near · One · hours",
-        "text": "The classic ward: once, within hours."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "If the target would reach Broken this round, it stays at box 14 instead.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "As Rank 1, once, any time this scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Hours",
-          "text": "The classic ward: once, within hours.",
-          "build": "Near · One · hours",
-          "adds": "+ hours"
-        },
-        {
-          "pl": 4,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Hours",
-          "text": "Also immune to Drained and instant-death effects.",
-          "build": "Near · One · hours · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 5,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "Up to three people.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ Several"
-        }
-      ]
-    },
-    {
-      "id": "detect-evil",
-      "name": "Detect Evil",
-      "sources_text": "Divine, Spirit",
-      "effect_text": "",
-      "reskin": "threat scanner",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Keep sensing for the scene, and tell which it is."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "Area",
-          "duration": "1 round",
-          "text": "Sense whether evil, undead or poison is nearby. Free for casters: a harmless trick.",
-          "build": "Harmless trick (free)",
-          "adds": "A harmless trick: free for casters"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "Keep sensing for the scene, and tell which it is.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "Sense at longer range, through thin walls.",
-          "build": "Far · One · Instant · Major",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "Pinpoint each source, and learn its rough strength.",
-          "build": "Far · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Hours",
-          "text": "Sense for hours, and see disguised evil for what it is.",
-          "build": "Far · One · hours · Major",
-          "adds": "Rebuilt: Far · One · hours · Major"
-        }
-      ]
-    },
-    {
-      "id": "detect-magic",
-      "name": "Detect Magic",
-      "sources_text": "Arcane, Divine, Psionic",
-      "effect_text": "",
-      "reskin": "energy scanner",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Keep sensing for the scene, and see which things are magical."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "Area",
-          "duration": "Instant",
-          "text": "Learn whether magic is present nearby. Free for casters: a harmless trick.",
-          "build": "Harmless trick (free)",
-          "adds": "A harmless trick: free for casters"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "Keep sensing for the scene, and see which things are magical.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "Sense at longer range and through thin walls.",
-          "build": "Far · One · Instant · Major",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "Also learn each source’s Effect type and rough strength.",
-          "build": "Far · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Hours",
-          "text": "Sense for hours, and learn what one item or spell you study does.",
-          "build": "Far · One · hours · Major",
-          "adds": "Rebuilt: Far · One · hours · Major"
-        }
-      ]
-    },
-    {
-      "id": "dimension-door",
-      "name": "Dimension Door",
-      "sources_text": "Arcane, Psionic",
-      "effect_text": "",
-      "reskin": "jump gate",
-      "recipe": {
-        "rank": 3,
-        "build": "Far · One · Instant · Major",
-        "text": "The classic door: reappear anywhere in Far range."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Instant",
-          "text": "Step through a wall or barrier next to you.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "You",
-          "duration": "Instant",
-          "text": "Reappear anywhere in Near range, even out of sight.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "You",
-          "duration": "Instant",
-          "text": "The classic door: reappear anywhere in Far range.",
-          "build": "Far · One · Instant · Major",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 3",
-          "duration": "Instant",
-          "text": "Take two others.",
-          "build": "Far · Several · Instant · Major",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Sight",
-          "targets": "Up to 3",
-          "duration": "Instant",
-          "text": "Anywhere you can see or clearly describe.",
-          "build": "Distant · Several · Instant · Major",
-          "adds": "+ Distant"
-        }
-      ]
-    },
-    {
-      "id": "disguise-self",
-      "name": "Disguise Self",
-      "sources_text": "Arcane, Innate",
-      "effect_text": "",
-      "reskin": "holo-mask",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Look like anyone of similar build. Observe DC 10 + strength to doubt it."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Scene",
-          "text": "Change your clothes and features slightly. Free for casters: a harmless trick.",
-          "build": "Harmless trick (free)",
-          "adds": "A harmless trick: free for casters"
-        },
-        {
-          "pl": 2,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Scene",
-          "text": "Look like anyone of similar build. Observe DC 10 + strength to doubt it.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Disguise someone else, including voice and scent.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
-        },
-        {
-          "pl": 4,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "Disguise up to three people. Observe DC 10 + strength to doubt it.",
-          "build": "Near · Several · Instant · Scene-changing",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "Lasts for hours, and you can take a specific person’s appearance.",
-          "build": "Near · Several · hours · Major",
-          "adds": "Rebuilt: Near · Several · hours · Major"
-        }
-      ]
-    },
-    {
-      "id": "dispel-magic",
-      "name": "Dispel Magic",
-      "sources_text": "Arcane, Divine, Psionic",
-      "effect_text": "",
-      "reskin": "signal jammer",
-      "recipe": {
-        "rank": 3,
-        "build": "Far · One · Instant · Major",
-        "text": "The classic Dispel: end a spell of Rank 3 or lower, at range."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Opposed casting roll. End one Rank 1 spell on a touched target.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "End a spell of Rank 2 or lower.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "The classic Dispel: end a spell of Rank 3 or lower, at range.",
-          "build": "Far · One · Instant · Major",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "End one spell of Rank 4 or lower on each of several targets.",
-          "build": "Far · Several · Instant · Major",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "End a spell of any level; a magic item you hit is suppressed for the scene.",
-          "build": "Far · Several · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
-        }
-      ]
-    },
-    {
       "id": "dominate",
       "name": "Dominate",
       "sources_text": "Psionic, Arcane",
@@ -1983,6 +1639,306 @@
           "text": "With GM approval: permanent conditioning, one standing order.",
           "build": "Far · One · the scene · Scene-changing",
           "adds": "+ Scene-changing"
+        }
+      ]
+    },
+    {
+      "id": "doubles",
+      "name": "Doubles",
+      "analog": "Mirror Image",
+      "sources_text": "Arcane, Psionic",
+      "effect_text": "",
+      "reskin": "decoy projector",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "Two images. Each attack that misses you by 4 or less destroys one."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "1 round",
+          "text": "A blur of you: attackers take −1 until the end of your next turn.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Two images. Each attack that misses you by 4 or less destroys one.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Three images, and attackers take −2 while any remain.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "Up to 3",
+          "duration": "Scene",
+          "text": "Give two images each to up to three allies.",
+          "build": "Near · Several · the scene · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Near",
+          "targets": "Up to 3",
+          "duration": "Scene",
+          "text": "Images are back to full at the start of each of your turns, once per scene.",
+          "build": "Near · Several · the scene · Scene-changing",
+          "adds": "+ Scene-changing"
+        }
+      ]
+    },
+    {
+      "id": "draining-touch",
+      "name": "Draining Touch",
+      "analog": "Vampiric Touch",
+      "sources_text": "Arcane, Blood Magic",
+      "effect_text": "Necrotic",
+      "reskin": "bio-siphon",
+      "recipe": {
+        "rank": 3,
+        "build": "Near · One · Instant · Force 2",
+        "text": "At least 3 boxes."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Attack roll; at least 1 box. You unmark 1 box. On a hit the target also takes its Effect’s condition, free: Drained 1.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "At least 2 boxes. You unmark half the boxes crossed.",
+          "build": "Near · One · Instant · Force 1",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "At least 3 boxes.",
+          "build": "Near · One · Instant · Force 2",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "At range; at least 4 boxes. You unmark all the boxes crossed.",
+          "build": "Near · One · Instant · Force 3",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 5,
+          "reach": "Near",
+          "targets": "Up to 2",
+          "duration": "Instant",
+          "text": "Two targets; at least 5 boxes each.",
+          "build": "Near · Several · Instant · Force 3",
+          "adds": "+ Several"
+        }
+      ]
+    },
+    {
+      "id": "drift",
+      "name": "Drift",
+      "analog": "Feather Fall",
+      "sources_text": "Arcane, Nature",
+      "effect_text": "",
+      "reskin": "grav chute",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · Several · Instant",
+        "text": "Saves several falling targets."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "Cast as a Reaction. One falling target lands safely.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "1 round",
+          "text": "Saves several falling targets.",
+          "build": "Near · Several · Instant",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "1 round",
+          "text": "Reaches falling targets at longer range.",
+          "build": "Far · Several · Instant",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "Targets can drift down and steer for the whole scene.",
+          "build": "Far · Several · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Hours",
+          "text": "Targets stay feather-light for hours, and can also walk on water or fog.",
+          "build": "Far · Several · hours",
+          "adds": "+ hours"
+        }
+      ]
+    },
+    {
+      "id": "ember-shot",
+      "name": "Ember Shot",
+      "analog": "Fire Bolt",
+      "sources_text": "Arcane, Innate, Nature",
+      "effect_text": "Fire",
+      "reskin": "flare gun, plasma pistol",
+      "recipe": {
+        "rank": 2,
+        "build": "Far · One · Instant",
+        "text": "Longer range; at least 2 boxes."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning, for overage rounds.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Longer range; at least 2 boxes.",
+          "build": "Far · One · Instant",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "At least 3 boxes, and the target’s gear smolders.",
+          "build": "Far · One · Instant · Force 1",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Bolts at several targets; at least 4 boxes each.",
+          "build": "Far · Several · Instant · Force 1",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "At least 5 boxes each.",
+          "build": "Far · Several · Instant · Force 2",
+          "adds": "+ Force 1"
+        }
+      ]
+    },
+    {
+      "id": "empower",
+      "name": "Empower",
+      "analog": "Enhance Ability",
+      "sources_text": "Arcane, Divine, Nature",
+      "effect_text": "",
+      "reskin": "stim shot",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "+1 for the scene."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "+1 to rolls with one Ability Score until the end of the target’s next turn.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "+1 for the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "+2 for the scene.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Scene",
+          "text": "+2 for up to three people.",
+          "build": "Near · Several · the scene · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "+2 for hours.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ hours"
         }
       ]
     },
@@ -2046,65 +2002,6 @@
       ]
     },
     {
-      "id": "enhance-ability",
-      "name": "Enhance Ability",
-      "sources_text": "Arcane, Divine, Nature",
-      "effect_text": "",
-      "reskin": "stim shot",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "+1 for the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "+1 to rolls with one Ability Score until the end of the target’s next turn.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "+1 for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "+2 for the scene.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "+2 for up to three people.",
-          "build": "Near · Several · the scene · Major",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "+2 for hours.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ hours"
-        }
-      ]
-    },
-    {
       "id": "entangle",
       "name": "Entangle",
       "sources_text": "Spirit, Nature, Divine",
@@ -2160,65 +2057,6 @@
           "text": "Crushing force: 1 Stamina box per round to everyone held.",
           "build": "Far · Several · the scene · Major",
           "adds": "+ Major"
-        }
-      ]
-    },
-    {
-      "id": "false-life",
-      "name": "False Life",
-      "sources_text": "Arcane, Blood Magic",
-      "effect_text": "Necrotic",
-      "reskin": "adrenal booster",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "Ignore the next 2 boxes of Stamina damage this scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "Ignore the next 1 box of Stamina damage.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Scene",
-          "text": "Ignore the next 2 boxes of Stamina damage this scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Scene",
-          "text": "Ignore the next 3 boxes.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Hours",
-          "text": "Ignore the next 4 boxes, for hours; can be given to another.",
-          "build": "Near · One · hours · Major",
-          "adds": "+ hours"
-        },
-        {
-          "pl": 5,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "Ignore the next 5 boxes; up to three people.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ Several"
         }
       ]
     },
@@ -2282,124 +2120,6 @@
       ]
     },
     {
-      "id": "feather-fall",
-      "name": "Feather Fall",
-      "sources_text": "Arcane, Nature",
-      "effect_text": "",
-      "reskin": "grav chute",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · Several · Instant",
-        "text": "Saves several falling targets."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "Cast as a Reaction. One falling target lands safely.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "1 round",
-          "text": "Saves several falling targets.",
-          "build": "Near · Several · Instant",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "1 round",
-          "text": "Reaches falling targets at longer range.",
-          "build": "Far · Several · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Targets can drift down and steer for the whole scene.",
-          "build": "Far · Several · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Hours",
-          "text": "Targets stay feather-light for hours, and can also walk on water or fog.",
-          "build": "Far · Several · hours",
-          "adds": "+ hours"
-        }
-      ]
-    },
-    {
-      "id": "fire-bolt",
-      "name": "Fire Bolt",
-      "sources_text": "Arcane, Innate, Nature",
-      "effect_text": "Fire",
-      "reskin": "flare gun, plasma pistol",
-      "recipe": {
-        "rank": 2,
-        "build": "Far · One · Instant",
-        "text": "Longer range; at least 2 boxes."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning, for overage rounds.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Longer range; at least 2 boxes.",
-          "build": "Far · One · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "At least 3 boxes, and the target’s gear smolders.",
-          "build": "Far · One · Instant · Force 1",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Bolts at several targets; at least 4 boxes each.",
-          "build": "Far · Several · Instant · Force 1",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "At least 5 boxes each.",
-          "build": "Far · Several · Instant · Force 2",
-          "adds": "+ Force 1"
-        }
-      ]
-    },
-    {
       "id": "fireball",
       "name": "Fireball",
       "sources_text": "Arcane, Innate, Weird Science",
@@ -2459,15 +2179,16 @@
       ]
     },
     {
-      "id": "flame-strike",
-      "name": "Flame Strike",
-      "sources_text": "Divine, Spirit",
-      "effect_text": "Fire or Radiant",
-      "reskin": "orbital laser",
+      "id": "fit-of-laughter",
+      "name": "Fit of Laughter",
+      "analog": "Hideous Laughter",
+      "sources_text": "Arcane, Psionic",
+      "effect_text": "Psychic",
+      "reskin": "laughing gas",
       "recipe": {
-        "rank": 3,
-        "build": "Far · Several · Instant",
-        "text": "A wide column; at least 3 boxes each."
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "It falls Prone laughing and loses all Actions for overage rounds."
       },
       "steps": [
         {
@@ -2475,45 +2196,165 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "A pillar of holy fire. Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning (Fire) or Exposed (Radiant), for overage rounds.",
+          "text": "Opposed Willpower. The target loses 1 Action to helpless giggling.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Far",
+          "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Longer range; at least 2 boxes.",
-          "build": "Far · One · Instant",
-          "adds": "+ Far"
+          "text": "It falls Prone laughing and loses all Actions for overage rounds.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 3,
           "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "As Rank 2, at range.",
+          "build": "Far · One · Instant · Major",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "It repeats the roll at the end of each of its turns, for the scene.",
+          "build": "Far · One · the scene · Major",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "Up to six targets.",
+          "build": "Far · Several · the scene · Major",
+          "adds": "+ Several"
+        }
+      ]
+    },
+    {
+      "id": "flame-fan",
+      "name": "Flame Fan",
+      "analog": "Burning Hands",
+      "sources_text": "Arcane, Innate",
+      "effect_text": "Fire",
+      "reskin": "flamethrower",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · Several · Instant",
+        "text": "A fan of flame hits everyone in front of you in Close range; at least 2 boxes each."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning, for overage rounds.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "A wide column; at least 3 boxes each.",
-          "build": "Far · Several · Instant",
+          "text": "A fan of flame hits everyone in front of you in Close range; at least 2 boxes each.",
+          "build": "Near · Several · Instant",
           "adds": "+ Several"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "At least 3 boxes each.",
+          "build": "Near · Several · Instant · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "At least 4 boxes each.",
+          "text": "A long jet of flame reaches Far; at least 4 boxes each.",
           "build": "Far · Several · Instant · Force 1",
-          "adds": "+ Force 1"
+          "adds": "+ Far"
         },
         {
           "pl": 5,
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "At least 5 boxes each.",
+          "text": "At least 5 boxes each, and the area keeps burning.",
           "build": "Far · Several · Instant · Force 2",
           "adds": "+ Force 1"
+        }
+      ]
+    },
+    {
+      "id": "flicker",
+      "name": "Flicker",
+      "analog": "Misty Step",
+      "sources_text": "Arcane, Psionic, Innate",
+      "effect_text": "",
+      "reskin": "blink belt",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "Blink to any spot in Near range as a free action."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Instant",
+          "text": "Move within your zone as a free action, leaving a Contested Zone without penalty.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Instant",
+          "text": "Blink to any spot in Near range as a free action.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "You",
+          "duration": "Instant",
+          "text": "Blink to any spot in Far range you can see.",
+          "build": "Far · One · Instant · Major",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 3",
+          "duration": "Instant",
+          "text": "Take two others with you.",
+          "build": "Far · Several · Instant · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Take the whole party.",
+          "build": "Far · Several · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
         }
       ]
     },
@@ -2577,61 +2418,62 @@
       ]
     },
     {
-      "id": "fog-cloud",
-      "name": "Fog Cloud",
-      "sources_text": "Arcane, Nature",
+      "id": "fold-space",
+      "name": "Fold Space",
+      "analog": "Dimension Door",
+      "sources_text": "Arcane, Psionic",
       "effect_text": "",
-      "reskin": "smoke screen",
+      "reskin": "jump gate",
       "recipe": {
-        "rank": 2,
-        "build": "Near · Several · Instant",
-        "text": "One zone of fog until your next turn. Everyone inside is Hidden from outside."
+        "rank": 3,
+        "build": "Far · One · Instant · Major",
+        "text": "The classic door: reappear anywhere in Far range."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "A puff of fog: one creature is Hidden for overage rounds.",
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Instant",
+          "text": "Step through a wall or barrier next to you.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
           "reach": "Near",
-          "targets": "Area",
-          "duration": "1 round",
-          "text": "One zone of fog until your next turn. Everyone inside is Hidden from outside.",
-          "build": "Near · Several · Instant",
-          "adds": "+ Several"
+          "targets": "You",
+          "duration": "Instant",
+          "text": "Reappear anywhere in Near range, even out of sight.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 3,
-          "reach": "Near",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "The fog lasts the scene.",
-          "build": "Near · Several · the scene",
-          "adds": "+ the scene"
+          "reach": "Far",
+          "targets": "You",
+          "duration": "Instant",
+          "text": "The classic door: reappear anywhere in Far range.",
+          "build": "Far · One · Instant · Major",
+          "adds": "+ Far"
         },
         {
           "pl": 4,
           "reach": "Far",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "Place it at longer range; you can move it one band each round, or make it choking.",
-          "build": "Far · Several · the scene",
-          "adds": "+ Far"
+          "targets": "Up to 3",
+          "duration": "Instant",
+          "text": "Take two others.",
+          "build": "Far · Several · Instant · Major",
+          "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Hours",
-          "text": "Two zones of fog for hours.",
-          "build": "Far · Several · hours",
-          "adds": "+ hours"
+          "reach": "Sight",
+          "targets": "Up to 3",
+          "duration": "Instant",
+          "text": "Anywhere you can see or clearly describe.",
+          "build": "Distant · Several · Instant · Major",
+          "adds": "+ Distant"
         }
       ]
     },
@@ -2695,65 +2537,6 @@
       ]
     },
     {
-      "id": "freedom-of-movement",
-      "name": "Freedom of Movement",
-      "sources_text": "Divine, Nature, Arcane",
-      "effect_text": "",
-      "reskin": "servo harness",
-      "recipe": {
-        "rank": 3,
-        "build": "Near · One · the scene · Major",
-        "text": "The classic form: move freely for the scene, even underwater."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "Ignore difficult terrain and being Slowed until your next turn.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "Also slip Restrained, grapples and bonds.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "The classic form: move freely for the scene, even underwater.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 4,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "Up to three people.",
-          "build": "Near · Several · the scene · Major",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "Lasts for hours, and magic can’t hold them in place.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ hours"
-        }
-      ]
-    },
-    {
       "id": "freeze-solid",
       "name": "Freeze Solid",
       "sources_text": "Arcane, Nature",
@@ -2813,15 +2596,316 @@
       ]
     },
     {
-      "id": "gaseous-form",
-      "name": "Gaseous Form",
-      "sources_text": "Arcane, Innate, Weird Science",
-      "effect_text": "",
-      "reskin": "phase suit",
+      "id": "frost-breath",
+      "name": "Frost Breath",
+      "analog": "Cone of Cold",
+      "sources_text": "Arcane, Nature",
+      "effect_text": "Cold",
+      "reskin": "cryo-blast",
       "recipe": {
-        "rank": 3,
-        "build": "Near · One · the scene · Major",
-        "text": "The classic form: mist for the scene. You can’t attack or cast, and you can seep through cracks."
+        "rank": 4,
+        "build": "Far · Several · Instant · Force 1",
+        "text": "The usual form: at least 4 boxes each."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Slowed, for overage rounds.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "A cone of frost hits everyone in front of you; at least 2 boxes each.",
+          "build": "Near · Several · Instant",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Longer reach; at least 3 boxes each.",
+          "build": "Far · Several · Instant",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "The usual form: at least 4 boxes each.",
+          "build": "Far · Several · Instant · Force 1",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "At least 5 boxes each, and water and ground freeze over.",
+          "build": "Far · Several · Instant · Force 2",
+          "adds": "+ Force 1"
+        }
+      ]
+    },
+    {
+      "id": "frost-lance",
+      "name": "Frost Lance",
+      "analog": "Ray of Frost",
+      "sources_text": "Arcane, Nature",
+      "effect_text": "Cold",
+      "reskin": "cryo beam",
+      "recipe": {
+        "rank": 2,
+        "build": "Far · One · Instant",
+        "text": "Longer range; at least 2 boxes."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Slowed, for overage rounds.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Longer range; at least 2 boxes.",
+          "build": "Far · One · Instant",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "At least 3 boxes.",
+          "build": "Far · One · Instant · Force 1",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "At least 4 boxes, and the target loses its Reactions for overage rounds.",
+          "build": "Far · One · Instant · Major · Force 1",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "As Rank 4 against several targets; at least 5 boxes each.",
+          "build": "Far · Several · Instant · Major · Force 1",
+          "adds": "+ Several"
+        }
+      ]
+    },
+    {
+      "id": "gale",
+      "name": "Gale",
+      "analog": "Gust of Wind",
+      "sources_text": "Arcane, Nature",
+      "effect_text": "Force",
+      "reskin": "pressure blast",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · Several · Instant",
+        "text": "Push everyone in Close range 1 band, and blow out flames and fog."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Opposed Strength. Push the target 1 band.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "Area",
+          "duration": "Instant",
+          "text": "Push everyone in Close range 1 band, and blow out flames and fog.",
+          "build": "Near · Several · Instant",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Instant",
+          "text": "A long blast: push everyone in a line 1 band.",
+          "build": "Far · Several · Instant",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "The wind keeps blowing: moving against it costs 1 extra Action.",
+          "build": "Far · Several · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "A gale: Prone as well as pushed, and flyers are grounded.",
+          "build": "Far · Several · the scene · Major",
+          "adds": "+ Major"
+        }
+      ]
+    },
+    {
+      "id": "gills",
+      "name": "Gills",
+      "analog": "Water Breathing",
+      "sources_text": "Arcane, Nature, Divine",
+      "effect_text": "Water",
+      "reskin": "rebreather",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "Breathe water and foul air for the scene."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "Hold your breath without limit for a round: ignore drowning and choking.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Breathe water and foul air for the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Hours",
+          "text": "Lasts for hours.",
+          "build": "Near · One · hours",
+          "adds": "+ hours"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Up to three people.",
+          "build": "Near · Several · hours",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Touch",
+          "targets": "Up to 6",
+          "duration": "Hours",
+          "text": "The whole party, and they move freely underwater.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ Major"
+        }
+      ]
+    },
+    {
+      "id": "glamour",
+      "name": "Glamour",
+      "analog": "Minor Illusion",
+      "sources_text": "Arcane, Psionic",
+      "effect_text": "",
+      "reskin": "hologram, sound spoofer",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "A moving image with sound, about person-sized."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One sound or image",
+          "duration": "1 round",
+          "text": "A brief sound or a small still image. Free for casters: a harmless trick.",
+          "build": "Harmless trick (free)",
+          "adds": "A harmless trick: free for casters"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "A moving image with sound, about person-sized.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "A larger illusion, placed further away. Observe DC 10 + strength to doubt it.",
+          "build": "Far · One · the scene",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "Several figures, or a whole room’s appearance. Observe DC 10 + strength to doubt it.",
+          "build": "Far · Several · the scene",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Hours",
+          "text": "Lasts for hours and reacts on its own. Observe DC 10 + strength to doubt it.",
+          "build": "Far · Several · hours",
+          "adds": "+ hours"
+        }
+      ]
+    },
+    {
+      "id": "granite-skin",
+      "name": "Granite Skin",
+      "analog": "Stone Skin",
+      "sources_text": "Spirit, Innate, Nature",
+      "effect_text": "Earth",
+      "reskin": "ablative plating",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "DR +3 for the scene."
       },
       "steps": [
         {
@@ -2829,45 +2913,165 @@
           "reach": "Self",
           "targets": "You",
           "duration": "1 round",
-          "text": "Your body thins: ignore Restrained and squeeze through a tight gap.",
+          "text": "DR +2 until the end of your next round.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "You become mist until the end of your next turn: Physical attacks do half damage.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "The classic form: mist for the scene. You can’t attack or cast, and you can seep through cracks.",
-          "build": "Near · One · the scene · Major",
+          "text": "DR +3 for the scene.",
+          "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
         {
+          "pl": 3,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "DR +3, and an attacker who hits takes 1 Stamina box.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
           "pl": 4,
-          "reach": "Touch",
+          "reach": "Near",
           "targets": "Up to 3",
           "duration": "Scene",
-          "text": "Up to three people.",
+          "text": "DR +4 for three targets, with the same reflected damage.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Touch",
+          "reach": "Near",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Up to six people, and you can speak and cast while mist.",
+          "text": "DR +4 for all allies in Near range, and Physical damage is halved.",
           "build": "Near · Several · the scene · Scene-changing",
           "adds": "+ Scene-changing"
+        }
+      ]
+    },
+    {
+      "id": "grave-voice",
+      "name": "Grave Voice",
+      "analog": "Speak with Dead",
+      "sources_text": "Divine, Spirit, Demonic",
+      "effect_text": "",
+      "reskin": "memory extraction",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "Ask one question; it may answer truly or evade."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One corpse",
+          "duration": "1 round",
+          "text": "Sense how it died and its final emotion.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One corpse",
+          "duration": "Scene",
+          "text": "Ask one question; it may answer truly or evade.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One corpse",
+          "duration": "Scene",
+          "text": "Ask three questions.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "One corpse",
+          "duration": "Scene",
+          "text": "Ask five questions; even a skull or fragment will do.",
+          "build": "Near · One · the scene · Scene-changing",
+          "adds": "+ Scene-changing"
+        },
+        {
+          "pl": 5,
+          "reach": "Near",
+          "targets": "One corpse",
+          "duration": "Hours",
+          "text": "Talk freely, and it can’t refuse to answer.",
+          "build": "Near · One · hours · Scene-changing",
+          "adds": "+ hours"
+        }
+      ]
+    },
+    {
+      "id": "grave-ward",
+      "name": "Grave Ward",
+      "analog": "Death Ward",
+      "sources_text": "Divine, Spirit",
+      "effect_text": "",
+      "reskin": "emergency stabilizer",
+      "recipe": {
+        "rank": 3,
+        "build": "Near · One · hours",
+        "text": "The classic ward: once, within hours."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "If the target would reach Broken this round, it stays at box 14 instead.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "As Rank 1, once, any time this scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Hours",
+          "text": "The classic ward: once, within hours.",
+          "build": "Near · One · hours",
+          "adds": "+ hours"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Hours",
+          "text": "Also immune to Drained and instant-death effects.",
+          "build": "Near · One · hours · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 5,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Up to three people.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ Several"
         }
       ]
     },
@@ -2931,67 +3135,9 @@
       ]
     },
     {
-      "id": "greater-restoration",
-      "name": "Greater Restoration",
-      "sources_text": "Divine, Spirit",
-      "effect_text": "Healing",
-      "reskin": "clinical regen tank",
-      "recipe": {
-        "rank": 3,
-        "build": "Near · One · Instant · Scene-changing",
-        "text": "Also clear Drained, or end one curse."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Remove one Condition.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Remove all Conditions.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Also clear Drained, or end one curse.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
-        },
-        {
-          "pl": 4,
-          "reach": "Touch",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "As Rank 3 for up to six people.",
-          "build": "Near · Several · Instant · Scene-changing",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "As Rank 4, at range.",
-          "build": "Far · Several · Instant · Scene-changing",
-          "adds": "+ Far"
-        }
-      ]
-    },
-    {
-      "id": "guidance",
-      "name": "Guidance",
+      "id": "guiding-word",
+      "name": "Guiding Word",
+      "analog": "Guidance",
       "sources_text": "Divine, Spirit, Nature",
       "effect_text": "",
       "reskin": "tactical uplink",
@@ -3045,65 +3191,6 @@
           "text": "Lasts for hours, and each target may choose after seeing the die.",
           "build": "Near · Several · hours · Major",
           "adds": "+ hours"
-        }
-      ]
-    },
-    {
-      "id": "gust-of-wind",
-      "name": "Gust of Wind",
-      "sources_text": "Arcane, Nature",
-      "effect_text": "Force",
-      "reskin": "pressure blast",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · Several · Instant",
-        "text": "Push everyone in Close range 1 band, and blow out flames and fog."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Opposed Strength. Push the target 1 band.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "Area",
-          "duration": "Instant",
-          "text": "Push everyone in Close range 1 band, and blow out flames and fog.",
-          "build": "Near · Several · Instant",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Instant",
-          "text": "A long blast: push everyone in a line 1 band.",
-          "build": "Far · Several · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "The wind keeps blowing: moving against it costs 1 extra Action.",
-          "build": "Far · Several · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Area",
-          "duration": "Scene",
-          "text": "A gale: Prone as well as pushed, and flyers are grounded.",
-          "build": "Far · Several · the scene · Major",
-          "adds": "+ Major"
         }
       ]
     },
@@ -3226,61 +3313,62 @@
       ]
     },
     {
-      "id": "hideous-laughter",
-      "name": "Hideous Laughter",
-      "sources_text": "Arcane, Psionic",
-      "effect_text": "Psychic",
-      "reskin": "laughing gas",
+      "id": "healing-touch",
+      "name": "Healing Touch",
+      "analog": "Lay on Hands",
+      "sources_text": "Divine, Innate",
+      "effect_text": "Healing",
+      "reskin": "field medic",
       "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "It falls Prone laughing and loses all Actions for overage rounds."
+        "rank": 3,
+        "build": "Near · One · Instant · Major · Force 1",
+        "text": "No roll: unmark 3 boxes, and remove one Condition."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Near",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Opposed Willpower. The target loses 1 Action to helpless giggling.",
+          "text": "No roll: unmark 1 box from any pool.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Near",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "It falls Prone laughing and loses all Actions for overage rounds.",
+          "text": "No roll: unmark 2 boxes, and remove one Condition.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
         {
           "pl": 3,
-          "reach": "Far",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "As Rank 2, at range.",
-          "build": "Far · One · Instant · Major",
-          "adds": "+ Far"
+          "text": "No roll: unmark 3 boxes, and remove one Condition.",
+          "build": "Near · One · Instant · Major · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
-          "reach": "Far",
+          "reach": "Touch",
           "targets": "One",
-          "duration": "Scene",
-          "text": "It repeats the roll at the end of each of its turns, for the scene.",
-          "build": "Far · One · the scene · Major",
-          "adds": "+ the scene"
+          "duration": "Instant",
+          "text": "No roll: unmark 4 boxes, and remove one Condition.",
+          "build": "Near · One · Instant · Major · Force 2",
+          "adds": "+ Force 1"
         },
         {
           "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Up to six targets.",
-          "build": "Far · Several · the scene · Major",
-          "adds": "+ Several"
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "No roll: unmark 5 boxes, and remove all Conditions.",
+          "build": "Near · One · Instant · Scene-changing · Force 2",
+          "adds": "+ Scene-changing"
         }
       ]
     },
@@ -3344,15 +3432,16 @@
       ]
     },
     {
-      "id": "lay-on-hands",
-      "name": "Lay on Hands",
-      "sources_text": "Divine, Innate",
-      "effect_text": "Healing",
-      "reskin": "field medic",
+      "id": "lift-curse",
+      "name": "Lift Curse",
+      "analog": "Remove Curse",
+      "sources_text": "Divine, Arcane, Spirit",
+      "effect_text": "",
+      "reskin": "system purge",
       "recipe": {
         "rank": 3,
-        "build": "Near · One · Instant · Major · Force 1",
-        "text": "No roll: unmark 3 boxes, and remove one Condition."
+        "build": "Near · One · Instant · Scene-changing",
+        "text": "The usual form: end one curse. Opposed against its caster if they live."
       },
       "steps": [
         {
@@ -3360,7 +3449,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "No roll: unmark 1 box from any pool.",
+          "text": "Learn if the target is cursed, and how, and lessen a curse’s penalty by 1 until your next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -3368,96 +3457,37 @@
           "pl": 2,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Instant",
-          "text": "No roll: unmark 2 boxes, and remove one Condition.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
+          "duration": "Scene",
+          "text": "Suppress one curse for the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
         },
         {
           "pl": 3,
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "No roll: unmark 3 boxes, and remove one Condition.",
-          "build": "Near · One · Instant · Major · Force 1",
-          "adds": "+ Force 1"
+          "text": "The usual form: end one curse. Opposed against its caster if they live.",
+          "build": "Near · One · Instant · Scene-changing",
+          "adds": "Rebuilt: Near · One · Instant · Scene-changing"
         },
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "No roll: unmark 4 boxes, and remove one Condition.",
-          "build": "Near · One · Instant · Major · Force 2",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 5,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "No roll: unmark 5 boxes, and remove all Conditions.",
-          "build": "Near · One · Instant · Scene-changing · Force 2",
-          "adds": "+ Scene-changing"
-        }
-      ]
-    },
-    {
-      "id": "lesser-restoration",
-      "name": "Lesser Restoration",
-      "sources_text": "Divine, Nature, Spirit",
-      "effect_text": "Healing",
-      "reskin": "antidote",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Also remove Blinded, Deafened, Slowed or one level of Weakened, or cure an ordinary disease."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Remove Bleeding or Poisoned.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Also remove Blinded, Deafened, Slowed or one level of Weakened, or cure an ordinary disease.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "As Rank 2, at range.",
-          "build": "Far · One · Instant · Major",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Up to six people.",
-          "build": "Far · Several · Instant · Major",
+          "text": "End one curse on each of up to six people, or on cursed items.",
+          "build": "Near · Several · Instant · Scene-changing",
           "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Far",
+          "reach": "Touch",
           "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Each is also immune to poison for the scene.",
-          "build": "Far · Several · the scene · Major",
-          "adds": "+ the scene"
+          "duration": "Instant",
+          "text": "End two curses on each. With GM approval, also remove one stage of Doom or another Affliction.",
+          "build": "Near · Several · Instant · Scene-changing · Force 1",
+          "adds": "+ Force 1"
         }
       ]
     },
@@ -3580,82 +3610,24 @@
       ]
     },
     {
-      "id": "locate-creature",
-      "name": "Locate Creature",
-      "sources_text": "Arcane, Divine, Nature",
-      "effect_text": "",
-      "reskin": "tracker net",
+      "id": "live-wire",
+      "name": "Live Wire",
+      "analog": "Shocking Grasp",
+      "sources_text": "Arcane, Innate",
+      "effect_text": "Electric",
+      "reskin": "stun glove",
       "recipe": {
         "rank": 2,
-        "build": "Far · One · Instant",
-        "text": "Sense the direction of an object or creature you know."
+        "build": "Near · One · Instant · Major",
+        "text": "At least 2 boxes, and the target loses its next Reaction."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Near",
-          "targets": "One object",
-          "duration": "Scene",
-          "text": "Sense the direction of a known object nearby.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Sense the direction of an object or creature you know.",
-          "build": "Far · One · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 3,
-          "reach": "Sight",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Find it across a city.",
-          "build": "Distant · One · Instant",
-          "adds": "+ Distant"
-        },
-        {
-          "pl": 4,
-          "reach": "Anywhere",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Learn the direction to anyone you know, anywhere.",
-          "build": "Anywhere · One · Instant",
-          "adds": "+ Anywhere"
-        },
-        {
-          "pl": 5,
-          "reach": "Anywhere",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Follow them for the scene, and catch a glimpse of their surroundings.",
-          "build": "Anywhere · One · Instant · Major",
-          "adds": "+ Major"
-        }
-      ]
-    },
-    {
-      "id": "mage-armor",
-      "name": "Mage Armor",
-      "sources_text": "Arcane, Innate",
-      "effect_text": "Force",
-      "reskin": "smart-fabric vest",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "DR +1 for the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "DR +1 until the end of your next turn.",
+          "text": "Attack roll; at least 1 box. +2 to the roll against metal armor. On a hit the target also takes its Effect’s condition, free: Stunned, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -3663,37 +3635,37 @@
           "pl": 2,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Scene",
-          "text": "DR +1 for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
+          "duration": "Instant",
+          "text": "At least 2 boxes, and the target loses its next Reaction.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 3,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Scene",
-          "text": "DR +2 for the scene.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
+          "duration": "Instant",
+          "text": "At least 3 boxes.",
+          "build": "Near · One · Instant · Major · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "DR +2 for up to three allies.",
-          "build": "Near · Several · the scene · Major",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "The current jumps between several targets; at least 4 boxes each.",
+          "build": "Near · Several · Instant · Major · Force 1",
           "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "DR +2 for hours.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ hours"
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "At least 5 boxes each.",
+          "build": "Near · Several · Instant · Major · Force 2",
+          "adds": "+ Force 1"
         }
       ]
     },
@@ -3757,65 +3729,6 @@
       ]
     },
     {
-      "id": "mending",
-      "name": "Mending",
-      "sources_text": "Arcane, Divine, Weird Science",
-      "effect_text": "",
-      "reskin": "nano-repair",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Repair a person-sized object, or restore armor’s lost DR."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One object",
-          "duration": "Instant",
-          "text": "Repair a small break in a mundane object. Free for casters: a harmless trick.",
-          "build": "Harmless trick (free)",
-          "adds": "A harmless trick: free for casters"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One object",
-          "duration": "Instant",
-          "text": "Repair a person-sized object, or restore armor’s lost DR.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
-          "reach": "Near",
-          "targets": "One object",
-          "duration": "Instant",
-          "text": "Repair at range, including a broken weapon or machine part.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Repair several objects, or a vehicle-sized one.",
-          "build": "Near · Several · Instant · Scene-changing",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Repair a wall, a bridge, or a broken magic item.",
-          "build": "Far · Several · Instant · Scene-changing",
-          "adds": "+ Far"
-        }
-      ]
-    },
-    {
       "id": "message",
       "name": "Message",
       "sources_text": "Arcane, Psionic, Spirit",
@@ -3871,124 +3784,6 @@
           "text": "Send it to several people you know, and they can answer.",
           "build": "Anywhere · Several · Instant",
           "adds": "+ Several"
-        }
-      ]
-    },
-    {
-      "id": "meteor-storm",
-      "name": "Meteor Storm",
-      "sources_text": "Arcane, Divine",
-      "effect_text": "Fire or Force",
-      "reskin": "orbital strike",
-      "recipe": {
-        "rank": 3,
-        "build": "Far · Several · Instant",
-        "text": "A cluster of stones; at least 3 boxes each."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "A single burning stone. Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning for overage rounds (Fire), or pushed 1 range band and Prone (Force).",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "A stone from high above, at long range; at least 2 boxes.",
-          "build": "Far · One · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "A cluster of stones; at least 3 boxes each.",
-          "build": "Far · Several · Instant",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 4,
-          "reach": "Sight",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Anywhere you can see; at least 4 boxes each.",
-          "build": "Distant · Several · Instant",
-          "adds": "+ Distant"
-        },
-        {
-          "pl": 5,
-          "reach": "Sight",
-          "targets": "Everyone you choose",
-          "duration": "Instant",
-          "text": "The full storm: at least 5 boxes each, and the battlefield is ruined.",
-          "build": "Distant · Everyone · Instant",
-          "adds": "+ Everyone"
-        }
-      ]
-    },
-    {
-      "id": "minor-illusion",
-      "name": "Minor Illusion",
-      "sources_text": "Arcane, Psionic",
-      "effect_text": "",
-      "reskin": "hologram, sound spoofer",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "A moving image with sound, about person-sized."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One sound or image",
-          "duration": "1 round",
-          "text": "A brief sound or a small still image. Free for casters: a harmless trick.",
-          "build": "Harmless trick (free)",
-          "adds": "A harmless trick: free for casters"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "A moving image with sound, about person-sized.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "A larger illusion, placed further away. Observe DC 10 + strength to doubt it.",
-          "build": "Far · One · the scene",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Several figures, or a whole room’s appearance. Observe DC 10 + strength to doubt it.",
-          "build": "Far · Several · the scene",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Hours",
-          "text": "Lasts for hours and reacts on its own. Observe DC 10 + strength to doubt it.",
-          "build": "Far · Several · hours",
-          "adds": "+ hours"
         }
       ]
     },
@@ -4052,15 +3847,76 @@
       ]
     },
     {
-      "id": "mirror-image",
-      "name": "Mirror Image",
-      "sources_text": "Arcane, Psionic",
+      "id": "mist",
+      "name": "Mist",
+      "analog": "Fog Cloud",
+      "sources_text": "Arcane, Nature",
       "effect_text": "",
-      "reskin": "decoy projector",
+      "reskin": "smoke screen",
       "recipe": {
         "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "Two images. Each attack that misses you by 4 or less destroys one."
+        "build": "Near · Several · Instant",
+        "text": "One zone of fog until your next turn. Everyone inside is Hidden from outside."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "A puff of fog: one creature is Hidden for overage rounds.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "Area",
+          "duration": "1 round",
+          "text": "One zone of fog until your next turn. Everyone inside is Hidden from outside.",
+          "build": "Near · Several · Instant",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 3,
+          "reach": "Near",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "The fog lasts the scene.",
+          "build": "Near · Several · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "Place it at longer range; you can move it one band each round, or make it choking.",
+          "build": "Far · Several · the scene",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Hours",
+          "text": "Two zones of fog for hours.",
+          "build": "Far · Several · hours",
+          "adds": "+ hours"
+        }
+      ]
+    },
+    {
+      "id": "mistform",
+      "name": "Mistform",
+      "analog": "Gaseous Form",
+      "sources_text": "Arcane, Innate, Weird Science",
+      "effect_text": "",
+      "reskin": "phase suit",
+      "recipe": {
+        "rank": 3,
+        "build": "Near · One · the scene · Major",
+        "text": "The classic form: mist for the scene. You can’t attack or cast, and you can seep through cracks."
       },
       "steps": [
         {
@@ -4068,7 +3924,7 @@
           "reach": "Self",
           "targets": "You",
           "duration": "1 round",
-          "text": "A blur of you: attackers take −1 until the end of your next turn.",
+          "text": "Your body thins: ignore Restrained and squeeze through a tight gap.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -4076,95 +3932,36 @@
           "pl": 2,
           "reach": "Self",
           "targets": "You",
-          "duration": "Scene",
-          "text": "Two images. Each attack that misses you by 4 or less destroys one.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Scene",
-          "text": "Three images, and attackers take −2 while any remain.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "Give two images each to up to three allies.",
-          "build": "Near · Several · the scene · Major",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "Images are back to full at the start of each of your turns, once per scene.",
-          "build": "Near · Several · the scene · Scene-changing",
-          "adds": "+ Scene-changing"
-        }
-      ]
-    },
-    {
-      "id": "misty-step",
-      "name": "Misty Step",
-      "sources_text": "Arcane, Psionic, Innate",
-      "effect_text": "",
-      "reskin": "blink belt",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Blink to any spot in Near range as a free action."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Instant",
-          "text": "Move within your zone as a free action, leaving a Contested Zone without penalty.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Instant",
-          "text": "Blink to any spot in Near range as a free action.",
+          "duration": "1 round",
+          "text": "You become mist until the end of your next turn: Physical attacks do half damage.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
         {
           "pl": 3,
-          "reach": "Far",
-          "targets": "You",
-          "duration": "Instant",
-          "text": "Blink to any spot in Far range you can see.",
-          "build": "Far · One · Instant · Major",
-          "adds": "+ Far"
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "The classic form: mist for the scene. You can’t attack or cast, and you can seep through cracks.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ the scene"
         },
         {
           "pl": 4,
-          "reach": "Far",
+          "reach": "Touch",
           "targets": "Up to 3",
-          "duration": "Instant",
-          "text": "Take two others with you.",
-          "build": "Far · Several · Instant · Major",
+          "duration": "Scene",
+          "text": "Up to three people.",
+          "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Far",
+          "reach": "Touch",
           "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Take the whole party.",
-          "build": "Far · Several · Instant · Scene-changing",
+          "duration": "Scene",
+          "text": "Up to six people, and you can speak and cast while mist.",
+          "build": "Near · Several · the scene · Scene-changing",
           "adds": "+ Scene-changing"
         }
       ]
@@ -4406,120 +4203,182 @@
       ]
     },
     {
-      "id": "plane-shift",
-      "name": "Plane Shift",
-      "sources_text": "Arcane, Divine, Spirit",
-      "effect_text": "",
-      "reskin": "dimensional drive",
+      "id": "phantom-blade",
+      "name": "Phantom Blade",
+      "analog": "Spirit Weapon",
+      "sources_text": "Divine, Spirit",
+      "effect_text": "Force or Radiant",
+      "reskin": "combat drone",
       "recipe": {
-        "rank": 4,
-        "build": "Near · Several · Instant · Scene-changing",
-        "text": "The classic Plane Shift: take your party to another world you know."
+        "rank": 3,
+        "build": "Far · One · the scene",
+        "text": "It reaches further; at least 3 boxes."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Self",
-          "targets": "You",
+          "reach": "Near",
+          "targets": "One",
           "duration": "1 round",
-          "text": "Glimpse another plane: Hidden for overage rounds, and ignore walls.",
+          "text": "A floating weapon makes one attack using your casting roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: pushed 1 range band and Prone (Force), or Exposed for overage rounds (Radiant).",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Self",
-          "targets": "You",
+          "reach": "Near",
+          "targets": "One",
           "duration": "Scene",
-          "text": "Sense the nearest thin place between worlds, and speak through it.",
+          "text": "It lasts the scene and attacks once per round as a free action; at least 2 boxes.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
         {
           "pl": 3,
-          "reach": "Touch",
+          "reach": "Far",
           "targets": "One",
           "duration": "Scene",
-          "text": "Open a brief window: you can reach or see across, but not travel.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
+          "text": "It reaches further; at least 3 boxes.",
+          "build": "Far · One · the scene",
+          "adds": "+ Far"
         },
         {
           "pl": 4,
-          "reach": "Touch",
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "At least 4 boxes.",
+          "build": "Far · One · the scene · Force 1",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 2",
+          "duration": "Scene",
+          "text": "Two weapons; at least 5 boxes each.",
+          "build": "Far · Several · the scene · Force 1",
+          "adds": "+ Several"
+        }
+      ]
+    },
+    {
+      "id": "phantom-helper",
+      "name": "Phantom Helper",
+      "analog": "Unseen Servant",
+      "sources_text": "Arcane",
+      "effect_text": "",
+      "reskin": "utility bot",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "It can carry a person-sized load."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "An invisible helper carries, cleans and fetches light objects.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "It can carry a person-sized load.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 3,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Hours",
+          "text": "Lasts for hours, and it can give a free assist (+2) once per scene.",
+          "build": "Near · One · hours",
+          "adds": "Rebuilt: Near · One · hours"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Three servants.",
+          "build": "Near · Several · hours",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Servants work far from you and can carry a person.",
+          "build": "Far · Several · hours",
+          "adds": "+ Far"
+        }
+      ]
+    },
+    {
+      "id": "pillar-of-fire",
+      "name": "Pillar of Fire",
+      "analog": "Flame Strike",
+      "sources_text": "Divine, Spirit",
+      "effect_text": "Fire or Radiant",
+      "reskin": "orbital laser",
+      "recipe": {
+        "rank": 3,
+        "build": "Far · Several · Instant",
+        "text": "A wide column; at least 3 boxes each."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "A pillar of holy fire. Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning (Fire) or Exposed (Radiant), for overage rounds.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Longer range; at least 2 boxes.",
+          "build": "Far · One · Instant",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "The classic Plane Shift: take your party to another world you know.",
-          "build": "Near · Several · Instant · Scene-changing",
-          "adds": "Rebuilt: Near · Several · Instant · Scene-changing"
+          "text": "A wide column; at least 3 boxes each.",
+          "build": "Far · Several · Instant",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "At least 4 boxes each.",
+          "build": "Far · Several · Instant · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 5,
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Opposed Morale: exile up to six unwilling enemies to another plane.",
-          "build": "Far · Several · Instant · Scene-changing",
-          "adds": "+ Far"
-        }
-      ]
-    },
-    {
-      "id": "polymorph",
-      "name": "Polymorph",
-      "sources_text": "Arcane, Nature, Weird Science",
-      "effect_text": "",
-      "reskin": "gene-splice serum",
-      "recipe": {
-        "rank": 4,
-        "build": "Near · One · the scene · Scene-changing",
-        "text": "The classic Polymorph: opposed Toughness turns an enemy into something harmless for the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "Grow claws, gills or wings: one small trait for overage rounds.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "A willing target takes one useful animal trait for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "A willing target becomes a beast, using its speed, senses and natural attacks.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "The classic Polymorph: opposed Toughness turns an enemy into something harmless for the scene.",
-          "build": "Near · One · the scene · Scene-changing",
-          "adds": "+ Scene-changing"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Hours",
-          "text": "Either form lasts for hours.",
-          "build": "Near · One · hours · Scene-changing",
-          "adds": "+ hours"
+          "text": "At least 5 boxes each.",
+          "build": "Far · Several · Instant · Force 2",
+          "adds": "+ Force 1"
         }
       ]
     },
@@ -4583,61 +4442,62 @@
       ]
     },
     {
-      "id": "protection-from-evil",
-      "name": "Protection from Evil",
-      "sources_text": "Divine, Arcane, Spirit",
+      "id": "provision",
+      "name": "Provision",
+      "analog": "Create Food and Water",
+      "sources_text": "Divine, Nature, Weird Science",
       "effect_text": "",
-      "reskin": "warding field",
+      "reskin": "matter printer",
       "recipe": {
         "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "+2 to Deflect against one kind of foe you name: undead, fiends, or similar, for the scene."
+        "build": "Near · Several · Instant",
+        "text": "Feed up to six people for a day."
       },
       "steps": [
         {
           "pl": 1,
           "reach": "Touch",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "+2 to Deflect against one kind of foe you name: undead, fiends, or similar.",
+          "targets": "One meal",
+          "duration": "Scene",
+          "text": "Purify or conjure one meal and a drink.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
+          "reach": "Near",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Rank 1 for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
+          "text": "Feed up to six people for a day.",
+          "build": "Near · Several · Instant",
+          "adds": "+ Several"
         },
         {
           "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "The target also cannot be Charmed or controlled by those foes.",
-          "build": "Near · One · the scene · Major",
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Also purify a well or a wagon of supplies.",
+          "build": "Near · Several · Instant · Major",
           "adds": "+ Major"
         },
         {
           "pl": 4,
           "reach": "Near",
           "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "A circle protects everyone inside it.",
-          "build": "Near · Several · the scene · Major",
-          "adds": "+ Several"
+          "duration": "Instant",
+          "text": "The food is rich: each person also unmarks 1 box.",
+          "build": "Near · Several · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
         },
         {
           "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Hours",
-          "text": "The circle lasts for hours, and those foes cannot enter it.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ hours"
+          "reach": "Far",
+          "targets": "Everyone you choose",
+          "duration": "Instant",
+          "text": "Feed a whole village.",
+          "build": "Far · Everyone · Instant · Major",
+          "adds": "Rebuilt: Far · Everyone · Instant · Major"
         }
       ]
     },
@@ -4760,23 +4620,24 @@
       ]
     },
     {
-      "id": "raise-the-dead",
-      "name": "Raise the Dead",
+      "id": "refuge",
+      "name": "Refuge",
+      "analog": "Sanctuary",
       "sources_text": "Divine, Spirit",
       "effect_text": "",
-      "reskin": "full neural restore",
+      "reskin": "non-combatant beacon",
       "recipe": {
-        "rank": 3,
-        "build": "Near · One · Instant · Scene-changing",
-        "text": "Call back someone who died within the last round. They gain a Soul Scar."
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "Lasts the scene."
       },
       "steps": [
         {
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Instant",
-          "text": "A dying target stops dying.",
+          "duration": "1 round",
+          "text": "Attackers must pass Morale DC 10 + strength to target the protected one. Ends if the target attacks.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -4784,117 +4645,119 @@
           "pl": 2,
           "reach": "Touch",
           "targets": "One",
+          "duration": "Scene",
+          "text": "Lasts the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Morale DC 10 + strength, cast at range.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "Up to 3",
+          "duration": "Scene",
+          "text": "Protects up to three people.",
+          "build": "Near · Several · the scene · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "Morale DC 10 + strength, and up to six people.",
+          "build": "Near · Several · the scene · Scene-changing",
+          "adds": "+ Scene-changing"
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "name": "Repair",
+      "analog": "Mending",
+      "sources_text": "Arcane, Divine, Weird Science",
+      "effect_text": "",
+      "reskin": "nano-repair",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "Repair a person-sized object, or restore armor’s lost DR."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One object",
           "duration": "Instant",
-          "text": "A Broken target can act again, Weakened until a Full Rest.",
+          "text": "Repair a small break in a mundane object. Free for casters: a harmless trick.",
+          "build": "Harmless trick (free)",
+          "adds": "A harmless trick: free for casters"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One object",
+          "duration": "Instant",
+          "text": "Repair a person-sized object, or restore armor’s lost DR.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
         {
           "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
+          "reach": "Near",
+          "targets": "One object",
           "duration": "Instant",
-          "text": "Call back someone who died within the last round. They gain a Soul Scar.",
+          "text": "Repair at range, including a broken weapon or machine part.",
           "build": "Near · One · Instant · Scene-changing",
           "adds": "+ Scene-changing"
         },
         {
           "pl": 4,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Someone who died within the scene. They gain a Soul Scar.",
-          "build": "Near · One · the scene · Scene-changing",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 5,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Hours",
-          "text": "With GM approval: someone who died within hours. They gain a Soul Scar.",
-          "build": "Near · One · hours · Scene-changing",
-          "adds": "+ hours"
-        }
-      ]
-    },
-    {
-      "id": "ray-of-frost",
-      "name": "Ray of Frost",
-      "sources_text": "Arcane, Nature",
-      "effect_text": "Cold",
-      "reskin": "cryo beam",
-      "recipe": {
-        "rank": 2,
-        "build": "Far · One · Instant",
-        "text": "Longer range; at least 2 boxes."
-      },
-      "steps": [
-        {
-          "pl": 1,
           "reach": "Near",
-          "targets": "One",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Slowed, for overage rounds.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Longer range; at least 2 boxes.",
-          "build": "Far · One · Instant",
-          "adds": "+ Far"
-        },
-        {
-          "pl": 3,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "At least 3 boxes.",
-          "build": "Far · One · Instant · Force 1",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "At least 4 boxes, and the target loses its Reactions for overage rounds.",
-          "build": "Far · One · Instant · Major · Force 1",
-          "adds": "+ Major"
+          "text": "Repair several objects, or a vehicle-sized one.",
+          "build": "Near · Several · Instant · Scene-changing",
+          "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Rank 4 against several targets; at least 5 boxes each.",
-          "build": "Far · Several · Instant · Major · Force 1",
-          "adds": "+ Several"
+          "text": "Repair a wall, a bridge, or a broken magic item.",
+          "build": "Far · Several · Instant · Scene-changing",
+          "adds": "+ Far"
         }
       ]
     },
     {
-      "id": "remove-curse",
-      "name": "Remove Curse",
-      "sources_text": "Divine, Arcane, Spirit",
+      "id": "reshape",
+      "name": "Reshape",
+      "analog": "Polymorph",
+      "sources_text": "Arcane, Nature, Weird Science",
       "effect_text": "",
-      "reskin": "system purge",
+      "reskin": "gene-splice serum",
       "recipe": {
-        "rank": 3,
-        "build": "Near · One · Instant · Scene-changing",
-        "text": "The classic Remove Curse: end one curse. Opposed against its caster if they live."
+        "rank": 4,
+        "build": "Near · One · the scene · Scene-changing",
+        "text": "The usual form: opposed Toughness turns an enemy into something harmless for the scene."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Learn if the target is cursed, and how, and lessen a curse’s penalty by 1 until your next turn.",
+          "reach": "Self",
+          "targets": "You",
+          "duration": "1 round",
+          "text": "Grow claws, gills or wings: one small trait for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -4903,7 +4766,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "Suppress one curse for the scene.",
+          "text": "A willing target takes one useful animal trait for the scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
@@ -4911,49 +4774,50 @@
           "pl": 3,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Instant",
-          "text": "The classic Remove Curse: end one curse. Opposed against its caster if they live.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "Rebuilt: Near · One · Instant · Scene-changing"
+          "duration": "Scene",
+          "text": "A willing target becomes a beast, using its speed, senses and natural attacks.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 4,
-          "reach": "Touch",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "End one curse on each of up to six people, or on cursed items.",
-          "build": "Near · Several · Instant · Scene-changing",
-          "adds": "+ Several"
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "The usual form: opposed Toughness turns an enemy into something harmless for the scene.",
+          "build": "Near · One · the scene · Scene-changing",
+          "adds": "+ Scene-changing"
         },
         {
           "pl": 5,
-          "reach": "Touch",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "End two curses on each. With GM approval, also remove one stage of Doom or another Affliction.",
-          "build": "Near · Several · Instant · Scene-changing · Force 1",
-          "adds": "+ Force 1"
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Hours",
+          "text": "Either form lasts for hours.",
+          "build": "Near · One · hours · Scene-changing",
+          "adds": "+ hours"
         }
       ]
     },
     {
-      "id": "resist-elements",
-      "name": "Resist Elements",
-      "sources_text": "Divine, Nature, Arcane",
-      "effect_text": "",
-      "reskin": "environment suit",
+      "id": "restore",
+      "name": "Restore",
+      "analog": "Greater Restoration",
+      "sources_text": "Divine, Spirit",
+      "effect_text": "Healing",
+      "reskin": "clinical regen tank",
       "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "DR 2 against one Effect type: Fire, Cold, Electric, Acid or Sonic."
+        "rank": 3,
+        "build": "Near · One · Instant · Scene-changing",
+        "text": "Also clear Drained, or end one curse."
       },
       "steps": [
         {
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Scene",
-          "text": "Comfortable in harsh heat or cold.",
+          "duration": "Instant",
+          "text": "Remove one Condition.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -4961,8 +4825,8 @@
           "pl": 2,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Scene",
-          "text": "DR 2 against one Effect type: Fire, Cold, Electric, Acid or Sonic.",
+          "duration": "Instant",
+          "text": "Remove all Conditions.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
@@ -4970,28 +4834,28 @@
           "pl": 3,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Hours",
-          "text": "Lasts for hours.",
-          "build": "Near · One · hours",
-          "adds": "Rebuilt: Near · One · hours"
+          "duration": "Instant",
+          "text": "Also clear Drained, or end one curse.",
+          "build": "Near · One · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
         },
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "One",
-          "duration": "Hours",
-          "text": "DR 4 against that type.",
-          "build": "Near · One · hours · Major",
-          "adds": "+ Major"
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "As Rank 3 for up to six people.",
+          "build": "Near · Several · Instant · Scene-changing",
+          "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Touch",
+          "reach": "Far",
           "targets": "Up to 6",
-          "duration": "Hours",
-          "text": "Protects the whole party.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ Several"
+          "duration": "Instant",
+          "text": "As Rank 4, at range.",
+          "build": "Far · Several · Instant · Scene-changing",
+          "adds": "+ Far"
         }
       ]
     },
@@ -5055,67 +4919,9 @@
       ]
     },
     {
-      "id": "sanctuary",
-      "name": "Sanctuary",
-      "sources_text": "Divine, Spirit",
-      "effect_text": "",
-      "reskin": "non-combatant beacon",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "Lasts the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "Attackers must pass Morale DC 10 + strength to target the protected one. Ends if the target attacks.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Lasts the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Morale DC 10 + strength, cast at range.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "Protects up to three people.",
-          "build": "Near · Several · the scene · Major",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Morale DC 10 + strength, and up to six people.",
-          "build": "Near · Several · the scene · Scene-changing",
-          "adds": "+ Scene-changing"
-        }
-      ]
-    },
-    {
-      "id": "scorching-ray",
-      "name": "Scorching Ray",
+      "id": "searing-rays",
+      "name": "Searing Rays",
+      "analog": "Scorching Ray",
       "sources_text": "Arcane, Innate",
       "effect_text": "Fire",
       "reskin": "burst laser",
@@ -5173,179 +4979,182 @@
       ]
     },
     {
-      "id": "see-invisibility",
-      "name": "See Invisibility",
+      "id": "seek",
+      "name": "Seek",
+      "analog": "Locate Creature",
+      "sources_text": "Arcane, Divine, Nature",
+      "effect_text": "",
+      "reskin": "tracker net",
+      "recipe": {
+        "rank": 2,
+        "build": "Far · One · Instant",
+        "text": "Sense the direction of an object or creature you know."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One object",
+          "duration": "Scene",
+          "text": "Sense the direction of a known object nearby.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Sense the direction of an object or creature you know.",
+          "build": "Far · One · Instant",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 3,
+          "reach": "Sight",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Find it across a city.",
+          "build": "Distant · One · Instant",
+          "adds": "+ Distant"
+        },
+        {
+          "pl": 4,
+          "reach": "Anywhere",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Learn the direction to anyone you know, anywhere.",
+          "build": "Anywhere · One · Instant",
+          "adds": "+ Anywhere"
+        },
+        {
+          "pl": 5,
+          "reach": "Anywhere",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Follow them for the scene, and catch a glimpse of their surroundings.",
+          "build": "Anywhere · One · Instant · Major",
+          "adds": "+ Major"
+        }
+      ]
+    },
+    {
+      "id": "sense-magic",
+      "name": "Sense Magic",
+      "analog": "Detect Magic",
       "sources_text": "Arcane, Divine, Psionic",
       "effect_text": "",
-      "reskin": "thermal goggles",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "See Hidden creatures for the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "Ignore Hidden for one attack or Observe roll.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "Scene",
-          "text": "See Hidden creatures for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Grant it to someone else, and see through illusions on a successful Observe.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "Up to three people.",
-          "build": "Near · Several · the scene · Major",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "Everyone in the party, and Hidden creatures nearby are revealed to all.",
-          "build": "Near · Several · the scene · Scene-changing",
-          "adds": "+ Scene-changing"
-        }
-      ]
-    },
-    {
-      "id": "shield-of-faith",
-      "name": "Shield of Faith",
-      "sources_text": "Divine, Spirit",
-      "effect_text": "Radiant",
-      "reskin": "kinetic barrier",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "+1 Deflect for the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "+1 Deflect until the end of the target’s next turn.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "+1 Deflect for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "+2 Deflect for the scene, at range.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "+2 Deflect for up to three allies.",
-          "build": "Near · Several · the scene · Major",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "+3 Deflect for up to six allies.",
-          "build": "Near · Several · the scene · Scene-changing",
-          "adds": "+ Scene-changing"
-        }
-      ]
-    },
-    {
-      "id": "shocking-grasp",
-      "name": "Shocking Grasp",
-      "sources_text": "Arcane, Innate",
-      "effect_text": "Electric",
-      "reskin": "stun glove",
+      "reskin": "energy scanner",
       "recipe": {
         "rank": 2,
         "build": "Near · One · Instant · Major",
-        "text": "At least 2 boxes, and the target loses its next Reaction."
+        "text": "Keep sensing for the scene, and see which things are magical."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
+          "reach": "Near",
+          "targets": "Area",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box. +2 to the roll against metal armor. On a hit the target also takes its Effect’s condition, free: Stunned, for overage rounds.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
+          "text": "Learn whether magic is present nearby. Free for casters: a harmless trick.",
+          "build": "Harmless trick (free)",
+          "adds": "A harmless trick: free for casters"
         },
         {
           "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "At least 2 boxes, and the target loses its next Reaction.",
+          "reach": "Near",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "Keep sensing for the scene, and see which things are magical.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
         {
           "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "At least 3 boxes.",
-          "build": "Near · One · Instant · Major · Force 1",
-          "adds": "+ Force 1"
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "Sense at longer range and through thin walls.",
+          "build": "Far · One · Instant · Major",
+          "adds": "+ Far"
         },
         {
           "pl": 4,
-          "reach": "Touch",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "The current jumps between several targets; at least 4 boxes each.",
-          "build": "Near · Several · Instant · Major · Force 1",
-          "adds": "+ Several"
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "Also learn each source’s Effect type and rough strength.",
+          "build": "Far · One · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
         },
         {
           "pl": 5,
-          "reach": "Touch",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "At least 5 boxes each.",
-          "build": "Near · Several · Instant · Major · Force 2",
-          "adds": "+ Force 1"
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Hours",
+          "text": "Sense for hours, and learn what one item or spell you study does.",
+          "build": "Far · One · hours · Major",
+          "adds": "Rebuilt: Far · One · hours · Major"
+        }
+      ]
+    },
+    {
+      "id": "sense-malice",
+      "name": "Sense Malice",
+      "analog": "Detect Evil",
+      "sources_text": "Divine, Spirit",
+      "effect_text": "",
+      "reskin": "threat scanner",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "Keep sensing for the scene, and tell which it is."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "Area",
+          "duration": "1 round",
+          "text": "Sense whether evil, undead or poison is nearby. Free for casters: a harmless trick.",
+          "build": "Harmless trick (free)",
+          "adds": "A harmless trick: free for casters"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "Keep sensing for the scene, and tell which it is.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "Sense at longer range, through thin walls.",
+          "build": "Far · One · Instant · Major",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Scene",
+          "text": "Pinpoint each source, and learn its rough strength.",
+          "build": "Far · One · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Area",
+          "duration": "Hours",
+          "text": "Sense for hours, and see disguised evil for what it is.",
+          "build": "Far · One · hours · Major",
+          "adds": "Rebuilt: Far · One · hours · Major"
         }
       ]
     },
@@ -5527,15 +5336,16 @@
       ]
     },
     {
-      "id": "speak-with-animals",
-      "name": "Speak with Animals",
-      "sources_text": "Nature, Spirit, Innate",
-      "effect_text": "",
-      "reskin": "bio-translator",
+      "id": "soothe",
+      "name": "Soothe",
+      "analog": "Calm Emotions",
+      "sources_text": "Divine, Psionic, Spirit",
+      "effect_text": "Psychic",
+      "reskin": "sedative mist",
       "recipe": {
         "rank": 2,
         "build": "Near · One · the scene",
-        "text": "Talk with one animal for the scene."
+        "text": "They stay calm for the scene."
       },
       "steps": [
         {
@@ -5543,7 +5353,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "1 round",
-          "text": "Understand one animal’s mood and simple intent.",
+          "text": "Opposed Morale. Remove Frightened or anger from one person for a moment.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -5552,7 +5362,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Scene",
-          "text": "Talk with one animal for the scene.",
+          "text": "They stay calm for the scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
@@ -5561,263 +5371,147 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Talk with several animals, and ask them for a small favor.",
+          "text": "Calm a whole group. Attacking them ends it.",
           "build": "Near · Several · the scene",
           "adds": "+ Several"
         },
         {
           "pl": 4,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "Up to 6",
-          "duration": "Hours",
-          "text": "Talk for hours, and call nearby animals to you.",
-          "build": "Near · Several · hours",
-          "adds": "+ hours"
+          "duration": "Scene",
+          "text": "Works at range, and calm targets won’t start a fight.",
+          "build": "Far · Several · the scene",
+          "adds": "+ Far"
         },
         {
           "pl": 5,
           "reach": "Far",
-          "targets": "Up to 6",
-          "duration": "Hours",
-          "text": "Also talk with plants and fungi, and animals will fight for you once.",
-          "build": "Far · Several · hours",
-          "adds": "+ Far"
+          "targets": "Everyone you choose",
+          "duration": "Scene",
+          "text": "Calm an entire crowd or riot.",
+          "build": "Far · Everyone · the scene",
+          "adds": "+ Everyone"
         }
       ]
     },
     {
-      "id": "speak-with-dead",
-      "name": "Speak with Dead",
-      "sources_text": "Divine, Spirit, Demonic",
-      "effect_text": "",
-      "reskin": "memory extraction",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "Ask one question; it may answer truly or evade."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One corpse",
-          "duration": "1 round",
-          "text": "Sense how it died and its final emotion.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One corpse",
-          "duration": "Scene",
-          "text": "Ask one question; it may answer truly or evade.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One corpse",
-          "duration": "Scene",
-          "text": "Ask three questions.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "One corpse",
-          "duration": "Scene",
-          "text": "Ask five questions; even a skull or fragment will do.",
-          "build": "Near · One · the scene · Scene-changing",
-          "adds": "+ Scene-changing"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "One corpse",
-          "duration": "Hours",
-          "text": "Talk freely, and it can’t refuse to answer.",
-          "build": "Near · One · hours · Scene-changing",
-          "adds": "+ hours"
-        }
-      ]
-    },
-    {
-      "id": "spider-climb",
-      "name": "Spider Climb",
-      "sources_text": "Arcane, Nature",
-      "effect_text": "",
-      "reskin": "gecko gloves",
-      "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "Climb walls and ceilings for the scene."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "The target climbs a sheer wall this round without a roll.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "Climb walls and ceilings for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Hours",
-          "text": "Lasts for hours.",
-          "build": "Near · One · hours",
-          "adds": "+ hours"
-        },
-        {
-          "pl": 4,
-          "reach": "Touch",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "Up to three people.",
-          "build": "Near · Several · hours",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 5,
-          "reach": "Touch",
-          "targets": "Up to 6",
-          "duration": "Hours",
-          "text": "The whole party.",
-          "build": "Near · Several · hours · Major",
-          "adds": "+ Major"
-        }
-      ]
-    },
-    {
-      "id": "spirit-weapon",
-      "name": "Spirit Weapon",
-      "sources_text": "Divine, Spirit",
-      "effect_text": "Force or Radiant",
-      "reskin": "combat drone",
+      "id": "starfall",
+      "name": "Starfall",
+      "analog": "Meteor Storm",
+      "sources_text": "Arcane, Divine",
+      "effect_text": "Fire or Force",
+      "reskin": "orbital strike",
       "recipe": {
         "rank": 3,
-        "build": "Far · One · the scene",
-        "text": "It reaches further; at least 3 boxes."
+        "build": "Far · Several · Instant",
+        "text": "A cluster of stones; at least 3 boxes each."
       },
       "steps": [
         {
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
-          "text": "A floating weapon makes one attack using your casting roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: pushed 1 range band and Prone (Force), or Exposed for overage rounds (Radiant).",
+          "duration": "Instant",
+          "text": "A single burning stone. Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning for overage rounds (Fire), or pushed 1 range band and Prone (Force).",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "One",
-          "duration": "Scene",
-          "text": "It lasts the scene and attacks once per round as a free action; at least 2 boxes.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
+          "duration": "Instant",
+          "text": "A stone from high above, at long range; at least 2 boxes.",
+          "build": "Far · One · Instant",
+          "adds": "+ Far"
         },
         {
           "pl": 3,
           "reach": "Far",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "It reaches further; at least 3 boxes.",
-          "build": "Far · One · the scene",
-          "adds": "+ Far"
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "A cluster of stones; at least 3 boxes each.",
+          "build": "Far · Several · Instant",
+          "adds": "+ Several"
         },
         {
           "pl": 4,
-          "reach": "Far",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "At least 4 boxes.",
-          "build": "Far · One · the scene · Force 1",
-          "adds": "+ Force 1"
+          "reach": "Sight",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Anywhere you can see; at least 4 boxes each.",
+          "build": "Distant · Several · Instant",
+          "adds": "+ Distant"
         },
         {
           "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 2",
-          "duration": "Scene",
-          "text": "Two weapons; at least 5 boxes each.",
-          "build": "Far · Several · the scene · Force 1",
-          "adds": "+ Several"
+          "reach": "Sight",
+          "targets": "Everyone you choose",
+          "duration": "Instant",
+          "text": "The full storm: at least 5 boxes each, and the battlefield is ruined.",
+          "build": "Distant · Everyone · Instant",
+          "adds": "+ Everyone"
         }
       ]
     },
     {
-      "id": "stone-skin",
-      "name": "Stone Skin",
-      "sources_text": "Spirit, Innate, Nature",
-      "effect_text": "Earth",
-      "reskin": "ablative plating",
+      "id": "storm-call",
+      "name": "Storm Call",
+      "analog": "Call Lightning",
+      "sources_text": "Spirit, Divine, Nature",
+      "effect_text": "Electric",
+      "reskin": "orbital arc",
       "recipe": {
         "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "DR +3 for the scene."
+        "build": "Far · One · Instant",
+        "text": "Indoors, needs a gap to the sky. At least 2 boxes."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "DR +2 until the end of your next round.",
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Needs open sky or a storm. At least 1 box.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Touch",
+          "reach": "Far",
           "targets": "One",
-          "duration": "Scene",
-          "text": "DR +3 for the scene.",
-          "build": "Near · One · the scene",
-          "adds": "+ the scene"
+          "duration": "Instant",
+          "text": "Indoors, needs a gap to the sky. At least 2 boxes.",
+          "build": "Far · One · Instant",
+          "adds": "+ Far"
         },
         {
           "pl": 3,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "DR +3, and an attacker who hits takes 1 Stamina box.",
-          "build": "Near · One · the scene · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "Up to 3",
-          "duration": "Scene",
-          "text": "DR +4 for three targets, with the same reflected damage.",
-          "build": "Near · Several · the scene · Major",
+          "duration": "Instant",
+          "text": "The storm builds, and the area becomes difficult terrain. At least 3 boxes each.",
+          "build": "Far · Several · Instant",
           "adds": "+ Several"
         },
         {
-          "pl": 5,
-          "reach": "Near",
+          "pl": 4,
+          "reach": "Sight",
           "targets": "Up to 6",
-          "duration": "Scene",
-          "text": "DR +4 for all allies in Near range, and Physical damage is halved.",
-          "build": "Near · Several · the scene · Scene-changing",
-          "adds": "+ Scene-changing"
+          "duration": "Instant",
+          "text": "Metal armor doubles the damage. At least 4 boxes each.",
+          "build": "Distant · Several · Instant",
+          "adds": "+ Distant"
+        },
+        {
+          "pl": 5,
+          "reach": "Sight",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "A continuous storm: strike again each round for the scene as a free action.",
+          "build": "Distant · Several · Instant · Major",
+          "adds": "+ Major"
         }
       ]
     },
@@ -5936,6 +5630,66 @@
           "text": "They stay for hours, or you call a powerful being who may want something in return.",
           "build": "Far · Several · hours",
           "adds": "+ hours"
+        }
+      ]
+    },
+    {
+      "id": "sure-strike",
+      "name": "Sure Strike",
+      "analog": "True Strike",
+      "sources_text": "Arcane, Psionic",
+      "effect_text": "",
+      "reskin": "targeting computer",
+      "recipe": {
+        "rank": 3,
+        "build": "Near · Several · Instant · Force 1",
+        "text": "+3 to the next attack roll for up to six allies."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "+2 to the next attack roll for you or one ally.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "+3 to that attack roll.",
+          "build": "Near · One · Instant · Force 1",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 3,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "+3 to the next attack roll for up to six allies.",
+          "build": "Near · Several · Instant · Force 1",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "+4 each.",
+          "build": "Near · Several · Instant · Force 2",
+          "adds": "+ Force 1"
+        },
+        {
+          "pl": 5,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "As Rank 4, and those attacks can only be Deflected.",
+          "build": "Near · Several · Instant · Major · Force 2",
+          "adds": "+ Major"
         }
       ]
     },
@@ -6117,8 +5871,9 @@
       ]
     },
     {
-      "id": "thunderwave",
-      "name": "Thunderwave",
+      "id": "thunderclap",
+      "name": "Thunderclap",
+      "analog": "Thunderwave",
       "sources_text": "Arcane, Nature",
       "effect_text": "Sonic",
       "reskin": "sonic cannon",
@@ -6172,65 +5927,6 @@
           "text": "At least 5 boxes each, and walls crack.",
           "build": "Far · Several · Instant · Major · Force 1",
           "adds": "+ Force 1"
-        }
-      ]
-    },
-    {
-      "id": "true-strike",
-      "name": "True Strike",
-      "sources_text": "Arcane, Psionic",
-      "effect_text": "",
-      "reskin": "targeting computer",
-      "recipe": {
-        "rank": 3,
-        "build": "Near · Several · Instant · Force 1",
-        "text": "+3 to the next attack roll for up to six allies."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "+2 to the next attack roll for you or one ally.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "+3 to that attack roll.",
-          "build": "Near · One · Instant · Force 1",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 3,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "+3 to the next attack roll for up to six allies.",
-          "build": "Near · Several · Instant · Force 1",
-          "adds": "+ Several"
-        },
-        {
-          "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "+4 each.",
-          "build": "Near · Several · Instant · Force 2",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "As Rank 4, and those attacks can only be Deflected.",
-          "build": "Near · Several · Instant · Major · Force 2",
-          "adds": "+ Major"
         }
       ]
     },
@@ -6294,6 +5990,186 @@
       ]
     },
     {
+      "id": "unbound",
+      "name": "Unbound",
+      "analog": "Freedom of Movement",
+      "sources_text": "Divine, Nature, Arcane",
+      "effect_text": "",
+      "reskin": "servo harness",
+      "recipe": {
+        "rank": 3,
+        "build": "Near · One · the scene · Major",
+        "text": "The classic form: move freely for the scene, even underwater."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "1 round",
+          "text": "Ignore difficult terrain and being Slowed until your next turn.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "Also slip Restrained, grapples and bonds.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "The classic form: move freely for the scene, even underwater.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Scene",
+          "text": "Up to three people.",
+          "build": "Near · Several · the scene · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Lasts for hours, and magic can’t hold them in place.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ hours"
+        }
+      ]
+    },
+    {
+      "id": "understanding",
+      "name": "Understanding",
+      "analog": "Comprehend Languages",
+      "sources_text": "Arcane, Divine",
+      "effect_text": "",
+      "reskin": "translator app",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "Understand any spoken or written language for the scene."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Understand one piece of writing, including magical writing. Free for casters: a harmless trick.",
+          "build": "Harmless trick (free)",
+          "adds": "A harmless trick: free for casters"
+        },
+        {
+          "pl": 2,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Understand any spoken or written language for the scene.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 3,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Hours",
+          "text": "Understand all languages for hours.",
+          "build": "Near · One · hours",
+          "adds": "Rebuilt: Near · One · hours"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Grant it to up to three allies, who can also be understood.",
+          "build": "Near · Several · hours",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Hours",
+          "text": "Your whole party speaks and reads every language, including codes.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ Major"
+        }
+      ]
+    },
+    {
+      "id": "unravel",
+      "name": "Unravel",
+      "analog": "Dispel Magic",
+      "sources_text": "Arcane, Divine, Psionic",
+      "effect_text": "",
+      "reskin": "signal jammer",
+      "recipe": {
+        "rank": 3,
+        "build": "Far · One · Instant · Major",
+        "text": "The usual form: end a spell of Rank 3 or lower, at range."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Opposed casting roll. End one Rank 1 spell on a touched target.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "End a spell of Rank 2 or lower.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 3,
+          "reach": "Far",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "The usual form: end a spell of Rank 3 or lower, at range.",
+          "build": "Far · One · Instant · Major",
+          "adds": "+ Far"
+        },
+        {
+          "pl": 4,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "End one spell of Rank 4 or lower on each of several targets.",
+          "build": "Far · Several · Instant · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "End a spell of any level; a magic item you hit is suppressed for the scene.",
+          "build": "Far · Several · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
+        }
+      ]
+    },
+    {
       "id": "unseen-hand",
       "name": "Unseen Hand",
       "sources_text": "Arcane, Psionic",
@@ -6353,120 +6229,62 @@
       ]
     },
     {
-      "id": "unseen-servant",
-      "name": "Unseen Servant",
-      "sources_text": "Arcane",
+      "id": "unveil",
+      "name": "Unveil",
+      "analog": "See Invisibility",
+      "sources_text": "Arcane, Divine, Psionic",
       "effect_text": "",
-      "reskin": "utility bot",
+      "reskin": "thermal goggles",
       "recipe": {
         "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "It can carry a person-sized load."
+        "build": "Near · One · the scene",
+        "text": "See Hidden creatures for the scene."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Scene",
-          "text": "An invisible helper carries, cleans and fetches light objects.",
+          "reach": "Self",
+          "targets": "You",
+          "duration": "1 round",
+          "text": "Ignore Hidden for one attack or Observe roll.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Near",
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "See Hidden creatures for the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "It can carry a person-sized load.",
-          "build": "Near · One · Instant · Major",
+          "text": "Grant it to someone else, and see through illusions on a successful Observe.",
+          "build": "Near · One · the scene · Major",
           "adds": "+ Major"
         },
         {
-          "pl": 3,
-          "reach": "Near",
-          "targets": "One",
-          "duration": "Hours",
-          "text": "Lasts for hours, and it can give a free assist (+2) once per scene.",
-          "build": "Near · One · hours",
-          "adds": "Rebuilt: Near · One · hours"
-        },
-        {
           "pl": 4,
           "reach": "Near",
           "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "Three servants.",
-          "build": "Near · Several · hours",
+          "duration": "Scene",
+          "text": "Up to three people.",
+          "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Far",
-          "targets": "Up to 3",
-          "duration": "Hours",
-          "text": "Servants work far from you and can carry a person.",
-          "build": "Far · Several · hours",
-          "adds": "+ Far"
-        }
-      ]
-    },
-    {
-      "id": "vampiric-touch",
-      "name": "Vampiric Touch",
-      "sources_text": "Arcane, Blood Magic",
-      "effect_text": "Necrotic",
-      "reskin": "bio-siphon",
-      "recipe": {
-        "rank": 3,
-        "build": "Near · One · Instant · Force 2",
-        "text": "At least 3 boxes."
-      },
-      "steps": [
-        {
-          "pl": 1,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "Attack roll; at least 1 box. You unmark 1 box. On a hit the target also takes its Effect’s condition, free: Drained 1.",
-          "build": "Near · One · Instant",
-          "adds": "Base: one target, Near, instant"
-        },
-        {
-          "pl": 2,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "At least 2 boxes. You unmark half the boxes crossed.",
-          "build": "Near · One · Instant · Force 1",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 3,
-          "reach": "Touch",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "At least 3 boxes.",
-          "build": "Near · One · Instant · Force 2",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 4,
           "reach": "Near",
-          "targets": "One",
-          "duration": "Instant",
-          "text": "At range; at least 4 boxes. You unmark all the boxes crossed.",
-          "build": "Near · One · Instant · Force 3",
-          "adds": "+ Force 1"
-        },
-        {
-          "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 2",
-          "duration": "Instant",
-          "text": "Two targets; at least 5 boxes each.",
-          "build": "Near · Several · Instant · Force 3",
-          "adds": "+ Several"
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "Everyone in the party, and Hidden creatures nearby are revealed to all.",
+          "build": "Near · Several · the scene · Scene-changing",
+          "adds": "+ Scene-changing"
         }
       ]
     },
@@ -6589,6 +6407,66 @@
       ]
     },
     {
+      "id": "wall-crawl",
+      "name": "Wall Crawl",
+      "analog": "Spider Climb",
+      "sources_text": "Arcane, Nature",
+      "effect_text": "",
+      "reskin": "gecko gloves",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "Climb walls and ceilings for the scene."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "1 round",
+          "text": "The target climbs a sheer wall this round without a roll.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Climb walls and ceilings for the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Hours",
+          "text": "Lasts for hours.",
+          "build": "Near · One · hours",
+          "adds": "+ hours"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "Up to three people.",
+          "build": "Near · Several · hours",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Touch",
+          "targets": "Up to 6",
+          "duration": "Hours",
+          "text": "The whole party.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ Major"
+        }
+      ]
+    },
+    {
       "id": "wall-of-fire",
       "name": "Wall of Fire",
       "sources_text": "Arcane, Nature, Divine",
@@ -6648,15 +6526,16 @@
       ]
     },
     {
-      "id": "water-breathing",
-      "name": "Water Breathing",
-      "sources_text": "Arcane, Nature, Divine",
-      "effect_text": "Water",
-      "reskin": "rebreather",
+      "id": "warding-circle",
+      "name": "Warding Circle",
+      "analog": "Protection from Evil",
+      "sources_text": "Divine, Arcane, Spirit",
+      "effect_text": "",
+      "reskin": "warding field",
       "recipe": {
         "rank": 2,
         "build": "Near · One · the scene",
-        "text": "Breathe water and foul air for the scene."
+        "text": "+2 to Deflect against one kind of foe you name: undead, fiends, or similar, for the scene."
       },
       "steps": [
         {
@@ -6664,7 +6543,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "1 round",
-          "text": "Hold your breath without limit for a round: ignore drowning and choking.",
+          "text": "+2 to Deflect against one kind of foe you name: undead, fiends, or similar.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -6673,9 +6552,129 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "Breathe water and foul air for the scene.",
+          "text": "As Rank 1 for the scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "The target also cannot be Charmed or controlled by those foes.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 4,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "A circle protects everyone inside it.",
+          "build": "Near · Several · the scene · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Near",
+          "targets": "Up to 6",
+          "duration": "Hours",
+          "text": "The circle lasts for hours, and those foes cannot enter it.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ hours"
+        }
+      ]
+    },
+    {
+      "id": "warding-skin",
+      "name": "Warding Skin",
+      "analog": "Mage Armor",
+      "sources_text": "Arcane, Innate",
+      "effect_text": "Force",
+      "reskin": "smart-fabric vest",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · the scene",
+        "text": "DR +1 for the scene."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "1 round",
+          "text": "DR +1 until the end of your next turn.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "DR +1 for the scene.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "DR +2 for the scene.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Scene",
+          "text": "DR +2 for up to three allies.",
+          "build": "Near · Several · the scene · Major",
+          "adds": "+ Several"
+        },
+        {
+          "pl": 5,
+          "reach": "Touch",
+          "targets": "Up to 3",
+          "duration": "Hours",
+          "text": "DR +2 for hours.",
+          "build": "Near · Several · hours · Major",
+          "adds": "+ hours"
+        }
+      ]
+    },
+    {
+      "id": "weather-ward",
+      "name": "Weather Ward",
+      "analog": "Resist Elements",
+      "sources_text": "Divine, Nature, Arcane",
+      "effect_text": "",
+      "reskin": "environment suit",
+      "recipe": {
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "DR 2 against one Effect type: Fire, Cold, Electric, Acid or Sonic."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Comfortable in harsh heat or cold.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "DR 2 against one Effect type: Fire, Cold, Electric, Acid or Sonic.",
+          "build": "Near · One · Instant · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 3,
@@ -6684,25 +6683,25 @@
           "duration": "Hours",
           "text": "Lasts for hours.",
           "build": "Near · One · hours",
-          "adds": "+ hours"
+          "adds": "Rebuilt: Near · One · hours"
         },
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "One",
           "duration": "Hours",
-          "text": "Up to three people.",
-          "build": "Near · Several · hours",
-          "adds": "+ Several"
+          "text": "DR 4 against that type.",
+          "build": "Near · One · hours · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 5,
           "reach": "Touch",
           "targets": "Up to 6",
           "duration": "Hours",
-          "text": "The whole party, and they move freely underwater.",
+          "text": "Protects the whole party.",
           "build": "Near · Several · hours · Major",
-          "adds": "+ Major"
+          "adds": "+ Several"
         }
       ]
     },
@@ -6821,6 +6820,66 @@
           "text": "With GM approval: one pool’s maximum is permanently reduced by 2.",
           "build": "Far · One · Instant · Scene-changing · Force 1",
           "adds": "+ Scene-changing"
+        }
+      ]
+    },
+    {
+      "id": "world-walk",
+      "name": "World Walk",
+      "analog": "Plane Shift",
+      "sources_text": "Arcane, Divine, Spirit",
+      "effect_text": "",
+      "reskin": "dimensional drive",
+      "recipe": {
+        "rank": 4,
+        "build": "Near · Several · Instant · Scene-changing",
+        "text": "The usual form: take your party to another world you know."
+      },
+      "steps": [
+        {
+          "pl": 1,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "1 round",
+          "text": "Glimpse another plane: Hidden for overage rounds, and ignore walls.",
+          "build": "Near · One · Instant",
+          "adds": "Base: one target, Near, instant"
+        },
+        {
+          "pl": 2,
+          "reach": "Self",
+          "targets": "You",
+          "duration": "Scene",
+          "text": "Sense the nearest thin place between worlds, and speak through it.",
+          "build": "Near · One · the scene",
+          "adds": "+ the scene"
+        },
+        {
+          "pl": 3,
+          "reach": "Touch",
+          "targets": "One",
+          "duration": "Scene",
+          "text": "Open a brief window: you can reach or see across, but not travel.",
+          "build": "Near · One · the scene · Major",
+          "adds": "+ Major"
+        },
+        {
+          "pl": 4,
+          "reach": "Touch",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "The usual form: take your party to another world you know.",
+          "build": "Near · Several · Instant · Scene-changing",
+          "adds": "Rebuilt: Near · Several · Instant · Scene-changing"
+        },
+        {
+          "pl": 5,
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Opposed Morale: exile up to six unwilling enemies to another plane.",
+          "build": "Far · Several · Instant · Scene-changing",
+          "adds": "+ Far"
         }
       ]
     }

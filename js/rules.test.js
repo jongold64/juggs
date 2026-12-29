@@ -271,6 +271,8 @@ check('Anyone with the Magic Overlay can cast', R.canCast(D, make({ base: lowMag
 check('No casting without the Magic Overlay', R.canCast(D, make({ base: { ...lowMagic, int: 4 } })), false);
 check('A made Rank 1 Touch Power is never free, even for a caster', R.madePowerSummary(D, make({ base: lowMagic, genres: ['magic'], focus: ['cast'] }), made({ reach: 'touch' })).mana, 1);
 const fireball = D.spellsById.get('fireball');
+check('D&D-named spells are renamed, with the old name as analog', [D.spellsById.has('burning-hands'), D.spellsById.get('flame-fan')?.analog, D.powers.spells.filter(s => s.analog).length], [false, 'Burning Hands', 59]);
+check('Old saves follow renamed spells', clean(D, { powers: [{ spell: 'lay-on-hands' }, { spell: 'fireball' }] }).powers.map(p => p.spell), ['healing-touch', 'fireball']);
 check('Every spell is a recipe with a By Rank ladder', D.powers.spells.every(s => s.recipe && s.recipe.rank >= 1 && s.recipe.rank <= 5 && s.steps.every(st => st.adds && st.build)), true);
 check('Fireball recipe: Far, Several, Rank 3', [fireball.recipe.rank, fireball.recipe.build, fireball.steps[3].adds], [3, 'Far · Several · Instant', '+ Force 1']);
 check('The tough-target gate is gone from spell targets', D.powers.spells.some(s => s.steps.some(st => /up to an? (Rival|Antagonist|Boss)|Minion/.test(st.targets))), false);
@@ -297,9 +299,9 @@ check('Signature DR is the tier number', [1, 5, 9, 13, 17].map(level => R.signat
 }
 const caster1 = make({ genres: ['magic'], focus: ['cast'] });
 check('A harmless trick is free for a caster', R.spellStepSummary(D, caster1, D.spellsById.get('message').steps[0]).mana, 0);
-check('Disguise Self is a free trick', R.spellStepSummary(D, caster1, D.spellsById.get('disguise-self').steps[0]).mana, 0);
+check('Borrowed Face is a free trick', R.spellStepSummary(D, caster1, D.spellsById.get('borrowed-face').steps[0]).mana, 0);
 check('Counterspell is a Power: 1 Mana', R.spellStepSummary(D, caster1, D.spellsById.get('counterspell').steps[0]).mana, 1);
-check('Guidance has an effect: 1 Mana', R.spellStepSummary(D, caster1, D.spellsById.get('guidance').steps[0]).mana, 1);
+check('Guiding Word has an effect: 1 Mana', R.spellStepSummary(D, caster1, D.spellsById.get('guiding-word').steps[0]).mana, 1);
 check('A trick costs Mana without the Magic Overlay', R.spellStepSummary(D, make(), D.spellsById.get('message').steps[0]).mana, 1);
 check('Action cap rule is stated', /more than 5 Actions/.test(D.core.action_cap_rule), true);
 check('No tier gives more than 5 Actions or Reactions', D.core.tiers.every(t => t.actions <= 5 && t.reactions <= 5), true);

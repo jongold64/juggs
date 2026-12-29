@@ -167,7 +167,7 @@ function mineCard(D, c) {
 
 function spellCard(D, c) {
   const q = view.query.trim().toLowerCase();
-  const list = D.powers.spells.filter(s => (!q || `${s.name} ${s.sources_text} ${s.effect_text}`.toLowerCase().includes(q))
+  const list = D.powers.spells.filter(s => (!q || `${s.name} ${s.analog || ''} ${s.sources_text} ${s.effect_text}`.toLowerCase().includes(q))
     && (!view.unlocked || R.spellStepsAt(D, s, c.level).length > 1));
   const held = new Set(c.powers.map(p => p.spell));
   const cards = list.map(s => {
@@ -178,13 +178,14 @@ function spellCard(D, c) {
       ${recipeLine(s)}
       ${stepTable(D, c, s)}
       ${s.reskin ? `<p class="hint">Reskin: ${esc(s.reskin)}</p>` : ''}
+      ${s.analog ? `<p class="hint">Other games call it ${esc(s.analog)}.</p>` : ''}
       ${held.has(s.id) ? '' : `<div class="rf-buttons"><button type="button" class="tiny" data-power="add-spell" data-arg="${s.id}">Add to my Powers</button></div>`}
     </details>`;
   }).join('');
   return `<section class="card wide"><h2>Spells <span class="hint">${list.length} of ${D.powers.spells.length}</span></h2>
     <p class="hint">${esc(D.powers.spell_rule)}</p>
     <div class="rf-filters">
-      <input type="search" id="spell-search" data-power-filter="query" value="${esc(view.query)}" placeholder="Search by name, Source or Effect…" aria-label="Search spells">
+      <input type="search" id="spell-search" data-power-filter="query" value="${esc(view.query)}" placeholder="Search by name (or another game's name), Source or Effect…" aria-label="Search spells">
       <label class="check"><input type="checkbox" data-power-filter="unlocked"${view.unlocked ? ' checked' : ''}> Past Rank 1 at my tier</label>
     </div>
     ${cards || '<p class="hint">No spells match.</p>'}</section>`;

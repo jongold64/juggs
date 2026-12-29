@@ -1328,3 +1328,7 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
 - **Boss balance check, done** (2026-12-29, author). With no gate, a Boss can spend a Reaction to end one condition on
   itself, at any time. Bosses have as many Reactions as Actions; Antagonists have none, so they get no shake-off. The
   GM Guide's Stunned limits stay (an opposed Toughness roll, once per scene). One price changes no NPC numbers.
+- **Spells with D&D names are renamed** (2026-12-29, author): 59 spells take Boons & Banes names (Burning Hands is
+  Flame Fan, Lay on Hands is Healing Touch, and so on); each keeps the old name as its analog ("Other games call it
+  …"). Plain words (Heal, Sleep, Haste), Boons & Banes originals and four genre staples (Fireball, Lightning Bolt,
+  Wall of Fire, Counterspell) keep their names. Old ids follow through `js/migrate.js`.

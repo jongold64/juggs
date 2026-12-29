@@ -42,6 +42,67 @@ export const ROLES = { warrior: 'striker', ascetic: 'striker', scout: 'infiltrat
 const ROLE_FEATS = { hunter: 'marked-prey', berserker: 'battle-fury', netrunner: 'net-diver', weird: 'weird-touched' };
 // Example Powers from the old Player Book list, now spells.
 const EXAMPLE_SPELLS = { mend: 'mend-wounds', 'untitled-psionic-power': 'telepathy' };
+// Spells with D&D names, renamed 2026-12-29 (the old name is kept as the spell's analog).
+const RENAMED_SPELLS = {
+  'acid-arrow': 'caustic-bolt',
+  'animate-dead': 'corpse-puppet',
+  'burning-hands': 'flame-fan',
+  'call-lightning': 'storm-call',
+  'calm-emotions': 'soothe',
+  'chain-lightning': 'arc-lightning',
+  'charm-person': 'charm',
+  'comprehend-languages': 'understanding',
+  'cone-of-cold': 'frost-breath',
+  'create-food-and-water': 'provision',
+  'death-ward': 'grave-ward',
+  'detect-evil': 'sense-malice',
+  'detect-magic': 'sense-magic',
+  'dimension-door': 'fold-space',
+  'disguise-self': 'borrowed-face',
+  'dispel-magic': 'unravel',
+  'enhance-ability': 'empower',
+  'false-life': 'borrowed-vigor',
+  'feather-fall': 'drift',
+  'fire-bolt': 'ember-shot',
+  'flame-strike': 'pillar-of-fire',
+  'fog-cloud': 'mist',
+  'freedom-of-movement': 'unbound',
+  'gaseous-form': 'mistform',
+  'greater-restoration': 'restore',
+  'guidance': 'guiding-word',
+  'gust-of-wind': 'gale',
+  'hideous-laughter': 'fit-of-laughter',
+  'lay-on-hands': 'healing-touch',
+  'lesser-restoration': 'cleanse',
+  'locate-creature': 'seek',
+  'mage-armor': 'warding-skin',
+  'mending': 'repair',
+  'meteor-storm': 'starfall',
+  'minor-illusion': 'glamour',
+  'mirror-image': 'doubles',
+  'misty-step': 'flicker',
+  'plane-shift': 'world-walk',
+  'polymorph': 'reshape',
+  'protection-from-evil': 'warding-circle',
+  'raise-the-dead': 'call-back',
+  'ray-of-frost': 'frost-lance',
+  'remove-curse': 'lift-curse',
+  'resist-elements': 'weather-ward',
+  'sanctuary': 'refuge',
+  'scorching-ray': 'searing-rays',
+  'see-invisibility': 'unveil',
+  'shield-of-faith': 'aegis',
+  'shocking-grasp': 'live-wire',
+  'speak-with-animals': 'beast-tongue',
+  'speak-with-dead': 'grave-voice',
+  'spider-climb': 'wall-crawl',
+  'spirit-weapon': 'phantom-blade',
+  'stone-skin': 'granite-skin',
+  'thunderwave': 'thunderclap',
+  'true-strike': 'sure-strike',
+  'unseen-servant': 'phantom-helper',
+  'vampiric-touch': 'draining-touch',
+  'water-breathing': 'gills' };
 const OLD_REACH = { close: 'touch', near: 'near', far: 'far', sight: 'distant', anywhere: 'anywhere' };
 const OLD_TARGETS = { single: 'one', line: 'several', cone: 'several', burst: 'several', 'multi-3': 'several', 'multi-6': 'several' };
 const OLD_DURATION = { instant: 'instant', rounds: 'scene', concentration: 'scene', minutes: 'scene', 'ten-minutes': 'hours', hours: 'hours' };
@@ -65,6 +126,7 @@ function renameSkills(list) {
 // A Power from the old point-budget builder or example list. What the new table cannot hold goes in its notes.
 function migratePower(p) {
   if (p.example) return { spell: rename(EXAMPLE_SPELLS, p.example), notes: p.notes || '' };
+  if (p.spell) return { ...p, spell: rename(RENAMED_SPELLS, p.spell) };
   if (p.range === undefined) return p;
   const conditions = (Array.isArray(p.conditions) ? p.conditions : []).map(x => rename(CONDITIONS, x));
   const old = [conditions.length ? `Conditions: ${conditions.join(', ')}` : '', p.summon ? `Summon: ${p.summon}` : '',

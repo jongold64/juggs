@@ -222,7 +222,7 @@
     "domain": "body",
     "ability": "tou",
     "effect": "DR +2 until the end of your next turn. Immune to knockback and push effects.",
-    "source": "Guardian’s Hold the Line, Stone Skin power (active), Boon Menu.",
+    "source": "Guardian’s Hold the Line, Granite Skin spell (active), Boon Menu.",
     "removed": "end of your next turn, or you move voluntarily."
   },
   {
