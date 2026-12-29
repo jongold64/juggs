@@ -582,15 +582,15 @@
       "recipe": {
         "rank": 2,
         "build": "Near · One · the scene",
-        "text": "+3 Deflect for the scene, or +2 for one ally in Near range."
+        "text": "The ward lasts the scene and stops the first strength boxes of harm, then fades."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "+2 Deflect for 1 round. Can be cast as a Reaction.",
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "Reaction: a ward on you or an ally in Near range stops strength boxes (overage + Rank) of one attack.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -599,7 +599,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Scene",
-          "text": "+3 Deflect for the scene, or +2 for one ally in Near range.",
+          "text": "The ward lasts the scene and stops the first strength boxes of harm, then fades.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
@@ -608,31 +608,28 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "+3 Deflect for all allies in Close range.",
+          "text": "Up to six allies each get the ward.",
           "build": "Near · Several · the scene",
           "adds": "+ Several"
         },
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "The target is immune to one attack of any kind.",
-          "build": "Near · One · Instant · Scene-changing · Force 1",
-          "adds": "Rebuilt: Near · One · Instant · Scene-changing · Force 1"
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "Each ward stops 1 more box.",
+          "build": "Near · Several · the scene · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 5,
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "All allies in Near range are immune to one chosen attack source for the scene.",
-          "build": "Near · Several · the scene · Scene-changing",
-          "adds": "Rebuilt: Near · Several · the scene · Scene-changing"
+          "text": "The wards also stop the Conditions those attacks would bring.",
+          "build": "Near · Several · the scene · Major · Force 1",
+          "adds": "+ Major"
         }
-      ],
-      "flags": [
-        "Step 4: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling."
       ]
     },
     {
@@ -2980,9 +2977,9 @@
       "effect_text": "Healing",
       "reskin": "clinical regen tank",
       "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Remove all Conditions."
+        "rank": 3,
+        "build": "Near · One · Instant · Scene-changing",
+        "text": "Also clear Drained, or end one curse."
       },
       "steps": [
         {
@@ -3005,7 +3002,7 @@
         },
         {
           "pl": 3,
-          "reach": "Near",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
           "text": "Also clear Drained, or end one curse.",
@@ -3014,25 +3011,22 @@
         },
         {
           "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 3",
+          "reach": "Touch",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Clear all Conditions and Injured boxes on up to three people.",
+          "text": "As Step 3 for up to six people.",
           "build": "Near · Several · Instant · Scene-changing",
           "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Up to six people, and a Broken target can act without penalty.",
-          "build": "Near · Several · Instant · Scene-changing · Force 1",
-          "adds": "+ Force 1"
+          "text": "As Step 4, at range.",
+          "build": "Far · Several · Instant · Scene-changing",
+          "adds": "+ Far"
         }
-      ],
-      "flags": [
-        "Step 5: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling."
       ]
     },
     {
@@ -3221,7 +3215,7 @@
       "recipe": {
         "rank": 4,
         "build": "Near · One · Instant · Scene-changing · Force 1",
-        "text": "The classic Heal: unmark every box in one pool up to Injured, and remove all Conditions."
+        "text": "The classic Heal: at least 4 boxes, all Conditions, and the boxes can come from Injured."
       },
       "steps": [
         {
@@ -3229,7 +3223,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Unmark 1 box and remove one minor Condition.",
+          "text": "Roll against DC 15. Unmark the overage or 1 box, whichever is higher, and remove one minor Condition.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -3238,41 +3232,37 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Unmark all Healthy boxes in one pool.",
+          "text": "Unmark the overage or 2 boxes, and remove all Conditions.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
         {
           "pl": 3,
-          "reach": "Near",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Unmark all Healthy and Hurt boxes in one pool.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
+          "text": "At least 3 boxes, and all Conditions.",
+          "build": "Near · One · Instant · Major · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
-          "reach": "Near",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "The classic Heal: unmark every box in one pool up to Injured, and remove all Conditions.",
+          "text": "The classic Heal: at least 4 boxes, all Conditions, and the boxes can come from Injured.",
           "build": "Near · One · Instant · Scene-changing · Force 1",
-          "adds": "+ Force 1"
+          "adds": "+ Scene-changing"
         },
         {
           "pl": 5,
-          "reach": "Near",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "All pools to Healthy. A Broken target can act, Weakened until a Full Rest.",
+          "text": "At least 5 boxes. A Broken target can act, Weakened until a Full Rest.",
           "build": "Near · One · Instant · Scene-changing · Force 2",
           "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 4: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling.",
-        "Step 5: 4 Ranks of effect beyond its rungs; read as Scene-changing + Force 2. Needs a ruling."
       ]
     },
     {
@@ -3406,9 +3396,9 @@
       "effect_text": "Healing",
       "reskin": "field medic",
       "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "No roll: unmark 2 boxes, or remove Poisoned or Bleeding."
+        "rank": 3,
+        "build": "Near · One · Instant · Major · Force 1",
+        "text": "No roll: unmark 3 boxes, and remove one Condition."
       },
       "steps": [
         {
@@ -3425,7 +3415,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "No roll: unmark 2 boxes, or remove Poisoned or Bleeding.",
+          "text": "No roll: unmark 2 boxes, and remove one Condition.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
@@ -3434,9 +3424,9 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "No roll: unmark 3 boxes, or remove one Condition.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
+          "text": "No roll: unmark 3 boxes, and remove one Condition.",
+          "build": "Near · One · Instant · Major · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
@@ -3444,7 +3434,7 @@
           "targets": "One",
           "duration": "Instant",
           "text": "No roll: unmark 4 boxes, and remove one Condition.",
-          "build": "Near · One · Instant · Scene-changing · Force 1",
+          "build": "Near · One · Instant · Major · Force 2",
           "adds": "+ Force 1"
         },
         {
@@ -3454,12 +3444,8 @@
           "duration": "Instant",
           "text": "No roll: unmark 5 boxes, and remove all Conditions.",
           "build": "Near · One · Instant · Scene-changing · Force 2",
-          "adds": "+ Force 1"
+          "adds": "+ Scene-changing"
         }
-      ],
-      "flags": [
-        "Step 4: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling.",
-        "Step 5: 4 Ranks of effect beyond its rungs; read as Scene-changing + Force 2. Needs a ruling."
       ]
     },
     {
@@ -3471,7 +3457,7 @@
       "recipe": {
         "rank": 2,
         "build": "Near · One · Instant · Major",
-        "text": "Also remove Blinded, Deafened, Slowed or one level of Weakened."
+        "text": "Also remove Blinded, Deafened, Slowed or one level of Weakened, or cure an ordinary disease."
       },
       "steps": [
         {
@@ -3488,40 +3474,37 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Also remove Blinded, Deafened, Slowed or one level of Weakened.",
+          "text": "Also remove Blinded, Deafened, Slowed or one level of Weakened, or cure an ordinary disease.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
         {
           "pl": 3,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "One",
           "duration": "Instant",
-          "text": "Works at range, and also cures an ordinary disease.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
+          "text": "As Step 2, at range.",
+          "build": "Far · One · Instant · Major",
+          "adds": "+ Far"
         },
         {
           "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 3",
+          "reach": "Far",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Up to three people.",
-          "build": "Near · Several · Instant · Scene-changing",
+          "text": "Up to six people.",
+          "build": "Far · Several · Instant · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "Up to 6",
-          "duration": "Instant",
-          "text": "Up to six people, and each is immune to poison for the scene.",
-          "build": "Near · Several · Instant · Scene-changing · Force 1",
-          "adds": "+ Force 1"
+          "duration": "Scene",
+          "text": "Each is also immune to poison for the scene.",
+          "build": "Far · Several · the scene · Major",
+          "adds": "+ the scene"
         }
-      ],
-      "flags": [
-        "Step 5: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling."
       ]
     },
     {
@@ -4854,9 +4837,9 @@
       "effect_text": "",
       "reskin": "full neural restore",
       "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "A Broken target can act again, Weakened until a Full Rest."
+        "rank": 3,
+        "build": "Near · One · Instant · Scene-changing",
+        "text": "Call back someone who died within the last round. They gain a Soul Scar."
       },
       "steps": [
         {
@@ -4882,7 +4865,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Call back someone who died within the last round.",
+          "text": "Call back someone who died within the last round. They gain a Soul Scar.",
           "build": "Near · One · Instant · Scene-changing",
           "adds": "+ Scene-changing"
         },
@@ -4890,25 +4873,20 @@
           "pl": 4,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Instant",
-          "text": "Call back someone who died within the last day. They gain a Soul Scar.",
-          "build": "Near · One · Instant · Scene-changing · Force 1",
-          "adds": "+ Force 1"
+          "duration": "Scene",
+          "text": "Someone who died within the scene. They gain a Soul Scar.",
+          "build": "Near · One · the scene · Scene-changing",
+          "adds": "+ the scene"
         },
         {
           "pl": 5,
           "reach": "Touch",
           "targets": "One",
-          "duration": "Permanent",
-          "text": "With GM approval, the recently dead return with a Soul Scar. Once per campaign, if ever.",
-          "build": "Near · One · Instant · Scene-changing · Force 2",
-          "adds": "+ Force 1"
+          "duration": "Hours",
+          "text": "With GM approval: someone who died within hours. They gain a Soul Scar.",
+          "build": "Near · One · hours · Scene-changing",
+          "adds": "+ hours"
         }
-      ],
-      "flags": [
-        "Step 4: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling.",
-        "Step 5 is permanent: read as Scene-changing Impact. Needs a ruling.",
-        "Step 5: 4 Ranks of effect beyond its rungs; read as Scene-changing + Force 2. Needs a ruling."
       ]
     },
     {
@@ -4991,7 +4969,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Learn if the target is cursed, and how. Lessen a curse’s penalty by 1 for the scene.",
+          "text": "Learn if the target is cursed, and how, and lessen a curse’s penalty by 1 until your next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -5015,25 +4993,22 @@
         },
         {
           "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 3",
+          "reach": "Touch",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "End a curse on up to three people, or on a cursed item.",
+          "text": "End one curse on each of up to six people, or on cursed items.",
           "build": "Near · Several · Instant · Scene-changing",
           "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Near",
+          "reach": "Touch",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "End every curse on several people, and remove one stage of Doom or another Affliction, with GM approval.",
+          "text": "End two curses on each. With GM approval, also remove one stage of Doom or another Affliction.",
           "build": "Near · Several · Instant · Scene-changing · Force 1",
           "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 5: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling."
       ]
     },
     {
@@ -6303,59 +6278,56 @@
       "effect_text": "",
       "reskin": "targeting computer",
       "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "+4 to your next attack roll."
+        "rank": 3,
+        "build": "Near · Several · Instant · Force 1",
+        "text": "+3 to the next attack roll for up to six allies."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "+2 to your next attack roll.",
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "+2 to the next attack roll for you or one ally.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Self",
-          "targets": "You",
-          "duration": "1 round",
-          "text": "+4 to your next attack roll.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
+          "reach": "Near",
+          "targets": "One",
+          "duration": "Instant",
+          "text": "+3 to that attack roll.",
+          "build": "Near · One · Instant · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 3,
           "reach": "Near",
-          "targets": "One",
-          "duration": "1 round",
-          "text": "+4 to one ally’s next attack roll, or +6 to your own.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "+3 to the next attack roll for up to six allies.",
+          "build": "Near · Several · Instant · Force 1",
+          "adds": "+ Several"
         },
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
-          "duration": "1 round",
-          "text": "+4 to the next attack roll for up to three allies.",
-          "build": "Near · Several · Instant · Scene-changing",
-          "adds": "+ Several"
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "+4 each.",
+          "build": "Near · Several · Instant · Force 2",
+          "adds": "+ Force 1"
         },
         {
           "pl": 5,
           "reach": "Near",
-          "targets": "Up to 3",
-          "duration": "1 round",
+          "targets": "Up to 6",
+          "duration": "Instant",
           "text": "As Step 4, and those attacks can only be Deflected.",
-          "build": "Near · Several · Instant · Scene-changing · Force 1",
-          "adds": "+ Force 1"
+          "build": "Near · Several · Instant · Major · Force 2",
+          "adds": "+ Major"
         }
-      ],
-      "flags": [
-        "Step 5: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling."
       ]
     },
     {
@@ -6686,7 +6658,7 @@
         {
           "pl": 3,
           "reach": "Far",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "At least 3 boxes each. Bypasses DR, and targets are Exposed.",
           "build": "Far · Several · Instant",
@@ -6698,21 +6670,18 @@
           "targets": "Up to 6",
           "duration": "Instant",
           "text": "At least 4 boxes each; Exposed; drains 1 box from each target’s highest pool.",
-          "build": "Far · Several · Instant · Force 1",
-          "adds": "+ Force 1"
+          "build": "Far · Several · Instant · Major",
+          "adds": "+ Major"
         },
         {
           "pl": 5,
-          "reach": "Sight",
-          "targets": "Everyone you choose",
-          "duration": "Permanent",
-          "text": "With GM approval: the tear widens into a lasting rift.",
-          "build": "Distant · Everyone · Instant",
-          "adds": "Rebuilt: Distant · Everyone · Instant"
+          "reach": "Far",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "At least 5 boxes each. With GM approval, the tear widens into a lasting rift.",
+          "build": "Far · Several · Instant · Scene-changing",
+          "adds": "+ Scene-changing"
         }
-      ],
-      "flags": [
-        "Step 5 is permanent: read as Scene-changing Impact. Needs a ruling."
       ]
     },
     {
@@ -6905,14 +6874,14 @@
       "effect_text": "Necrotic",
       "reskin": "radiation burst",
       "recipe": {
-        "rank": 2,
-        "build": "Near · One · Instant · Major",
-        "text": "Drained 2, at range."
+        "rank": 3,
+        "build": "Far · One · Instant · Force 1",
+        "text": "Drained 3."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Touch",
+          "reach": "Near",
           "targets": "One",
           "duration": "Instant",
           "text": "Attack roll. Drained 1, until a Full Rest.",
@@ -6921,44 +6890,40 @@
         },
         {
           "pl": 2,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "One",
           "duration": "Instant",
           "text": "Drained 2, at range.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
+          "build": "Far · One · Instant",
+          "adds": "+ Far"
         },
         {
           "pl": 3,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "One",
           "duration": "Instant",
           "text": "Drained 3.",
-          "build": "Near · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
+          "build": "Far · One · Instant · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
           "reach": "Far",
           "targets": "One",
           "duration": "Instant",
-          "text": "All pool maximums −2. Drained 3 lasts until divine healing and a Full Rest.",
-          "build": "Far · One · Instant · Scene-changing",
-          "adds": "+ Far"
+          "text": "Drained 4, lasting until divine healing and a Full Rest.",
+          "build": "Far · One · Instant · Major · Force 1",
+          "adds": "+ Major"
         },
         {
           "pl": 5,
           "reach": "Far",
           "targets": "One",
-          "duration": "Permanent",
+          "duration": "Instant",
           "text": "With GM approval: one pool’s maximum is permanently reduced by 2.",
           "build": "Far · One · Instant · Scene-changing · Force 1",
-          "adds": "+ Force 1"
+          "adds": "+ Scene-changing"
         }
-      ],
-      "flags": [
-        "Step 5 is permanent: read as Scene-changing Impact. Needs a ruling.",
-        "Step 5: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling."
       ]
     }
   ],

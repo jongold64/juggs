@@ -1293,3 +1293,13 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   - **Sunder** (Rank 2, until repaired; Combat (Melee)): on a hit, the target's armor or shield loses 1 DR until
     repaired; at strength 6+ it breaks.
   Their durations follow whatever Duration ladder is settled.
+- **Force raises the spell's number** (2026-12-29, author). One rule for every number a spell or Maneuver sets: each
+  Force rung adds +1 to boxes dealt, healed or stopped, a bonus, or a DC. Healing works like damage: unmark the
+  overage or the Rank, whichever is higher. Conditions removed come from Impact. Heal, Lay on Hands, the
+  Restorations, Remove Curse and True Strike are rebuilt on the tracks this way.
+- **Arcane Shield is a ward** (2026-12-29, author): it stops strength boxes (overage + Rank); Several and the scene
+  come from the tracks. The immunity Steps are gone.
+- **Permanent effects** (2026-12-29, author): Rank 5, Scene-changing Impact, always with GM approval (Raise the Dead,
+  Wither, Void Tear). Raise the Dead's "died within" window uses the Duration ladder: within a round (Rank 3), the
+  scene (Rank 4), hours (Rank 5). A day would be Rank 6, so it is out of reach.
+- **Counterspell**: open. The author wants it to depend on the Rank each side uses; options under discussion.
