@@ -1274,7 +1274,9 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   barricade or buff lasts as long as the Duration step bought; its strength is the overage plus the Rank, added (unlike
   a hit's damage, which takes the higher of the two). Strength is how many boxes it stops or deals, or the DC to see
   through it (10 + strength). A condition left by a hit still lasts overage rounds. Buffs and Maneuvers work the same
-  way as spells. Still open: the Duration ladder's steps (minutes / hours / days, or the scene / hours / a day).
+  way as spells.
+- **Duration ladder: instant (free) · the scene (+1) · hours (+2) · a day (+3, new)** (author). Free rungs are unchanged,
+  so their ceiling still stops at hours and "a day" is always paid.
 - **Martial lasting effects become Maneuvers** (author): barricade, a defensive stance, camouflage, a snare, a rally
   and sundering armor, added to the ten. Approved as drafted (author, same day); strength = overage + Rank; each costs
   1 Stamina box:
