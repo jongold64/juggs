@@ -350,7 +350,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Morale; only a supernatural entity. It is Frightened for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -410,7 +410,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "+1 Deflect until the end of the target’s next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -647,7 +647,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Morale or Willpower. It flickers out of this world for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -707,7 +707,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Understand one animal’s mood and simple intent.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -766,7 +766,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "+1 to one ally’s rolls until the end of its next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -775,7 +775,7 @@
           "pl": 2,
           "reach": "Near",
           "targets": "Up to 6",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "+1 to the rolls of up to six allies.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
@@ -825,7 +825,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Toughness. The target is Blinded or Deafened for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -945,7 +945,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Ignore the next 1 box of Stamina damage.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -1083,7 +1083,7 @@
           "pl": 3,
           "reach": "Far",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "At least 3 boxes now, and 1 box more on its next turn.",
           "build": "Far · One · Instant · Force 1",
           "adds": "+ Force 1"
@@ -1125,7 +1125,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Willpower. Charmed for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -1363,7 +1363,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One corpse",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "A corpse twitches and takes one simple action.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -1481,7 +1481,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Morale. −1 to the target’s rolls until the end of its next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -1540,7 +1540,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Shadow clings to one target: it is Blinded for overage rounds. Opposed Willpower.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -1549,7 +1549,7 @@
           "pl": 2,
           "reach": "Near",
           "targets": "Area",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "One zone falls dark until your next turn. Everyone inside is Hidden from those outside.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
@@ -1659,7 +1659,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "A blur of you: attackers take −1 until the end of your next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -1779,7 +1779,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Cast as a Reaction. One falling target lands safely.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -1788,7 +1788,7 @@
           "pl": 2,
           "reach": "Near",
           "targets": "Up to 6",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Saves several falling targets.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
@@ -1797,7 +1797,7 @@
           "pl": 3,
           "reach": "Far",
           "targets": "Up to 6",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Reaches falling targets at longer range.",
           "build": "Far · Several · Instant",
           "adds": "+ Far"
@@ -1899,7 +1899,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "+1 to rolls with one Ability Score until the end of the target’s next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -1958,7 +1958,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One object",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "A weapon or implement gains +1 for one attack.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -2017,7 +2017,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Strength. Restrained for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -2076,7 +2076,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Morale. The target is Frightened for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -2374,7 +2374,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "You hover: your next move ignores the ground and falling.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -2383,7 +2383,7 @@
           "pl": 2,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "The target truly flies until the end of its next turn.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
@@ -2552,7 +2552,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Slowed for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -2792,7 +2792,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Hold your breath without limit for a round: ignore drowning and choking.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -2912,7 +2912,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "DR +2 until the end of your next round.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -2972,7 +2972,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One corpse",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Sense how it died and its final emotion.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -3032,7 +3032,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "If the target would reach Broken this round, it stays at box 14 instead.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -3091,7 +3091,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One object",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "A held item slips: opposed Agility, or the holder drops it.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -3100,7 +3100,7 @@
           "pl": 2,
           "reach": "Near",
           "targets": "Area",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "A slick zone until your next turn: anyone in it must pass Agility DC 10 + strength or fall Prone.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
@@ -3151,7 +3151,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "The target gains +1 to its next roll.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -3210,7 +3210,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "+1 Reaction until the end of the target’s next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -3219,7 +3219,7 @@
           "pl": 2,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "The target is Hasted (+1 Action) until the end of its next turn.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
@@ -3388,7 +3388,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Willpower. Restrained for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -3753,7 +3753,7 @@
           "pl": 2,
           "reach": "Far",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Whisper across a battlefield, and they can answer.",
           "build": "Far · One · Instant",
           "adds": "+ Far"
@@ -3762,7 +3762,7 @@
           "pl": 3,
           "reach": "Sight",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Reach anyone you can see, even through glass.",
           "build": "Distant · One · Instant",
           "adds": "+ Distant"
@@ -3771,7 +3771,7 @@
           "pl": 4,
           "reach": "Anywhere",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Send a short message to anyone you know, anywhere.",
           "build": "Anywhere · One · Instant",
           "adds": "+ Anywhere"
@@ -3780,7 +3780,7 @@
           "pl": 5,
           "reach": "Anywhere",
           "targets": "Up to 6",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Send it to several people you know, and they can answer.",
           "build": "Anywhere · Several · Instant",
           "adds": "+ Several"
@@ -3863,7 +3863,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "A puff of fog: one creature is Hidden for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -3872,7 +3872,7 @@
           "pl": 2,
           "reach": "Near",
           "targets": "Area",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "One zone of fog until your next turn. Everyone inside is Hidden from outside.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
@@ -3923,7 +3923,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Your body thins: ignore Restrained and squeeze through a tight gap.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -3932,7 +3932,7 @@
           "pl": 2,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "You become mist until the end of your next turn: Physical attacks do half damage.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
@@ -3982,7 +3982,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Poisoned for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4041,7 +4041,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Stunned for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4100,7 +4100,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Stunned for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4159,7 +4159,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Slowed for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4219,7 +4219,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "A floating weapon makes one attack using your casting roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: pushed 1 range band and Prone (Force), or Exposed for overage rounds (Radiant).",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4398,7 +4398,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Morale DC 10 + strength or Frightened.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4407,7 +4407,7 @@
           "pl": 2,
           "reach": "Near",
           "targets": "Area",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Everyone in Near: Frightened, and they flee 1 band.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
@@ -4416,7 +4416,7 @@
           "pl": 3,
           "reach": "Far",
           "targets": "Area",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Morale DC 10 + strength: Frightened and Prone.",
           "build": "Far · Several · Instant",
           "adds": "+ Far"
@@ -4425,7 +4425,7 @@
           "pl": 4,
           "reach": "Far",
           "targets": "Area",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "As Rank 3, and allies gain +2 to rolls this round.",
           "build": "Far · Several · Instant · Major",
           "adds": "+ Major"
@@ -4434,7 +4434,7 @@
           "pl": 5,
           "reach": "Far",
           "targets": "Area",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "All enemies: Frightened and Prone, and all allies gain a free Boon this round.",
           "build": "Far · Several · Instant · Scene-changing",
           "adds": "+ Scene-changing"
@@ -4517,7 +4517,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "+3 to Stealth rolls for 1 round.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4636,7 +4636,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Attackers must pass Morale DC 10 + strength to target the protected one. Ends if the target attacks.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4756,7 +4756,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Grow claws, gills or wings: one small trait for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -4875,7 +4875,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "See through one illusion or disguise.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -5174,7 +5174,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Willpower. The target is Silenced for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -5183,7 +5183,7 @@
           "pl": 2,
           "reach": "Near",
           "targets": "Area",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "No sound in one zone until your next turn. Anyone inside is Silenced.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
@@ -5233,7 +5233,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Willpower. It nods off for overage rounds, or until hit.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -5292,7 +5292,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Willpower. Slowed for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -5352,7 +5352,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Morale. Remove Frightened or anger from one person for a moment.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -5590,7 +5590,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "A small creature appears and takes one action.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -5768,7 +5768,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Read surface thoughts. The target is unaware.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -5946,7 +5946,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Willpower. Learn whether one statement is a deliberate lie.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -6006,7 +6006,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Ignore difficult terrain and being Slowed until your next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -6015,7 +6015,7 @@
           "pl": 2,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Also slip Restrained, grapples and bonds.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
@@ -6245,7 +6245,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Ignore Hidden for one attack or Observe roll.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -6304,7 +6304,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "You are Hidden for overage rounds, or until you attack or cast.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -6423,7 +6423,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "The target climbs a sheer wall this round without a roll.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -6542,7 +6542,7 @@
           "pl": 1,
           "reach": "Touch",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "+2 to Deflect against one kind of foe you name: undead, fiends, or similar.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -6602,7 +6602,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "DR +1 until the end of your next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -6721,7 +6721,7 @@
           "pl": 1,
           "reach": "Near",
           "targets": "One",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Opposed Agility. Sticky strands: Slowed for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
@@ -6840,7 +6840,7 @@
           "pl": 1,
           "reach": "Self",
           "targets": "You",
-          "duration": "1 round",
+          "duration": "Instant",
           "text": "Glimpse another plane: Hidden for overage rounds, and ignore walls.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"

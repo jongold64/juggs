@@ -1355,3 +1355,16 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
 - **Task DCs** (2026-12-29, author): 10 easy, 13 standard, 16 hard, 19 very hard, 23 legendary, the same steps as the
   quality DCs. No book had a ladder; the old How to Play page's "8 easy" is replaced. Written into the Player Book's
   What Overage Does table, the builder's Quick Rules and the How to Play doc.
+
+## Spell labels and utility durations (decided 2026-12-29)
+
+- **Utility lasts the scene.** An effect that harms or hinders no one (a light, sensing, a disguise, an unseen helper,
+  understanding a language, comfort in bad weather, a meal) lasts the scene even when built Instant. Instant still
+  limits damage, conditions and anything that stops or hinders a foe. This settles 29 spell Ranks (Light, Seek, Sense
+  Magic, Sense Malice, Understanding, Unseen Hand, Borrowed Face, Phantom Helper, Weather Ward, Provision, Minor Magic)
+  whose labels and texts said "the scene" on an Instant build; no price changes. Written into the Player Book (after
+  lasting effects), the Book of Powers' Duration line, Quick Rules and How to Play.
+- **"1 round" labels become "Instant"** on the 74 spell Ranks built Instant: the condition still lasts overage rounds.
+- **Descriptive labels stay.** A Rank's reach and targets labels may describe the effect more closely than its build
+  (Touch or Self for Near, Sight for Distant, Area for Several, "One object", "Up to 3"); the build beside them shows
+  the price.
