@@ -23,8 +23,9 @@ rules data in plain JSON, and a static web app that builds characters from it.
   record's `flags`.
 - `scripts/` — `docx_reader.py` (reads .docx without extra libraries), `draft_data.py` (the one-time draft),
   `validate.py` (checks the data),
-  `import_lite.py` (re-imports Feats, spells and Power Sources from the Lite books; try it on a copy of `data/` and
-  compare by hand, since `feats.json` has hand edits the books do not carry).
+  `import_lite.py` (re-imports Feats, spells and Power Sources from the Lite books; it keeps the data's hand-set
+  requirements, Domains, order and spell Rank labels, so on unchanged books it changes nothing; still run it on a
+  copy of `data/` and compare).
 - `index.html`, `css/style.css`, `js/` — the app. `js/app.js` owns the page (state, `render()`, one delegated
   change handler: controls carry `data-bind="path"`, e.g. `base.str` or `focus.2`); `js/rules.js` holds the
   rules as pure functions; `js/character.js` is the saved character (`clean()` migrates old saves through `js/migrate.js`
