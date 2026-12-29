@@ -3446,49 +3446,42 @@
     ]
   },
   {
-    "id": "countermind",
-    "name": "Countermind",
+    "id": "counter-power",
+    "name": "Counter Power",
     "kind": "stepped",
-    "domain": "magic",
-    "magic": true,
-    "prerequisite_text": "Willpower 2+",
-    "text": "Once per encounter, when you are the target of a Power, you may interrupt the resolution with an opposed Willpower check against the caster’s cast roll — declared after the cast roll is made, before the effect resolves. On success, the Power fails entirely and produces no effect. On failure, the Power resolves normally. This is not a dodge; it is mental rejection.",
-    "at_the_table": "When targeted by a Power: declare interrupt. Make d20 + Willpower vs caster’s cast roll. Success: Power fails with no effect. Failure: Power resolves normally. Once per encounter. Cannot Countermind area effects if you are not the primary target.",
+    "domain": "universal",
+    "magic": false,
+    "prerequisite_text": "",
+    "text": "You turn aside a spell aimed at you, with the Ability it is aimed at.",
+    "at_the_table": "As a Reaction, when a spell of any Power Source is aimed at you, its caster says its Rank. You resist with the Ability it is aimed at and pay from that Ability's pool: Body (Strength, Toughness, Agility) Stamina, Mind (Intellect, Willpower, Acuity) Mana, Spirit (Belief, Morale, Serenity) Resolve. A spell with an attack roll is aimed at Body: roll Agility. Sure stop: mark boxes equal to its Rank and it fails on you, no roll. Cheaper try: mark fewer and roll that Ability against the casting roll at −2 per Rank short; on a loss it takes full effect. It works like Counterspell, which any caster may learn instead.",
     "steps": [
       {
         "tier": "Novice",
         "level": 1,
-        "text": "Once per encounter, +2 to Deflect against a Power that targets you."
+        "text": "Once per encounter, for yourself."
       },
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "As written above."
+        "text": "Twice per encounter."
       },
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Twice per encounter."
+        "text": "You may protect an ally in Close range instead of yourself."
       },
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "You may protect one ally in Close range instead of yourself."
+        "text": "Turn it back: pay its Rank +2 and it strikes its caster with full effect."
       },
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Once per round."
+        "text": "Any number of times, each still a Reaction, and against area spells too: you, or the ally you protect, are spared."
       }
     ],
-    "requires": [
-      {
-        "ability": [
-          "wil"
-        ],
-        "min": 2
-      }
-    ]
+    "requires": []
   },
   {
     "id": "dabbler",
@@ -3896,33 +3889,6 @@
       },
       {
         "power_level_min": 5
-      }
-    ]
-  },
-  {
-    "id": "arcane-rebound",
-    "name": "Arcane Rebound",
-    "kind": "gated",
-    "domain": "magic",
-    "magic": true,
-    "prerequisite_text": "Countermind, Willpower 4+, Heroic tier+",
-    "text": "When your Countermind check succeeds, you may redirect the countered Power back at the original caster at half potency. The original attack roll is used against the caster’s own Deflect — no additional roll is made. Damage or effects are calculated at half overage (round down). The caster is struck by their own reflected Power.",
-    "at_the_table": "On successful Countermind: use the original cast roll vs caster’s Deflect. Overage at half value (round down). No additional roll. The reflected effect uses the same Power type, Effect, and source as the original.",
-    "steps": [],
-    "requires": [
-      {
-        "feat": [
-          "countermind"
-        ]
-      },
-      {
-        "ability": [
-          "wil"
-        ],
-        "min": 4
-      },
-      {
-        "power_level_min": 4
       }
     ]
   },

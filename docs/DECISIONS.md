@@ -1338,3 +1338,11 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
   Science rigs; Chi / Ki flows; Blood Magic spills; Cybernetic runs; Innate and Void have no verb (you use the
   Power). Putting a Power into an item, by any Source, is infusing. Not used: Manifest (a D&D psionics term), Invoke
   and Weave (the Invoker and Weaver Specialties), Focus (Focus Skills and Focus Items).
+- **Counter Power** (2026-12-29, author). Countermind and Arcane Rebound merge into one Universal Stepped Feat, Counter
+  Power, with no prerequisite. It works like Counterspell against a spell of any Power Source aimed at you: you
+  resist with the Ability the spell is aimed at and pay from that Ability's pool (Body: Stamina, Mind: Mana, Spirit:
+  Resolve); a spell with an attack roll is aimed at Body (roll Agility). Sure stop: boxes equal to its Rank. Cheaper
+  try: fewer boxes, roll at −2 per Rank short, and on a loss it takes full effect. Steps: Novice once per encounter;
+  Seasoned twice; Veteran protect an ally in Close range; Heroic turn it back for its Rank +2 (was Arcane Rebound);
+  Legendary any number of times and against area spells. It does not cover Maneuvers (Turn Aside does). Old saves:
+  Countermind becomes Counter Power; Arcane Rebound merges into it (its slot opens if Counter Power is held).

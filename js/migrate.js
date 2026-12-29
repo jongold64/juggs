@@ -177,6 +177,7 @@ export const MERGED_FEATS = {
   'ghost-step': 'ghost', 'untouchable-reputation': 'legendary-presence', 'ironclad-argument': 'social-supremacy',
   'arcane-warrior': 'iron-body', 'power-surge-mastery': 'surge-discipline',
   paragon: 'inevitable',  // renamed 2026-12-28: "Paragon" now names Level 20
+  countermind: 'counter-power', 'arcane-rebound': 'counter-power',  // merged 2026-12-29
 };
 export const MASTERIES = {
   'last-bastion': 'Guardian', frenzy: 'Basher', phantom: 'Sharpshooter', 'bone-crusher': 'Brawler', 'war-cry': 'Warden',
