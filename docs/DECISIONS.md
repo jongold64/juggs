@@ -1258,3 +1258,6 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   as it is.
 - **Free rungs stay as they are** (author): one at each even level from 2 to 18, the same for fighters, casters and
   talkers, placed fresh each use, up to the ceiling for your level.
+- **Rank 1 stays at 1 box** (author). Basics stay free; a Rank 1 Technique costs 1 box. A free Rank 1 was weighed and
+  turned down: unlimited free healing between fights, a free condition every turn, and it would empty the new Effort 1
+  rule. The cheap way to add a condition is Effort 1 with your Signature, refunded on a Boon.
