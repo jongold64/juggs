@@ -1,10 +1,10 @@
-"""Import Feats, Specialties and spells from the Lite books into the data files.
+"""Import Feats, spells and Power Sources from the Lite books into the data files.
 
     python scripts/import_lite.py "<folder with the books>" <data folder>
 
 The books are still changing, so this can be run again; try it on a copy of data/ and compare by hand. It replaces
-data/feats.json, and the "spells" and "sources" lists in data/powers.json. In data/specialties.json it replaces what the books give
-(Steps, summary, synergy text, Fallout) and keeps what they do not (bonus skills, category, synergy requirement).
+data/feats.json, and the "spells" and "sources" lists in data/powers.json. (Specialties became Feats on 2026-12-27, so
+there is no longer a specialties.json to write.)
 Requirements it cannot read are kept as words, which the builder shows as "check by hand".
 """
 import json
@@ -46,9 +46,8 @@ def split_table_text(text):
 class Reader:
     """Turns the words of a "Requires:" line into requirement clauses."""
 
-    def __init__(self, feats, specialties, roles, skills):
+    def __init__(self, feats, roles, skills):
         self.feats = feats            # name -> id
-        self.specialties = specialties
         self.roles = roles
         self.skills = skills
 
@@ -79,16 +78,8 @@ class Reader:
         if m and m[1] in self.skills:
             return [{'focus': [self.skills[m[1]]], 'all': False}]
         m = re.fullmatch(r'(.+?) at (Novice|Seasoned|Veteran|Heroic|Legendary) tier(?: or above)?', part)
-        if m and m[1] in self.specialties:
-            return [{'specialty': [self.specialties[m[1]]]}, {'power_level_min': TIERS[m[2]]}]
         if m and m[1] in self.feats:
             return [{'feat': [self.feats[m[1]]]}, {'power_level_min': TIERS[m[2]]}]
-        m = re.fullmatch(r'(.+?) Specialty', part)
-        if m and m[1] in self.specialties:
-            return [{'specialty': [self.specialties[m[1]]]}]
-        m = re.fullmatch(r'An? (Combat|Magical|Spiritual|Social) Specialty and an? (Combat|Magical|Spiritual|Social) Specialty', part)
-        if m:
-            return [{'specialty_category': m[1].lower()}, {'specialty_category': m[2].lower()}]
         if all(n in self.feats for n in part.split(' or ')):
             return [{'feat': [self.feats[n] for n in part.split(' or ')]}]
         return None
@@ -145,56 +136,6 @@ def feats_from(blocks, magic):
             cur['at_the_table'] = b.text[len('At the table:'):].strip()
         elif b.text:
             cur['text'] = f"{cur['text']}\n{b.text}".strip()
-    return out
-
-
-CHOOSE = '(choose one when you take it):'
-
-
-def summary_from(text):
-    """'Summary. Bonus Focus Skills: A, B. Synergy: Cond — effect. More.' -> (summary, (condition, effect) or None).
-
-    The Bonus Focus Skills sentence is dropped (specialties.json keeps them as bonus_skills); sentences after the
-    Synergy go back on the summary. "Synergy (choose one when you take it): A — x; B — y" lists several options.
-    """
-    text = text.replace('>=', '≥')
-    head, sep, syn = text.partition('Synergy')
-    head = re.sub(r'\s*Bonus Focus Skills: [^.]*\.', '', head).strip()
-    if not sep:
-        return head, None
-    syn = syn.strip()
-    if syn.startswith(CHOOSE):
-        options = [o.split(' — ', 1) for o in syn[len(CHOOSE):].strip().rstrip('.').split('; ')]
-        names = [o[0] for o in options]
-        cond = f"choose one when you take it: {', '.join(names[:-1])} or {names[-1]}"
-        return head, (cond, ' '.join(f'{c}: {e}.' for c, e in options))
-    cond, _, effect = syn.lstrip(':').partition('—')
-    effect, _, more = effect.strip().partition('. ')
-    if more:
-        head = f'{head} {more}'
-    return head, (cond.strip(), effect.strip())
-
-
-def specialties_from(blocks):
-    """Specialty tables: { name: {steps, summary, synergy_text, fallout} }."""
-    out = {}
-    cur = None
-    for b in blocks:
-        if b.kind == 't' and b.rows and ' · ' in b.rows[0][0] and b.rows[1][0].startswith('Novice'):
-            name = b.rows[0][0].split(' · ')[0]
-            steps = []
-            for row in b.rows[1:]:
-                m = re.fullmatch(r'(\w+) \(Level (\d+)\)', row[0])
-                text, table = split_table_text(row[1])
-                steps.append({'tier': m[1], 'level': int(m[2]), 'text': text, 'at_the_table': table})
-            role = next((p[:-len(' Role')] for p in b.rows[0][0].split(' · ') if p.endswith(' Role')), None)
-            cur = out[name] = {'steps': steps, 'summary': '', 'synergy': None, 'fallout': '', 'role': role}
-        elif cur and b.kind == 'p':
-            if b.text.startswith('Fallout'):
-                cur['fallout'] = b.text.split(':', 1)[1].strip()
-                cur = None
-            elif b.text:
-                cur['summary'], cur['synergy'] = summary_from(b.text)
     return out
 
 
@@ -308,10 +249,8 @@ def main(books, data):
     powers_book = read_blocks(book_file(books, 'Book_of_Powers'))
 
     feats = feats_from(feats_book, False) + feats_from(powers_book, True)
-    specialties = load('specialties')
-    roles = {r['name']: r['id'] for r in load('roles')}
-    reader = Reader({f['name']: f['id'] for f in feats}, {s['name']: s['id'] for s in specialties},
-                    {r['name']: r['id'] for r in load('roles')}, {s['name']: s['id'] for s in load('skills')})
+    reader = Reader({f['name']: f['id'] for f in feats}, {r['name']: r['id'] for r in load('roles')},
+                    {s['name']: s['id'] for s in load('skills')})
     for f in feats:
         f['requires'] = reader.read(f['prerequisite_text'])
     seen = set()
@@ -320,22 +259,6 @@ def main(books, data):
             sys.exit(f"Two Feats named {f['name']}")
         seen.add(f['id'])
     (data / 'feats.json').write_text(json.dumps(feats, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-
-    found = {**specialties_from(feats_book), **specialties_from(powers_book)}
-    for s in specialties:
-        got = found.get(s['name'])
-        if not got:
-            sys.exit(f"Specialty {s['name']} is not in the books")
-        s['steps'] = got['steps']
-        s['summary'] = got['summary']
-        s['fallout'] = got['fallout']
-        if got['role']:
-            s['role'] = roles[got['role']]
-        # Synergies were folded into the Heroic Step (2026-12-21); a Synergy back in the books comes back here.
-        s['synergy'] = ({**(s.get('synergy') or {}), 'condition_text': got['synergy'][0], 'effect': got['synergy'][1]}
-                        if got['synergy'] else None)
-        s.pop('abilities', None)
-    (data / 'specialties.json').write_text(json.dumps(specialties, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     powers = load('powers')
     powers['spells'] = spells_from(powers_book)
@@ -349,7 +272,7 @@ def main(books, data):
 
     unread = [f['name'] for f in feats if any('text' in c for c in f['requires'])]
     kinds = {k: sum(1 for f in feats if f['kind'] == k) for k in ('stepped', 'gated')}
-    print(f"{len(feats)} Feats {kinds}, {len(specialties)} Specialties, {len(powers['spells'])} spells.")
+    print(f"{len(feats)} Feats {kinds}, {len(powers['spells'])} spells.")
     print(f"{len(unread)} requirements kept as words: {', '.join(unread)}")
 
 
