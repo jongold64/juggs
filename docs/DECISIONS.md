@@ -1321,3 +1321,7 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   overage rounds where the condition is timed. Rungs that once paid for it are Force. Scenery riders (gear smolders,
   walls crack, ground freezes) are free flavor. Other combat riders (loses its Reactions, powered gear fails, pushed
   1 band, Blinded) are Major Impact. Ten ladders rebuilt; the condition line added to all 16 damage spells.
+- **Rebuilt gate ladders approved** (2026-12-29, author), with five fixes: Freeze Solid's Rank 1 is Slowed only; Wall
+  of Fire burns from Rank 1 and its Rank 5 is strength +1; Neural Overload loses its Mana feedback; Hold, Sleep and
+  Command's usual build is Rank 3. Stun at Rank 1 (Neural Overload, Paralyze, Chain Lightning) goes on the Boss
+  balance check in the apply pass. All spell flags are now closed.

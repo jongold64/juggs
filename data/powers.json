@@ -391,9 +391,6 @@
           "build": "Far · Several · the scene · Major",
           "adds": "+ Several"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -689,9 +686,6 @@
           "build": "Far · Several · the scene · Major",
           "adds": "+ Major"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -1105,9 +1099,6 @@
           "build": "Far · Several · hours",
           "adds": "+ Far"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -1117,9 +1108,9 @@
       "effect_text": "",
       "reskin": "sonic compliance",
       "recipe": {
-        "rank": 2,
-        "build": "Near · Several · Instant",
-        "text": "Up to six targets obey the same word."
+        "rank": 3,
+        "build": "Far · Several · Instant",
+        "text": "Up to six targets at range obey the same one-word command on their next turn."
       },
       "steps": [
         {
@@ -1167,9 +1158,6 @@
           "build": "Far · Several · the scene · Major",
           "adds": "+ the scene"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -1347,9 +1335,6 @@
           "build": "Far · Several · the scene · Major",
           "adds": "+ Far"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -1999,9 +1984,6 @@
           "build": "Far · One · the scene · Scene-changing",
           "adds": "+ Scene-changing"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -2179,9 +2161,6 @@
           "build": "Far · Several · the scene · Major",
           "adds": "+ Major"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -2791,7 +2770,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "1 round",
-          "text": "Slowed, and no Reactions, for overage rounds.",
+          "text": "Slowed for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -2831,9 +2810,6 @@
           "build": "Near · Several · the scene · Scene-changing",
           "adds": "+ Scene-changing"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -3306,9 +3282,6 @@
           "build": "Far · Several · the scene · Major",
           "adds": "+ Several"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -3318,9 +3291,9 @@
       "effect_text": "Psychic",
       "reskin": "neural lock",
       "recipe": {
-        "rank": 2,
-        "build": "Near · One · the scene",
-        "text": "Restrained for the scene; it repeats the roll at the end of each of its turns."
+        "rank": 3,
+        "build": "Far · One · the scene",
+        "text": "Restrained for the scene, at range; it repeats the roll at the end of each of its turns."
       },
       "steps": [
         {
@@ -3368,9 +3341,6 @@
           "build": "Far · Several · the scene · Major",
           "adds": "+ Major"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -4256,9 +4226,6 @@
           "build": "Far · Several · the scene · Major",
           "adds": "+ Far"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -4314,13 +4281,10 @@
           "reach": "Sight",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Anyone in sight. Feedback: you cross 2 Mana boxes.",
+          "text": "Anyone in sight.",
           "build": "Distant · Several · Instant · Major",
           "adds": "+ Distant"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -4380,9 +4344,6 @@
           "build": "Far · Several · Instant · Scene-changing",
           "adds": "+ Scene-changing"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -4442,9 +4403,6 @@
           "build": "Near · One · hours · Scene-changing",
           "adds": "+ hours"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -4504,9 +4462,6 @@
           "build": "Far · Several · Instant · Scene-changing",
           "adds": "+ Far"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -4566,9 +4521,6 @@
           "build": "Near · One · hours · Scene-changing",
           "adds": "+ hours"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -4639,7 +4591,7 @@
       "recipe": {
         "rank": 2,
         "build": "Near · One · the scene",
-        "text": "As Step 1 for the scene."
+        "text": "+2 to Deflect against one kind of foe you name: undead, fiends, or similar, for the scene."
       },
       "steps": [
         {
@@ -5463,9 +5415,9 @@
       "effect_text": "",
       "reskin": "tranquilizer",
       "recipe": {
-        "rank": 2,
-        "build": "Near · Several · Instant",
-        "text": "Up to six targets nod off."
+        "rank": 3,
+        "build": "Far · Several · Instant",
+        "text": "Up to six targets at range nod off for overage rounds, or until hit."
       },
       "steps": [
         {
@@ -5513,9 +5465,6 @@
           "build": "Distant · Several · the scene",
           "adds": "+ Distant"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -5929,9 +5878,6 @@
           "build": "Far · Several · hours",
           "adds": "+ Far"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -6050,9 +5996,6 @@
           "build": "Distant · Everyone · Instant",
           "adds": "Rebuilt: Distant · Everyone · Instant"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -6654,7 +6597,7 @@
       "recipe": {
         "rank": 4,
         "build": "Far · Several · the scene",
-        "text": "The classic Wall: a ring or long wall, and those crossing begin Burning."
+        "text": "The classic Wall: a ring or long wall."
       },
       "steps": [
         {
@@ -6662,7 +6605,7 @@
           "reach": "Near",
           "targets": "One zone edge",
           "duration": "Instant",
-          "text": "A line of flame flares until your next turn: anyone crossing it takes strength boxes (overage + Rank).",
+          "text": "A line of flame flares until your next turn: anyone crossing it takes strength boxes (overage + Rank) and begins Burning.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -6689,7 +6632,7 @@
           "reach": "Far",
           "targets": "Area",
           "duration": "Scene",
-          "text": "The classic Wall: a ring or long wall, and those crossing begin Burning.",
+          "text": "The classic Wall: a ring or long wall.",
           "build": "Far · Several · the scene",
           "adds": "+ Several"
         },
@@ -6698,13 +6641,10 @@
           "reach": "Far",
           "targets": "Area",
           "duration": "Scene",
-          "text": "Hotter: +1 Force.",
+          "text": "Hotter: strength +1.",
           "build": "Far · Several · the scene · Force 1",
           "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
@@ -6823,9 +6763,6 @@
           "build": "Far · Several · hours",
           "adds": "+ hours"
         }
-      ],
-      "flags": [
-        "Ladder rebuilt: the tough-target gate is gone (author, 2026-12-29). Check the new Steps."
       ]
     },
     {
