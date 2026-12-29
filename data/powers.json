@@ -1367,58 +1367,55 @@
       "reskin": "signal spike",
       "recipe": {
         "rank": 3,
-        "build": "Far · One · Instant · Major",
-        "text": "The classic Counterspell: stop a spell of Rank 3 or lower, at range."
+        "build": "Distant · One · Instant",
+        "text": "The classic Counterspell: any spell you can see."
       },
       "steps": [
         {
           "pl": 1,
           "reach": "Near",
-          "targets": "One caster",
+          "targets": "One spell",
           "duration": "Instant",
-          "text": "Reaction. Opposed casting roll: stop a Basic Cast.",
+          "text": "Reaction against a spell with a Rank. Sure stop: mark Mana boxes equal to its Rank and it fails, no roll. Cheaper try: mark fewer and make an opposed casting roll at −2 per Rank short; on a loss it still takes full effect. Pay its Rank +2 to turn it back on its caster.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Near",
-          "targets": "One caster",
-          "duration": "Instant",
-          "text": "Reaction. Stop a spell of Rank 2 or lower.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
-        },
-        {
-          "pl": 3,
           "reach": "Far",
-          "targets": "One caster",
+          "targets": "One spell",
           "duration": "Instant",
-          "text": "The classic Counterspell: stop a spell of Rank 3 or lower, at range.",
-          "build": "Far · One · Instant · Major",
+          "text": "As Step 1, at range.",
+          "build": "Far · One · Instant",
           "adds": "+ Far"
         },
         {
-          "pl": 4,
-          "reach": "Far",
-          "targets": "One caster",
+          "pl": 3,
+          "reach": "Sight",
+          "targets": "One spell",
           "duration": "Instant",
-          "text": "Stop Rank 4 or lower, and the caster still pays its Mana.",
-          "build": "Far · One · Instant · Scene-changing",
-          "adds": "+ Scene-changing"
+          "text": "The classic Counterspell: any spell you can see.",
+          "build": "Distant · One · Instant",
+          "adds": "+ Distant"
+        },
+        {
+          "pl": 4,
+          "reach": "Sight",
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "Counter several spells in the same round; pay for each.",
+          "build": "Distant · Several · Instant",
+          "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Far",
-          "targets": "One caster",
-          "duration": "Instant",
-          "text": "Stop a spell of any level, and turn it back on its caster at half effect.",
-          "build": "Far · One · Instant · Scene-changing · Force 1",
-          "adds": "+ Force 1"
+          "reach": "Sight",
+          "targets": "Up to 6",
+          "duration": "Scene",
+          "text": "For the scene, counter once per round without spending a Reaction.",
+          "build": "Distant · Several · the scene",
+          "adds": "+ the scene"
         }
-      ],
-      "flags": [
-        "Step 5: 3 Ranks of effect beyond its rungs; read as Scene-changing + Force 1. Needs a ruling."
       ]
     },
     {

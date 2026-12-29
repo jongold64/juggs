@@ -1302,4 +1302,17 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
 - **Permanent effects** (2026-12-29, author): Rank 5, Scene-changing Impact, always with GM approval (Raise the Dead,
   Wither, Void Tear). Raise the Dead's "died within" window uses the Duration ladder: within a round (Rank 3), the
   scene (Rank 4), hours (Rank 5). A day would be Rank 6, so it is out of reach.
-- **Counterspell**: open. The author wants it to depend on the Rank each side uses; options under discussion.
+- **Countering a Technique** (2026-12-29, author). Counterspell (a spell) and Turn Aside (a new Maneuver) work alike,
+  as Reactions, against Techniques only: spells and Maneuvers that have a Rank. Plain attacks and Basic Casts are
+  still met with Defend and Deflect.
+  - **Sure stop:** the user says the Technique's Rank. Mark that many boxes (Mana for Counterspell, Stamina for Turn
+    Aside) and it is stopped, with no roll: the spell fails, or the Maneuver misses. Any Rank can be stopped this way
+    if you can pay; the tier cap limits only the Ranks you use yourself. This is the one exception to "a Technique
+    costs 1 box".
+  - **Cheaper try:** mark fewer boxes and roll (an opposed casting roll for Counterspell, Defend for Turn Aside) at
+    −2 for each Rank short. On a loss the boxes are spent and the Technique still takes full effect.
+  - **Turn it back:** pay the Technique's Rank +2 and it lands on its user instead (their Disarm drops their own
+    weapon; their spell hits them).
+  - Counterspell's own Rank buys only rungs: reach, several spells in a round, and at Rank 5 the scene (counter once
+    per round without spending a Reaction). Turn Aside is to be written in the apply pass; the existing Counter
+    Maneuver stays.
