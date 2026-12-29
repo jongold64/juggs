@@ -436,9 +436,9 @@
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "+2 Deflect for up to three allies.",
+          "text": "+2 Deflect for up to six allies.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -478,16 +478,16 @@
         {
           "pl": 2,
           "reach": "Near",
-          "targets": "Up to 2",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Arcs to a second target automatically; at least 2 boxes each.",
+          "text": "Arcs to up to six targets automatically; at least 2 boxes each.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
         },
         {
           "pl": 3,
           "reach": "Far",
-          "targets": "Up to 4",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "Chains automatically between targets; at least 3 boxes each.",
           "build": "Far · Several · Instant",
@@ -546,7 +546,7 @@
         {
           "pl": 3,
           "reach": "Far",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "Multiple bolts from a single cast; at least 3 boxes each.",
           "build": "Far · Several · Instant",
@@ -911,16 +911,16 @@
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Disguise up to three people. Observe DC 10 + strength to doubt it.",
+          "text": "Disguise up to six people. Observe DC 10 + strength to doubt it.",
           "build": "Near · Several · Instant · Scene-changing",
           "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
           "text": "Lasts for hours, and you can take a specific person’s appearance.",
           "build": "Near · Several · hours · Major",
@@ -980,9 +980,9 @@
         {
           "pl": 5,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
-          "text": "Ignore the next 5 boxes; up to three people.",
+          "text": "Ignore the next 5 boxes; up to six people.",
           "build": "Near · Several · hours · Major",
           "adds": "+ Several"
         }
@@ -1100,9 +1100,9 @@
         {
           "pl": 5,
           "reach": "Far",
-          "targets": "Up to 2",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Rank 4, two targets; at least 5 boxes each.",
+          "text": "As Rank 4, up to six targets; at least 5 boxes each.",
           "build": "Far · Several · the scene · Force 1",
           "adds": "+ Several"
         }
@@ -1685,16 +1685,16 @@
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Give two images each to up to three allies.",
+          "text": "Give two images each to up to six allies.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
           "text": "Images are back to full at the start of each of your turns, once per scene.",
           "build": "Near · Several · the scene · Scene-changing",
@@ -1754,9 +1754,9 @@
         {
           "pl": 5,
           "reach": "Near",
-          "targets": "Up to 2",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Two targets; at least 5 boxes each.",
+          "text": "Up to six targets; at least 5 boxes each.",
           "build": "Near · Several · Instant · Force 3",
           "adds": "+ Several"
         }
@@ -1925,16 +1925,16 @@
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "+2 for up to three people.",
+          "text": "+2 for up to six people.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
           "text": "+2 for hours.",
           "build": "Near · Several · hours · Major",
@@ -1993,9 +1993,9 @@
         {
           "pl": 5,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
-          "text": "+2 quality on up to three items.",
+          "text": "+2 quality on up to six items.",
           "build": "Near · Several · hours · Major",
           "adds": "+ Several"
         }
@@ -2341,9 +2341,9 @@
         {
           "pl": 4,
           "reach": "Far",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Take two others with you.",
+          "text": "Take up to five others with you.",
           "build": "Far · Several · Instant · Major",
           "adds": "+ Several"
         },
@@ -2460,16 +2460,16 @@
         {
           "pl": 4,
           "reach": "Far",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Take two others.",
+          "text": "Take up to five others.",
           "build": "Far · Several · Instant · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Sight",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "Anywhere you can see or clearly describe.",
           "build": "Distant · Several · Instant · Major",
@@ -2818,9 +2818,9 @@
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
-          "text": "Up to three people.",
+          "text": "Up to six people.",
           "build": "Near · Several · hours",
           "adds": "+ Several"
         },
@@ -2938,9 +2938,9 @@
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "DR +4 for three targets, with the same reflected damage.",
+          "text": "DR +4 for up to six targets, with the same reflected damage.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -3067,9 +3067,9 @@
         {
           "pl": 5,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
-          "text": "Up to three people.",
+          "text": "Up to six people.",
           "build": "Near · Several · hours · Major",
           "adds": "+ Several"
         }
@@ -3168,9 +3168,9 @@
         {
           "pl": 3,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "+2 to one roll each for up to three allies.",
+          "text": "+2 to one roll each for up to six allies.",
           "build": "Near · Several · the scene",
           "adds": "+ Several"
         },
@@ -3236,9 +3236,9 @@
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Up to three allies are Hasted.",
+          "text": "Up to six allies are Hasted.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -3949,9 +3949,9 @@
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Up to three people.",
+          "text": "Up to six people.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -4543,9 +4543,9 @@
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Extend the shroud to up to three allies.",
+          "text": "Extend the shroud to up to six allies.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -4569,7 +4569,7 @@
       "recipe": {
         "rank": 2,
         "build": "Near · Several · Instant",
-        "text": "Remove one Condition from each of two targets."
+        "text": "Remove one Condition from each of up to six targets."
       },
       "steps": [
         {
@@ -4584,9 +4584,9 @@
         {
           "pl": 2,
           "reach": "Near",
-          "targets": "Up to 2",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Remove one Condition from each of two targets.",
+          "text": "Remove one Condition from each of up to six targets.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
         },
@@ -4662,9 +4662,9 @@
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Protects up to three people.",
+          "text": "Protects up to six people.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -4901,9 +4901,9 @@
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Grant it to up to three allies.",
+          "text": "Grant it to up to six allies.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -5489,7 +5489,7 @@
         {
           "pl": 3,
           "reach": "Far",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "The storm builds, and the area becomes difficult terrain. At least 3 boxes each.",
           "build": "Far · Several · Instant",
@@ -6032,16 +6032,16 @@
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Up to three people.",
+          "text": "Up to six people.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
           "text": "Lasts for hours, and magic can’t hold them in place.",
           "build": "Near · Several · hours · Major",
@@ -6092,9 +6092,9 @@
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
-          "text": "Grant it to up to three allies, who can also be understood.",
+          "text": "Grant it to up to six allies, who can also be understood.",
           "build": "Near · Several · hours",
           "adds": "+ Several"
         },
@@ -6271,9 +6271,9 @@
         {
           "pl": 4,
           "reach": "Near",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "Up to three people.",
+          "text": "Up to six people.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -6449,9 +6449,9 @@
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
-          "text": "Up to three people.",
+          "text": "Up to six people.",
           "build": "Near · Several · hours",
           "adds": "+ Several"
         },
@@ -6628,16 +6628,16 @@
         {
           "pl": 4,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Scene",
-          "text": "DR +2 for up to three allies.",
+          "text": "DR +2 for up to six allies.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Touch",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Hours",
           "text": "DR +2 for hours.",
           "build": "Near · Several · hours · Major",

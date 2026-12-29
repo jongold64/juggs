@@ -1347,3 +1347,8 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
   Seasoned twice; Veteran protect an ally in Close range; Heroic turn it back for its Rank +2 (was Arcane Rebound);
   Legendary any number of times and against area spells. It does not cover Maneuvers (Turn Aside does). Old saves:
   Countermind becomes Counter Power; Arcane Rebound merges into it (its slot opens if Counter Power is held).
+- **Several means up to 6 for people** (2026-12-29, author). A spell rung that buys Several and names the people or
+  targets it reaches now says up to six (Haste, Aegis, Empower, Caustic Bolt, Purify and the rest; Flicker and Fold
+  Space take up to five others). Counts that are the effect itself keep their numbers: Force Dart's darts, Doubles'
+  images, the Minions of Corpse Puppet and Summon Creature, Phantom Blade's weapons, Phantom Helper's servants and
+  Unseen Hand's hands.
