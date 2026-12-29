@@ -140,6 +140,7 @@ table.abilities, table.skills { width: 100%; border-collapse: collapse; }
 .qr-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .qr-table th, .qr-table td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--border); }
 .qr-table thead th { font-size: .85rem; color: var(--muted); }
+.recipe { margin: .25rem 0 .5rem; }
 .qr-table tbody th { white-space: nowrap; }
 .qr-table.tiers td, .qr-table.tiers th { text-align: center; white-space: nowrap; }
 .qr-table tr.current { background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 600; }

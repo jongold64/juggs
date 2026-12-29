@@ -272,6 +272,9 @@ check('Anyone with the Magic Overlay can cast', R.canCast(D, make({ base: lowMag
 check('No casting without the Magic Overlay', R.canCast(D, make({ base: { ...lowMagic, int: 4 } })), false);
 check('A made Rank 1 Touch Power is never free, even for a caster', R.madePowerSummary(D, make({ base: lowMagic, genres: ['magic'], focus: ['cast'] }), made({ reach: 'touch' })).mana, 1);
 const fireball = D.spellsById.get('fireball');
+check('Every spell is a recipe with a By Rank ladder', D.powers.spells.every(s => s.recipe && s.recipe.rank >= 1 && s.recipe.rank <= 5 && s.steps.every(st => st.adds && st.build)), true);
+check('Fireball recipe: Far, Several, Rank 3', [fireball.recipe.rank, fireball.recipe.build, fireball.steps[3].adds], [3, 'Far · Several · Instant', '+ Force 1']);
+check('The tough-target gate is gone from spell targets', D.powers.spells.some(s => s.steps.some(st => /up to an? (Rival|Antagonist|Boss)|Minion/.test(st.targets))), false);
 check('110 spells with Abjure, 5 Steps each', [D.powers.spells.length, D.powers.spells.every(s => s.steps.length === 5)], [110, true]);
 check('Spell Steps open by Rank cap', [1, 5, 9, 13].map(level => R.spellStepsAt(D, fireball, level).length), [2, 3, 4, 5]);
 check('Standard Race: +1 rank to each of two picked skills', [R.skillRank(D, make({ race: 'standard', racePicks: ['trade', 'perform'] }), 'trade') - R.skillRank(D, make(), 'trade'),

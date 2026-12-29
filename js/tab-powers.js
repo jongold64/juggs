@@ -118,12 +118,18 @@ function makeCard(D, c) {
   </section>`;
 }
 
+// A spell is a recipe: its usual build, then the By Rank ladder (each Rank's form and the rung that built it).
+function recipeLine(spell) {
+  const r = spell.recipe;
+  return r ? `<p class="recipe"><b>Recipe:</b> ${esc(r.build)}, <b>Rank ${r.rank}</b>. ${esc(r.text)}</p>` : '';
+}
+
 function stepTable(D, c, spell) {
-  return `<div class="table-wrap"><table class="qr-table"><thead><tr><th>Step / Rank</th><th>Mana</th><th>Reach · Targets · Duration</th><th>What it does</th></tr></thead>
+  return `<div class="table-wrap"><table class="qr-table"><thead><tr><th>Rank</th><th>Mana</th><th>Built from</th><th>What you get</th></tr></thead>
     <tbody>${spell.steps.map(s => {
       const m = R.spellStepSummary(D, c, s);
       return `<tr${s.pl > R.rankCap(D, c.level) ? ' class="beyond"' : ''}><th scope="row">${s.pl}</th><td>${m.mana}</td>
-        <td>${esc(s.reach)} · ${esc(s.targets)} · ${esc(s.duration)}</td><td>${esc(s.text)}</td></tr>`;
+        <td>${esc(s.adds || '')}<div class="hint">${esc(s.build || `${s.reach} · ${s.targets} · ${s.duration}`)}</div></td><td>${esc(s.text)}</td></tr>`;
     }).join('')}</tbody></table></div>`;
 }
 
@@ -167,8 +173,9 @@ function spellCard(D, c) {
   const cards = list.map(s => {
     const have = R.spellStepsAt(D, s, c.level).length;
     return `<details class="rf-card"><summary><b>${esc(s.name)}</b>
-        <span class="hint">${esc(s.sources_text)}${s.effect_text ? ` · ${esc(s.effect_text)}` : ''} · Step ${have} of ${s.steps.length}</span>
+        <span class="hint">${esc(s.sources_text)}${s.effect_text ? ` · ${esc(s.effect_text)}` : ''} · Rank ${have} of ${s.steps.length}</span>
         ${held.has(s.id) ? '<span class="good">Listed</span>' : ''}</summary>
+      ${recipeLine(s)}
       ${stepTable(D, c, s)}
       ${s.reskin ? `<p class="hint">Reskin: ${esc(s.reskin)}</p>` : ''}
       ${held.has(s.id) ? '' : `<div class="rf-buttons"><button type="button" class="tiny" data-power="add-spell" data-arg="${s.id}">Add to my Powers</button></div>`}
@@ -178,7 +185,7 @@ function spellCard(D, c) {
     <p class="hint">${esc(D.powers.spell_rule)}</p>
     <div class="rf-filters">
       <input type="search" id="spell-search" data-power-filter="query" value="${esc(view.query)}" placeholder="Search by name, Source or Effect…" aria-label="Search spells">
-      <label class="check"><input type="checkbox" data-power-filter="unlocked"${view.unlocked ? ' checked' : ''}> Past Step 1 at my tier</label>
+      <label class="check"><input type="checkbox" data-power-filter="unlocked"${view.unlocked ? ' checked' : ''}> Past Rank 1 at my tier</label>
     </div>
     ${cards || '<p class="hint">No spells match.</p>'}</section>`;
 }
