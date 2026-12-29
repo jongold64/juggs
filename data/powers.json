@@ -378,7 +378,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Scene",
-          "text": "As Step 3, at range.",
+          "text": "As Rank 3, at range.",
           "build": "Far · One · the scene · Major",
           "adds": "+ Far"
         },
@@ -387,7 +387,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Step 3 against up to six entities.",
+          "text": "As Rank 3 against up to six entities.",
           "build": "Far · Several · the scene · Major",
           "adds": "+ Several"
         }
@@ -446,7 +446,7 @@
           "reach": "Far",
           "targets": "Up to 2",
           "duration": "Scene",
-          "text": "As Step 4, two targets; at least 5 boxes each.",
+          "text": "As Rank 4, two targets; at least 5 boxes each.",
           "build": "Far · Several · the scene · Force 1",
           "adds": "+ Several"
         }
@@ -1095,7 +1095,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Hours",
-          "text": "As Step 4, at range.",
+          "text": "As Rank 4, at range.",
           "build": "Far · Several · hours",
           "adds": "+ Far"
         }
@@ -1136,7 +1136,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 2, at range.",
+          "text": "As Rank 2, at range.",
           "build": "Far · Several · Instant",
           "adds": "+ Far"
         },
@@ -1322,7 +1322,7 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Step 3 against up to six targets.",
+          "text": "As Rank 3 against up to six targets.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -1331,7 +1331,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Step 4, at range.",
+          "text": "As Rank 4, at range.",
           "build": "Far · Several · the scene · Major",
           "adds": "+ Far"
         }
@@ -1363,7 +1363,7 @@
           "reach": "Far",
           "targets": "One spell",
           "duration": "Instant",
-          "text": "As Step 1, at range.",
+          "text": "As Rank 1, at range.",
           "build": "Far · One · Instant",
           "adds": "+ Far"
         },
@@ -1599,7 +1599,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "As Step 1, once, any time this scene.",
+          "text": "As Rank 1, once, any time this scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
@@ -1971,7 +1971,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Scene",
-          "text": "As Step 3, at range, and it keeps no memory of it.",
+          "text": "As Rank 3, at range, and it keeps no memory of it.",
           "build": "Far · One · the scene · Major",
           "adds": "+ Far"
         },
@@ -2148,7 +2148,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Step 3, at range.",
+          "text": "As Rank 3, at range.",
           "build": "Far · Several · the scene",
           "adds": "+ Far"
         },
@@ -2266,7 +2266,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Step 3 at longer range; Minions flee outright.",
+          "text": "As Rank 3 at longer range; Minions flee outright.",
           "build": "Far · Several · the scene",
           "adds": "+ Far"
         },
@@ -2797,7 +2797,7 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Step 3 against up to six targets.",
+          "text": "As Rank 3 against up to six targets.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -2974,7 +2974,7 @@
           "reach": "Touch",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 3 for up to six people.",
+          "text": "As Rank 3 for up to six people.",
           "build": "Near · Several · Instant · Scene-changing",
           "adds": "+ Several"
         },
@@ -2983,7 +2983,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 4, at range.",
+          "text": "As Rank 4, at range.",
           "build": "Far · Several · Instant · Scene-changing",
           "adds": "+ Far"
         }
@@ -3260,7 +3260,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Instant",
-          "text": "As Step 2, at range.",
+          "text": "As Rank 2, at range.",
           "build": "Far · One · Instant · Major",
           "adds": "+ Far"
         },
@@ -3319,7 +3319,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Scene",
-          "text": "As Step 2, at range.",
+          "text": "As Rank 2, at range.",
           "build": "Far · One · the scene",
           "adds": "+ Far"
         },
@@ -3437,7 +3437,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Instant",
-          "text": "As Step 2, at range.",
+          "text": "As Rank 2, at range.",
           "build": "Far · One · Instant · Major",
           "adds": "+ Far"
         },
@@ -3741,7 +3741,7 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 3, at least 4 boxes each, and each can also clear one Injured box.",
+          "text": "As Rank 3, at least 4 boxes each, and each can also clear one Injured box.",
           "build": "Near · Several · Instant · Force 2",
           "adds": "+ Force 1"
         },
@@ -4222,7 +4222,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "As Step 4, at range.",
+          "text": "As Rank 4, at range.",
           "build": "Far · Several · the scene · Major",
           "adds": "+ Far"
         }
@@ -4272,7 +4272,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 3, at range; mindless creatures are Stunned regardless.",
+          "text": "As Rank 3, at range; mindless creatures are Stunned regardless.",
           "build": "Far · Several · Instant · Major",
           "adds": "+ Far"
         },
@@ -4322,7 +4322,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Instant",
-          "text": "As Step 2, at range.",
+          "text": "As Rank 2, at range.",
           "build": "Far · One · Instant · Major",
           "adds": "+ Far"
         },
@@ -4331,7 +4331,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 2 against up to six targets.",
+          "text": "As Rank 2 against up to six targets.",
           "build": "Far · Several · Instant · Major",
           "adds": "+ Several"
         },
@@ -4381,7 +4381,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "As Step 2, for the scene.",
+          "text": "As Rank 2, for the scene.",
           "build": "Near · One · the scene · Major",
           "adds": "+ the scene"
         },
@@ -4567,7 +4567,7 @@
           "reach": "Far",
           "targets": "Area",
           "duration": "1 round",
-          "text": "As Step 3, and allies gain +2 to rolls this round.",
+          "text": "As Rank 3, and allies gain +2 to rolls this round.",
           "build": "Far · Several · Instant · Major",
           "adds": "+ Major"
         },
@@ -4608,7 +4608,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "As Step 1 for the scene.",
+          "text": "As Rank 1 for the scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
@@ -4871,7 +4871,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 4 against several targets; at least 5 boxes each.",
+          "text": "As Rank 4 against several targets; at least 5 boxes each.",
           "build": "Far · Several · Instant · Major · Force 1",
           "adds": "+ Several"
         }
@@ -5443,7 +5443,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 2, at range.",
+          "text": "As Rank 2, at range.",
           "build": "Far · Several · Instant",
           "adds": "+ Far"
         },
@@ -5874,7 +5874,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Hours",
-          "text": "As Step 4, at range.",
+          "text": "As Rank 4, at range.",
           "build": "Far · Several · hours",
           "adds": "+ Far"
         }
@@ -6228,7 +6228,7 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "As Step 4, and those attacks can only be Deflected.",
+          "text": "As Rank 4, and those attacks can only be Deflected.",
           "build": "Near · Several · Instant · Major · Force 2",
           "adds": "+ Major"
         }
