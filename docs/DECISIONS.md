@@ -1250,5 +1250,5 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
 - **Effort is refunded on a Boon.** When a roll gives a Boon, every Effort box spent on it comes back, automatically;
   you still choose from the Boon Menu as usual. Efficient ("half the paid boxes back") now covers a Technique's cost
   only. A Boon never happens on a natural 1, so Big Effort's backlash is untouched.
-- **Open:** whether the Signature Maneuver (free on an Effort 2+ hit), the Healing Signature (1 more box on an Effort
-  2+ heal) and Relentless ("counts as Effort 2") move to 1 as well.
+- **The rest of the Signature moves to Effort 1 too** (author, same day): the Signature Maneuver is free on an Effort
+  1+ hit, the Healing Signature unmarks 1 more box on an Effort 1+ heal, and Relentless counts as Effort 1.
