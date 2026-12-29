@@ -1332,3 +1332,9 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
   Flame Fan, Lay on Hands is Healing Touch, and so on); each keeps the old name as its analog ("Other games call it
   …"). Plain words (Heal, Sleep, Haste), Boons & Banes originals and four genre staples (Fireball, Lightning Bolt,
   Wall of Fire, Counterspell) keep their names. Old ids follow through `js/migrate.js`.
+- **Verbs by Power Source** (2026-12-29, author). Flavor names only: the skill is still Cast for every Source, and
+  rules text may say "cast" for any of them. Arcane casts; Divine and Spirit channel; Psionic projects; Demonic /
+  Pact-Bound calls on its patron; Nature / Primal communes; Alchemical brews; Runic / Inscription inscribes; Weird
+  Science rigs; Chi / Ki flows; Blood Magic spills; Cybernetic runs; Innate and Void have no verb (you use the
+  Power). Putting a Power into an item, by any Source, is infusing. Not used: Manifest (a D&D psionics term), Invoke
+  and Weave (the Invoker and Weaver Specialties), Focus (Focus Skills and Focus Items).
