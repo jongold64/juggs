@@ -1241,7 +1241,7 @@ Elemental sign lists were drafted by Claude at the author's request). Analogs: A
 
 ## Spell builder streamlining, first rulings — 2026-12-29
 
-Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as recipes, with a Reading a Recipe page), Book of Feats, GM Guide, Glossary, Quick Start Guide, the One Page sheets and the Core Rulebook. Still open: whether Relentless's 2 free Effort boxes drop to 1.
+Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as recipes, with a Reading a Recipe page), Book of Feats, GM Guide, Glossary, Quick Start Guide, the One Page sheets and the Core Rulebook. Relentless keeps its 2 free Effort boxes (decided 2026-12-29).
 
 - **Ties are unchanged and equal for everyone.** A tie (overage 0) crosses no boxes and gives the hero the Upper Hand
   (the enemy takes −2 on its next roll), for a Basic Attack, a Basic Cast and a Press alike. A condition already lasts
@@ -1252,7 +1252,8 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
   only. A Boon never happens on a natural 1, so Big Effort's backlash is untouched.
 - **The rest of the Signature moves to Effort 1 too** (author, same day): the Signature Maneuver is free on an Effort
   1+ hit, the Healing Signature unmarks 1 more box on an Effort 1+ heal, and Relentless counts as Effort 1.
-  Open: Relentless still adds 2 free Effort boxes; whether that drops to 1 is not decided.
+  Relentless keeps 2 free Effort boxes (2026-12-29, author): it is the Striker's Heroic step, and 1 (+1) would be
+  among the weakest; the "counts as Effort 1" clause is dropped, since any free box meets the threshold.
 - **The Rank floor stays** (author: "you should at least get something for your effort"). A hit crosses the overage or
   the Rank, whichever is higher, up to the Hit Cap, so a paid Technique always crosses at least its Rank. Force stays
   as it is.
