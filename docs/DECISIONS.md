@@ -1270,3 +1270,10 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   Rank floor, as now). Still to settle: the Duration units and how Targets counts.
 - **No tough-target gate** (author). The rule that control or removal needs Rank 3 against a Rival, 4 against an
   Antagonist, 5 against a Boss goes. A condition sticks on any foe; the overage (or the Rank, if higher) sets how long.
+- **Lasting effects: time from the step, strength from overage + Rank** (author). A wall, ward, illusion, disguise,
+  barricade or buff lasts as long as the Duration step bought; its strength is the overage plus the Rank, added (unlike
+  a hit's damage, which takes the higher of the two). Strength is how many boxes it stops or deals, or the DC to see
+  through it (10 + strength). A condition left by a hit still lasts overage rounds. Buffs and Maneuvers work the same
+  way as spells. Still open: the Duration ladder's steps (minutes / hours / days, or the scene / hours / a day).
+- **Martial lasting effects become Maneuvers** (author): barricade, a defensive stance, camouflage, a snare, a rally
+  and sundering armor, added to the ten. Drafts to be approved before they go in.
