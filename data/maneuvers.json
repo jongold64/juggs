@@ -109,5 +109,81 @@
       "pool": "stamina"
     },
     "rank": 1
+  },
+  {
+    "id": "barricade",
+    "name": "Barricade",
+    "cost_text": "Rank 2 · the scene",
+    "effect": "Strength = overage + Rank. Craft or Engineering. Block one zone’s edge with what is at hand: it stops strength boxes of harm aimed through it, then breaks. Allies behind it are Hidden from ranged attacks.",
+    "cost": {
+      "boxes": 1,
+      "pool": "stamina"
+    },
+    "rank": 2
+  },
+  {
+    "id": "hold-the-line",
+    "name": "Hold the Line",
+    "cost_text": "Rank 2 · the scene",
+    "effect": "Strength = overage + Rank. Combat (Melee) or Endure. While you do not move, the first strength boxes of harm to you or an ally in Close range are stopped. Ends if you move or are knocked Prone.",
+    "cost": {
+      "boxes": 1,
+      "pool": "stamina"
+    },
+    "rank": 2
+  },
+  {
+    "id": "lie-in-wait",
+    "name": "Lie in Wait",
+    "cost_text": "Rank 3 · hours, Several",
+    "effect": "Strength = overage + Rank. Stealth or Survive. You and up to 6 allies are Hidden in place; finding you is DC 10 + strength. Ends when any of you attacks.",
+    "cost": {
+      "boxes": 1,
+      "pool": "stamina"
+    },
+    "rank": 3
+  },
+  {
+    "id": "snare",
+    "name": "Snare",
+    "cost_text": "Rank 3 · hours",
+    "effect": "Strength = overage + Rank. Survive or Operate. A trap in one zone: spotting it is DC 10 + strength; whoever springs it is Restrained, and breaking free is DC 10 + strength.",
+    "cost": {
+      "boxes": 1,
+      "pool": "stamina"
+    },
+    "rank": 3
+  },
+  {
+    "id": "rally",
+    "name": "Rally",
+    "cost_text": "Rank 3 · the scene, Several",
+    "effect": "Strength = overage + Rank. Lead. Up to 6 allies in Near range each unmark 1 box and are Inspired; together they share strength extra boxes of harm stopped this scene.",
+    "cost": {
+      "boxes": 1,
+      "pool": "stamina"
+    },
+    "rank": 3
+  },
+  {
+    "id": "sunder",
+    "name": "Sunder",
+    "cost_text": "Rank 2 · until repaired",
+    "effect": "Strength = overage + Rank. Combat (Melee). On a hit, the target’s armor or shield loses 1 DR until repaired; at strength 6+ it breaks.",
+    "cost": {
+      "boxes": 1,
+      "pool": "stamina"
+    },
+    "rank": 2
+  },
+  {
+    "id": "turn-aside",
+    "name": "Turn Aside",
+    "cost_text": "1 Reaction · Stamina = its Rank",
+    "effect": "Against a Maneuver used on you. Sure stop: mark Stamina boxes equal to its Rank and it misses, no roll. Cheaper try: mark fewer and Defend at −2 per Rank short; on a loss the boxes are spent and it takes full effect. Pay its Rank +2 and its effect lands on its user instead.",
+    "cost": {
+      "reactions": 1
+    },
+    "notes": "The martial twin of Counterspell (DECISIONS.md, 2026-12-29). Plain attacks are still met with Defend and Deflect."
   }
 ]

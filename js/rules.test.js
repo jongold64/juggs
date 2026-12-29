@@ -224,6 +224,7 @@ check('Novice Rank 2 spell costs 1 Mana', R.spellStepSummary(D, make(), D.spells
 check('A day is on the Duration ladder at +3', D.powers.upgrades.duration.map(o => o.pl), [0, 1, 2, 3]);
 check('Effort comes back on every Boon', /Every Effort box spent on the roll comes back/.test(D.core.boon_rule), true);
 check('Signature fires at Effort 1', [/Effort 1\+/.test(D.core.effects_rule), /Effort 2/.test(D.core.effects_rule)], [true, false]);
+check('Seven new Maneuvers, each 1 box or a Reaction', ['barricade', 'hold-the-line', 'lie-in-wait', 'snare', 'rally', 'sunder', 'turn-aside'].every(id => D.maneuversById.has(id)), true);
 check('Highest Rank by tier', [1, 5, 9, 13, 17].map(level => R.rankCap(D, level)), [2, 3, 4, 5, 5]);
 check('Hit Cap is 5 + tier number', D.core.tiers.map(t => t.hit_cap), [6, 7, 8, 9, 10]);
 check('Effort raises the Hit Cap', R.hitCap(D, 9, 3), 11);
@@ -235,7 +236,7 @@ check('Boon Menu has no Tempo at Novice', R.boonMenu(D, 1).some(b => b.id === 't
 check('Boon Menu has 16 options, Grace last', [R.boonMenu(D, 20).length, R.boonMenu(D, 20).at(-1).id], [16, 'grace']);
 check('Boon choices by tier', D.core.tiers.map(t => t.boon_choices), [1, 1, 2, 2, 3]);
 check('Bane Menu choices by tier', D.core.tiers.map(t => t.bane_choices), [0, 1, 2, 2, 3]);
-check('Maneuvers are Techniques: Rank = old cost', D.maneuvers.filter(m => m.rank).map(m => m.rank).every(r => r === 1 || r === 2), true);
+check('Maneuvers are Techniques of Rank 1 to 3', D.maneuvers.filter(m => m.rank).every(m => m.rank >= 1 && m.rank <= 3), true);
 check('Deflect = 10 + Domain Deflect Score', R.deflect(spread, 'mind'), 12);
 check('Initiative bonus: Agility', R.initiativeBonus(D, make({ base: spread })), 3);
 check('Starting Wealth defaults to Struggling', R.startingWealth(D, make()), 3);

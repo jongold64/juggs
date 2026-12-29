@@ -21,6 +21,8 @@ const CHEAT = [
   ['Free rungs', 'one at each even level from 2 to 18; each use, place them on Reach, Targets, Duration or Force up to your ceiling (Far · Several · the scene · +1; from Level 10 Distant · hours · +2; from 16 anywhere · +3), with no Rank or cost; Basics take Reach and Force only; Impact and Everyone are never free'],
   ['Effort', '+1 to the roll and +1 Hit Cap per box, before the roll, paid win or lose, all refunded on a Boon; max 3 / 4 / 5 / 6 / 7 by tier'],
   ['Big Effort', '3+ boxes: on a hit the target can only Deflect; a natural 1 crosses the same boxes again'],
+  ['Lasting effects', 'a wall, ward, illusion, disguise or buff lasts as long as its Duration; its strength is overage + Rank: the boxes it stops or deals, or a DC of 10 + strength'],
+  ['Countering', 'a Reaction against a Technique (Counterspell for spells, Turn Aside for Maneuvers): mark boxes equal to its Rank and it is stopped, no roll; or mark fewer and roll at −2 per Rank short, and on a loss it still takes full effect; pay its Rank +2 to turn it back on its user'],
   ['Effects', 'an Effect type names the condition a Technique gives (its one small thing; a second condition is Major, more targets is Targets); off-Signature −1; your Signature condition is free on an Effort 1+ hit'],
   ['Fallout', 'natural 1 on Big Effort (3+): the backlash, and Fallout for the Pool you spent (Weird Fallout with Weird Magic): Stamina, Exposed until the end of your next turn or Prone · Mana, the Effect fails, lose 2 Mana, Silenced until the end of your next turn · Resolve, everyone sees what you tried and the target moves one step toward Hostile'],
   ['DR, Resist, DI, DV', 'DR: a flat number off the damage · Resist: half damage from an Effect type · DI: no damage from it · DV: double the boxes, ignoring the Hit Cap. Resist, DI, or DR against a named Effect type also stop that Effect\'s Condition; Resist and DV cancel out'],
@@ -77,13 +79,8 @@ export function renderRules(D, c) {
       <td>${esc(s.roll_bonus)}</td><td>+${s.hit_cap_rise}</td><td>${s.big_surge ? 'Target can only Deflect' : '—'}</td><td>${esc(s.backlash)}</td></tr>`))
     + `<p class="hint">Greyed rows are beyond your Effort maximum of ${tier.surge_max}. Pay from the pool you are using.</p>`);
 
-  const maneuvers = card('Maneuvers <span class="hint">ready-made Techniques; cost for you at your tier</span>', table(['Maneuver', 'Rank', 'For you', 'Effect'],
-    D.maneuvers.map(m => {
-      const boxes = m.cost?.boxes;
-      const mine = boxes ? R.techniqueCost(D, boxes, c.level) : null;
-      return `<tr><th scope="row">${esc(m.name)}</th><td>${esc(m.cost_text)}</td>
-        <td>${boxes ? `${mine} Stamina` : esc(m.cost_text)}</td><td>${esc(m.effect)}</td></tr>`;
-    })));
+  const maneuvers = card('Maneuvers <span class="hint">ready-made Techniques; each costs 1 Stamina box</span>', table(['Maneuver', 'Rank', 'Effect'],
+    D.maneuvers.map(m => `<tr><th scope="row">${esc(m.name)}</th><td>${esc(m.cost_text)}</td><td>${esc(m.effect)}</td></tr>`)));
 
   const conds = list => list.map(x => `<details class="qr-cond"><summary><b>${esc(x.name)}</b> <span class="hint">${esc(x.effect || '')}</span></summary>
     ${x.removed ? `<p class="hint">Ends: ${esc(x.removed)}</p>` : x.positive || x.supernatural ? '' : '<p class="hint">Ends: the general rule above.</p>'}${x.source ? `<p class="hint">From: ${esc(x.source)}</p>` : ''}</details>`).join('');
