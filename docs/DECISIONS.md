@@ -1316,3 +1316,8 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   - Counterspell's own Rank buys only rungs: reach, several spells in a round, and at Rank 5 the scene (counter once
     per round without spending a Reaction). Turn Aside is to be written in the apply pass; the existing Counter
     Maneuver stays.
+- **Damage riders** (2026-12-29, author). A damage spell carries its Effect's own condition from Rank 1, free: it is
+  the Technique's "one small thing" (Fire Burning, Cold Slowed, Electric Stunned, Sonic Deafened, and so on), lasting
+  overage rounds where the condition is timed. Rungs that once paid for it are Force. Scenery riders (gear smolders,
+  walls crack, ground freezes) are free flavor. Other combat riders (loses its Reactions, powered gear fails, pushed
+  1 band, Blinded) are Major Impact. Ten ladders rebuilt; the condition line added to all 16 damage spells.

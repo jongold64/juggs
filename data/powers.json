@@ -413,7 +413,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: its armor loses 1 DR until repaired.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -422,7 +422,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Instant",
-          "text": "Longer range; at least 2 boxes, and armor DR −1 until repaired.",
+          "text": "Longer range; at least 2 boxes.",
           "build": "Far · One · Instant",
           "adds": "+ Far"
         },
@@ -531,7 +531,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Single target, direct damage; at least 1 box.",
+          "text": "Single target, direct damage; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning for overage rounds (Fire), or pushed 1 range band and Prone (Force).",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -819,24 +819,24 @@
       "effect_text": "Fire",
       "reskin": "flamethrower",
       "recipe": {
-        "rank": 3,
-        "build": "Near · Several · Instant · Force 1",
-        "text": "At least 3 boxes each."
+        "rank": 2,
+        "build": "Near · Several · Instant",
+        "text": "A fan of flame hits everyone in front of you in Close range; at least 2 boxes each."
       },
       "steps": [
         {
           "pl": 1,
-          "reach": "Near",
+          "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Near",
-          "targets": "Area",
+          "reach": "Touch",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "A fan of flame hits everyone in front of you in Close range; at least 2 boxes each.",
           "build": "Near · Several · Instant",
@@ -844,8 +844,8 @@
         },
         {
           "pl": 3,
-          "reach": "Near",
-          "targets": "Area",
+          "reach": "Touch",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "At least 3 boxes each.",
           "build": "Near · Several · Instant · Force 1",
@@ -854,7 +854,7 @@
         {
           "pl": 4,
           "reach": "Far",
-          "targets": "Area",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "A long jet of flame reaches Far; at least 4 boxes each.",
           "build": "Far · Several · Instant · Force 1",
@@ -863,15 +863,12 @@
         {
           "pl": 5,
           "reach": "Far",
-          "targets": "Area",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "At least 5 boxes each, and the area keeps burning.",
-          "build": "Far · Several · Instant · Major · Force 1",
-          "adds": "+ Major"
+          "build": "Far · Several · Instant · Force 2",
+          "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 5: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -1009,7 +1006,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "A single bolt; at least 1 box.",
+          "text": "A single bolt; at least 1 box. On a hit the target also takes its Effect’s condition, free: Stunned, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -1242,8 +1239,8 @@
       "reskin": "cryo-blast",
       "recipe": {
         "rank": 4,
-        "build": "Far · Several · Instant · Major",
-        "text": "The classic Cone: at least 4 boxes each, and targets are Slowed for free."
+        "build": "Far · Several · Instant · Force 1",
+        "text": "The classic Cone: at least 4 boxes each."
       },
       "steps": [
         {
@@ -1251,7 +1248,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Slowed, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -1278,9 +1275,9 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "The classic Cone: at least 4 boxes each, and targets are Slowed for free.",
-          "build": "Far · Several · Instant · Major",
-          "adds": "+ Major"
+          "text": "The classic Cone: at least 4 boxes each.",
+          "build": "Far · Several · Instant · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 5,
@@ -1288,13 +1285,9 @@
           "targets": "Up to 6",
           "duration": "Instant",
           "text": "At least 5 boxes each, and water and ground freeze over.",
-          "build": "Far · Several · Instant · Major · Force 1",
+          "build": "Far · Several · Instant · Force 2",
           "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 4: a rider beside the damage was read as Major Impact; check.",
-        "Step 5: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -2375,9 +2368,9 @@
       "effect_text": "Fire",
       "reskin": "flare gun, plasma pistol",
       "recipe": {
-        "rank": 3,
-        "build": "Far · One · Instant · Major",
-        "text": "At least 3 boxes, and the target’s gear smolders."
+        "rank": 2,
+        "build": "Far · One · Instant",
+        "text": "Longer range; at least 2 boxes."
       },
       "steps": [
         {
@@ -2385,7 +2378,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -2404,30 +2397,27 @@
           "targets": "One",
           "duration": "Instant",
           "text": "At least 3 boxes, and the target’s gear smolders.",
-          "build": "Far · One · Instant · Major",
-          "adds": "+ Major"
+          "build": "Far · One · Instant · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
           "reach": "Far",
-          "targets": "Up to 2",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Two bolts; at least 4 boxes each.",
+          "text": "Bolts at several targets; at least 4 boxes each.",
           "build": "Far · Several · Instant · Force 1",
-          "adds": "Rebuilt: Far · Several · Instant · Force 1"
+          "adds": "+ Several"
         },
         {
           "pl": 5,
           "reach": "Far",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Three bolts; at least 5 boxes each.",
+          "text": "At least 5 boxes each.",
           "build": "Far · Several · Instant · Force 2",
           "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 3: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -2447,7 +2437,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "A fist of flame. Attack roll; at least 1 box.",
+          "text": "A fist of flame. Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -2506,7 +2496,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "A pillar of holy fire. Attack roll; at least 1 box.",
+          "text": "A pillar of holy fire. Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning (Fire) or Exposed (Radiant), for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -2533,9 +2523,9 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "At least 4 boxes each. Undead and fiends also begin Burning.",
-          "build": "Far · Several · Instant · Major",
-          "adds": "+ Major"
+          "text": "At least 4 boxes each.",
+          "build": "Far · Several · Instant · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 5,
@@ -2544,11 +2534,8 @@
           "duration": "Instant",
           "text": "At least 5 boxes each.",
           "build": "Far · Several · Instant · Force 2",
-          "adds": "Rebuilt: Far · Several · Instant · Force 2"
+          "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 4: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -3554,16 +3541,13 @@
         },
         {
           "pl": 5,
-          "reach": "Near",
-          "targets": "Everyone you choose",
+          "reach": "Far",
+          "targets": "Everyone",
           "duration": "Instant",
-          "text": "Sunburst: everyone you choose is Blinded, and undead cross at least 5 boxes.",
-          "build": "Near · Everyone · Instant · Major · Force 1",
-          "adds": "Rebuilt: Near · Everyone · Instant · Major · Force 1"
+          "text": "Sunburst: everyone you choose in the scene is Blinded, and undead cross at least 5 boxes.",
+          "build": "Far · Everyone · Instant · Major",
+          "adds": "+ Everyone"
         }
-      ],
-      "flags": [
-        "Step 5: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -3583,7 +3567,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Stunned, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -3619,14 +3603,10 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "At least 5 boxes each, and targets are also Stunned for free.",
+          "text": "At least 5 boxes each.",
           "build": "Far · Several · Instant · Major · Force 1",
           "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 4: a rider beside the damage was read as Major Impact; check.",
-        "Step 5: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -3941,7 +3921,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "A single burning stone. Attack roll; at least 1 box.",
+          "text": "A single burning stone. Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning for overage rounds (Fire), or pushed 1 range band and Prone (Force).",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -4893,9 +4873,9 @@
       "effect_text": "Cold",
       "reskin": "cryo beam",
       "recipe": {
-        "rank": 3,
-        "build": "Far · One · Instant · Force 1",
-        "text": "As Step 2 at longer range; at least 3 boxes."
+        "rank": 2,
+        "build": "Far · One · Instant",
+        "text": "Longer range; at least 2 boxes."
       },
       "steps": [
         {
@@ -4903,50 +4883,46 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Slowed, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
-          "reach": "Near",
+          "reach": "Far",
           "targets": "One",
-          "duration": "1 round",
-          "text": "At least 2 boxes, and the target is Slowed for overage rounds.",
-          "build": "Near · One · Instant · Major",
-          "adds": "+ Major"
+          "duration": "Instant",
+          "text": "Longer range; at least 2 boxes.",
+          "build": "Far · One · Instant",
+          "adds": "+ Far"
         },
         {
           "pl": 3,
           "reach": "Far",
           "targets": "One",
-          "duration": "1 round",
-          "text": "As Step 2 at longer range; at least 3 boxes.",
+          "duration": "Instant",
+          "text": "At least 3 boxes.",
           "build": "Far · One · Instant · Force 1",
-          "adds": "Rebuilt: Far · One · Instant · Force 1"
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
           "reach": "Far",
           "targets": "One",
-          "duration": "1 round",
-          "text": "At least 4 boxes, and the target loses its Reactions until its next turn.",
+          "duration": "Instant",
+          "text": "At least 4 boxes, and the target loses its Reactions for overage rounds.",
           "build": "Far · One · Instant · Major · Force 1",
           "adds": "+ Major"
         },
         {
           "pl": 5,
           "reach": "Far",
-          "targets": "Up to 3",
-          "duration": "1 round",
-          "text": "Hits up to three targets, as Step 4; at least 5 boxes each.",
-          "build": "Far · Several · Instant · Force 2",
-          "adds": "Rebuilt: Far · Several · Instant · Force 2"
+          "targets": "Up to 6",
+          "duration": "Instant",
+          "text": "As Step 4 against several targets; at least 5 boxes each.",
+          "build": "Far · Several · Instant · Major · Force 1",
+          "adds": "+ Several"
         }
-      ],
-      "flags": [
-        "Step 2: a rider beside the damage was read as Major Impact; check.",
-        "Step 4: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -5202,23 +5178,23 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Burning, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
           "reach": "Near",
-          "targets": "Up to 2",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Two rays, split as you like; at least 2 boxes each.",
+          "text": "Rays split among several targets; at least 2 boxes each.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
         },
         {
           "pl": 3,
           "reach": "Far",
-          "targets": "Up to 2",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "Longer range; at least 3 boxes each.",
           "build": "Far · Several · Instant",
@@ -5227,24 +5203,21 @@
         {
           "pl": 4,
           "reach": "Far",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Three rays; at least 4 boxes each.",
+          "text": "At least 4 boxes each.",
           "build": "Far · Several · Instant · Force 1",
           "adds": "+ Force 1"
         },
         {
           "pl": 5,
           "reach": "Far",
-          "targets": "Up to 3",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "At least 5 boxes each, and targets begin Burning for free.",
-          "build": "Far · Several · Instant · Major · Force 1",
-          "adds": "+ Major"
+          "text": "At least 5 boxes each.",
+          "build": "Far · Several · Instant · Force 2",
+          "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 5: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -5372,9 +5345,9 @@
       "effect_text": "Electric",
       "reskin": "stun glove",
       "recipe": {
-        "rank": 3,
-        "build": "Near · One · Instant · Force 2",
-        "text": "At least 3 boxes."
+        "rank": 2,
+        "build": "Near · One · Instant · Major",
+        "text": "At least 2 boxes, and the target loses its next Reaction."
       },
       "steps": [
         {
@@ -5382,7 +5355,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box. +2 to the roll against metal armor.",
+          "text": "Attack roll; at least 1 box. +2 to the roll against metal armor. On a hit the target also takes its Effect’s condition, free: Stunned, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -5401,31 +5374,27 @@
           "targets": "One",
           "duration": "Instant",
           "text": "At least 3 boxes.",
-          "build": "Near · One · Instant · Force 2",
-          "adds": "Rebuilt: Near · One · Instant · Force 2"
+          "build": "Near · One · Instant · Major · Force 1",
+          "adds": "+ Force 1"
         },
         {
           "pl": 4,
-          "reach": "Near",
-          "targets": "Up to 2",
+          "reach": "Touch",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "The current jumps to a second target; at least 4 boxes each.",
-          "build": "Near · Several · Instant · Force 2",
+          "text": "The current jumps between several targets; at least 4 boxes each.",
+          "build": "Near · Several · Instant · Major · Force 1",
           "adds": "+ Several"
         },
         {
           "pl": 5,
-          "reach": "Near",
-          "targets": "Up to 3",
+          "reach": "Touch",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Jumps to a third; at least 5 boxes each, and powered gear fails for a round.",
+          "text": "At least 5 boxes each.",
           "build": "Near · Several · Instant · Major · Force 2",
-          "adds": "+ Major"
+          "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 2: a rider beside the damage was read as Major Impact; check.",
-        "Step 5: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -5802,7 +5771,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "1 round",
-          "text": "A floating weapon makes one attack using your casting roll; at least 1 box.",
+          "text": "A floating weapon makes one attack using your casting roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: pushed 1 range band and Prone (Force), or Exposed for overage rounds (Radiant).",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -6213,7 +6182,7 @@
       "recipe": {
         "rank": 3,
         "build": "Near · Several · Instant · Major",
-        "text": "At least 3 boxes each, and objects shatter."
+        "text": "At least 3 boxes each; they are pushed 1 band, and objects shatter."
       },
       "steps": [
         {
@@ -6221,51 +6190,46 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: Deafened, for overage rounds.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
         {
           "pl": 2,
           "reach": "Near",
-          "targets": "Area",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "A burst hits everyone in Close range; at least 2 boxes each, and they’re pushed 1 band.",
+          "text": "A burst hits everyone in Close range; at least 2 boxes each.",
           "build": "Near · Several · Instant",
           "adds": "+ Several"
         },
         {
           "pl": 3,
           "reach": "Near",
-          "targets": "Area",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "At least 3 boxes each, and objects shatter.",
+          "text": "At least 3 boxes each; they are pushed 1 band, and objects shatter.",
           "build": "Near · Several · Instant · Major",
           "adds": "+ Major"
         },
         {
           "pl": 4,
           "reach": "Far",
-          "targets": "Area",
+          "targets": "Up to 6",
           "duration": "Instant",
-          "text": "Centered at range; at least 4 boxes each, and targets are Deafened for free.",
+          "text": "Centered at range; at least 4 boxes each.",
           "build": "Far · Several · Instant · Major",
           "adds": "+ Far"
         },
         {
           "pl": 5,
           "reach": "Far",
-          "targets": "Area",
+          "targets": "Up to 6",
           "duration": "Instant",
           "text": "At least 5 boxes each, and walls crack.",
           "build": "Far · Several · Instant · Major · Force 1",
           "adds": "+ Force 1"
         }
-      ],
-      "flags": [
-        "Step 3: a rider beside the damage was read as Major Impact; check.",
-        "Step 4: a rider beside the damage was read as Major Impact; check.",
-        "Step 5: a rider beside the damage was read as Major Impact; check."
       ]
     },
     {
@@ -6521,7 +6485,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box. You unmark 1 box.",
+          "text": "Attack roll; at least 1 box. You unmark 1 box. On a hit the target also takes its Effect’s condition, free: Drained 1.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
