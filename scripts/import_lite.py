@@ -134,12 +134,37 @@ def feats_from(blocks, magic):
             cur['prerequisite_text'] = b.text[len('Requires:'):].strip()
         elif b.text.startswith('At the table:'):
             cur['at_the_table'] = b.text[len('At the table:'):].strip()
+        elif m := re.fullmatch(r'Bonus skills: (.+?) and (.+?), the first time you take it\.', b.text):
+            cur['bonus_skills'] = [m[1], m[2]]  # names; turned into ids in main()
         elif b.text:
             cur['text'] = f"{cur['text']}\n{b.text}".strip()
-    return out
+    for f in out:
+        # "Bonus Focus Skills: Operate, Analyze." inside a description (Artificer, Ascetic) is the same list.
+        m = re.search(r'\s*Bonus Focus Skills: (.+?), (.+?)\.', f['text'])
+        if m:
+            f.setdefault('bonus_skills', [m[1], m[2]])
+            f['text'] = (f['text'][:m.start()] + f['text'][m.end():]).strip()
+        # A Feat among the Magic Feats that any hero may take (Counter Power).
+        lead = 'Universal Feat: any hero may take it. No prerequisite.'
+        if f['text'].startswith(lead):
+            f.update(domain='universal', magic=False, prerequisite_text='', text=f['text'][len(lead):].strip())
+    # A short entry that points to its full entry in the other book (Counter Power) is not a second Feat.
+    return [f for f in out if 'full entry is with' not in f['text']]
 
 
-def spells_from(blocks):
+# A "Built from" cell holds two lines that the reader runs together: the rung that built this Rank ("+ Far"),
+# then the full build ("Far · One · Instant"). The build starts at the last Reach word, or is a harmless trick.
+BUILD = re.compile(r'(.*)(Harmless trick \(free\)|(?:Self|Touch|Close|Near|Far|Distant|Anywhere) · .*)$')
+# Labels for a new spell's Ranks; a spell already in the data keeps its own (they were set by hand).
+TARGETS = {'One': 'One', 'Several': 'Up to 6', 'Everyone': 'Everyone'}
+DURATIONS = {'Instant': 'Instant', 'the scene': 'Scene', 'hours': 'Hours', 'a day': 'A day'}
+
+
+def spells_from(blocks, old):
+    """The Book of Powers' "Spells A to Z": each spell's header line, Recipe line and By Rank table.
+
+    `old` is the data's spells by id: a spell already there keeps each Rank's reach, targets and duration labels.
+    """
     out = []
     active = False
     cur = None
@@ -150,23 +175,47 @@ def spells_from(blocks):
         if not active:
             continue
         if b.heading == 3:
-            cur = {'id': slug(b.text), 'name': b.text, 'sources_text': '', 'effect_text': '', 'reskin': '', 'steps': []}
+            cur = {'id': slug(b.text), 'name': b.text, 'sources_text': '', 'effect_text': '', 'reskin': '',
+                   'recipe': None, 'steps': []}
             out.append(cur)
         elif cur and b.kind == 't':
+            kept = {st['pl']: st for st in old.get(cur['id'], {}).get('steps', [])}
             for row in b.rows[1:]:
-                reach, targets, duration = [x.strip() for x in row[1].split(' · ', 2)]
-                cur['steps'].append({'pl': int(row[0]), 'reach': reach, 'targets': targets,
-                                     'duration': duration, 'text': row[2]})
+                m = BUILD.fullmatch(row[1])
+                if not m:
+                    sys.exit(f"{cur['name']} Rank {row[0]}: can't read the build in {row[1]!r}")
+                adds, build = m[1].strip(), m[2]
+                pl = int(row[0])
+                if pl in kept:
+                    reach, targets, duration = (kept[pl][k] for k in ('reach', 'targets', 'duration'))
+                else:
+                    parts = build.split(' · ') + ['', '']
+                    reach = 'Self' if build.startswith('Harmless') else parts[0]
+                    targets = TARGETS.get(parts[1], parts[1] or 'You')
+                    duration = DURATIONS.get(parts[2], parts[2] or 'Scene')
+                cur['steps'].append({'pl': pl, 'reach': reach, 'targets': targets, 'duration': duration,
+                                     'text': row[2], 'build': build, 'adds': adds})
+        elif cur and b.text.startswith('Recipe:'):
+            m = re.fullmatch(r'Recipe: (.+?), Rank (\d)\. (.*)', b.text)
+            if not m:
+                sys.exit(f"{cur['name']}: can't read {b.text!r}")
+            cur['recipe'] = {'rank': int(m[2]), 'build': m[1], 'text': m[3]}
         elif cur and b.text and not cur['sources_text']:
-            # "Sources · Effect type · Reskin: words"; spells with no Effect type skip the middle part.
+            # "Sources · Effect type · Reskin: words · Other games call it X"; no Effect type skips the middle part.
             parts = [x.strip() for x in b.text.split(' · ')]
-            for p in parts:
-                if p.startswith('Reskin:'):
-                    cur['reskin'] = p[len('Reskin:'):].strip()
-            before = [p for p in parts if not p.startswith('Reskin:')]
-            cur['sources_text'] = before[0]
-            cur['effect_text'] = before[1] if len(before) > 1 else ''
-    return out
+            rest = []
+            for part in parts:
+                if part.startswith('Reskin:'):
+                    cur['reskin'] = part[len('Reskin:'):].strip()
+                elif part.startswith('Other games call it '):
+                    cur['analog'] = part[len('Other games call it '):].strip()
+                else:
+                    rest.append(part)
+            cur['sources_text'] = rest[0]
+            cur['effect_text'] = rest[1] if len(rest) > 1 else ''
+    # The data's key order: analog follows the name.
+    order = ['id', 'name', 'analog', 'sources_text', 'effect_text', 'reskin', 'recipe', 'steps']
+    return [{k: sp[k] for k in order if k in sp} for sp in out]
 
 
 SOURCE_IDS = {'Arcane': 'arcane', 'Divine': 'divine', 'Innate': 'innate', 'Psionic': 'psionic',
@@ -251,17 +300,32 @@ def main(books, data):
     feats = feats_from(feats_book, False) + feats_from(powers_book, True)
     reader = Reader({f['name']: f['id'] for f in feats}, {r['name']: r['id'] for r in load('roles')},
                     {s['name']: s['id'] for s in load('skills')})
+    # Where the requirement words are unchanged, keep the data's reading and Domain: they were set by hand
+    # (compound requirements, the cross-specialty Feats), and the books do not carry them.
+    old = {f['id']: f for f in load('feats')}
     for f in feats:
-        f['requires'] = reader.read(f['prerequisite_text'])
+        was = old.get(f['id'])
+        if was and was['prerequisite_text'] == f['prerequisite_text']:
+            f['requires'] = was['requires']
+            f['domain'] = was['domain']
+        else:
+            f['requires'] = reader.read(f['prerequisite_text'])
+        if 'bonus_skills' in f:
+            f['bonus_skills'] = [reader.skills[n] for n in f['bonus_skills']]
     seen = set()
     for f in feats:
         if f['id'] in seen:
             sys.exit(f"Two Feats named {f['name']}")
         seen.add(f['id'])
+    # Keep the data's order (the app lists Feats in it); a new Feat goes at the end.
+    place = {fid: i for i, fid in enumerate(old)}
+    feats.sort(key=lambda f: place.get(f['id'], len(place)))
+    # …and each Feat's fields in the data's order, so a comparison shows only real changes.
+    feats = [{**{k: f[k] for k in old[f['id']] if k in f}, **f} if f['id'] in old else f for f in feats]
     (data / 'feats.json').write_text(json.dumps(feats, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     powers = load('powers')
-    powers['spells'] = spells_from(powers_book)
+    powers['spells'] = spells_from(powers_book, {sp['id']: sp for sp in powers['spells']})
     # Physical (everyone) is not in the books' list.
     kept = {s['id']: s for s in powers['sources']}
     new = sources_from(powers_book)
