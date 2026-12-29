@@ -1325,3 +1325,6 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   of Fire burns from Rank 1 and its Rank 5 is strength +1; Neural Overload loses its Mana feedback; Hold, Sleep and
   Command's usual build is Rank 3. Stun at Rank 1 (Neural Overload, Paralyze, Chain Lightning) goes on the Boss
   balance check in the apply pass. All spell flags are now closed.
+- **Boss balance check, done** (2026-12-29, author). With no gate, a Boss can spend a Reaction to end one condition on
+  itself, at any time. Bosses have as many Reactions as Actions; Antagonists have none, so they get no shake-off. The
+  GM Guide's Stunned limits stay (an opposed Toughness roll, once per scene). One price changes no NPC numbers.
