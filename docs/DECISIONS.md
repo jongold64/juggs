@@ -1265,3 +1265,8 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   "Or 2 at your tier's highest Rank" goes everywhere it appears (Techniques, Powers, listed spells, crafting, the
   Dabbler Feat's note). Effort is paid as before. The Player Book's "Some Feats say you pay full cost: that is the
   Rank itself" has no Feat left to point to and goes too.
+- **The overage is the number; the track you pay for picks the unit** (author). 1 overage is 1 box of damage, 1 round
+  (or minute, hour, day) of a condition, and so on. Where the overage is lower than the Rank, the Rank is used (the
+  Rank floor, as now). Still to settle: the Duration units and how Targets counts.
+- **No tough-target gate** (author). The rule that control or removal needs Rank 3 against a Rival, 4 against an
+  Antagonist, 5 against a Boss goes. A condition sticks on any foe; the overage (or the Rank, if higher) sets how long.
