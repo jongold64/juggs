@@ -1276,4 +1276,18 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
   through it (10 + strength). A condition left by a hit still lasts overage rounds. Buffs and Maneuvers work the same
   way as spells. Still open: the Duration ladder's steps (minutes / hours / days, or the scene / hours / a day).
 - **Martial lasting effects become Maneuvers** (author): barricade, a defensive stance, camouflage, a snare, a rally
-  and sundering armor, added to the ten. Drafts to be approved before they go in.
+  and sundering armor, added to the ten. Approved as drafted (author, same day); strength = overage + Rank; each costs
+  1 Stamina box:
+  - **Barricade** (Rank 2, the scene; Craft or Engineering): block one zone's edge with what is at hand. It stops
+    strength boxes of harm aimed through it, then breaks. Allies behind it are Hidden from ranged attacks.
+  - **Hold the Line** (Rank 2, the scene; Combat (Melee) or Endure): while you do not move, the first strength boxes
+    of harm to you or an ally in Close range are stopped. Ends if you move or are knocked Prone.
+  - **Lie in Wait** (Rank 3, hours and Several; Stealth or Survive): you and up to 6 allies are Hidden in place;
+    finding you is DC 10 + strength. Ends when any of you attacks.
+  - **Snare** (Rank 3, hours; Survive or Operate): a trap in one zone. Spotting it is DC 10 + strength; whoever springs
+    it is Restrained, and breaking free is DC 10 + strength.
+  - **Rally** (Rank 3, the scene and Several; Lead): up to 6 allies in Near range each unmark 1 box and are Inspired;
+    together they share strength extra boxes of harm stopped this scene.
+  - **Sunder** (Rank 2, until repaired; Combat (Melee)): on a hit, the target's armor or shield loses 1 DR until
+    repaired; at strength 6+ it breaks.
+  Their durations follow whatever Duration ladder is settled.
