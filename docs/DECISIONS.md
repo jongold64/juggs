@@ -1256,3 +1256,5 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
 - **The Rank floor stays** (author: "you should at least get something for your effort"). A hit crosses the overage or
   the Rank, whichever is higher, up to the Hit Cap, so a paid Technique always crosses at least its Rank. Force stays
   as it is.
+- **Free rungs stay as they are** (author): one at each even level from 2 to 18, the same for fighters, casters and
+  talkers, placed fresh each use, up to the ceiling for your level.
