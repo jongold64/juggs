@@ -1352,3 +1352,6 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
   Space take up to five others). Counts that are the effect itself keep their numbers: Force Dart's darts, Doubles'
   images, the Minions of Corpse Puppet and Summon Creature, Phantom Blade's weapons, Phantom Helper's servants and
   Unseen Hand's hands.
+- **Task DCs** (2026-12-29, author): 10 easy, 13 standard, 16 hard, 19 very hard, 23 legendary, the same steps as the
+  quality DCs. No book had a ladder; the old How to Play page's "8 easy" is replaced. Written into the Player Book's
+  What Overage Does table, the builder's Quick Rules and the How to Play doc.

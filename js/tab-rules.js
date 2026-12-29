@@ -10,6 +10,7 @@ const HOW_TO_PLAY = 'https://claude.ai/code/artifact/5ea00859-2298-46d0-b0ad-aaf
 const CHEAT = [
   ['The roll', 'd20 + Ability + Skill (+ gear); the margin is overage, 1 overage = 1 box; when a hero ties an enemy, the hero gets the Upper Hand: the enemy takes −2 on its next roll'],
   ['Declare first', 'attack, defend, heal, press or task — before the die lands'],
+  ['Task DCs', '10 easy · 13 standard · 16 hard · 19 very hard · 23 legendary'],
   ['Attack', '1 Action; target Defends (1 Reaction, roll) or Deflects (free, 10 + Deflect Score + tier bonus)'],
   ['Hit Cap', 'one hit crosses at most 5 + tier number boxes, after armor; each Effort box raises it for that hit; healing has no cap'],
   ['Armor', 'DR by quality (Light 1 to Legendary 5); Heavy, below Masterwork, adds +1 DR and −1 Agility; DR comes off Stamina damage, not Defend or Deflect'],
