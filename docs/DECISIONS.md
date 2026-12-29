@@ -1261,3 +1261,7 @@ Not applied yet: the books and the builder change once the rest of the spell-bui
 - **Rank 1 stays at 1 box** (author). Basics stay free; a Rank 1 Technique costs 1 box. A free Rank 1 was weighed and
   turned down: unlimited free healing between fights, a free condition every turn, and it would empty the new Effort 1
   rule. The cheap way to add a condition is Effort 1 with your Signature, refunded on a Boon.
+- **One price: a Technique always costs 1 box** (author), at every Rank and tier, from the pool of the Domain used.
+  "Or 2 at your tier's highest Rank" goes everywhere it appears (Techniques, Powers, listed spells, crafting, the
+  Dabbler Feat's note). Effort is paid as before. The Player Book's "Some Feats say you pay full cost: that is the
+  Rank itself" has no Feat left to point to and goes too.
