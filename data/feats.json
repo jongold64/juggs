@@ -51,7 +51,7 @@
     "domain": "universal",
     "magic": false,
     "prerequisite_text": "A declared Signature",
-    "text": "Declare one more Signature, an Effect or a Maneuver. An extra Effect works exactly like your first: no penalty to use, and on an Effort 2+ hit its condition is free. An extra Maneuver works as a Signature Maneuver from Seasoned on. Only one Signature fires per hit. It can be changed between sessions with GM approval.",
+    "text": "Declare one more Signature, an Effect or a Maneuver. An extra Effect works exactly like your first: no penalty to use, and on an Effort 1+ hit its condition is free. An extra Maneuver works as a Signature Maneuver from Seasoned on. Only one Signature fires per hit. It can be changed between sessions with GM approval.",
     "at_the_table": "",
     "steps": [
       {
@@ -3497,7 +3497,7 @@
     "domain": "magic",
     "magic": true,
     "prerequisite_text": "Intellect 2+ or Belief 2+, Magic Overlay",
-    "text": "Choose a Power Source. You cast its Powers, healing and protection included, but your highest Rank is always one below a caster’s at your tier. Costs are the usual ones: 1 Mana, or 2 at your highest Rank. Because you have a Source, the Basic Cast and harmless tricks are free for you.",
+    "text": "Choose a Power Source. You cast its Powers, healing and protection included, but your highest Rank is always one below a caster’s at your tier. Costs are the usual ones: 1 Mana per Power. Because you have a Source, the Basic Cast and harmless tricks are free for you.",
     "at_the_table": "Powers of one Source, highest Rank 1 / 2 / 3 / 4 / 4 by tier, at the usual Mana cost. Healing is a Power like any other.",
     "steps": [
       {

@@ -1,5 +1,5 @@
 {
-  "cost_rule": "Mana: 1, or 2 at your tier's highest Rank (Novice 2, Seasoned 3, Veteran 4, Heroic 5); at Legendary, always 1. Paid win or lose. Effort is never discounted. Basic Casts are free.",
+  "cost_rule": "Mana: 1 box at every Rank and tier, paid win or lose. Effort is never discounted, and every Effort box comes back on a Boon. Basic Casts are free.",
   "sources": [
     {
       "id": "physical",
@@ -6825,10 +6825,10 @@
       ]
     }
   ],
-  "making_rule": "Start at Rank 1: one target, Near range or closer, instant, doing one small thing. Add +1 for each upgrade. On a hit, cross boxes equal to the overage or the Rank, whichever is higher, up to the Hit Cap.",
-  "limits_rule": "Tough targets: a Power that controls or removes a foe without crossing boxes must be at least Rank 3 against a Rival, Rank 4 against an Antagonist, Rank 5 against a Boss. Minions can be affected at any Rank. Ask the GM only for story-changing magic.",
+  "making_rule": "Start at Rank 1: one target, Near range or closer, instant, doing one small thing. Add +1 for each upgrade. On a hit, cross boxes equal to the overage or the Rank, whichever is higher, up to the Hit Cap. Force adds +1 to the Power’s number: boxes dealt, healed or stopped, a bonus, or a DC.",
+  "limits_rule": "Any foe: a condition sticks on any target, and lasts overage rounds (or the Rank, if higher) unless Duration buys more. Lasting effects (walls, wards, illusions, disguises, buffs) last as long as their Duration and have a strength of overage + Rank: the boxes they stop or deal, or a DC of 10 + strength. Permanent effects are Rank 5, Scene-changing, and need GM approval.",
   "tricks_rule": "Free for anyone who can cast: a Basic Cast, and harmless tricks (a light, a whisper, a spark), which are description. Anything with a mechanical effect is a Power and costs Mana, Rank 1 included.",
-  "spell_rule": "A spell is a recipe: a ready-made build from the same tracks as Making a Power. Its By Rank ladder shows each Rank’s form and the rung that built it. A spell’s Step N is its Rank N form. Use any Step up to your tier’s highest Rank (Novice 2, Seasoned 3, Veteran 4, Heroic 5). It costs 1 Mana, or 2 at your tier's highest Rank (at Legendary, always 1). On a hit, cross boxes equal to the overage or the Rank, whichever is higher.",
+  "spell_rule": "A spell is a recipe: a ready-made build from the same tracks as Making a Power. Its By Rank ladder shows each Rank’s form and the rung that built it. Use any Rank up to your tier’s highest (Novice 2, Seasoned 3, Veteran 4, Heroic 5). It costs 1 Mana. On a hit, cross boxes equal to the overage or the Rank, whichever is higher.",
   "upgrades": {
     "reach": [
       {
@@ -6889,6 +6889,11 @@
         "id": "hours",
         "name": "Lasts hours",
         "pl": 2
+      },
+      {
+        "id": "day",
+        "name": "Lasts a day",
+        "pl": 3
       }
     ],
     "impact": [

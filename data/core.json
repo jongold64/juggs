@@ -18,7 +18,6 @@
       "governing_ability_cap": 5,
       "other_ability_cap": 5,
       "technique_rank_cap": 2,
-      "technique_discount": 0,
       "deflect_bonus": 0,
       "hit_cap": 6,
       "governing_domain_cap": 5,
@@ -42,7 +41,6 @@
       "governing_ability_cap": 7,
       "other_ability_cap": 5,
       "technique_rank_cap": 3,
-      "technique_discount": 1,
       "deflect_bonus": 2,
       "hit_cap": 7,
       "governing_domain_cap": 5,
@@ -66,7 +64,6 @@
       "governing_ability_cap": 9,
       "other_ability_cap": 5,
       "technique_rank_cap": 4,
-      "technique_discount": 2,
       "deflect_bonus": 4,
       "hit_cap": 8,
       "governing_domain_cap": 6,
@@ -90,7 +87,6 @@
       "governing_ability_cap": 11,
       "other_ability_cap": 5,
       "technique_rank_cap": 5,
-      "technique_discount": 3,
       "deflect_bonus": 6,
       "hit_cap": 9,
       "governing_domain_cap": 6,
@@ -114,7 +110,6 @@
       "governing_ability_cap": 13,
       "other_ability_cap": 5,
       "technique_rank_cap": 5,
-      "technique_discount": 4,
       "deflect_bonus": 8,
       "hit_cap": 10,
       "governing_domain_cap": 6,
@@ -328,7 +323,7 @@
     {
       "id": "efficient",
       "name": "Efficient",
-      "effect": "Unmark half the boxes you paid for this roll’s Effort and Technique, rounded down (at least 1)"
+      "effect": "Unmark the box you paid for this roll’s Technique (Effort already comes back on every Boon)"
     },
     {
       "id": "win-them-over",
@@ -404,11 +399,11 @@
       "backlash": "7 more boxes, and Fallout for the Pool you spent"
     }
   ],
-  "effects_rule": "An Effect type names the condition a Technique gives; declare it before rolling. A Technique's one small thing can be its Effect's condition; a second condition is the Major upgrade, and more targets are the Targets upgrade. Until a Technique carries it, an Effect type is description, and description is free. Non-Signature type: -1 to the roll. On a hit with Effort 2+, your Signature Effect's condition is free, if you choose, even on a Basic. A Healing Signature fires on a heal instead: heal with Effort 2+ and the target unmarks 1 more box, free.",
-  "conditions_rule": "A condition from a Technique or Power lasts rounds equal to the overage of the roll that imposed it (at least 1); the Duration upgrade makes it the scene or hours, and a source that names a duration keeps it. To clear one early, the target or anyone in Close range spends 1 Action and rolls d20 + the Ability in its tag against the DC for the Rank that imposed it: Rank 1 DC 13, Rank 2 DC 16, Rank 3 DC 19, Rank 4–5 DC 23. Anything else (a Feat, a Bane, a free Signature condition, a hazard) counts as Rank 1 unless it says otherwise.",
+  "effects_rule": "An Effect type names the condition a Technique gives; declare it before rolling. A Technique's one small thing can be its Effect's condition; a second condition is the Major upgrade, and more targets are the Targets upgrade. Until a Technique carries it, an Effect type is description, and description is free. Non-Signature type: -1 to the roll. On a hit with Effort 1+, your Signature Effect's condition is free, if you choose, even on a Basic. A Healing Signature fires on a heal instead: heal with Effort 1+ and the target unmarks 1 more box, free.",
+  "conditions_rule": "A condition from a Technique or Power lasts rounds equal to the overage of the roll that imposed it (at least 1); the Duration upgrade makes it the scene, hours or a day, and a source that names a duration keeps it. To clear one early, the target or anyone in Close range spends 1 Action and rolls d20 + the Ability in its tag against the DC for the Rank that imposed it: Rank 1 DC 13, Rank 2 DC 16, Rank 3 DC 19, Rank 4–5 DC 23. Anything else (a Feat, a Bane, a free Signature condition, a hazard) counts as Rank 1 unless it says otherwise.",
   "assist_rule": "Declare before the roll. A free assist gives +2; a committed assist (1 Action or Reaction) gives +4. At most two helpers on one roll.",
   "challenge_track": "An extended task needs 3 (Repair), 5 (Overhaul) or 7 (Epic) successes before 3 Complications: Setback (DC +2, time doubles), Damage (GM picks: DC +4, Stamina damage = overage, an alarm, an ally at risk), Critical (the task fails; the GM picks the disaster). A one-roll job is a Task.",
-  "costs_rule": "Basic Attack, Basic Cast and Basic Press are free. A Technique costs 1 box, or 2 at your tier's highest Rank (at Legendary, always 1). Effort: not reduced except by Effort Discipline.",
+  "costs_rule": "Basic Attack, Basic Cast and Basic Press are free. A Technique costs 1 box at every Rank and tier. Effort: not reduced except by Effort Discipline; every Effort box comes back on a Boon.",
   "action_cap_rule": "No one, hero or NPC, takes more than 5 Actions or 5 Reactions in a round. Extra Actions from Tempo, Hasted or anything else stop at 5.",
   "object_dc": [
     {
@@ -535,7 +530,7 @@
     "max": 5,
     "start": 1
   },
-  "boon_rule": "A Boon triggers when the natural die meets your tier's threshold. Choose from the Boon Menu (tier boon_choices), never the same option twice. Tempo needs Seasoned or above.",
+  "boon_rule": "A Boon triggers when the natural die meets your tier's threshold. Choose from the Boon Menu (tier boon_choices), never the same option twice. Tempo needs Seasoned or above. Every Effort box spent on the roll comes back, automatically, on top of your Boon Menu pick.",
   "hit_cap": "One hit crosses at most 5 + tier number boxes, after armor. Each Effort box raises that hit's cap by 1. Healing has no cap.",
   "bane_menu": [
     {
@@ -565,7 +560,7 @@
     }
   ],
   "bane_rule": "A natural 1 always triggers a Bane: -2 to all rolls until the end of your next turn. From Seasoned the GM also picks from the Bane Menu (tier bane_choices), never the same option twice. No Bane while one of your Boons is still active (until the end of your next turn after the Boon): it counts only as a roll of 1. A Big Effort's backlash and Fallout still apply.",
-  "technique_rule": "Basics are free: a Basic is one plain use of a skill, in or out of combat. A Technique is a Basic with upgrades: Rank 1 (one target, Near or closer, or Close for a melee weapon, instant, one small thing), +1 Rank per upgrade. Pay 1 box, or 2 at your tier's highest Rank (at Legendary, always 1), from the pool of the Domain you are using, hit or miss. On a hit, cross the overage or the Rank, whichever is higher, up to the Hit Cap. Highest Rank: Novice 2, Seasoned 3, Veteran 4, Heroic and Legendary 5. Free rungs: one at each even level from 2 to 18 (nine in all). Each time you use a Technique, place them on Reach, Targets, Duration or Force, up to your ceiling; they add no Rank and cost nothing. Impact and Everyone are never free. Basics take free rungs on Reach and Force only.",
+  "technique_rule": "Basics are free: a Basic is one plain use of a skill, in or out of combat. A Technique is a Basic with upgrades: Rank 1 (one target, Near or closer, or Close for a melee weapon, instant, one small thing), +1 Rank per upgrade. Pay 1 box, at every Rank, from the pool of the Domain you are using, hit or miss. On a hit, cross the overage or the Rank, whichever is higher, up to the Hit Cap. Highest Rank: Novice 2, Seasoned 3, Veteran 4, Heroic and Legendary 5. Free rungs: one at each even level from 2 to 18 (nine in all). Each time you use a Technique, place them on Reach, Targets, Duration or Force, up to your ceiling; they add no Rank and cost nothing. Impact and Everyone are never free. Basics take free rungs on Reach and Force only.",
   "free_rungs": {
     "levels": [
       2,
@@ -603,7 +598,7 @@
     ],
     "rule": "One free rung at each even level from 2 to 18. Each time you use a Technique, place your free rungs on its Reach, Targets, Duration or Force, in order along each track and no higher than your ceiling. A free rung adds no Rank and costs nothing. Impact and Everyone are never free. Free rungs work on Maneuvers, Powers, listed spells (on top of the Step you cast) and social gambits; Basics take them on Reach and Force only."
   },
-  "crafting_rule": "Making or repairing an ordinary thing is a Basic: d20 + Ability + Operate (or Craft) against the object’s quality DC (Improvised and Light 10, Standard 13, Quality 16, Masterwork 19, Legendary 23), with tools, materials and time by quality (one Action, minutes, a Task Block, a day, a week, a month). Gear can’t exceed what your Wealth Tier buys. Building an item with a Rating is a Technique: Rank = Rating, +1 per Descriptor, capped by your tier; roll d20 + Intellect + Operate (Craft, or Cast for magic) against its Rank’s quality DC (Rank 1 = Light ... Rank 5 = Legendary); pay 1 Mana, or 2 at your tier's highest Rank. Your Wealth Tier must reach the Rating + 2, and Rank 4–5 items need a rare component.",
+  "crafting_rule": "Making or repairing an ordinary thing is a Basic: d20 + Ability + Operate (or Craft) against the object’s quality DC (Improvised and Light 10, Standard 13, Quality 16, Masterwork 19, Legendary 23), with tools, materials and time by quality (one Action, minutes, a Task Block, a day, a week, a month). Gear can’t exceed what your Wealth Tier buys. Building an item with a Rating is a Technique: Rank = Rating, +1 per Descriptor, capped by your tier; roll d20 + Intellect + Operate (Craft, or Cast for magic) against its Rank’s quality DC (Rank 1 = Light ... Rank 5 = Legendary); pay 1 Mana. Your Wealth Tier must reach the Rating + 2, and Rank 4–5 items need a rare component.",
   "fallout": {
     "rule": "A natural 1 on a Big Effort (3 or more boxes) crosses the boxes again, and you suffer Fallout for the Pool you spent.",
     "stamina": "You overcommit: Exposed until the end of your next turn, or Prone if that fits better.",

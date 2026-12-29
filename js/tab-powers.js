@@ -68,7 +68,7 @@ export function describe(D, p) {
   return `${parts.join(' · ')}${eff ? ` · ${eff.name}` : ''}${p.notes ? `. ${p.notes}` : ''}`;
 }
 
-const manaNote = s => (s.trick ? 'free trick' : s.discounted ? `tier discount (base ${s.powerLevel})` : 'base cost');
+const manaNote = s => (s.trick ? 'free trick' : 'one price: 1 box at every Rank');
 
 // ---------------------------------------------------------------------------------------------------------------
 // Drawing
@@ -161,7 +161,7 @@ function mineCard(D, c) {
   }).join('');
   return `<section class="card wide"><h2>${esc(c.name || 'This character')}'s Powers</h2>
     <p class="hint">A shortcut list: casting is freeform, so any Power can be cast without being listed here.
-      At ${esc(R.tierFor(D, c.level).name)} tier you use Rank ${R.rankCap(D, c.level)} at most, and Techniques cost ${R.tierFor(D, c.level).technique_discount ? `${R.tierFor(D, c.level).technique_discount} less` : 'their Rank'}, minimum 1. ${freeNote(D, c.level)}</p>
+      At ${esc(R.tierFor(D, c.level).name)} tier you use Rank ${R.rankCap(D, c.level)} at most, and every Technique costs 1 box. ${freeNote(D, c.level)}</p>
     ${rows ? `<ul class="power-list">${rows}</ul>` : '<p class="hint">None yet. Make one above or add a spell below.</p>'}</section>`;
 }
 

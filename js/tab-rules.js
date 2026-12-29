@@ -17,15 +17,15 @@ const CHEAT = [
   ['Minions', 'in the target\'s zone, they fall at the rate of your total overage, which ignores the Hit Cap; each lasts as many hits as the party\'s tier number'],
   ['Action cap', 'no one, hero or NPC, ever has more than 5 Actions or 5 Reactions in a round; Tempo and Hasted stop at 5'],
   ['Basics', 'free: one plain use of a skill, in or out of combat (Basic Attack, Basic Cast, Basic Press, picking a lock); anyone who can cast also gets harmless tricks free (a light, a whisper, a spark)'],
-  ['Techniques', 'a Basic with upgrades: Rank 1 + 1 per upgrade; costs 1 box, or 2 at your tier\'s highest Rank (Legendary: always 1); on a hit cross the overage or the Rank; highest Rank 2 / 3 / 4 / 5 / 5 by tier'],
+  ['Techniques', 'a Basic with upgrades: Rank 1 + 1 per upgrade; costs 1 box at every Rank; on a hit cross the overage or the Rank; highest Rank 2 / 3 / 4 / 5 / 5 by tier'],
   ['Free rungs', 'one at each even level from 2 to 18; each use, place them on Reach, Targets, Duration or Force up to your ceiling (Far · Several · the scene · +1; from Level 10 Distant · hours · +2; from 16 anywhere · +3), with no Rank or cost; Basics take Reach and Force only; Impact and Everyone are never free'],
-  ['Effort', '+1 to the roll and +1 Hit Cap per box, before the roll, paid win or lose; max 3 / 4 / 5 / 6 / 7 by tier'],
+  ['Effort', '+1 to the roll and +1 Hit Cap per box, before the roll, paid win or lose, all refunded on a Boon; max 3 / 4 / 5 / 6 / 7 by tier'],
   ['Big Effort', '3+ boxes: on a hit the target can only Deflect; a natural 1 crosses the same boxes again'],
-  ['Effects', 'an Effect type names the condition a Technique gives (its one small thing; a second condition is Major, more targets is Targets); off-Signature −1; your Signature condition is free on an Effort 2+ hit'],
+  ['Effects', 'an Effect type names the condition a Technique gives (its one small thing; a second condition is Major, more targets is Targets); off-Signature −1; your Signature condition is free on an Effort 1+ hit'],
   ['Fallout', 'natural 1 on Big Effort (3+): the backlash, and Fallout for the Pool you spent (Weird Fallout with Weird Magic): Stamina, Exposed until the end of your next turn or Prone · Mana, the Effect fails, lose 2 Mana, Silenced until the end of your next turn · Resolve, everyone sees what you tried and the target moves one step toward Hostile'],
   ['DR, Resist, DI, DV', 'DR: a flat number off the damage · Resist: half damage from an Effect type · DI: no damage from it · DV: double the boxes, ignoring the Hit Cap. Resist, DI, or DR against a named Effect type also stop that Effect\'s Condition; Resist and DV cancel out'],
   ['Boon', 'natural 20 (wider at higher tiers): pick from the Boon Menu, 1 / 1 / 2 / 2 / 3 choices by tier'],
-  ['Boon Menu', 'never the same twice: Momentum, +2 to all rolls until the end of your next turn · Recovery, unmark 1 box · Tempo (Seasoned+), +1 Action, once per round, never above 5 · Clarity, clear a Condition on you · Guard, +2 to Deflect and Defend until your next turn · Opening, next ally to attack the same target this round gets +2 · Break Through, this hit ignores armor DR, once per round · Reset, regain one spent Reaction, once per round · Keen Eye, one true answer from the GM · Hinder, the target gains a fitting Condition · Disarm, knock away or take a held thing · Extend, a free Reach, Targets or Duration upgrade on a Power · Efficient, half the boxes paid for Effort and Technique back · Win Them Over, one band further on the Social Result Table and +2 to your next social roll against them · Bank It, gain a Boon Token if you hold none · Grace, give one of these to an ally in Near range'],
+  ['Boon Menu', 'never the same twice: Momentum, +2 to all rolls until the end of your next turn · Recovery, unmark 1 box · Tempo (Seasoned+), +1 Action, once per round, never above 5 · Clarity, clear a Condition on you · Guard, +2 to Deflect and Defend until your next turn · Opening, next ally to attack the same target this round gets +2 · Break Through, this hit ignores armor DR, once per round · Reset, regain one spent Reaction, once per round · Keen Eye, one true answer from the GM · Hinder, the target gains a fitting Condition · Disarm, knock away or take a held thing · Extend, a free Reach, Targets or Duration upgrade on a Power · Efficient, unmark the box paid for this roll\'s Technique · Win Them Over, one band further on the Social Result Table and +2 to your next social roll against them · Bank It, gain a Boon Token if you hold none · Grace, give one of these to an ally in Near range'],
   ['Bane', 'natural 1: −2 to all rolls until the end of your next turn; from Seasoned the GM also picks from the Bane Menu; no Bane while your Boon is still active'],
   ['Abjure', 'from Seasoned: Belief 3+ and Channel 1. Belief vs Morale, 2 Resolve, once per scene. Abjurer’s Authority adds Removed on 5+ overage and repeats at −1 per earlier use'],
   ['Pools', '15 boxes; Hurt 6–10 −1, Injured 11–14 −2 (that Domain), last box Broken'],
@@ -56,13 +56,13 @@ export function renderRules(D, c) {
 
   const tiers = card(`Tier Card <span class="hint">you are ${esc(tier.name)}, Level ${c.level}</span>`, table(
     ['Tier', 'Levels', 'Actions / Reactions', 'Boon on', 'Boon choices', 'Bane Menu', 'Deflect bonus', 'Hit Cap', 'Effort max',
-     'Skill ranks (Focus / other)', 'Governing cap', 'Highest Rank', 'Technique cost'],
+     'Skill ranks (Focus / other)', 'Governing cap', 'Highest Rank'],
     D.core.tiers.map(t => `<tr${t.id === tier.id ? ' class="current"' : ''}><th scope="row">${esc(t.name)}</th>
       <td>${t.levels[0]}–${t.levels[1]}</td><td>${t.actions} / ${t.reactions}</td>
       <td>${t.boon_threshold === 20 ? '20' : `${t.boon_threshold}–20`}</td>
       <td>${t.boon_choices}</td><td>${t.bane_choices || '—'}</td><td>${signed(t.deflect_bonus)}</td><td>${t.hit_cap}</td>
       <td>${t.surge_max}</td><td>${t.focus_skill_cap} / ${t.other_skill_cap}</td><td>${t.governing_ability_cap}</td>
-      <td>${t.technique_rank_cap}</td><td>${t.technique_rank_cap - t.technique_discount > 1 ? `1; Rank ${t.technique_rank_cap}: 2` : '1'}</td></tr>`), 'tiers'));
+      <td>${t.technique_rank_cap}</td></tr>`), 'tiers'));
 
   const boons = card('Boons and Banes', `
     <p><b>Boon</b> (natural ${tier.boon_threshold === 20 ? '20' : `${tier.boon_threshold}–20`} for you):

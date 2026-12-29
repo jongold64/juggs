@@ -530,13 +530,11 @@ export function deflectFor(D, c, domain, level = c.level) {
   return deflect(abilityScores(D, c, level), domain) + tierFor(D, level).deflect_bonus + domainEnh(c, 'deflect', domain);
 }
 
-// Techniques (Maneuvers, Powers, social gambits): Rank 1 plus one per upgrade. The tier sets the highest Rank and the
-// discount; a Technique costs Rank - discount boxes, minimum 1, from the pool of the Domain used.
+// Techniques (Maneuvers, Powers, social gambits): Rank 1 plus one per upgrade. The tier sets the highest Rank. One price:
+// a Technique costs 1 box at every Rank and tier, from the pool of the Domain used (author, 2026-12-29).
 export const rankCap = (D, level) => tierFor(D, level).technique_rank_cap;
 
-export function techniqueCost(D, rank, level) {
-  return Math.max(1, rank - tierFor(D, level).technique_discount);
-}
+export const techniqueCost = () => 1;
 
 // Free rungs: one at each even level from 2 to 18. Each use, they go on Reach, Targets, Duration or Force, up to the
 // level's ceiling, and add no Rank and no cost. Impact and Everyone are never free.
@@ -580,9 +578,8 @@ export function canCast(D, c) {
 }
 
 function manaFor(D, c, powerLevel, trick) {
-  if (trick && canCast(D, c)) return { mana: 0, discounted: false, trick: true };
-  const mana = techniqueCost(D, powerLevel, c.level);
-  return { mana, discounted: mana < powerLevel, trick: false };
+  if (trick && canCast(D, c)) return { mana: 0, trick: true };
+  return { mana: techniqueCost(), trick: false };
 }
 
 export function madePowerSummary(D, c, p) {

@@ -111,7 +111,7 @@ export function renderSheet(D, c) {
   const SHORT = { momentum: '+2 to all rolls until the end of your next turn', recovery: 'unmark 1 box', tempo: '+1 Action, once per round', clarity: 'clear a Condition on you',
                   guard: '+2 Deflect and Defend', opening: 'next ally on the target +2', 'break-through': 'hit ignores DR, once per round',
                   reset: 'regain a Reaction, once per round', 'keen-eye': 'one true answer', hinder: 'one fitting Condition on the target',
-                  disarm: 'knock away a held thing', extend: 'one free Reach, Targets or Duration upgrade', efficient: 'half the paid boxes back',
+                  disarm: 'knock away a held thing', extend: 'one free Reach, Targets or Duration upgrade', efficient: 'the Technique\'s box back',
                   'win-them-over': 'one band further, +2 next social roll', 'bank-it': 'gain a Boon Token', grace: 'give one to an ally in Near range' };
   const boonBox = `<section class="s-box s-wide s-compact"><h3>Boon <span class="s-hint">natural ${tier.boon_threshold === 20 ? '20' : `${tier.boon_threshold}–20`}</span></h3>
     <p class="s-boon-line">Pick <b>${tier.boon_choices === 1 ? 'one' : tier.boon_choices}</b> (never the same twice):
@@ -151,9 +151,9 @@ export function renderSheet(D, c) {
   const extras = c.signature.extra.slice(0, R.extraSignatureSlots(D, c).count).filter(Boolean).map(sigName);
   const extraField = extras.length ? field('Expanded Signature', extras.join(' · ')) : '';
   const sigEffects = R.signatureEffects(D, c);
-  const mainLabel = c.signature.offensive === 'healing' ? 'Effect (1 more box on an Effort 2+ heal)' : 'Effect (its condition free on an Effort 2+ hit)';
+  const mainLabel = c.signature.offensive === 'healing' ? 'Effect (1 more box on an Effort 1+ heal)' : 'Effect (its condition free on an Effort 1+ hit)';
   const small = `<section class="s-box"><h3>Signature</h3>${man
-    ? `${field('Maneuver (free on an Effort 2+ hit)', man.name)}<p class="s-hint">${man.as_signature ? `${esc(man.as_signature)} ` : ''}No one can use it on you while you can act.</p>`
+    ? `${field('Maneuver (free on an Effort 1+ hit)', man.name)}<p class="s-hint">${man.as_signature ? `${esc(man.as_signature)} ` : ''}No one can use it on you while you can act.</p>`
     : field(mainLabel, eff(c.signature.offensive))}${extraField}${sigEffects.length
     ? `<p class="s-hint">DR ${R.signatureDR(D, c)} against damage of each Signature type${
       sigEffects.includes('healing') ? ' (Healing: against Void and Necrotic)' : ''}. Any other Effect: −1 to the roll.</p>` : ''}</section>

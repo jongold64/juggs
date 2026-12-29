@@ -219,13 +219,11 @@ const full17 = clean(D, { level: 17, capstone: gated.id, feats: { 1: 'toughened'
 check('No open slot: the old Level 17 Feat is noted', [17 in full17.feats, /Level 17 now gives one Feat/.test(full17.notes)], [false, true]);
 
 // Costs and standing
-check('Technique cost: full Rank at Novice', R.techniqueCost(D, 2, 1), 2);
-check('Technique cost: Rank 3 at Level 9 is 1', R.techniqueCost(D, 3, 9), 1);
-check('Technique cost: Rank 5 at Level 13 is 2', R.techniqueCost(D, 5, 13), 2);
-check('Technique cost is 1 box, or 2 at the tier\'s highest Rank (Legendary: always 1)',
-  D.core.tiers.every(t => [1, 2, 3, 4, 5].filter(r => r <= t.technique_rank_cap).every(r =>
-    R.techniqueCost(D, r, t.levels[0]) === (r === t.technique_rank_cap && t.id !== 'legendary' ? 2 : 1))), true);
-check('Technique cost never below 1', R.techniqueCost(D, 2, 18), 1);
+check('One price: every Technique costs 1 box at every Rank and tier', D.core.tiers.every(t => [1, 2, 3, 4, 5].every(r => R.techniqueCost(D, r, t.levels[0]) === 1)), true);
+check('Novice Rank 2 spell costs 1 Mana', R.spellStepSummary(D, make(), D.spellsById.get('fireball').steps[1]).mana, 1);
+check('A day is on the Duration ladder at +3', D.powers.upgrades.duration.map(o => o.pl), [0, 1, 2, 3]);
+check('Effort comes back on every Boon', /Every Effort box spent on the roll comes back/.test(D.core.boon_rule), true);
+check('Signature fires at Effort 1', [/Effort 1\+/.test(D.core.effects_rule), /Effort 2/.test(D.core.effects_rule)], [true, false]);
 check('Highest Rank by tier', [1, 5, 9, 13, 17].map(level => R.rankCap(D, level)), [2, 3, 4, 5, 5]);
 check('Hit Cap is 5 + tier number', D.core.tiers.map(t => t.hit_cap), [6, 7, 8, 9, 10]);
 check('Effort raises the Hit Cap', R.hitCap(D, 9, 3), 11);
@@ -255,9 +253,9 @@ check('Book example: fly for the fight is Rank 3', R.madePowerLevel(D, made({ du
 check('Book example: fire across the hall is Rank 3', R.madePowerLevel(D, made({ reach: 'far', targets: 'several' })), 3);
 check('Force adds +1 each', R.madePowerLevel(D, made({ force: 2 })), 3);
 check('Above 5 is flagged and held at 5', (s => [s.powerLevel, s.over])(R.madePowerSummary(D, make(), made({ reach: 'anywhere', targets: 'everyone', duration: 'hours' }))), [5, true]);
-check('Everyone gets the tier discount', R.madePowerSummary(D, make({ level: 12 }), made({ force: 2 })).mana, 1);
+check('A made Rank 3 Power costs 1 Mana', R.madePowerSummary(D, make({ level: 12 }), made({ force: 2 })).mana, 1);
 check('Controller at Level 12 pays Rank - 2', R.madePowerSummary(D, make({ level: 12, role: 'controller' }), made({ force: 2 })).mana, 1);
-check('Leader at Level 12 pays 2 at the top Rank', R.madePowerSummary(D, make({ level: 12, role: 'leader' }), made({ impact: 'scene-changing', targets: 'everyone' })).mana, 2);
+check('Leader at Level 12 pays 1 even at the top Rank', R.madePowerSummary(D, make({ level: 12, role: 'leader' }), made({ impact: 'scene-changing', targets: 'everyone' })).mana, 1);
 check('Free rungs: one per even level, nine by Level 18', [1, 2, 5, 10, 18, 20].map(l => R.freeRungs(D, l)), [0, 1, 2, 5, 9, 9]);
 check('Free-rung ceiling rises at Levels 10 and 16', [1, 9, 10, 16].map(l => R.freeCeiling(D, l).reach), ['far', 'far', 'distant', 'anywhere']);
 check('Level 6: fire across the hall with Force +1 is Rank 1', (s => [s.powerLevel, s.free, s.mana])(R.madePowerSummary(D, make({ level: 6 }), made({ reach: 'far', targets: 'several', force: 1 }))), [1, 3, 1]);
@@ -304,7 +302,7 @@ check('Guidance has an effect: 1 Mana', R.spellStepSummary(D, caster1, D.spellsB
 check('A trick costs Mana without the Magic Overlay', R.spellStepSummary(D, make(), D.spellsById.get('message').steps[0]).mana, 1);
 check('Action cap rule is stated', /more than 5 Actions/.test(D.core.action_cap_rule), true);
 check('No tier gives more than 5 Actions or Reactions', D.core.tiers.every(t => t.actions <= 5 && t.reactions <= 5), true);
-check('Spell Step Mana with the tier discount', R.spellStepSummary(D, make({ level: 9, role: 'controller' }), fireball.steps[2]).mana, 1);
+check('Spell Step Mana is 1 at Rank 3', R.spellStepSummary(D, make({ level: 9, role: 'controller' }), fireball.steps[2]).mana, 1);
 check('Old example Power becomes its spell', clean(D, { powers: [{ name: 'Arcane Bolt', example: 'arcane-bolt', exampleLevel: 2 }] }).powers[0].spell, 'arcane-bolt');
 check('Old Mend example becomes Mend Wounds', clean(D, { powers: [{ example: 'mend', exampleLevel: 1 }] }).powers[0].spell, 'mend-wounds');
 const oldPower = clean(D, { powers: [{ name: 'Storm', source: 'weird', range: 'far', targets: 'multi-6', duration: 'rounds', effect: 'gravity',
