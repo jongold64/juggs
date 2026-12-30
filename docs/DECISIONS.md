@@ -1409,3 +1409,5 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
 - Written into the Player Book Lite (Wealth), the Core Rulebook, the Auren world book, the Glossary, the builder
   (`wealthStep`, `employer`, `employerLadder`, `employerRank`; Quick Rules rows Wealth and Jobs). Backup:
   `_Backups/Before_Wealth_Steps`.
+- **ALT.Earth Clearance** (2026-12-30, author): Clearance is a security protocol, not Employer Rank; it stays a Reputation
+  reskin for now. The author may revisit it with a new ALT.Earth adventure.
