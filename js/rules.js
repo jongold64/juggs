@@ -684,6 +684,18 @@ export function armorOverWealth(D, c, typeId) {
 }
 
 
+// "Struggling 3": the Wealth Tier's name and the step within it.
+export function wealthLabel(D, c) {
+  const t = D.core.wealth_tiers[(c.wealth ?? startingWealth(D, c)) - 1];
+  return `${t.name} ${c.wealthStep || 1}`;
+}
+
+// The Employer Rank's title on the chosen ladder ("Journeyman"), or '' with no Rank.
+export function employerTitle(D, c) {
+  const l = D.core.employer_ladders.find(x => x.id === c.employerLadder) || D.core.employer_ladders[0];
+  return c.employerRank ? l.ranks[c.employerRank - 1] : '';
+}
+
 export function startingWealth(D, c) {
   const apt = D.aptitudesById.get(c.aptitude);
   return apt?.starting_wealth ?? D.core.creation.starting_wealth;

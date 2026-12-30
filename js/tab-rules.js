@@ -34,6 +34,8 @@ const CHEAT = [
   ['Pools', '15 boxes; Hurt 6–10 −1, Injured 11–14 −2 (that Domain), last box Broken'],
   ['Rest', 'Quick: Healthy boxes · Full: Healthy and Hurt · Broken: magic + Full Rest'],
   ['Heal', '1 Action, 1 Mana or Resolve: d20 + Belief or Serenity + Cast vs DC 15; overage or Rank unmarks boxes, no Hit Cap; mundane healing uses Survive'],
+  ['Wealth', 'eight tiers of five steps (Struggling 3); a tier takes its number + 1 Wealth Milestones, never coin; spend Purses of your tier for +1 each (up to +5) on a Wealth check above it; a debt drops one step'],
+  ['Jobs', 'Errand 1 Purse, Contract 3, Hazard 5, Charter 10 and a Wealth Milestone; employer gear is Standard and free; Employer Rank 1–5, one mark per job, marks equal to the next Rank earn it'],
   ['Crafting', 'ordinary things are a Basic: Operate or Craft vs the quality DC (10 / 10 / 13 / 16 / 19 / 23); an item with a Rating is a Technique of that Rank, paid in Mana; Wealth Tier must reach Rating + 2'],
   ['Helping', 'free +2, or spend an Action / Reaction for +4; two helpers at most, for any roll'],
   ['Long tasks', 'a Challenge Track: 3 / 5 / 7 successes before 3 Complications (Setback, Damage, Critical)'],

@@ -436,51 +436,174 @@
       "tier": 1,
       "name": "Destitute",
       "gear_ceiling": "Improvised only (+0)",
-      "daily_life": "Survival mode. Homeless or completely cut off from resources."
+      "daily_life": "Survival mode. Homeless or completely cut off from resources.",
+      "purse": 10,
+      "milestones": 2,
+      "step_milestones": [
+        1,
+        1,
+        2,
+        2
+      ]
     },
     {
       "tier": 2,
       "name": "Poor",
       "gear_ceiling": "Improvised or Light (+0–+1)",
-      "daily_life": "Day-to-day survival. No savings. Basic needs barely met."
+      "daily_life": "Day-to-day survival. No savings. Basic needs barely met.",
+      "purse": 50,
+      "milestones": 3,
+      "step_milestones": [
+        1,
+        1,
+        2,
+        3
+      ]
     },
     {
       "tier": 3,
       "name": "Struggling",
       "gear_ceiling": "Light or Standard (+1–+2)",
-      "daily_life": "Working class. Functional but stretched. No financial cushion."
+      "daily_life": "Working class. Functional but stretched. No financial cushion.",
+      "purse": 250,
+      "milestones": 4,
+      "step_milestones": [
+        1,
+        2,
+        3,
+        4
+      ]
     },
     {
       "tier": 4,
       "name": "Average",
       "gear_ceiling": "Standard (+2)",
-      "daily_life": "Stable income. Modest gear. Needs covered, small savings possible."
+      "daily_life": "Stable income. Modest gear. Needs covered, small savings possible.",
+      "purse": 1250,
+      "milestones": 5,
+      "step_milestones": [
+        1,
+        2,
+        3,
+        4
+      ]
     },
     {
       "tier": 5,
       "name": "Comfortable",
       "gear_ceiling": "Standard or Quality (+2–+3)",
-      "daily_life": "Professional class. Good equipment, socially respected."
+      "daily_life": "Professional class. Good equipment, socially respected.",
+      "purse": 6250,
+      "milestones": 6,
+      "step_milestones": [
+        1,
+        2,
+        3,
+        4
+      ]
     },
     {
       "tier": 6,
       "name": "Wealthy",
       "gear_ceiling": "Quality or Masterwork (+3–+4)",
-      "daily_life": "Elite. Resources rarely a constraint. Doors open by default."
+      "daily_life": "Elite. Resources rarely a constraint. Doors open by default.",
+      "purse": 31250,
+      "milestones": 7,
+      "step_milestones": [
+        1,
+        2,
+        3,
+        5
+      ]
     },
     {
       "tier": 7,
       "name": "Very Wealthy",
       "gear_ceiling": "Masterwork or Legendary (+4–+5)",
-      "daily_life": "Significant personal fortune. Institutional leverage available."
+      "daily_life": "Significant personal fortune. Institutional leverage available.",
+      "purse": 156250,
+      "milestones": 8,
+      "step_milestones": [
+        1,
+        2,
+        4,
+        6
+      ]
     },
     {
       "tier": 8,
       "name": "Filthy Rich",
       "gear_ceiling": "Any (+5)",
-      "daily_life": "Unlimited resources. Access is the only constraint."
+      "daily_life": "Unlimited resources. Access is the only constraint.",
+      "purse": 781250,
+      "milestones": 9,
+      "step_milestones": [
+        2,
+        4,
+        6,
+        9
+      ]
     }
   ],
+  "wealth_rule": "Each Wealth Tier has five steps (Struggling 3). The tier rises only through Wealth Milestones the GM awards (at most one per adventure), never through coin: a tier takes its number + 1 Milestones to climb. Coin buys odds: before a Wealth check for something above your tier, spend full Purses of your own tier for +1 each, up to +5. A debt drops one step.",
+  "employer_ladders": [
+    {
+      "id": "guild",
+      "name": "Guild or union",
+      "ranks": [
+        "Apprentice",
+        "Journeyman",
+        "Craftsman",
+        "Master",
+        "Guildmaster"
+      ]
+    },
+    {
+      "id": "company",
+      "name": "Company or corporation",
+      "ranks": [
+        "Hire",
+        "Associate",
+        "Senior",
+        "Manager",
+        "Director"
+      ]
+    },
+    {
+      "id": "military",
+      "name": "Military or mercenary",
+      "ranks": [
+        "Recruit",
+        "Trooper",
+        "Sergeant",
+        "Captain",
+        "Commander"
+      ]
+    },
+    {
+      "id": "temple",
+      "name": "Temple or order",
+      "ranks": [
+        "Initiate",
+        "Brother/Sister",
+        "Elder",
+        "Prior",
+        "Abbot"
+      ]
+    },
+    {
+      "id": "crime",
+      "name": "Crime family",
+      "ranks": [
+        "Runner",
+        "Made",
+        "Lieutenant",
+        "Underboss",
+        "Boss"
+      ]
+    }
+  ],
+  "employer_rule": "A job pays coin in Purses of your own tier: Errand 1, Contract 3, Hazard 5, a Charter 10 and a Wealth Milestone. The employer issues Standard gear, free. Each finished job earns a mark; marks equal to the next Rank earn it. Rank stays with you, separate from Reputation; among the employer's people the GM may let it stand in for Reputation.",
   "quality": [
     {
       "name": "Unarmed / Unfocused",

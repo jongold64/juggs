@@ -74,7 +74,8 @@ export function renderGear(D, c, rollBtn) {
     ? `<span class="warn">Above your Wealth ceiling — needs a story reason or a Wealth check.</span>` : '');
 
   const wealthCard = `<section class="card wide"><h2>Wealth</h2>
-    <p>Tier ${wealth} · <b>${esc(tier.name)}</b> · Gear ceiling: ${esc(tier.gear_ceiling)}</p>
+    <p>Tier ${wealth} · <b>${esc(R.wealthLabel(D, c))}</b> · Gear ceiling: ${esc(tier.gear_ceiling)} · One Purse: ${tier.purse.toLocaleString('en-US')} coin</p>
+    <p class="hint">${esc(D.core.wealth_rule)}</p>
     <p class="hint">${esc(D.gear.rules.wealth)} Change the Wealth Tier on the Character tab. ${esc(D.gear.rules.weapons)}</p></section>`;
 
   // Weapons

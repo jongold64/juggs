@@ -159,10 +159,11 @@ export function renderSheet(D, c) {
       sigEffects.includes('healing') ? ' (Healing: against Void and Necrotic)' : ''}. Any other Effect: −1 to the roll.</p>` : ''}</section>
     <section class="s-box"><h3>Power Source</h3><p>${R.powerSources(D, c).map(s => esc(D.sourcesById.get(s).name)).join(' · ')}</p>
       <p class="s-hint">Physical always applies.</p></section>
-    <section class="s-box"><h3>Wealth &amp; Standing</h3>${field('Wealth Tier', `${wealth} · ${w.name}`)}${field('Gear ceiling', w.gear_ceiling)}
+    <section class="s-box"><h3>Wealth &amp; Standing</h3>${field('Wealth', `${R.wealthLabel(D, c)} (Tier ${wealth})`)}${field('Gear ceiling', w.gear_ceiling)}${field('One Purse', `${w.purse.toLocaleString('en-US')} coin`)}
       ${field('Reputation', String(R.reputation(D, c)))}
       ${c.repCircle ? field(`Among ${c.repCircle}`, String(R.reputation(D, c) + 1)) : ''}
-      ${c.repOpposed ? field(`Among ${c.repOpposed}`, String(Math.max(0, R.reputation(D, c) - 1))) : ''}</section>`;
+      ${c.repOpposed ? field(`Among ${c.repOpposed}`, String(Math.max(0, R.reputation(D, c) - 1))) : ''}
+      ${c.employerRank ? field(c.employer ? `Rank with ${c.employer}` : 'Employer Rank', `${c.employerRank} · ${R.employerTitle(D, c)}`) : ''}</section>`;
 
   const page1 = `<div class="sheet-page"><div class="s-title"><b>Boons &amp; Banes</b> A Universal TTRPG · Character Sheet<span>d20 + Ability + Skill</span></div>
     ${identity}<div class="s-row">${abilities}${defenses}</div>${boonBox}${poolRow}${weaponBox}${skillBox}<div class="s-row s-three">${small}</div></div>`;

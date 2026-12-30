@@ -1381,3 +1381,31 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
 - Written into every Lite book, the One Page Lite sheets, the Quick Start Guide and heroes, the ALT.Earth world book,
   the Auren adventure Return to Sender, the builder (data, Quick Rules, gear tab, sheet) and How to Play. Backups:
   `_Backups/Before_Armor_Names` and `Before_Resistance_Names`. Code keeps its internal ids (`dr`, `di`, `signatureDR`) so old saves load.
+
+## Wealth Steps, coin and Purses, jobs and Employer Rank (decided 2026-12-30)
+
+- **Wealth Steps.** Each of the eight Wealth Tiers has five steps, written with the tier (*Struggling 3*). The step
+  stays with the character, like level. A tier rises only through **Wealth Milestones** the GM awards (story events:
+  a season's steady work, a business, a land grant, an inheritance, a Charter, a title; bigger at higher tiers), at most
+  one per adventure. A tier takes its number + 1 Milestones to climb, spread unevenly over the steps (Player Book table;
+  `step_milestones` in `data/core.json`).
+- **Coin.** Jobs, loot and rewards pay coin (named per Genre). Coin never raises the tier and is never a Milestone.
+  A **Purse** is the coin that matters at a tier, ×5 per tier: 10 / 50 / 250 / 1,250 / 6,250 / 31,250 / 156,250 /
+  781,250. Before a Wealth check above your tier, spend full Purses of your own tier for +1 each, up to +5; the coin is
+  spent either way.
+- **Debt** now drops one **step**, not a whole tier (two steps on a failed two-tiers-up check). At Step 1 it drops to
+  Step 5 of the tier below.
+- **Jobs** pay in Purses of each hero's own tier: Errand 1, Contract 3, Hazard 5, Charter (an arc) 10 and a Wealth
+  Milestone. An employer issues the gear a job needs at Standard quality, free; private purchases use the normal rules.
+- **Employer Rank** 1–5, separate from Wealth and Reputation; among the employer's own people the GM may let it stand in
+  for or add to Reputation. Five ladders, chosen per world or adventure: Guild or union (Apprentice, Journeyman,
+  Craftsman, Master, Guildmaster); Company (Hire, Associate, Senior, Manager, Director); Military or mercenary (Recruit,
+  Trooper, Sergeant, Captain, Commander); Temple or order (Initiate, Brother/Sister, Elder, Prior, Abbot); Crime family
+  (Runner, Made, Lieutenant, Underboss, Boss). Promotion: one mark per finished job; marks equal to the next Rank's
+  number earn it, then reset. A failed job earns none; betrayal costs a Rank. Rank 1 is offered Errands, 2 Contracts,
+  3 Hazards and leads a crew, 4 picks its jobs and trains Rank 1s, 5 hands out Charters.
+- **Auren:** Guild Class is the Guild of Delvers' Employer Rank (Fourth Class = 1 … Named Delver = 5), no longer a
+  Reputation reskin. The Bell Company uses the company ladder.
+- Written into the Player Book Lite (Wealth), the Core Rulebook, the Auren world book, the Glossary, the builder
+  (`wealthStep`, `employer`, `employerLadder`, `employerRank`; Quick Rules rows Wealth and Jobs). Backup:
+  `_Backups/Before_Wealth_Steps`.

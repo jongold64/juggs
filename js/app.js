@@ -400,6 +400,8 @@ function renderCharacter() {
     <div class="two-col">
       <label class="field">Wealth Tier <select data-bind="wealth" data-type="int">${options(D.core.wealth_tiers.map(w =>
         ({ value: w.tier, label: `${w.tier} · ${w.name}` })), wealth)}</select></label>
+      <label class="field">Step <span class="hint">(1–5, raised by Wealth Milestones)</span> <select data-bind="wealthStep" data-type="int">${options(
+        [1, 2, 3, 4, 5].map(n => ({ value: n, label: `${D.core.wealth_tiers[wealth - 1].name} ${n}` })), c.wealthStep)}</select></label>
       <label class="field">Reputation <select data-bind="reputation" data-type="int">${options(
         [0, 1, 2, 3, 4, 5].map(n => ({ value: n, label: String(n) })), R.reputation(D, c))}</select></label>
     </div>
@@ -409,7 +411,14 @@ function renderCharacter() {
       <label class="field">Opposed circle <span class="hint">(−1 there, minimum 0)</span>
         <input type="text" data-bind="repOpposed" value="${esc(c.repOpposed)}" placeholder="the city watch, a rival house" maxlength="80"></label>
     </div>
-    <p class="hint">${esc(D.core.wealth_tiers[wealth - 1].gear_ceiling)} · Default Tier ${R.startingWealth(D, c)}; one tier either way with GM approval</p>
+    <p class="hint">${esc(D.core.wealth_tiers[wealth - 1].gear_ceiling)} · One Purse: ${D.core.wealth_tiers[wealth - 1].purse.toLocaleString('en-US')} coin · Default Tier ${R.startingWealth(D, c)}; one tier either way with GM approval</p>
+    <div class="two-col">
+      <label class="field">Employer <input type="text" data-bind="employer" value="${esc(c.employer)}" placeholder="the Guild of Delvers, the Bell Company" maxlength="80"></label>
+      <label class="field">Ladder <select data-bind="employerLadder">${options(D.core.employer_ladders.map(l => ({ value: l.id, label: l.name })), c.employerLadder)}</select></label>
+      <label class="field">Employer Rank <select data-bind="employerRank" data-type="int">${options([0, 1, 2, 3, 4, 5].map(n => ({ value: n,
+        label: n ? `${n} · ${(D.core.employer_ladders.find(l => l.id === c.employerLadder) || D.core.employer_ladders[0]).ranks[n - 1]}` : 'None' })), c.employerRank)}</select></label>
+    </div>
+    <p class="hint">${esc(D.core.employer_rule)}</p>
     <label class="field">Languages <span class="hint">(${D.core.creation.extra_languages} extra at creation)</span>
       <input type="text" data-bind="languages" value="${esc(c.languages)}"></label>
     <label class="field">Gear <textarea data-bind="gear" rows="3">${esc(c.gear)}</textarea></label>
