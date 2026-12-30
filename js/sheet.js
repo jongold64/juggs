@@ -84,7 +84,7 @@ export function renderSheet(D, c) {
     <div class="s-statline"><span>Initiative <b>${signed(init)}</b> ${rollBtn('Initiative', init)}</span>
       <span>Actions / Reactions <b>${tier.actions} / ${tier.reactions}</b></span><span>Effort max <b>${tier.surge_max}</b></span><span>Hit Cap <b>${tier.hit_cap}</b></span><span>Free rungs <b>${R.freeRungs(D, c.level)}</b></span></div>
     <table class="s-def"><thead><tr><th></th><th>Deflect</th><th>Defend</th></tr></thead><tbody>${defRows}</tbody></table>
-    <p class="s-armor"><b>DR ${armor.dr}</b> <span class="s-hint">off Stamina damage</span>${armor.parts.length ? ` <span class="s-hint">${armor.parts.map(([n, v]) => `${esc(n)} ${v}`).join(' + ')}</span>` : ''}${
+    <p class="s-armor"><b>Armor ${armor.dr}</b> <span class="s-hint">off Stamina damage</span>${armor.parts.length ? ` <span class="s-hint">${armor.parts.map(([n, v]) => `${esc(n)} ${v}`).join(' + ')}</span>` : ''}${
       armor.agilityPenalty ? ` · <b>Agility rolls ${armor.agilityPenalty}</b>` : ''}
       · <b>Luck ${signed(luck)}</b> ${rollBtn('Luck', luck)} <span class="s-hint">GM calls it</span></p></section>`;
 
@@ -109,7 +109,7 @@ export function renderSheet(D, c) {
 
   // Boon: one line, the menu inline
   const SHORT = { momentum: '+2 to all rolls until the end of your next turn', recovery: 'unmark 1 box', tempo: '+1 Action, once per round', clarity: 'clear a Condition on you',
-                  guard: '+2 Deflect and Defend', opening: 'next ally on the target +2', 'break-through': 'hit ignores DR, once per round',
+                  guard: '+2 Deflect and Defend', opening: 'next ally on the target +2', 'break-through': 'hit ignores Armor, once per round',
                   reset: 'regain a Reaction, once per round', 'keen-eye': 'one true answer', hinder: 'one fitting Condition on the target',
                   disarm: 'knock away a held thing', extend: 'one free Reach, Targets or Duration upgrade', efficient: 'the Technique\'s box back',
                   'win-them-over': 'one band further, +2 next social roll', 'bank-it': 'gain a Boon Token', grace: 'give one to an ally in Near range' };
@@ -155,7 +155,7 @@ export function renderSheet(D, c) {
   const small = `<section class="s-box"><h3>Signature</h3>${man
     ? `${field('Maneuver (free on an Effort 1+ hit)', man.name)}<p class="s-hint">${man.as_signature ? `${esc(man.as_signature)} ` : ''}No one can use it on you while you can act.</p>`
     : field(mainLabel, eff(c.signature.offensive))}${extraField}${sigEffects.length
-    ? `<p class="s-hint">DR ${R.signatureDR(D, c)} against damage of each Signature type${
+    ? `<p class="s-hint">Armor ${R.signatureDR(D, c)} against damage of each Signature type${
       sigEffects.includes('healing') ? ' (Healing: against Void and Necrotic)' : ''}. Any other Effect: −1 to the roll.</p>` : ''}</section>
     <section class="s-box"><h3>Power Source</h3><p>${R.powerSources(D, c).map(s => esc(D.sourcesById.get(s).name)).join(' · ')}</p>
       <p class="s-hint">Physical always applies.</p></section>
@@ -184,7 +184,7 @@ export function renderSheet(D, c) {
   }).join('');
   const veil = R.veilborn(D, c);
   const raceText = veil
-    ? `${veil.line.name} line. Resist ${veil.resist.map(effName).join(', ') || '—'}${veil.di.length ? `; DI ${veil.di.map(effName).join(', ')}` : ''} (half damage or none, and no Condition from it).${veil.gift ? ` Once per scene, ${veil.gift.name}: ${veil.gift.text}` : ''}${veil.sign ? ` Sign: ${veil.sign}.` : ''}`
+    ? `${veil.line.name} line. Resist ${veil.resist.map(effName).join(', ') || '—'}${veil.di.length ? `; Immune to ${veil.di.map(effName).join(', ')}` : ''} (half damage or none, and no Condition from it).${veil.gift ? ` Once per scene, ${veil.gift.name}: ${veil.gift.text}` : ''}${veil.sign ? ` Sign: ${veil.sign}.` : ''}`
     : race?.trait;
   const originList = [race && `<li><b>Race · ${esc(race.name)}</b> ${esc(raceText)}</li>`,
     origin && `<li><b>Origin · ${esc(origin.name)}</b> ${esc(origin.trait)}</li>`,

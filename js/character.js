@@ -80,7 +80,7 @@ export function cleanPower(D, raw) {
   return p;
 }
 
-// What an item can apply to: Enhancements name a roll, Wards give DR (other Ward kinds are written in notes).
+// What an item can apply to: Enhancements name a roll, Wards give Armor (other Ward kinds are written in notes).
 export function itemTargets(D) {
   return [
     { value: 'attack', label: 'Attack rolls' },
@@ -96,7 +96,7 @@ export function itemTargets(D) {
 // Worn armor: { type, name } or null. Older saves stored the id of a named armor, or a weight and a quality; those
 // become the nearest type.
 export function cleanArmor(D, raw) {
-  // A named armor's DR and penalty: a penalty means Heavy (+1 DR), so the quality is one step lower.
+  // A named armor's Armor and penalty: a penalty means Heavy (+1 Armor), so the quality is one step lower.
   const byDr = (dr, heavy) => {
     const t = D.gear.armor_types.find(x => x.dr === Math.min(5, Math.max(1, dr - (heavy ? 1 : 0))));
     return { type: t.id, heavy: heavy && t.heavy_allowed };

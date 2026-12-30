@@ -61,7 +61,7 @@
       {
         "step": 1,
         "level": 1,
-        "text": "+1 DR (stacks with armor). Interpose: spend 1 Reaction to take a hit meant for any adjacent ally. You receive all damage and conditions.",
+        "text": "+1 Armor (stacks with armor). Interpose: spend 1 Reaction to take a hit meant for any adjacent ally. You receive all damage and conditions.",
         "tier": "Novice"
       },
       {
@@ -79,7 +79,7 @@
       {
         "step": 4,
         "level": 13,
-        "text": "DR bonus increases to +2. Passive, always on.",
+        "text": "Armor bonus increases to +2. Passive, always on.",
         "tier": "Heroic"
       },
       {

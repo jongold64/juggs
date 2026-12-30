@@ -100,7 +100,7 @@
       "name": "Hull",
       "aka": "frame, plating, barding",
       "boxes": "size",
-      "rating": "Armor = Rating (DR against attacks of equal size).",
+      "rating": "Armor = Rating (against attacks of equal size).",
       "penalty": "Every roll made through the vehicle (use the worse of Hull and the System used).",
       "broken": "Wrecked. The vehicle stops; crew must Eject or ride it out."
     },
@@ -154,7 +154,7 @@
       "name": "Shields",
       "aka": "deflectors, wards",
       "boxes": "rating",
-      "rating": "DR = Rating on top of Armor, dropping by 1 with each hit; an Engineer’s Repair restores 1.",
+      "rating": "+Rating Armor on top, dropping by 1 with each hit; an Engineer’s Repair restores 1.",
       "penalty": "—",
       "broken": "Down."
     },

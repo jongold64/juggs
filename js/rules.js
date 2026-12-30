@@ -38,7 +38,7 @@ export function extraSignatureSlots(D, c, level = c.level) {
   return { count: n >= 5 ? 2 : 1, maneuvers: n >= 2 };
 }
 
-// Each Signature Effect type gives DR equal to the tier number against damage of that type; a Healing Signature
+// Each Signature Effect type gives Armor equal to the tier number against damage of that type; a Healing Signature
 // gives it against Void and Necrotic damage instead.
 export const signatureDR = (D, c) => tierNumber(D, c.level);
 
@@ -177,7 +177,7 @@ export function veilSecondChoices(D, c) {
 }
 
 // What a Veilborn has at a level: { line, own, second, resist: [ids], di: [ids], gift, sign }. Resist from Level 1;
-// DI to the own Effect at Level 7 and to the second at Level 15 (DI replaces Resist).
+// immunity to the own Effect at Level 7 and to the second at Level 15 (immunity replaces Resist).
 export function veilborn(D, c, level = c.level) {
   const line = veilLine(D, c);
   if (!line) return null;
@@ -525,7 +525,7 @@ export function defendBonus(D, c, domain) {
 }
 
 // Deflect threshold for a Domain: 10 + Deflect Ability + tier bonus + a Deflect Enhancement. Armor does not change
-// it: DR comes off the damage instead.
+// it: Armor comes off the damage instead.
 export function deflectFor(D, c, domain, level = c.level) {
   return deflect(abilityScores(D, c, level), domain) + tierFor(D, level).deflect_bonus + domainEnh(c, 'deflect', domain);
 }
@@ -612,7 +612,7 @@ export function enhancements(c) {
   return out;
 }
 
-// Worn armor: DR from its quality; Heavy (below Masterwork) adds 1 DR and −1 to Agility rolls.
+// Worn armor: Armor from its quality; Heavy (below Masterwork) adds 1 Armor and −1 to Agility rolls.
 // { name, dr, agilityPenalty, heavy } or null.
 export function armorStats(D, armor) {
   const t = D.gear.armor_types.find(x => x.id === armor?.type);
@@ -621,7 +621,7 @@ export function armorStats(D, armor) {
   return { name: armor.name || `${t.name}${heavy ? ' heavy' : ''} armor`, dr: t.dr + (heavy ? 1 : 0), agilityPenalty: heavy ? -1 : 0, heavy };
 }
 
-// Armor, shield, Defender Steps and Ward items (all DR count). DR comes off Stamina damage.
+// Armor, shield, Defender Steps and Ward items (all Armor count). Armor comes off Stamina damage.
 // The Ascetic gains no benefit and no penalty from armor.
 export function armorInfo(D, c, level = c.level) {
   const ascetic = featsTaken(D, c, level).includes('ascetic');

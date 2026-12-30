@@ -96,7 +96,7 @@
       "tier": "core",
       "basic_cast_pool": "stamina",
       "text": [
-        "TL 5+. Always a physical gadget, serum, device or formula, most needing 10 minutes to an hour of preparation out of combat. A gadget can be targeted (DR 0, 6 Stamina) and is unusable until rebuilt. Anyone with the Intellect and the materials can learn it. It has no Corruption track."
+        "TL 5+. Always a physical gadget, serum, device or formula, most needing 10 minutes to an hour of preparation out of combat. A gadget can be targeted (Armor 0, 6 Stamina) and is unusable until rebuilt. Anyone with the Intellect and the materials can learn it. It has no Corruption track."
       ],
       "default_from_focus": []
     },
@@ -1066,7 +1066,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: its armor loses 1 DR until repaired.",
+          "text": "Attack roll; at least 1 box. On a hit the target also takes its Effect’s condition, free: its armor loses 1 Armor until repaired.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -1951,7 +1951,7 @@
       "recipe": {
         "rank": 2,
         "build": "Near · One · the scene",
-        "text": "+1 quality to a weapon, implement or armor’s DR for the scene."
+        "text": "+1 quality to a weapon or implement, or +1 Armor, for the scene."
       },
       "steps": [
         {
@@ -1968,7 +1968,7 @@
           "reach": "Touch",
           "targets": "One object",
           "duration": "Scene",
-          "text": "+1 quality to a weapon, implement or armor’s DR for the scene.",
+          "text": "+1 quality to a weapon or implement, or +1 Armor, for the scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
@@ -2905,7 +2905,7 @@
       "recipe": {
         "rank": 2,
         "build": "Near · One · the scene",
-        "text": "DR +3 for the scene."
+        "text": "Armor +3 for the scene."
       },
       "steps": [
         {
@@ -2913,7 +2913,7 @@
           "reach": "Self",
           "targets": "You",
           "duration": "Instant",
-          "text": "DR +2 until the end of your next round.",
+          "text": "Armor +2 until the end of your next round.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -2922,7 +2922,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "DR +3 for the scene.",
+          "text": "Armor +3 for the scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
@@ -2931,7 +2931,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Scene",
-          "text": "DR +3, and an attacker who hits takes 1 Stamina box.",
+          "text": "Armor +3, and an attacker who hits takes 1 Stamina box.",
           "build": "Near · One · the scene · Major",
           "adds": "+ Major"
         },
@@ -2940,7 +2940,7 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "DR +4 for up to six targets, with the same reflected damage.",
+          "text": "Armor +4 for up to six targets, with the same reflected damage.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -2949,7 +2949,7 @@
           "reach": "Near",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "DR +4 for all allies in Near range, and Physical damage is halved.",
+          "text": "Armor +4 for all allies in Near range, and Physical damage is halved.",
           "build": "Near · Several · the scene · Scene-changing",
           "adds": "+ Scene-changing"
         }
@@ -4187,7 +4187,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "Petrified: cannot take any action; DR +4; cannot be Broken by physical damage while petrified.",
+          "text": "Petrified: cannot take any action; Armor +4; cannot be Broken by physical damage while petrified.",
           "build": "Near · One · the scene · Scene-changing",
           "adds": "+ Scene-changing"
         },
@@ -4689,7 +4689,7 @@
       "recipe": {
         "rank": 2,
         "build": "Near · One · Instant · Major",
-        "text": "Repair a person-sized object, or restore armor’s lost DR."
+        "text": "Repair a person-sized object, or restore lost Armor."
       },
       "steps": [
         {
@@ -4706,7 +4706,7 @@
           "reach": "Touch",
           "targets": "One object",
           "duration": "Instant",
-          "text": "Repair a person-sized object, or restore armor’s lost DR.",
+          "text": "Repair a person-sized object, or restore lost Armor.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
@@ -6356,7 +6356,7 @@
       "recipe": {
         "rank": 3,
         "build": "Far · Several · Instant",
-        "text": "At least 3 boxes each. Bypasses DR, and targets are Exposed."
+        "text": "At least 3 boxes each. Bypasses Armor, and targets are Exposed."
       },
       "steps": [
         {
@@ -6364,7 +6364,7 @@
           "reach": "Near",
           "targets": "One",
           "duration": "Instant",
-          "text": "At least 1 box. Bypasses all DR.",
+          "text": "At least 1 box. Bypasses all Armor.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -6373,7 +6373,7 @@
           "reach": "Far",
           "targets": "One",
           "duration": "Instant",
-          "text": "Longer range; at least 2 boxes. Bypasses DR.",
+          "text": "Longer range; at least 2 boxes. Bypasses Armor.",
           "build": "Far · One · Instant",
           "adds": "+ Far"
         },
@@ -6382,7 +6382,7 @@
           "reach": "Far",
           "targets": "Up to 6",
           "duration": "Instant",
-          "text": "At least 3 boxes each. Bypasses DR, and targets are Exposed.",
+          "text": "At least 3 boxes each. Bypasses Armor, and targets are Exposed.",
           "build": "Far · Several · Instant",
           "adds": "+ Several"
         },
@@ -6595,7 +6595,7 @@
       "recipe": {
         "rank": 2,
         "build": "Near · One · the scene",
-        "text": "DR +1 for the scene."
+        "text": "Armor +1 for the scene."
       },
       "steps": [
         {
@@ -6603,7 +6603,7 @@
           "reach": "Self",
           "targets": "You",
           "duration": "Instant",
-          "text": "DR +1 until the end of your next turn.",
+          "text": "Armor +1 until the end of your next turn.",
           "build": "Near · One · Instant",
           "adds": "Base: one target, Near, instant"
         },
@@ -6612,7 +6612,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "DR +1 for the scene.",
+          "text": "Armor +1 for the scene.",
           "build": "Near · One · the scene",
           "adds": "+ the scene"
         },
@@ -6621,7 +6621,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "DR +2 for the scene.",
+          "text": "Armor +2 for the scene.",
           "build": "Near · One · the scene · Major",
           "adds": "+ Major"
         },
@@ -6630,7 +6630,7 @@
           "reach": "Touch",
           "targets": "Up to 6",
           "duration": "Scene",
-          "text": "DR +2 for up to six allies.",
+          "text": "Armor +2 for up to six allies.",
           "build": "Near · Several · the scene · Major",
           "adds": "+ Several"
         },
@@ -6639,7 +6639,7 @@
           "reach": "Touch",
           "targets": "Up to 6",
           "duration": "Hours",
-          "text": "DR +2 for hours.",
+          "text": "Armor +2 for hours.",
           "build": "Near · Several · hours · Major",
           "adds": "+ hours"
         }
@@ -6655,7 +6655,7 @@
       "recipe": {
         "rank": 2,
         "build": "Near · One · Instant · Major",
-        "text": "DR 2 against one Effect type: Fire, Cold, Electric, Acid or Sonic."
+        "text": "Armor 2 against one Effect type: Fire, Cold, Electric, Acid or Sonic."
       },
       "steps": [
         {
@@ -6672,7 +6672,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Scene",
-          "text": "DR 2 against one Effect type: Fire, Cold, Electric, Acid or Sonic.",
+          "text": "Armor 2 against one Effect type: Fire, Cold, Electric, Acid or Sonic.",
           "build": "Near · One · Instant · Major",
           "adds": "+ Major"
         },
@@ -6690,7 +6690,7 @@
           "reach": "Touch",
           "targets": "One",
           "duration": "Hours",
-          "text": "DR 4 against that type.",
+          "text": "Armor 4 against that type.",
           "build": "Near · One · hours · Major",
           "adds": "+ Major"
         },

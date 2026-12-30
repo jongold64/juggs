@@ -35,11 +35,11 @@
       "AI",
       "Replicant"
     ],
-    "trait": "Choose your substrate at creation; it sets one resistance and one DV (Damage Vulnerability). DR 1 against Physical damage. Immune to Poisoned, Burning, and temperature Exhaustion. Needs maintenance rather than food or sleep.",
+    "trait": "Choose your substrate at creation; it sets one resistance and one vulnerability. Armor 1 against Physical damage. Immune to Poisoned, Burning, and temperature Exhaustion. Needs maintenance rather than food or sleep.",
     "notes": "Constructed rather than born. Metal, wood, stone, mineral, circuitry, or any combination — including a fully artificial mind.",
     "choice": {
       "name": "Substrate",
-      "text": "Sets one resistance and one DV (Damage Vulnerability).",
+      "text": "Sets one resistance and one vulnerability.",
       "options": null
     }
   },
@@ -134,7 +134,7 @@
       "Ogre",
       "Half-Giant"
     ],
-    "trait": "Count as one size larger for lifting, carrying, and grappling. Natural hide grants DR 1 against Physical damage. Once per scene, a Maneuver that would move you or knock you Prone fails.",
+    "trait": "Count as one size larger for lifting, carrying, and grappling. Natural hide grants Armor 1 against Physical damage. Once per scene, a Maneuver that would move you or knock you Prone fails.",
     "notes": "Massive and thick-skinned. The world arrives slowly and is dealt with directly."
   },
   {
@@ -158,7 +158,7 @@
       "Treant-kin",
       "Plant folk"
     ],
-    "trait": "Need no food while you spend an hour in sunlight each day. Once per scene, root in place — you cannot move, but gain DR 2 and immunity to Prone until you uproot. DV against Fire: its damage is doubled and ignores the Hit Cap.",
+    "trait": "Need no food while you spend an hour in sunlight each day. Once per scene, root in place — you cannot move, but gain Armor 2 and immunity to Prone until you uproot. Vulnerable to Fire: its damage is doubled and ignores the Hit Cap.",
     "notes": "Bark-skinned and slow-growing. Patient in a way that unsettles people."
   },
   {
@@ -183,7 +183,7 @@
       "Shardmind",
       "Crystal-born"
     ],
-    "trait": "Your body refracts: DR 1 against Radiant and Fire Effects, because light passes through you. Once per scene, split an incoming Effect — halve its damage and redirect the other half to one adjacent target. DV against Sonic: its damage is doubled and ignores the Hit Cap.",
+    "trait": "Your body refracts: Armor 1 against Radiant and Fire Effects, because light passes through you. Once per scene, split an incoming Effect — halve its damage and redirect the other half to one adjacent target. Vulnerable to Sonic: its damage is doubled and ignores the Hit Cap.",
     "notes": "Grown rather than born. A conduit for things that need one."
   },
   {
@@ -195,7 +195,7 @@
       "Fungal kin",
       "Hivemind"
     ],
-    "trait": "See in total darkness, but not magical darkness. Immune to Poisoned and to all disease. Once per scene, touch a living thing and learn one true fact it knows. DV against Radiant: its damage is doubled and ignores the Hit Cap.",
+    "trait": "See in total darkness, but not magical darkness. Immune to Poisoned and to all disease. Once per scene, touch a living thing and learn one true fact it knows. Vulnerable to Radiant: its damage is doubled and ignores the Hit Cap.",
     "notes": "Part of something larger that thinks slowly and remembers everything."
   },
   {
@@ -207,7 +207,7 @@
       "Tiefling",
       "Genasi"
     ],
-    "trait": "Choose your line at creation. Resist your line’s Effect and one other Effect of your choice (not Healing, and not one your line opposes): half damage, and its Condition doesn’t apply. At Level 7 you gain DI to your line’s Effect; at Level 15, DI to your chosen Effect as well. Once per scene, use your line’s gift. The veil marks you with one sign of your line, which can be covered but never removed.",
+    "trait": "Choose your line at creation. Resist your line’s Effect and one other Effect of your choice (not Healing, and not one your line opposes): half damage, and its Condition doesn’t apply. At Level 7 you gain immunity to your line’s Effect; at Level 15, immunity to your chosen Effect as well. Once per scene, use your line’s gift. The veil marks you with one sign of your line, which can be covered but never removed.",
     "notes": "Born of a mortal line touched by a realm beyond the veil. Most people can tell, and few are at ease with it.",
     "choice": {
       "name": "Line",
@@ -364,7 +364,7 @@
           {
             "id": "surge",
             "name": "Elemental surge",
-            "text": "Your next attack with your element this turn gets +2 and ignores DR against it."
+            "text": "Your next attack with your element this turn gets +2 and ignores Armor against it."
           },
           {
             "id": "form",

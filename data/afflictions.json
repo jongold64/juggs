@@ -33,19 +33,19 @@
         {
           "stage": 3,
           "name": "Half-Blood",
-          "gives": "Once per scene, shift deliberately: +2 Strength, natural weapons that ignore DR 2, and Fast Movement.",
+          "gives": "Once per scene, shift deliberately: +2 Strength, natural weapons that ignore Armor 2, and Fast Movement.",
           "takes": "−2 to all social rolls with anyone who knows. Under significant stress, Serenity check vs DC 13 or shift involuntarily."
         },
         {
           "stage": 4,
           "name": "Beast-Ridden",
-          "gives": "Shift at will as a Free Action. In beast form: +3 Strength, +2 Toughness, DR 2, and natural weapons that ignore DR entirely.",
+          "gives": "Shift at will as a Free Action. In beast form: +3 Strength, +2 Toughness, Armor 2, and natural weapons that ignore Armor entirely.",
           "takes": "The sight or smell of fresh blood triggers a shift with no check. −3 Serenity. Human form now feels like the costume."
         },
         {
           "stage": 5,
           "name": "Turned",
-          "gives": "In beast form permanently: +4 Strength, +3 Toughness, DR 3, regeneration 2 per round, and immunity to non-silver Physical damage.",
+          "gives": "In beast form permanently: +4 Strength, +3 Toughness, Armor 3, regeneration 2 per round, and immunity to non-silver Physical damage.",
           "takes": "Loss of humanity. The character passes to GM control. What remains recognizes faces but not obligations. Retirement or a hunt."
         }
       ]
@@ -73,7 +73,7 @@
         {
           "stage": 2,
           "name": "Cold Flesh",
-          "gives": "DR 1 against all Physical damage. Immune to Poisoned and Bleeding.",
+          "gives": "Armor 1 against all Physical damage. Immune to Poisoned and Bleeding.",
           "takes": "Direct sunlight inflicts 1 Stamina box per round. −2 Morale in daylight regardless of cover."
         },
         {
@@ -91,7 +91,7 @@
         {
           "stage": 5,
           "name": "Risen",
-          "gives": "Full undeath: no aging, no breath, no need for rest. +4 Strength, DR 3, regeneration 2 per round except from fire and holy sources.",
+          "gives": "Full undeath: no aging, no breath, no need for rest. +4 Strength, Armor 3, regeneration 2 per round except from fire and holy sources.",
           "takes": "Loss of humanity. The character passes to GM control. The hunger is now the whole personality. Sire or be hunted."
         }
       ]
@@ -131,7 +131,7 @@
         {
           "stage": 4,
           "name": "Desiccation",
-          "gives": "DR 2 against Physical damage — there is little left to damage.",
+          "gives": "Armor 2 against Physical damage — there is little left to damage.",
           "takes": "−4 Toughness. Stamina maximum drops by 4 total. You cannot be healed above half your remaining maximum by any means."
         },
         {
@@ -171,13 +171,13 @@
         {
           "stage": 3,
           "name": "The Hunger",
-          "gives": "+2 Agility. Once per scene, a bite attack that ignores DR and applies Stunned on overage 3+.",
+          "gives": "+2 Agility. Once per scene, a bite attack that ignores Armor and applies Stunned on overage 3+.",
           "takes": "Willpower check vs DC 13 when exposed to fresh corpses or you feed. Feeding on the dead grants Corruption +1."
         },
         {
           "stage": 4,
           "name": "Carrion-Kin",
-          "gives": "Fast Movement, DR 1, and immunity to Frightened and Weakened.",
+          "gives": "Fast Movement, Armor 1, and immunity to Frightened and Weakened.",
           "takes": "You can no longer digest anything but corpse-flesh. Without it, 2 Stamina boxes per day. −3 Morale."
         },
         {

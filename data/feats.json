@@ -57,7 +57,7 @@
       {
         "tier": "Novice",
         "level": 1,
-        "text": "One extra Effect type carries no −1 penalty and gives Signature DR, though its condition is never free."
+        "text": "One extra Effect type carries no −1 penalty and gives Signature Armor, though its condition is never free."
       },
       {
         "tier": "Seasoned",
@@ -517,22 +517,22 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Your Heavy armor gives +2 DR instead of +1."
+        "text": "Your Heavy armor gives +2 Armor instead of +1."
       },
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "+1 DR while wearing armor."
+        "text": "+1 Armor while wearing armor."
       },
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Armor DR can’t be lowered by Acid or ignored by Void from a Rank 1 Technique or a free Signature condition."
+        "text": "Armor can’t be lowered by Acid or ignored by Void from a Rank 1 Technique or a free Signature condition."
       },
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "+2 DR while wearing armor."
+        "text": "+2 Armor while wearing armor."
       }
     ],
     "requires": [
@@ -741,7 +741,7 @@
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "+2 to those rolls. Once per encounter, an attack on your Mark ignores DR."
+        "text": "+2 to those rolls. Once per encounter, an attack on your Mark ignores Armor."
       },
       {
         "tier": "Heroic",
@@ -1007,8 +1007,8 @@
     "domain": "body",
     "magic": false,
     "prerequisite_text": "Toughness 2+, Endure as a Focus Skill",
-    "text": "Whenever you take a Defend or Deflect action against an incoming attack, you gain the Braced condition until end of your next turn at no cost. Braced grants DR +2 and immunity to knockback. You don’t need to announce this — it applies automatically each time you defend.",
-    "at_the_table": "After any Defend or Deflect action (successful or not), gain Braced until end of next turn. Passive, automatic. No pool cost. Braced: DR +2, immune to knockback and push.",
+    "text": "Whenever you take a Defend or Deflect action against an incoming attack, you gain the Braced condition until end of your next turn at no cost. Braced grants Armor +2 and immunity to knockback. You don’t need to announce this — it applies automatically each time you defend.",
+    "at_the_table": "After any Defend or Deflect action (successful or not), gain Braced until end of next turn. Passive, automatic. No pool cost. Braced: Armor +2, immune to knockback and push.",
     "steps": [
       {
         "tier": "Novice",
@@ -1028,7 +1028,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Allies in Close range also gain DR +1 while you’re Braced."
+        "text": "Allies in Close range also gain Armor +1 while you’re Braced."
       },
       {
         "tier": "Legendary",
@@ -1195,7 +1195,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Brace: Spend 1 Stamina to ignore the first Condition applied to you this round. Bulwark: While you are in a Contested Zone with an enemy, all allies within Close range gain DR 2 against attacks from that enemy. This is passive — no Action, no cost, no declaration. It applies automatically whenever you occupy the same zone as an attacker. Ends when you or the enemy leaves the zone. At the table: Passive. Tracks per-enemy: if two enemies are in your zone, the DR applies against both. Does not stack with your own DR — only protects allies."
+        "text": "Brace: Spend 1 Stamina to ignore the first Condition applied to you this round. Bulwark: While you are in a Contested Zone with an enemy, all allies within Close range gain Armor 2 against attacks from that enemy. This is passive — no Action, no cost, no declaration. It applies automatically whenever you occupy the same zone as an attacker. Ends when you or the enemy leaves the zone. At the table: Passive. Tracks per-enemy: if two enemies are in your zone, the Armor applies against both. Does not stack with your own Armor — only protects allies."
       },
       {
         "tier": "Veteran",
@@ -1210,7 +1210,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "The Wall: Once per session, declare The Wall as a free action at the start of your turn. For that round, all attacks against allies within Close range are redirected to you instead — you are the only valid target. You cannot Defend or Deflect these attacks. Each hits automatically, for boxes equal to the attacker’s roll minus 10, after armor and up to the Hit Cap. Braced still counts. The Wall ends at the start of your next turn or when you are Broken. The Wall covers all attacks including ranged and Power effects. Also, while any ally is Injured or Broken, DR 2 (DR 4 if two or more are)."
+        "text": "The Wall: Once per session, declare The Wall as a free action at the start of your turn. For that round, all attacks against allies within Close range are redirected to you instead — you are the only valid target. You cannot Defend or Deflect these attacks. Each hits automatically, for boxes equal to the attacker’s roll minus 10, after armor and up to the Hit Cap. Braced still counts. The Wall ends at the start of your next turn or when you are Broken. The Wall covers all attacks including ranged and Power effects. Also, while any ally is Injured or Broken, Armor 2 (Armor 4 if two or more are)."
       }
     ],
     "requires": [],
@@ -1284,7 +1284,7 @@
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Walking Weapon: Your unarmed strikes deal damage as Standard quality weapons (+2). If you already have Improvised Master (making unarmed Light), this upgrades to Standard. Additionally, your unarmed attacks ignore the first point of DR on any target — the precision of a trained striker transmits through the first layer of protection. At the table: Passive. Unarmed strikes now function as +2 attack bonus weapons. DR bypass of 1 is always active, stacking with any other DR bypass the character has."
+        "text": "Walking Weapon: Your unarmed strikes deal damage as Standard quality weapons (+2). If you already have Improvised Master (making unarmed Light), this upgrades to Standard. Additionally, your unarmed attacks ignore the first point of Armor on any target — the precision of a trained striker transmits through the first layer of protection. At the table: Passive. Unarmed strikes now function as +2 attack bonus weapons. Armor bypass of 1 is always active, stacking with any other Armor bypass the character has."
       },
       {
         "tier": "Heroic",
@@ -1331,7 +1331,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Unarmed strikes ignore DR entirely. Passive, always on. Additionally, the Step 2 free strike can now target any creature in Close range. Choose one when you reach this Step: the Seasoned free strike gains +1 to the roll; or Deflect uses the highest of Toughness, Agility or Serenity; or the free strike may come after moving 1 range band."
+        "text": "Unarmed strikes ignore Armor entirely. Passive, always on. Additionally, the Step 2 free strike can now target any creature in Close range. Choose one when you reach this Step: the Seasoned free strike gains +1 to the roll; or Deflect uses the highest of Toughness, Agility or Serenity; or the free strike may come after moving 1 range band."
       },
       {
         "tier": "Legendary",
@@ -1814,8 +1814,8 @@
     "domain": "spirit",
     "magic": false,
     "prerequisite_text": "Serenity 2+",
-    "text": "You gain DR 1 against all supernatural damage — damage from Powers, spiritual attacks, and Conditions inflicted by supernatural sources. This is not physical protection; it is the composure and grounding of a spirit that does not flinch at what lies beyond the natural world. It applies even when caught off guard, and it stacks with physical armor DR against supernatural attacks that also deal physical damage.",
-    "at_the_table": "DR 1 against all supernatural damage and supernatural Conditions. Passive, always on. Stacks with physical DR if the source is both supernatural and physical. Does not apply to mundane damage.",
+    "text": "You gain Armor 1 against all supernatural damage — damage from Powers, spiritual attacks, and Conditions inflicted by supernatural sources. This is not physical protection; it is the composure and grounding of a spirit that does not flinch at what lies beyond the natural world. It applies even when caught off guard, and it stacks with physical Armor against supernatural attacks that also deal physical damage.",
+    "at_the_table": "Armor 1 against all supernatural damage and supernatural Conditions. Passive, always on. Stacks with physical Armor if the source is both supernatural and physical. Does not apply to mundane damage.",
     "steps": [
       {
         "tier": "Novice",
@@ -1825,7 +1825,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "DR 2 against supernatural damage."
+        "text": "Armor 2 against supernatural damage."
       },
       {
         "tier": "Veteran",
@@ -1835,12 +1835,12 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "DR 3."
+        "text": "Armor 3."
       },
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "DR 4, and it also covers Psychic attacks from any source."
+        "text": "Armor 4, and it also covers Psychic attacks from any source."
       }
     ],
     "requires": [
@@ -2300,7 +2300,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Last Stand: When your Resolve drops below half its maximum, gain +1 to all Spirit rolls until restored. Fortress of Calm: Once per scene, establish an aura of supernatural stillness centered on you. For the rest of the scene, allies within Near range gain DR 2 against all Resolve damage — social, spiritual, or supernatural. This does not affect Dread directly but does protect the Resolve pool from which Dread-clearing resources are drawn. Cost: 1 Resolve. Passive once established. At the table: Declared as an Action. 1 Resolve cost. Applies to all Resolve damage for all allies in Near range for the rest of the scene. Does not move with you — the aura is centered on your position when declared, and Near range is measured from that point."
+        "text": "Last Stand: When your Resolve drops below half its maximum, gain +1 to all Spirit rolls until restored. Fortress of Calm: Once per scene, establish an aura of supernatural stillness centered on you. For the rest of the scene, allies within Near range gain Armor 2 against all Resolve damage — social, spiritual, or supernatural. This does not affect Dread directly but does protect the Resolve pool from which Dread-clearing resources are drawn. Cost: 1 Resolve. Passive once established. At the table: Declared as an Action. 1 Resolve cost. Applies to all Resolve damage for all allies in Near range for the rest of the scene. Does not move with you — the aura is centered on your position when declared, and Near range is measured from that point."
       },
       {
         "tier": "Veteran",
@@ -2426,7 +2426,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Resist the Void: DR 2 against Void, Necrotic, and Psychic Effects. At Veteran+ (Level 9+), increases to DR 4. Name the Thing: Once per scene, when you have used Liminal Sense to detect a supernatural entity or object, spend 2 Resolve and make a Belief roll (DC 13). On success, the GM tells you exactly what it is — its nature, general Rank, and any special vulnerabilities or immunities it has. On failure, you learn one true thing about it. This information is accurate; the GM cannot withhold or distort it. At the table: Requires prior Liminal Sense detection of the same entity or object this scene. Belief roll DC 13. Success: full nature, power, vulnerabilities. Failure: one accurate fact. The GM must be honest."
+        "text": "Resist the Void: Armor 2 against Void, Necrotic, and Psychic Effects. At Veteran+ (Level 9+), increases to Armor 4. Name the Thing: Once per scene, when you have used Liminal Sense to detect a supernatural entity or object, spend 2 Resolve and make a Belief roll (DC 13). On success, the GM tells you exactly what it is — its nature, general Rank, and any special vulnerabilities or immunities it has. On failure, you learn one true thing about it. This information is accurate; the GM cannot withhold or distort it. At the table: Requires prior Liminal Sense detection of the same entity or object this scene. Belief roll DC 13. Success: full nature, power, vulnerabilities. Failure: one accurate fact. The GM must be honest."
       },
       {
         "tier": "Veteran",
@@ -2436,7 +2436,7 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "Ask the Dark: Once per scene, spend 2 Resolve to ask the GM one yes/no question about the current situation. The answer is accurate but may be literal, symbolic, or fragmented. Resist the Void is now DR 4, and once per scene when you take Void, Necrotic or Psychic damage, 1 box reflects back to the source. Liminal Sense reaches Far range."
+        "text": "Ask the Dark: Once per scene, spend 2 Resolve to ask the GM one yes/no question about the current situation. The answer is accurate but may be literal, symbolic, or fragmented. Resist the Void is now Armor 4, and once per scene when you take Void, Necrotic or Psychic damage, 1 box reflects back to the source. Liminal Sense reaches Far range."
       },
       {
         "tier": "Legendary",
@@ -3026,8 +3026,8 @@
     "domain": "body",
     "magic": false,
     "prerequisite_text": "Brutal Strike at Veteran tier or above, Strength 4+",
-    "text": "Your melee attacks ignore Damage Reduction entirely. DR from armor, shields, natural toughness, magical protection, and any other physical source does not apply against your strikes. This is not a bypass activated by spending resources — it is the permanent result of technique and force refined to the point where physical protection becomes conceptually irrelevant.",
-    "at_the_table": "All your melee attacks ignore all DR from all sources. Passive, permanent, always on. Does not affect pool-based damage resistance or supernatural protection that is not listed as DR.",
+    "text": "Your melee attacks ignore Armor entirely: Armor from worn armor, shields, natural toughness, magical protection, and any other physical source does not apply against your strikes. This is not a bypass activated by spending resources — it is the permanent result of technique and force refined to the point where physical protection becomes conceptually irrelevant.",
+    "at_the_table": "All your melee attacks ignore all Armor from all sources. Passive, permanent, always on. Does not affect pool-based damage resistance or supernatural protection that is not listed as Armor.",
     "steps": [],
     "requires": [
       {
@@ -3816,7 +3816,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Penetrate: Your Powers ignore DR from mundane armor. At Veteran+ (Level 9+), also reduce magical DR by 2. Cascade: When a target is reduced to Broken by your Power, that Power’s remaining overage (above what was needed to break them) carries over to an adjacent target of your choice. The adjacent target takes the remaining overage as pool damage from the same Effect type. No additional roll, no additional Mana. The power simply keeps moving. At the table: Triggers automatically when a Power Broken a target and there is remaining overage. You choose the adjacent target. The same Effect type and pool applies. Overage carryover is the exact remainder after Broken."
+        "text": "Penetrate: Your Powers ignore Armor from mundane armor. At Veteran+ (Level 9+), also reduce magical Armor by 2. Cascade: When a target is reduced to Broken by your Power, that Power’s remaining overage (above what was needed to break them) carries over to an adjacent target of your choice. The adjacent target takes the remaining overage as pool damage from the same Effect type. No additional roll, no additional Mana. The power simply keeps moving. At the table: Triggers automatically when a Power Broken a target and there is remaining overage. You choose the adjacent target. The same Effect type and pool applies. Overage carryover is the exact remainder after Broken."
       },
       {
         "tier": "Veteran",

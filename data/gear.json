@@ -1,7 +1,7 @@
 {
   "rules": {
     "weapons": "Weapons add +0 to +5 to Attack rolls. Melee uses Strength, ranged uses Agility, unless the fiction supports another Ability Score. Items stack with weapon quality.",
-    "armor": "Armor DR comes from its quality and comes off incoming Stamina damage, before the Hit Cap. It does not raise Defend or Deflect. Armor below Masterwork may be Heavy: +1 DR and −1 to Agility rolls.",
+    "armor": "Armor comes from its quality and comes off incoming Stamina damage, before the Hit Cap. It does not raise Defend or Deflect. Armor below Masterwork may be Heavy: +1 Armor and −1 to Agility rolls.",
     "wealth": "Buy at or below your Wealth ceiling freely. One tier above: Wealth check, d20 + Acuity or Intellect + Trade vs DC 13; on a miss you still get it, but your Wealth Tier drops one step until the debt is repaid."
   },
   "quality": [
@@ -129,7 +129,7 @@
       "bonus": 4,
       "type": "Physical",
       "range": "Far",
-      "properties": "Piercing (halves DR). Auth required.",
+      "properties": "Piercing (halves Armor). Auth required.",
       "source_doc": "JUGGS_SRD_Updated.html",
       "min_tech_level": 8
     },
@@ -233,7 +233,7 @@
       "tech_level": 4,
       "quality": "quality",
       "bonus": 3,
-      "text": "1 shot. Reload: 3 Actions. Range: Far. Damage type: Piercing. Special: Piercing damage halves armor DR. Misfires on Natural 1. Requires 2 hands."
+      "text": "1 shot. Reload: 3 Actions. Range: Far. Damage type: Piercing. Special: Piercing damage halves Armor. Misfires on Natural 1. Requires 2 hands."
     },
     {
       "id": "blunderbuss",
@@ -470,7 +470,7 @@
       "dr": 3,
       "agility_penalty": -1,
       "tech_level": "3+",
-      "notes": "Significant restriction. +1 DR vs Physical only."
+      "notes": "Significant restriction. +1 Armor vs Physical only."
     },
     {
       "id": "buff-coat",
@@ -486,7 +486,7 @@
       "dr": 2,
       "agility_penalty": 0,
       "tech_level": "8",
-      "notes": "Rifle-rated armor halves Piercing DR reduction."
+      "notes": "Rifle-rated armor halves Piercing Armor reduction."
     },
     {
       "id": "combat-armor",
@@ -502,7 +502,7 @@
       "dr": 1,
       "agility_penalty": 0,
       "tech_level": "4",
-      "notes": "+1 DR vs called shots to the head only."
+      "notes": "+1 Armor vs called shots to the head only."
     },
     {
       "id": "cuirassier-half-armor",

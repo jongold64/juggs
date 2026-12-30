@@ -77,7 +77,7 @@
       "mana"
     ],
     "use": "Weapons and Powers",
-    "condition": "Armor DR −1 until repaired"
+    "condition": "Armor −1 until repaired"
   },
   {
     "id": "psychic",
@@ -117,7 +117,7 @@
       "stamina"
     ],
     "use": "Powers and weapons",
-    "condition": "The attack ignores armor DR"
+    "condition": "The attack ignores Armor"
   },
   {
     "id": "necrotic",

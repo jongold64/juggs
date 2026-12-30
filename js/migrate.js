@@ -14,7 +14,7 @@ export const CONDITIONS = { dazed: 'stunned', routed: 'frightened', fascinated: 
                             enfeebled: 'weakened', sickened: 'weakened', concealed: 'hidden', invisible: 'hidden',
                             quickened: 'hasted', focused: 'inspired', rallied: 'inspired' };
 export const EFFECTS = { gravity: 'force', concussive: 'sonic', nature: 'earth', air: 'force' };
-// Armor types before Heavy became a tag (2026-12-21): the same DR and a −1 Agility penalty at most.
+// Armor types before Heavy became a tag (2026-12-21): the same Armor and a −1 Agility penalty at most.
 export const ARMOR = { medium: { type: 'light', heavy: true }, heavy: { type: 'standard', heavy: true },
                        powered: { type: 'masterwork', heavy: false } };
 

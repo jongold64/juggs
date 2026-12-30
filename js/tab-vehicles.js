@@ -31,7 +31,7 @@ export function systemLine(D, v, s) {
   const what = {
     hull: `Armor ${s.rating}`, drive: `Speed ${s.rating}`, controls: `Handling ${signed(st.handling)}`,
     power: `Effort up to ${s.rating}; strain marks it`, weapon: `${signed(s.rating)} to Fire`, sensors: `${signed(s.rating)} to Sensors`,
-    shields: `DR ${s.rating}, −1 per hit`, comms: `Commander’s +2 out to ${s.rating} zones`,
+    shields: `+${s.rating} Armor, −1 per hit`, comms: `Commander’s +2 out to ${s.rating} zones`,
     'life-support': `sealed ${s.rating} day${s.rating === 1 ? '' : 's'}`,
     cargo: ['', 'a few people', 'a party', 'a squad', 'a company', 'vehicles or an army'][s.rating] }[s.system] || '';
   const extra = [s.strain && `strain ${s.strain}`, s.shots && `${s.shots} shots`, s.scale_breaking && 'Scale-Breaking', s.note]

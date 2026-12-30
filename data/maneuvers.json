@@ -169,7 +169,7 @@
     "id": "sunder",
     "name": "Sunder",
     "cost_text": "Rank 2 · until repaired",
-    "effect": "Strength = overage + Rank. Combat (Melee). On a hit, the target’s armor or shield loses 1 DR until repaired; at strength 6+ it breaks.",
+    "effect": "Strength = overage + Rank. Combat (Melee). On a hit, the target’s armor or shield loses 1 Armor until repaired; at strength 6+ it breaks.",
     "cost": {
       "boxes": 1,
       "pool": "stamina"

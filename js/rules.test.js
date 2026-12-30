@@ -63,7 +63,7 @@ check('16 Races (lineages) and 7 Origins', ['lineage', 'circumstance'].map(k => 
 {
   const cel = make({ race: 'veilborn', raceChoice: 'celestial', veil: { second: 'fire', sign: 'halo light' } });
   check('Veilborn Celestial resists Radiant and its chosen Effect at Level 1', [R.veilborn(D, cel).resist, R.veilborn(D, cel).di], [['radiant', 'fire'], []]);
-  check('DI to its own Effect at Level 7, to the chosen one at 15', [7, 15].map(level => R.veilborn(D, cel, level).di), [['radiant'], ['radiant', 'fire']]);
+  check('immunity to its own Effect at Level 7, to the chosen one at 15', [7, 15].map(level => R.veilborn(D, cel, level).di), [['radiant'], ['radiant', 'fire']]);
   check('Celestial can\'t choose Void, Necrotic or Healing', ['void', 'necrotic', 'healing', 'radiant'].map(e => R.veilSecondChoices(D, cel).includes(e)), [false, false, false, false]);
   check('An opposed second choice is ignored', R.veilborn(D, make({ race: 'veilborn', raceChoice: 'fiendish', veil: { second: 'radiant' } })).second, '');
   const ele = make({ race: 'veilborn', raceChoice: 'elemental', veil: { effect: 'fire', second: 'cold', gift: 'surge' } });
@@ -289,7 +289,7 @@ check('Expanded Signature: 1 extra (Effect only) at its Novice Step, Maneuvers f
 check('Taken once, it stays at its Novice Step', R.extraSignatureSlots(D, make({ level: 19, feats: { 1: 'expanded-signature' } })).maneuvers, false);
 check('No extra Signatures without the Feat', R.extraSignatureSlots(D, make()).count, 0);
 check('A Maneuver can be the Signature', [clean(D, { signature: { offensive: 'knockdown' } }).signature.offensive, clean(D, { signature: { offensive: 'nonsense' } }).signature.offensive], ['knockdown', '']);
-check('Signature DR is the tier number', [1, 5, 9, 13, 17].map(level => R.signatureDR(D, make({ level }))), [1, 2, 3, 4, 5]);
+check('Signature Armor is the tier number', [1, 5, 9, 13, 17].map(level => R.signatureDR(D, make({ level }))), [1, 2, 3, 4, 5]);
 {
   const sig = { offensive: 'knockdown', extra: ['fire', 'cold'] };
   const novice = make({ level: 1, feats: { 1: 'expanded-signature' }, signature: sig });
@@ -330,13 +330,13 @@ check('Only the highest Enhancement counts', R.enhancements(make({ items: [
   { template: 'enhancement', rating: 2, appliesTo: 'attack' }, { template: 'enhancement', rating: 4, appliesTo: 'attack' }] })).attack, 4);
 check('Skill Enhancement adds to that skill', R.skillTotal(D, make({ base: spread, focus,
   items: [{ template: 'enhancement', rating: 2, appliesTo: 'skill:stealth' }] }), 'stealth') - R.skillTotal(D, make({ base: spread, focus }), 'stealth'), 2);
-check('Armor DR', R.armorInfo(D, make({ armor: 'medium-armor', shield: 'buckler' })).dr, 3);
+check('Armor', R.armorInfo(D, make({ armor: 'medium-armor', shield: 'buckler' })).dr, 3);
 check('Old medium armor: Agility rolls -1', R.armorInfo(D, make({ armor: 'medium-armor' })).agilityPenalty, -1);
 check('Armor penalty lowers Agility skills', R.skillTotal(D, make({ base: spread, armor: 'heavy-armor' }), 'stealth')
   - R.skillTotal(D, make({ base: spread }), 'stealth'), -1);
 check('Ascetic ignores armor penalty', R.armorInfo(D, make({ feats: { 1: 'ascetic' }, armor: 'heavy-armor' })).agilityPenalty, 0);
-check('Defender Step 1 adds DR 1', R.armorInfo(D, make({ role: 'defender' })).dr, 1);
-check('Ward item adds DR', R.armorInfo(D, make({ items: [{ template: 'ward', rating: 2, appliesTo: 'dr' }] })).dr, 2);
+check('Defender Step 1 adds Armor 1', R.armorInfo(D, make({ role: 'defender' })).dr, 1);
+check('Ward item adds Armor', R.armorInfo(D, make({ items: [{ template: 'ward', rating: 2, appliesTo: 'dr' }] })).dr, 2);
 check('Deflect Enhancement raises Deflect', R.deflectFor(D, make({ base: spread,
   items: [{ template: 'enhancement', rating: 1, appliesTo: 'deflect' }] }), 'body'), 14);
 const belt = make({ base: spread, level: 2, abilityIncreases: { 2: 'str' },
@@ -344,18 +344,20 @@ const belt = make({ base: spread, level: 2, abilityIncreases: { 2: 'str' },
 check('Ability Score Enhancement adds to the Score', R.abilityScores(D, belt).str, 4 + 1 + 2);
 check('Item bonus does not count against the advancement cap', R.increaseProblems(D, belt), []);
 check('Legendary quality from Very Wealthy (Tier 7)', R.overWealth(D, make({ wealth: 7 }), 'legendary'), false);
-const armored = make({ base: spread, armor: 'medium-armor', shield: 'buckler' });  // old save: DR 2 + 1, Agility -1
+const armored = make({ base: spread, armor: 'medium-armor', shield: 'buckler' });  // old save: Armor 2 + 1, Agility -1
 const qualities = ['light', 'standard', 'quality', 'masterwork', 'legendary'];
 const wear = (type, heavy = false) => R.armorInfo(D, make({ armor: { type, heavy } }));
-check('Armor DR 1 to 5 by quality', qualities.map(t => wear(t).dr), [1, 2, 3, 4, 5]);
+check('Armor 1 to 5 by quality', qualities.map(t => wear(t).dr), [1, 2, 3, 4, 5]);
 check('No Agility penalty unless Heavy', qualities.map(t => wear(t).agilityPenalty), [0, 0, 0, 0, 0]);
-check('Heavy: +1 DR and -1 Agility below Masterwork', qualities.map(t => [wear(t, true).dr, wear(t, true).agilityPenalty]),
+check('Heavy: +1 Armor and -1 Agility below Masterwork', qualities.map(t => [wear(t, true).dr, wear(t, true).agilityPenalty]),
   [[2, -1], [3, -1], [4, -1], [4, 0], [5, 0]]);
 check('Masterwork cannot be saved as Heavy', clean(D, { armor: { type: 'masterwork', heavy: true } }).armor.heavy, false);
-check('Ascetic gets no DR from armor', R.armorInfo(D, make({ feats: { 1: 'ascetic' }, armor: { type: 'quality', heavy: true } })).dr, 0);
+// DR, DI and DV were renamed Armor, Immune and Vulnerable (2026-12-30); no rules text uses the old words.
+check('No DR, DI or DV in the rules text', JSON.stringify(D).match(/[^a-z"](DR|DI|DV)[^a-z"]/g), null);
+check('Ascetic gets no Armor from armor', R.armorInfo(D, make({ feats: { 1: 'ascetic' }, armor: { type: 'quality', heavy: true } })).dr, 0);
 check('Old saved armor id: plate becomes Standard Heavy', (a => [a.type, a.heavy])(clean(D, { armor: 'heavy-armor' }).armor), ['standard', true]);
-check('Old Medium type becomes Light Heavy (DR 2, -1)', (a => [a.type, a.heavy])(clean(D, { armor: { type: 'medium' } }).armor), ['light', true]);
-check('Old Heavy type becomes Standard Heavy (DR 3, -1)', (a => [a.type, a.heavy])(clean(D, { armor: { type: 'heavy' } }).armor), ['standard', true]);
+check('Old Medium type becomes Light Heavy (Armor 2, -1)', (a => [a.type, a.heavy])(clean(D, { armor: { type: 'medium' } }).armor), ['light', true]);
+check('Old Heavy type becomes Standard Heavy (Armor 3, -1)', (a => [a.type, a.heavy])(clean(D, { armor: { type: 'heavy' } }).armor), ['standard', true]);
 check('Old weight and quality become a type', clean(D, { armor: { weight: 'heavy', quality: 'standard' } }).armor.type, 'standard');
 check('Old Masterwork armor becomes Masterwork', clean(D, { armor: { weight: 'light', quality: 'masterwork' } }).armor.type, 'masterwork');
 check('Old Powered type becomes Masterwork', clean(D, { armor: { type: 'powered' } }).armor.type, 'masterwork');
@@ -367,7 +369,7 @@ check('Any Role may take any Feat', R.featProblems(D, make({ role: 'striker', fe
 check('Background Talent', typeof D.aptitudesById.get('soldier').talent, 'string');
 check('Old Legendary armor stays Legendary', clean(D, { armor: { weight: 'heavy', quality: 'legendary' } }).armor.type, 'legendary');
 check('No armor', clean(D, { armor: { type: '' } }).armor, null);
-check('DR no longer adds to the Defend roll', R.defendBonus(D, armored, 'body') - R.defendBonus(D, make({ base: spread }), 'body'), 0);
+check('Armor no longer adds to the Defend roll', R.defendBonus(D, armored, 'body') - R.defendBonus(D, make({ base: spread }), 'body'), 0);
 check('Armor no longer changes Body Deflect', R.deflectFor(D, armored, 'body'), R.deflectFor(D, make({ base: spread }), 'body'));
 check('Enhanced armor can add to Spirit Deflect', R.deflectFor(D, make({ base: spread,
   items: [{ template: 'enhancement', rating: 2, appliesTo: 'deflect:spirit' }] }), 'spirit'), 14);

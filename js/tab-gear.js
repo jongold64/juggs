@@ -126,16 +126,16 @@ export function renderGear(D, c, rollBtn) {
       <input type="text" data-bind="armor.name" value="${esc(a.name || '')}" placeholder="${esc(type ? type.examples.split(',')[0] : 'Armor name')}"
         aria-label="Armor name"${type ? '' : ' disabled'}>
       <select data-bind="armor.type" aria-label="Armor quality">${options(D.gear.armor_types.map(t => ({ value: t.id,
-        label: `${t.name} (DR ${t.dr})` })), a.type || '', 'No armor')}</select>
+        label: `${t.name} (Armor ${t.dr})` })), a.type || '', 'No armor')}</select>
       <label class="check"><input type="checkbox" data-bind="armor.heavy"${a.heavy && type?.heavy_allowed ? ' checked' : ''}${
-        type?.heavy_allowed ? '' : ' disabled'}> Heavy <span class="hint">(+1 DR, −1 Agility${type && !type.heavy_allowed ? '; not for Masterwork or Legendary' : ''})</span></label>
+        type?.heavy_allowed ? '' : ' disabled'}> Heavy <span class="hint">(+1 Armor, −1 Agility${type && !type.heavy_allowed ? '; not for Masterwork or Legendary' : ''})</span></label>
       <select data-bind="shield" aria-label="Shield">${options(D.gear.shields.map(s => ({ value: s.id,
-        label: `${s.name} (DR ${s.dr})` })), c.shield, 'No shield')}</select>
+        label: `${s.name} (Armor ${s.dr})` })), c.shield, 'No shield')}</select>
     </div>
     ${type ? `<p class="hint">${esc(type.name)}: ${esc(type.examples)}. ${R.armorOverWealth(D, c, type.id)
       ? '<span class="warn">Above your Wealth ceiling — needs a story reason or a Wealth check.</span>' : ''}</p>` : ''}
     ${info.ascetic && type ? '<p class="warn">Ascetic: armor gives no benefit and no penalty.</p>' : ''}
-    <p><b>DR ${info.dr}</b> ${info.parts.length ? `<span class="hint">(${info.parts.map(([n, v]) => `${esc(n)} ${v}`).join(' + ')})</span>` : ''}
+    <p><b>Armor ${info.dr}</b> ${info.parts.length ? `<span class="hint">(${info.parts.map(([n, v]) => `${esc(n)} ${v}`).join(' + ')})</span>` : ''}
       → comes off Stamina damage${
       info.agilityPenalty ? ` · <b>Agility rolls ${info.agilityPenalty}</b>` : ''}</p>
     <p class="hint">${esc(D.gear.rules.armor)} ${info.shield?.benefit ? esc(info.shield.benefit) : ''}</p>

@@ -258,7 +258,7 @@
     ],
     "gm_options": "Pick Your Place, Sides and Seize the Moment are optional rules in the GM Guide."
   },
-  "deflect": "10 + the Domain's Deflect Ability (Agility, Acuity, Serenity) + the tier bonus. Armor does not raise it: DR comes off the damage.",
+  "deflect": "10 + the Domain's Deflect Ability (Agility, Acuity, Serenity) + the tier bonus. Armor does not raise it: Armor comes off the damage.",
   "boon_menu": [
     {
       "id": "momentum",
@@ -293,7 +293,7 @@
     {
       "id": "break-through",
       "name": "Break Through",
-      "effect": "This hit ignores the target’s armor DR, once per round"
+      "effect": "This hit ignores the target’s Armor, once per round"
     },
     {
       "id": "reset",

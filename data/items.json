@@ -21,16 +21,16 @@
       "id": "ward",
       "name": "Ward",
       "summary": "Subtracts from what reaches you.",
-      "grants": "DR against one damage source, resistance to one Effect type, or immunity to one named Condition.",
-      "rating": "Rating 1-5 = DR 1-5 (DR equals the Rating). Instead of DR: halve one Effect type (Rating 1+), immunity to one Condition (Rating 3+), or immunity to one Effect type entirely (Rating 5).",
+      "grants": "Armor against one damage source, resistance to one Effect type, or immunity to one named Condition.",
+      "rating": "Rating 1-5 = Armor 1-5 (Armor equals the Rating). Instead of Armor: halve one Effect type (Rating 1+), immunity to one Condition (Rating 3+), or immunity to one Effect type entirely (Rating 5).",
       "examples": "Adamantine Armor, Dragon Scale Mail, Ring of Free Action, Periapt of Wound Closure, Brooch of Shielding, Necklace of Adaptation",
       "has_rating": true,
       "rating_values": {
-        "1": "DR 1",
-        "2": "DR 2",
-        "3": "DR 3",
-        "4": "DR 4",
-        "5": "DR 5"
+        "1": "Armor 1",
+        "2": "Armor 2",
+        "3": "Armor 3",
+        "4": "Armor 4",
+        "5": "Armor 5"
       }
     },
     {
@@ -79,7 +79,7 @@
       "id": "adamantine",
       "name": "Adamantine",
       "group": "material",
-      "effect": "Cannot be broken by ordinary means. Ignores DR 1 when used as a weapon."
+      "effect": "Cannot be broken by ordinary means. Ignores Armor 1 when used as a weapon."
     },
     {
       "id": "cold-iron",
@@ -291,7 +291,7 @@
       "id": "reduce-incoming-harm",
       "name": "Reduce incoming harm",
       "template": "ward",
-      "rating_text": "Rating 1-5 = DR 1-5",
+      "rating_text": "Rating 1-5 = Armor 1-5",
       "names": {
         "fantasy": "Adamantine Armor",
         "horror": "Grandmother's Rosary",
@@ -552,7 +552,7 @@
       "name": "Robe of the Archmagi",
       "genre": "fantasy",
       "template": "ward",
-      "text": "DR 2 and +2 against hostile Powers."
+      "text": "Armor 2 and +2 against hostile Powers."
     },
     {
       "id": "fantasy-rod-of-lordly-might",
@@ -818,7 +818,7 @@
       "name": "Monowire",
       "genre": "cyberpunk",
       "template": "enhancement",
-      "text": "+2 Combat (Melee), ignores DR 2. Passes as jewelry."
+      "text": "+2 Combat (Melee), ignores Armor 2. Passes as jewelry."
     },
     {
       "id": "cyberpunk-cortex-bomb",
@@ -1336,7 +1336,7 @@
       "name": "Iron Shirt Cultivation",
       "genre": "wuxia",
       "template": "ward",
-      "text": "DR 2. Requires daily practice or it fades."
+      "text": "Armor 2. Requires daily practice or it fades."
     },
     {
       "id": "wuxia-lightness-skill",
@@ -1371,7 +1371,7 @@
       "name": "Aegis Fragment",
       "genre": "mythic",
       "template": "ward",
-      "text": "DR 3 and immunity to Frightened."
+      "text": "Armor 3 and immunity to Frightened."
     },
     {
       "id": "mythic-winged-sandals",
