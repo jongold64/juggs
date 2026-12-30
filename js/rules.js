@@ -177,7 +177,7 @@ export function veilSecondChoices(D, c) {
 }
 
 // What a Veilborn has at a level: { line, own, second, resist: [ids], di: [ids], gift, sign }. Resist from Level 1;
-// immunity to the own Effect at Level 7 and to the second at Level 15 (immunity replaces Resist).
+// immunity to the own Effect at Level 7 and to the second at Level 15 (immunity replaces resistance).
 export function veilborn(D, c, level = c.level) {
   const line = veilLine(D, c);
   if (!line) return null;

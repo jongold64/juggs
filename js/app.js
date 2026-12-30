@@ -277,8 +277,8 @@ function renderCharacter() {
       ${sel('Second resistance', 'second', R.veilSecondChoices(D, c).map(e => ({ value: e, label: effName(e) })), 'Choose…')}
       ${line.gifts.length > 1 ? sel('Gift', 'gift', line.gifts.map(g => ({ value: g.id, label: g.name })), 'Choose…') : ''}
       ${line.signs.length > 1 ? sel('Sign', 'sign', line.signs.map(x => ({ value: x, label: cap(x) })), 'Choose…') : ''}
-      <p><b>Own Effect:</b> ${v.own ? esc(effName(v.own)) : '—'} · <b>Resist:</b> ${v.resist.map(effName).map(esc).join(', ') || '—'}
-        · <b>Immune:</b> ${v.di.map(effName).map(esc).join(', ') || `from Level ${di[0]}`}</p>
+      <p><b>Own Effect:</b> ${v.own ? esc(effName(v.own)) : '—'} · <b>Resistance:</b> ${v.resist.map(effName).map(esc).join(', ') || '—'}
+        · <b>Immunity:</b> ${v.di.map(effName).map(esc).join(', ') || `from Level ${di[0]}`}</p>
       ${v.gift ? `<p><b>Gift: ${esc(v.gift.name)}</b> (once per scene). ${esc(v.gift.text)}</p>` : ''}
       ${line.changes ? `<p class="hint">${esc(line.changes)}</p>` : ''}`;
   };

@@ -1372,9 +1372,12 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
 ## Armor, Resist, Immune, Vulnerable (decided 2026-12-30)
 
 - **No more DR, DI or DV.** The game uses the common industry words: **Armor** is the flat number taken off each
-  hit, from any source ("Light armor (Armor 1)", "Braced: Armor +2", "Armor 1 against Physical damage"); **Resist**
-  halves damage from an Effect type; **Immune** takes none; **Vulnerable** doubles the boxes (ignoring the Hit Cap).
+  hit, from any source ("Light armor (Armor 1)", "Braced: Armor +2", "Armor 1 against Physical damage"); and the
+  5e and Daggerheart nouns for an Effect type: **Resistance** halves its damage, **Immunity** takes none,
+  **Vulnerability** doubles the boxes (ignoring the Hit Cap), written "Resistance to Fire", "Vulnerability to Sonic".
+  Plain verbs ("resists it"), skill names (Power Resist), ability names (Resist the Void) and condition immunity
+  ("Immune to Frightened") stay as they are.
   This replaces Damage Reduction (DR), Damage Immunity (DI) and Damage Vulnerability (DV). The rules are unchanged.
 - Written into every Lite book, the One Page Lite sheets, the Quick Start Guide and heroes, the ALT.Earth world book,
   the Auren adventure Return to Sender, the builder (data, Quick Rules, gear tab, sheet) and How to Play. Backups:
-  `_Backups/Before_Armor_Names`. Code keeps its internal ids (`dr`, `di`, `signatureDR`) so old saves load.
+  `_Backups/Before_Armor_Names` and `Before_Resistance_Names`. Code keeps its internal ids (`dr`, `di`, `signatureDR`) so old saves load.

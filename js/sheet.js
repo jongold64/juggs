@@ -184,7 +184,7 @@ export function renderSheet(D, c) {
   }).join('');
   const veil = R.veilborn(D, c);
   const raceText = veil
-    ? `${veil.line.name} line. Resist ${veil.resist.map(effName).join(', ') || '—'}${veil.di.length ? `; Immune to ${veil.di.map(effName).join(', ')}` : ''} (half damage or none, and no Condition from it).${veil.gift ? ` Once per scene, ${veil.gift.name}: ${veil.gift.text}` : ''}${veil.sign ? ` Sign: ${veil.sign}.` : ''}`
+    ? `${veil.line.name} line. Resistance to ${veil.resist.map(effName).join(', ') || '—'}${veil.di.length ? `; Immunity to ${veil.di.map(effName).join(', ')}` : ''} (half damage or none, and no Condition from it).${veil.gift ? ` Once per scene, ${veil.gift.name}: ${veil.gift.text}` : ''}${veil.sign ? ` Sign: ${veil.sign}.` : ''}`
     : race?.trait;
   const originList = [race && `<li><b>Race · ${esc(race.name)}</b> ${esc(raceText)}</li>`,
     origin && `<li><b>Origin · ${esc(origin.name)}</b> ${esc(origin.trait)}</li>`,
