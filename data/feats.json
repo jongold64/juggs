@@ -601,7 +601,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "An attacker who misses you takes −1 on its next roll."
+        "text": "An attacker who misses you takes −2 on its next roll."
       },
       {
         "tier": "Veteran",
@@ -2498,7 +2498,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Read the Target: Before any social roll, spend 1 Action to observe the target. GM tells you one thing they want most. +2 to next roll addressing that want. Assumed Identity: Once per scene, you may fully assume a specific social role — a guard, a servant, a dignitary, a physician. While in this assumed role: your Deceive rolls against anyone questioning your presence or authority gain +2, and casual inspection by anyone not specifically investigating you auto-fails. This role must be consistent with your appearance and available props. Cost: 0 Resolve — the preparation was done before you arrived. At the table: Once per scene, no cost. Must be consistent with available appearance/props. Casual inspection auto-fails. Specific investigation still rolls normally at -3 to find the deception."
+        "text": "Read the Target: Before any social roll, spend 1 Action to observe the target. GM tells you one thing they want most. +2 to next roll addressing that want. Assumed Identity: Once per scene, you may fully assume a specific social role — a guard, a servant, a dignitary, a physician. While in this assumed role: your Deceive rolls against anyone questioning your presence or authority gain +2, and casual inspection by anyone not specifically investigating you auto-fails. This role must be consistent with your appearance and available props. Cost: 0 Resolve — the preparation was done before you arrived. At the table: Once per scene, no cost. Must be consistent with available appearance/props. Casual inspection auto-fails. Specific investigation still rolls normally at −2 to find the deception."
       },
       {
         "tier": "Veteran",
@@ -2540,7 +2540,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Market Read: In any commercial or political negotiation, automatically know the fair value of what is being traded. Cannot be deceived about price or worth. The Leverage: Once per scene, when you know a debt, secret, or weakness belonging to a target (through Market Read, The Deal, or other means), spend 1 Resolve to apply that knowledge directly. The target’s next social roll against you is made at -3. Additionally, if they would take a hostile action against you this scene, they must first succeed on a Willpower check DC 13 or delay that action one round. At the table: Requires known leverage (debt, secret, weakness) on the target. 1 Resolve cost. -3 to their next social roll vs you. Hostile action delay: Willpower DC 13 or hold for 1 round. Once per scene per target. Between sessions, ask the GM one yes/no question about the coming session."
+        "text": "Market Read: In any commercial or political negotiation, automatically know the fair value of what is being traded. Cannot be deceived about price or worth. The Leverage: Once per scene, when you know a debt, secret, or weakness belonging to a target (through Market Read, The Deal, or other means), spend 1 Resolve to apply that knowledge directly. The target’s next social roll against you is made at −2. Additionally, if they would take a hostile action against you this scene, they must first succeed on a Willpower check DC 13 or delay that action one round. At the table: Requires known leverage (debt, secret, weakness) on the target. 1 Resolve cost. −2 to their next social roll vs you. Hostile action delay: Willpower DC 13 or hold for 1 round. Once per scene per target. Between sessions, ask the GM one yes/no question about the coming session."
       },
       {
         "tier": "Veteran",

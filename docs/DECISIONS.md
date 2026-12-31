@@ -1498,3 +1498,7 @@ obvious gaps, never copied or named.
   catalog's Riding Horse already is), and its rider is its Pilot, rolling **Agility + Ride** instead of Acuity +
   Operate (Deflect still uses Acuity). Rider's Step 5 is now: once per scene, when you Ram, your mount or vehicle takes
   none of the overage, and the target is knocked Prone (a vehicle loses its next Move). Steps 1–4 stand as drafted.
+- **Feat penalties** (2026-12-31, author): a penalty a Feat puts on someone else is always −2, like the free attack
+  at −2. Guarded's Step 2 (an attacker who misses you) goes from −1 to −2; Chameleon's Step 2 (investigating your
+  deception) and Broker's The Leverage go from −3 to −2. Duelist's refused Duel, Iron Negotiator and Confidant were
+  already −2. Penalties you take yourself (a free attack at −2) and Condition penalties are not Feat penalties.
