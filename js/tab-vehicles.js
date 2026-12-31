@@ -49,12 +49,12 @@ export function renderVehicles(D, c, rollBtn) {
     g[1].push({ value: v.id, label: `${v.name} (${size.name})` });
   }
   const stations = Object.fromEntries(V.stations.map(s => [s.id, s]));
-  const pilot = R.stationRoll(D, c, stations.pilot);
   const gunner = R.stationRoll(D, c, stations.gunner);
 
   const cards = c.vehicles.map((ref, i) => {
     const v = V.catalog.find(x => x.id === ref.id);
     const st = R.vehicleStats(D, v);
+    const pilot = R.stationRoll(D, c, stations.pilot, v);
     const type = V.types.find(t => t.id === v.type);
     const tracks = R.vehicleTracks(D, v);
     const rows = st.size.sections

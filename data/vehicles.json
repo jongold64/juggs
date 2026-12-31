@@ -462,6 +462,10 @@
         "ability": "acu",
         "skill": "operate"
       },
+      "mount_roll": {
+        "ability": "agi",
+        "skill": "ride"
+      },
       "text": "Moves the vehicle, evades, and makes all Handling checks. One Pilot per vehicle."
     },
     {

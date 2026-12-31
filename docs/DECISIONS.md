@@ -1494,3 +1494,7 @@ obvious gaps, never copied or named.
 - **Twin Weapons** (2026-12-31, author): its second attack costs 2 Stamina, then 1, then is free once per encounter;
   Step 4 adds an off-hand guard, +4 to your next Defend this round after the second attack; Step 5 makes the second
   attack free once per round, and the Defend bonus +6.
+- **Rider and mounts** (2026-12-31, author): a riding beast is a Light vehicle of the Mount type (as the Vehicles
+  catalog's Riding Horse already is), and its rider is its Pilot, rolling **Agility + Ride** instead of Acuity +
+  Operate (Deflect still uses Acuity). Rider's Step 5 is now: once per scene, when you Ram, your mount or vehicle takes
+  none of the overage, and the target is knocked Prone (a vehicle loses its next Move). Steps 1–4 stand as drafted.

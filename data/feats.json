@@ -969,7 +969,7 @@
     "domain": "body",
     "magic": false,
     "prerequisite_text": "Ride, Drive or Operate as a Focus Skill",
-    "text": "At home in the saddle or behind the wheel: your mount or vehicle moves and fights as part of you.",
+    "text": "At home in the saddle or behind the wheel: your mount or vehicle moves and fights as part of you. A riding beast is a Light vehicle of the Mount type, and its rider pilots it with Agility + Ride.",
     "at_the_table": "",
     "steps": [
       {
@@ -995,7 +995,7 @@
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "Once per scene, ram or charge: move up to 2 range bands and attack at the end; the target is pushed 1 range band and knocked Prone."
+        "text": "Once per scene, when you Ram, your mount or vehicle takes none of the overage, and the target is knocked Prone (a vehicle loses its next Move)."
       }
     ],
     "requires": [

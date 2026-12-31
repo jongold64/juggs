@@ -833,9 +833,10 @@ export function vehicleTracks(D, v) {
 
 // A crew station's roll for this character: the station's Ability + skill rank + gear.
 // The vehicle adds Handling (Pilot) or the Weapon's Rating (Gunner) on top.
-export function stationRoll(D, c, station, level = c.level) {
+// A mount's Pilot (its rider) rolls Agility + Ride instead (2026-12-31).
+export function stationRoll(D, c, station, v = null, level = c.level) {
   const scores = abilityScores(D, c, level);
-  const { ability, skill } = station.roll;
+  const { ability, skill } = v?.type === 'mount' && station.mount_roll ? station.mount_roll : station.roll;
   return scores[ability] + skillRank(D, c, skill, level)
     + gearRollBonus(D, c, ability, skill);
 }

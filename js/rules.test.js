@@ -174,6 +174,11 @@ check('A bonus Feat keeps Steps per target', R.featTargets(D, make(st), 'skill-t
 check('A bonus Feat for a new target starts at Step 1', [R.takenBefore(D, make(st), 9, 'feats.9', 'skill-training'), R.stepsHeld(D, make(st), 'skill-training')], [0, 2]);
 check('A target is kept only for a bonus Feat', clean(D, { feats: { 1: 'fleet' }, bonusFeat: 'guarded', featTarget: { 1: 'Body', bonus: 'Mind' } }).featTarget, { bonus: 'Mind' });
 check('A second Novice Step for a new target is not a problem', R.featProblems(D, make({ level: 3, feats: { 1: 'guarded', 3: 'guarded' }, featTarget: { 1: 'Body', 3: 'Spirit' } })), []);
+const pilotSt = D.vehicles.stations.find(s => s.id === 'pilot');
+const horse = D.vehicles.catalog.find(v => v.id === 'riding-horse');
+const riderC = make({ genres: ['fantasy'], base: { ...newCharacter().base, agi: 3, acu: 1 }, focus: ['ride'] });
+check('A mount is piloted with Agility + Ride, a car with Acuity + Operate', [R.stationRoll(D, riderC, pilotSt, horse), R.stationRoll(D, riderC, pilotSt)],
+  [R.abilityScores(D, riderC).agi + R.skillRank(D, riderC, 'ride'), R.abilityScores(D, riderC).acu + R.skillRank(D, riderC, 'operate')]);
 check('Only three Feats are bonus Feats', D.feats.filter(f => f.choice).map(f => f.id).sort(), ['guarded', 'skill-training', 'weapon-training']);
 check('A merged Feat becomes its survivor', clean(D, { level: 3, feats: { 1: 'first-move', 3: 'cleave' } }).feats, { 1: 'danger-sense', 3: 'basher' });
 check('Two Feats merged into one empty a slot, with a note', (x => [x.feats, x.notes.includes('Danger Sense')])(clean(D, { level: 3, feats: { 1: 'first-move', 3: 'situational-awareness' } })), [{ 1: 'danger-sense' }, true]);
