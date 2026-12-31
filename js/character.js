@@ -36,7 +36,9 @@ export function newCharacter() {
     vehicles: [],               // [{ id: catalog id, name: the crew's name for it }]
     wealth: null, reputation: null,     // null = the starting default
     wealthStep: 1,                      // 1-5 within the Wealth Tier (Struggling 3)
+    wealthToward: 0,                    // Wealth Milestones toward the next step, partway through a two-Milestone step
     employer: '', employerLadder: 'guild', employerRank: 0,   // Employer Rank 0 (none) to 5; ladders in data/core.json
+    employerMarks: 0,                   // promotion marks toward the next Rank (the next Rank's number promotes)
     repCircle: '', repOpposed: '',      // where you're known (+1 Reputation) and the circle opposed to it (−1, min 0)
     languages: '', gear: '', notes: '',
     play: { marked: { stamina: 0, mana: 0, resolve: 0 }, conditions: [],
@@ -193,9 +195,11 @@ export function clean(D, raw) {
   c.wealth = raw.wealth === null ? null : int(raw.wealth, null, 1, 8);
   c.reputation = raw.reputation === null ? null : int(raw.reputation, null, 0, 5);
   c.wealthStep = int(raw.wealthStep, 1, 1, 5);
+  c.wealthToward = int(raw.wealthToward, 0, 0, 8);
   c.employer = str(raw.employer).slice(0, 80);
   c.employerLadder = D.core.employer_ladders.some(l => l.id === raw.employerLadder) ? raw.employerLadder : 'guild';
   c.employerRank = int(raw.employerRank, 0, 0, 5);
+  c.employerMarks = int(raw.employerMarks, 0, 0, 4);
   c.repCircle = str(raw.repCircle).slice(0, 80); c.repOpposed = str(raw.repOpposed).slice(0, 80);
   const vehicleIds = new Set((D.vehicles?.catalog || []).map(v => v.id));
   c.vehicles = Array.isArray(raw.vehicles)

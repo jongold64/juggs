@@ -90,6 +90,8 @@ function onChange(e) {
     const before = state.level;
     setPath(state, el.dataset.bind, readValue(el));
     if (el.dataset.bind === 'level' && state.level > before) state.play.milestones = 0;  // a new level starts the count again
+    if (el.dataset.bind === 'wealth' || el.dataset.bind === 'wealthStep') state.wealthToward = 0;  // a new step starts the count again
+    if (el.dataset.bind === 'employerRank' || el.dataset.bind === 'employerLadder') state.employerMarks = 0;  // so does a new Rank
     update();
   } else if (el.dataset.toggle) {  // a checkbox list stored as an array of ids
     const list = new Set(getPath(state, el.dataset.toggle) || []);
@@ -402,6 +404,8 @@ function renderCharacter() {
         ({ value: w.tier, label: `${w.tier} · ${w.name}` })), wealth)}</select></label>
       <label class="field">Step <span class="hint">(1–5, raised by Wealth Milestones)</span> <select data-bind="wealthStep" data-type="int">${options(
         [1, 2, 3, 4, 5].map(n => ({ value: n, label: `${D.core.wealth_tiers[wealth - 1].name} ${n}` })), c.wealthStep)}</select></label>
+      ${(n => n && n.need > 1 ? `<label class="field">Toward ${esc(n.label)} <span class="hint">(Wealth Milestones; this step takes ${n.need})</span> <select data-bind="wealthToward" data-type="int">${options(
+        Array.from({ length: n.need }, (_, k) => ({ value: k, label: `${k} of ${n.need}` })), n.have)}</select></label>` : '')(R.wealthNext(D, c))}
       <label class="field">Reputation <select data-bind="reputation" data-type="int">${options(
         [0, 1, 2, 3, 4, 5].map(n => ({ value: n, label: String(n) })), R.reputation(D, c))}</select></label>
     </div>
@@ -417,6 +421,8 @@ function renderCharacter() {
       <label class="field">Ladder <select data-bind="employerLadder">${options(D.core.employer_ladders.map(l => ({ value: l.id, label: l.name })), c.employerLadder)}</select></label>
       <label class="field">Employer Rank <select data-bind="employerRank" data-type="int">${options([0, 1, 2, 3, 4, 5].map(n => ({ value: n,
         label: n ? `${n} · ${(D.core.employer_ladders.find(l => l.id === c.employerLadder) || D.core.employer_ladders[0]).ranks[n - 1]}` : 'None' })), c.employerRank)}</select></label>
+      ${(m => m ? `<label class="field">Marks <span class="hint">(1 per job finished; ${m.need} promote)</span> <select data-bind="employerMarks" data-type="int">${options(
+        Array.from({ length: m.need }, (_, k) => ({ value: k, label: `${k} of ${m.need}` })), m.have)}</select></label>` : '')(R.employerMarks(c))}
     </div>
     <p class="hint">${esc(D.core.employer_rule)}</p>
     <label class="field">Languages <span class="hint">(${D.core.creation.extra_languages} extra at creation)</span>

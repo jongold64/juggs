@@ -1425,3 +1425,6 @@ Rank in play, and debt as a story. Rulings in it:
 - **The Wrong Job** (starter adventure) pays a Hazard, 5 Purses each; the Employer's offer in Scene 3 is 10 Purses each.
 - Written into the GM Guide Lite only (the Core Rulebook takes just the NPC and Bestiary parts of the GM Guide).
   Backup: `_Backups/Before_GM_Wealth`.
+- **Builder** (2026-12-31): tracks Wealth Milestones toward the next step (`wealthToward`, shown only when the step takes
+  2 or more: "Wealthy 4, 1 toward 5") and promotion marks toward the next Rank (`employerMarks`, Rank 1–4: "2 of 3
+  marks"). Changing the tier or step resets the first; changing the Rank or ladder resets the second.

@@ -163,7 +163,7 @@ export function renderSheet(D, c) {
       ${field('Reputation', String(R.reputation(D, c)))}
       ${c.repCircle ? field(`Among ${c.repCircle}`, String(R.reputation(D, c) + 1)) : ''}
       ${c.repOpposed ? field(`Among ${c.repOpposed}`, String(Math.max(0, R.reputation(D, c) - 1))) : ''}
-      ${c.employerRank ? field(c.employer ? `Rank with ${c.employer}` : 'Employer Rank', `${c.employerRank} · ${R.employerTitle(D, c)}`) : ''}</section>`;
+      ${c.employerRank ? field(c.employer ? `Rank with ${c.employer}` : 'Employer Rank', `${c.employerRank} · ${R.employerTitle(D, c)}${(m => m ? `, ${m.have} of ${m.need} marks` : '')(R.employerMarks(c))}`) : ''}</section>`;
 
   const page1 = `<div class="sheet-page"><div class="s-title"><b>Boons &amp; Banes</b> A Universal TTRPG · Character Sheet<span>d20 + Ability + Skill</span></div>
     ${identity}<div class="s-row">${abilities}${defenses}</div>${boonBox}${poolRow}${weaponBox}${skillBox}<div class="s-row s-three">${small}</div></div>`;

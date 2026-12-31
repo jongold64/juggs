@@ -685,9 +685,29 @@ export function armorOverWealth(D, c, typeId) {
 
 
 // "Struggling 3": the Wealth Tier's name and the step within it.
+// With progress partway through a two-Milestone step: "Wealthy 4, 1 toward 5".
 export function wealthLabel(D, c) {
   const t = D.core.wealth_tiers[(c.wealth ?? startingWealth(D, c)) - 1];
-  return `${t.name} ${c.wealthStep || 1}`;
+  const n = wealthNext(D, c);
+  return `${t.name} ${c.wealthStep || 1}${n && n.have ? `, ${n.have} toward ${n.label}` : ''}`;
+}
+
+// The next Wealth step: { need, have, label }. need is the Wealth Milestones the step takes (0 when the table skips
+// it), have is c.wealthToward clamped to need - 1, label is "5" or "Very Wealthy 1". null at Filthy Rich 5.
+export function wealthNext(D, c) {
+  const tier = c.wealth ?? startingWealth(D, c), step = c.wealthStep || 1;
+  const t = D.core.wealth_tiers[tier - 1];
+  const at = [0, ...t.step_milestones, t.milestones];   // Milestones earned in the tier at Step 1..5, then the next tier
+  if (step === 5 && tier === D.core.wealth_tiers.length) return null;
+  const need = at[step] - at[step - 1];
+  return { need, have: Math.min(Math.max(0, need - 1), c.wealthToward || 0),
+    label: step < 5 ? String(step + 1) : `${D.core.wealth_tiers[tier].name} 1` };
+}
+
+// Promotion marks toward the next Employer Rank: { need, have }, need = the next Rank's number. null with no Rank or at 5.
+export function employerMarks(c) {
+  const r = c.employerRank || 0;
+  return r >= 1 && r < 5 ? { need: r + 1, have: Math.min(r, c.employerMarks || 0) } : null;
 }
 
 // The Employer Rank's title on the chosen ladder ("Journeyman"), or '' with no Rank.
