@@ -17,7 +17,7 @@ import { renderRoles, rolesAction, setRolesFilter } from './tab-roles.js';
 const TABS = ['character', 'skills', 'roles', 'advancement', 'powers', 'gear', 'vehicles', 'sheet', 'rules'];
 export const rollBtn = (what, bonus) =>
   `<button type="button" class="roll no-print" data-roll="${esc(what)}" data-bonus="${bonus}" aria-label="Roll ${esc(what)}">d20</button>`;
-const LEVEL_MAPS = new Set(['feats', 'abilityIncreases']);
+const LEVEL_MAPS = new Set(['feats', 'abilityIncreases', 'featTarget']);
 
 let D = null;
 let state = null;
@@ -524,7 +524,26 @@ function featSlot(level, slot, label) {
   }
   const kinds = slot === 'bonusFeat' || level < D.core.advancement.gated_from_level ? 'Stepped' : 'Stepped or Gated';
   return `<label class="field">${esc(label)} <span class="hint">(${kinds})</span>
-    <select data-bind="${slot}">${groupedOptions(featOptions(level, slot), id, 'Choose a Feat…')}</select></label>${info}`;
+    <select data-bind="${slot}">${groupedOptions(featOptions(level, slot), id, 'Choose a Feat…')}</select></label>${f?.choice ? targetField(f, slot) : ''}${info}`;
+}
+
+// What a bonus Feat is taken for. Taking it again for the same target gives its next Step; a new target starts again.
+const TARGET_LABEL = { weapon: 'Weapon type or Power Source', domain: 'Domain', skill: 'Skill or Skill group' };
+const SKILL_GROUPS = ['Social (any Press or Hold)', 'Combat (Melee and Ranged)', 'Psi', 'Force', 'Chi', 'Lore', 'Pilot'];
+function targetField(f, slot) {
+  const bind = `featTarget.${slot === 'bonusFeat' ? 'bonus' : slot.replace('feats.', '')}`;
+  const now = R.featTarget(state, slot);
+  if (f.choice === 'domain') {
+    return `<label class="field">${TARGET_LABEL.domain} <select data-bind="${bind}">${options(
+      ['Body', 'Mind', 'Spirit'].map(d => ({ value: d, label: d })), now, 'Choose…')}</select></label>`;
+  }
+  const ideas = f.choice === 'skill'
+    ? [...SKILL_GROUPS, ...D.skills.map(s => s.name)]
+    : [...D.gear.weapons.map(w => w.name), ...D.powers.sources.map(s => `${s.name} (Power Source)`)];
+  const list = `targets-${f.choice}`;
+  return `<label class="field">${TARGET_LABEL[f.choice]} <span class="hint">taken again for the same one, it gains its next Step</span>
+    <input type="text" data-bind="${bind}" value="${esc(now)}" maxlength="60" list="${list}"></label>
+    <datalist id="${list}">${ideas.map(x => `<option value="${esc(x)}">`).join('')}</datalist>`;
 }
 
 function levelCard(level) {

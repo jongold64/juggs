@@ -28,8 +28,10 @@ const ARTIFICER_FEATS = new Set(['modular-design', 'overclock', 'rapid-fabricati
 const DABBLER_FEATS = new Set(['cantrip-access', 'power-access', 'channel-access', 'divine-intervention',
                                'power-unleashed', 'channel-mastery']);
 const GATED_DABBLER = new Set(['power-unleashed', 'channel-mastery']);
-// Abjure became a spell (2026-12-21) and Radiant Authority, its Gated Feat, is gone.
-const GONE_GATED = { 'radiant-authority': 'Radiant Authority' };
+// Gated Feats that are gone, and why: Abjure became a spell (2026-12-21); Warden of the Group became the Warden Feat's
+// Legendary Step (2026-12-31).
+const GONE_GATED = { 'radiant-authority': ['Radiant Authority', 'Abjure is a spell now'],
+                     'warden-of-the-group': ['Warden of the Group', 'its free Lead is now the Warden Feat’s Legendary Step'] };
 
 export const SOURCES = { weird: 'weird-science', element: 'nature' };
 // Old Roles and what they are now: the nine Lite Roles became seven jobs (2026-11-17), and the Roles that had already
@@ -163,57 +165,61 @@ function migrateFeats(feats) {
 // Near-twin Feats merged into one (2026-12-21), and Specialty Masteries folded into their Specialty's Legendary Step.
 export const MERGED_FEATS = {
   'situational-awareness': 'danger-sense', 'first-move': 'danger-sense', unconquerable: 'iron-will',
-  'mental-fortress': 'shrug-it-off', 'sure-hands': 'versatile-training', 'rapid-recovery': 'second-wind',
-  'domain-adaptability': 'pool-transfer', 'spirit-over-flesh': 'pool-transfer', 'serene-guard': 'hard-to-hit',
-  'predators-eye': 'marked-prey', ricochet: 'steady-aim', cleave: 'brutal-strike', 'reckless-assault': 'battle-fury',
-  'skirmishers-step': 'fleet', 'finesse-fighter': 'weapon-specialist', 'analytical-eye': 'sharp-eye',
+  'mental-fortress': 'shrug-it-off', 'sure-hands': 'skill-training', 'rapid-recovery': 'second-wind',
+  'domain-adaptability': 'pool-transfer', 'spirit-over-flesh': 'pool-transfer', 'serene-guard': 'guarded',
+  'predators-eye': 'marked-prey', ricochet: 'sharpshooter', cleave: 'basher', 'reckless-assault': 'battle-fury',
+  'skirmishers-step': 'fleet', 'finesse-fighter': 'weapon-training', 'analytical-eye': 'sharp-eye',
   'field-analyst': 'sharp-eye', 'tactical-mind': 'read-the-room', 'social-grace': 'read-the-room',
-  'deep-knowledge': 'lore-master', 'network-runner': 'shadow-broker', 'information-broker': 'shadow-broker',
+  'deep-knowledge': 'lore-master', 'network-runner': 'broker', 'information-broker': 'broker',
   'surgical-precision': 'combat-triage', pharmacology: 'combat-triage', 'ghost-protocol': 'net-diver',
-  'adaptive-countermeasures': 'net-diver', 'neural-overload': 'system-exploit', 'rallying-cry': 'born-leader',
-  'courage-under-fire': 'steady-presence', 'compelling-voice': 'silver-tongue', 'fear-no-one': 'iron-negotiator',
+  'adaptive-countermeasures': 'net-diver', 'neural-overload': 'system-exploit', 'rallying-cry': 'warden',
+  'courage-under-fire': 'anchor', 'compelling-voice': 'silver-tongue', 'fear-no-one': 'iron-negotiator',
   unreadable: 'iron-negotiator', 'combat-conditioning': 'martial-training', 'abjurers-authority': 'unshakeable-faith',
   'berserkers-threshold': 'legendary-endurance', 'resolve-incarnate': 'unbreakable', 'evasive-mastery': 'uncanny-reflexes',
   'ghost-step': 'ghost', 'untouchable-reputation': 'legendary-presence', 'ironclad-argument': 'social-supremacy',
   'arcane-warrior': 'iron-body', 'power-surge-mastery': 'surge-discipline',
   paragon: 'inevitable',  // renamed 2026-12-28: "Paragon" now names Level 20
   countermind: 'counter-power', 'arcane-rebound': 'counter-power',  // merged 2026-12-29
+  // Feat bonuses standardized (2026-12-31): three Feats renamed to become the bonus Feats, and eight merged.
+  'weapon-specialist': 'weapon-training', 'hard-to-hit': 'guarded', 'versatile-training': 'skill-training',
+  'brutal-strike': 'basher', 'counter-stance': 'duelist', 'steady-aim': 'sharpshooter', 'steady-presence': 'anchor',
+  'born-leader': 'warden', 'true-sight': 'seeker', 'shadow-broker': 'broker', 'master-deceiver': 'chameleon',
 };
 export const MASTERIES = {
-  'last-bastion': 'Guardian', frenzy: 'Basher', phantom: 'Sharpshooter', 'bone-crusher': 'Brawler', 'war-cry': 'Warden',
+  'last-bastion': 'Guardian', frenzy: 'Battle Fury', phantom: 'Sharpshooter', 'bone-crusher': 'Brawler', 'war-cry': 'Warden',
   'the-listener': 'Seeker', 'the-debt-web': 'Broker', 'burn-the-asset': 'Chameleon', 'living-conduit': 'Conduit',
   'overwhelming-power': 'Invoker', 'reality-sculptor': 'Weaver', 'anti-magic-field': 'Theorist', masterwork: 'Artificer',
 };
 function mergeFeats(c, featById) {
   const notes = [];
   const name = id => featById(id)?.name || id;
-  const held = new Set();
+  const held = new Map();      // Feat now -> the old id that first brought it, so taking one Feat twice keeps both Steps
   if (isObj(c.feats)) {
     for (const lv of Object.keys(c.feats).sort((a, b) => a - b)) {
       const old = c.feats[lv];
       if (old in MASTERIES) {
         delete c.feats[lv];
-        notes.push(`Level ${lv}: that Specialty Mastery is now part of the ${MASTERIES[old]} Specialty's Legendary Step. The slot is open.`);
+        notes.push(`Level ${lv}: that Specialty Mastery is now part of the ${MASTERIES[old]} Feat's Legendary Step. The slot is open.`);
         continue;
       }
       // Taking a Feat again is allowed now (2026-12-27); only a Feat merged into one already held empties its slot.
       const f = MERGED_FEATS[old] || old;
-      if (f !== old && held.has(f)) {
+      if (f !== old && held.has(f) && held.get(f) !== old) {
         delete c.feats[lv];
         notes.push(`Level ${lv}: that Feat merged into ${name(f)}, which you already have. The slot is open.`);
         continue;
       }
-      held.add(f);
+      if (!held.has(f)) held.set(f, old);
       c.feats[lv] = f;
     }
   }
-  if (c.bonusFeat in MERGED_FEATS && held.has(MERGED_FEATS[c.bonusFeat])) {
+  if (c.bonusFeat in MERGED_FEATS && held.has(MERGED_FEATS[c.bonusFeat]) && held.get(MERGED_FEATS[c.bonusFeat]) !== c.bonusFeat) {
     c.bonusFeat = MERGED_FEATS[c.bonusFeat];
     notes.push(`Your Stepped Feat in place of a Specialty merged into ${name(c.bonusFeat)}, which you already have. Choose another.`);
     c.bonusFeat = '';
   } else if (c.bonusFeat in MERGED_FEATS) c.bonusFeat = MERGED_FEATS[c.bonusFeat];
   if (c.capstone in MASTERIES) {
-    notes.push(`Your Capstone, a Specialty Mastery, is now part of the ${MASTERIES[c.capstone]} Specialty's Legendary Step. Choose another.`);
+    notes.push(`Your Capstone, a Specialty Mastery, is now part of the ${MASTERIES[c.capstone]} Feat's Legendary Step. Choose another.`);
     c.capstone = '';
   } else if (c.capstone in MERGED_FEATS) {
     c.capstone = MERGED_FEATS[c.capstone];
@@ -392,7 +398,7 @@ export function migrate(raw, featLevels = [], featById = () => undefined) {
   }
   const gone = [...Object.values(isObj(c.feats) ? c.feats : {}), c.capstone].filter(f => f in GONE_GATED);
   if (gone.length) {
-    c.notes = [c.notes, `Old save: ${gone.map(f => GONE_GATED[f]).join(', ')} is gone; Abjure is a spell now. Its slot is open.`]
+    c.notes = [c.notes, ...gone.map(f => `Old save: ${GONE_GATED[f][0]} is gone; ${GONE_GATED[f][1]}. Its slot is open.`)]
       .filter(Boolean).join('\n');
     if (isObj(c.feats)) for (const lv of Object.keys(c.feats)) if (c.feats[lv] in GONE_GATED) delete c.feats[lv];
     if (c.capstone in GONE_GATED) c.capstone = '';

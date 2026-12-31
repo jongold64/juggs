@@ -24,7 +24,8 @@ DOMAINS = {'Universal Feats': 'universal', 'Body Feats': 'body', 'Mind Feats': '
 
 
 # Ids that stay as they were when a Feat was renamed (Surge became Effort), so saved characters still load.
-KEEP_IDS = {'effort-discipline': 'surge-discipline', 'power-effort-mastery': 'power-surge-mastery'}
+KEEP_IDS = {'effort-discipline': 'surge-discipline', 'power-effort-mastery': 'power-surge-mastery',
+            'weapon-or-power-training': 'weapon-training'}
 
 
 def book_file(books, name):
@@ -310,6 +311,8 @@ def main(books, data):
             f['domain'] = was['domain']
         else:
             f['requires'] = reader.read(f['prerequisite_text'])
+        if was and 'choice' in was:   # what a bonus Feat is taken for (weapon, domain or skill), set by hand
+            f['choice'] = was['choice']
         if 'bonus_skills' in f:
             f['bonus_skills'] = [reader.skills[n] for n in f['bonus_skills']]
     seen = set()

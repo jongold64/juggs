@@ -181,6 +181,10 @@ export function renderSheet(D, c) {
       const cap = id === c.capstone && c.capstoneNote ? ` ${esc(c.capstoneNote)}` : '';
       return `<li><b>${esc(f.name)}${id === c.capstone ? ' (Capstone)' : ''}</b> ${esc(R.featNow(f))}${cap}</li>`;
     }
+    if (f.choice) {   // a bonus Feat: each target with its own Steps
+      return R.featTargets(D, c, id).map(({ target, steps }) => f.steps.slice(0, steps)
+        .map(s => `<li><b>${esc(f.name)}${target ? ` (${esc(target)})` : ''} · ${esc(s.tier)}</b> ${esc(R.stepText(f, s))}</li>`).join('')).join('');
+    }
     return f.steps.slice(0, R.stepsHeld(D, c, id)).map(s => `<li><b>${esc(f.name)} · ${esc(s.tier)}</b> ${esc(R.stepText(f, s))}</li>`).join('');
   }).join('');
   const veil = R.veilborn(D, c);

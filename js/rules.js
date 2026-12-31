@@ -197,14 +197,14 @@ export function veilborn(D, c, level = c.level) {
 
 // Toughened (by its Steps held) and Iron Body add boxes that follow the normal growth order; Defender Step 2 adds one Healthy
 // Stamina box; Legendary Endurance adds two Stamina boxes at the end of Injured (DECISIONS.md).
-const TOUGHENED_BY_STEP = [0, 1, 2, 2, 3, 3];
+const TOUGHENED_BY_STEP = [0, 1, 1, 2, 2, 3];
 export function poolExtras(D, c, level = c.level) {
   const feats = new Set(featsTaken(D, c, level));
   const steps = roleSteps(D, c, level);
   const extra = { stamina: { grow: 0, healthy: 0, injured: 0 }, mana: { grow: 0, healthy: 0, injured: 0 },
                   resolve: { grow: 0, healthy: 0, injured: 0 } };
   if (feats.has('toughened')) for (const p of Object.values(extra)) p.grow += TOUGHENED_BY_STEP[stepsHeld(D, c, 'toughened', level)];
-  if (feats.has('iron-body')) extra.stamina.grow += 3;
+  if (feats.has('iron-body')) extra.stamina.grow += 2;
   if ((steps.defender || 0) >= 2) extra.stamina.healthy += 1;
   if (feats.has('legendary-endurance')) extra.stamina.injured += 2;
   return extra;
@@ -372,10 +372,37 @@ export function featPicks(D, c, level = c.level) {
   return out.sort((a, b) => a.level - b.level || (a.slot === 'bonusFeat') - (b.slot === 'bonusFeat'));
 }
 
+// What a bonus Feat pick is taken for (a Feat with `choice`: Weapon or Power Training, Guarded, Skill Training):
+// c.featTarget is keyed by the slot's level, or 'bonus' for the second Level 1 Feat. Each target keeps its own Steps,
+// so the same Feat taken for a new target starts at its Novice Step (2026-12-31). An empty target is one target.
+const targetKey = slot => (slot === 'bonusFeat' ? 'bonus' : String(slot).replace('feats.', ''));
+export const featTarget = (c, slot) => String(c.featTarget?.[targetKey(slot)] || '').trim();
+const pickKey = (D, c, p) => (D.featsById.get(p.id)?.choice ? `${p.id}|${featTarget(c, p.slot).toLowerCase()}` : p.id);
+
+// Each target of a bonus Feat and its Steps by a level, in the order first taken: [{ target, steps }].
+export function featTargets(D, c, id, level = c.level) {
+  const out = new Map();
+  for (const p of featPicks(D, c, level)) {
+    if (p.id !== id) continue;
+    const t = featTarget(c, p.slot);
+    const k = t.toLowerCase();
+    if (!out.has(k)) out.set(k, { target: t, steps: 0 });
+    out.get(k).steps = Math.min(out.get(k).steps + 1, D.featsById.get(id)?.steps?.length || 0);
+  }
+  return [...out.values()];
+}
+
 // How many times each Feat has been taken by a level: Map id -> count. Roles in slots are left out (see roleSteps).
+// A bonus Feat counts its best target, so "Guarded at Veteran" means some Domain has reached Veteran.
 export function featCounts(D, c, level = c.level) {
   const n = new Map();
-  for (const p of featPicks(D, c, level)) if (!slotRole(p.id)) n.set(p.id, (n.get(p.id) || 0) + 1);
+  const per = new Map();
+  for (const p of featPicks(D, c, level)) {
+    if (slotRole(p.id)) continue;
+    const k = pickKey(D, c, p);
+    per.set(k, (per.get(k) || 0) + 1);
+    n.set(p.id, Math.max(n.get(p.id) || 0, per.get(k)));
+  }
   return n;
 }
 
@@ -424,7 +451,8 @@ export function slotProblem(D, c, level, id, before) {
 
 // How many times `id` was taken before the slot `slot` at `level` (at Level 1, feats.1 comes before bonusFeat).
 export function takenBefore(D, c, level, slot, id) {
-  return featPicks(D, c, 20).filter(p => p.id === id && p.slot !== slot
+  const key = pickKey(D, c, { id, slot });
+  return featPicks(D, c, 20).filter(p => p.id === id && p.slot !== slot && pickKey(D, c, p) === key
     && (p.level < level || (p.level === level && slot === 'bonusFeat' && p.slot === 'feats.1'))).length;
 }
 
@@ -433,9 +461,10 @@ export function featProblems(D, c) {
   const out = [];
   const seen = new Map();
   for (const p of featPicks(D, c, c.level)) {
-    const why = slotProblem(D, c, p.level, p.id, seen.get(p.id) || 0);
+    const k = pickKey(D, c, p);
+    const why = slotProblem(D, c, p.level, p.id, seen.get(k) || 0);
     if (why) out.push(`${p.slot === 'capstone' ? 'Capstone' : `Level ${p.level}`}: ${why}`);
-    seen.set(p.id, (seen.get(p.id) || 0) + 1);
+    seen.set(k, (seen.get(k) || 0) + 1);
   }
   return out;
 }

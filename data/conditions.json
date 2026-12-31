@@ -222,7 +222,7 @@
     "domain": "body",
     "ability": "tou",
     "effect": "Armor +2 until the end of your next turn. Immune to knockback and push effects.",
-    "source": "Guardian’s Hold the Line, Granite Skin spell (active), Boon Menu.",
+    "source": "The Unbroken Guard Feat, Granite Skin spell (active), Boon Menu.",
     "removed": "end of your next turn, or you move voluntarily."
   },
   {

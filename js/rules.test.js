@@ -157,14 +157,27 @@ check('Old Element Source becomes Nature', clean(D, { powerSources: ['element'] 
 check('Two Feats at Level 1', R.featsTaken(D, make({ feats: { 1: 'fleet' }, bonusFeat: 'toughened' })), ['fleet', 'toughened']);
 check('The second Level 1 Feat must be Stepped', make({ bonusFeat: 'ghost' }).bonusFeat, '');
 check('The same Feat twice at Level 1 is flagged', R.featProblems(D, make({ feats: { 1: 'duelist' }, bonusFeat: 'duelist' })).length, 1);
-check('Frenzy is part of the Basher Feat now', [D.featsById.has('frenzy'), D.featsById.get('basher').steps[4].text.includes('Frenzy')], [false, true]);
+check('Frenzy is gone: it repeated Battle Fury', [D.featsById.has('frenzy'), D.featsById.get('basher').steps[4].text.includes('Frenzy')], [false, false]);
 check('Countermind and Arcane Rebound are now Counter Power', [D.featsById.has('countermind'), D.featsById.has('arcane-rebound'), D.featsById.get('counter-power')?.domain, (() => { const c = clean(D, { level: 13, feats: { 1: 'countermind', 13: 'arcane-rebound' } }); return [c.feats[1], c.feats[13] ?? '', /Counter Power/.test(c.notes)]; })()], [false, false, 'universal', ['counter-power', '', true]]);
 check('Paragon is now Inevitable, and old saves follow', [D.featsById.has('paragon'), D.featsById.get('inevitable')?.name, clean(D, { level: 17, capstone: 'paragon' }).capstone], [false, 'Inevitable', 'inevitable']);
-check('99 Feats: 75 Stepped, 24 Gated', [D.feats.length, D.feats.filter(f => f.kind === 'stepped').length], [99, 75]);
+check('91 Feats: 68 Stepped, 23 Gated', [D.feats.length, D.feats.filter(f => f.kind === 'stepped').length], [91, 68]);
 check('No Feat requirement names a merged Feat', D.feats.some(f => /\b(Cleave|Rallying Cry|Unconquerable|Pharmacology|Neural Overload)\b/.test(f.prerequisite_text)), false);
-check('A merged Feat becomes its survivor', clean(D, { level: 3, feats: { 1: 'first-move', 3: 'cleave' } }).feats, { 1: 'danger-sense', 3: 'brutal-strike' });
+// Feat bonuses standardized (2026-12-31): renamed and merged Feats keep every Step taken.
+check('A renamed bonus Feat keeps both Steps', clean(D, { level: 5, feats: { 1: 'weapon-specialist', 5: 'weapon-specialist' } }).feats, { 1: 'weapon-training', 5: 'weapon-training' });
+check('A merged Feat taken twice keeps both Steps', clean(D, { level: 5, feats: { 1: 'brutal-strike', 5: 'brutal-strike' } }).feats, { 1: 'basher', 5: 'basher' });
+check('A merged Feat into one already held still opens its slot', clean(D, { level: 3, feats: { 1: 'duelist', 3: 'counter-stance' } }).feats, { 1: 'duelist' });
+check('Old bonus Feat and a Feat slot of the same Feat both stay', (x => [x.bonusFeat, x.feats[3]])(clean(D, { level: 3, feats: { 1: 'fleet', 3: 'hard-to-hit' }, bonusFeat: 'hard-to-hit' })), ['guarded', 'guarded']);
+const wotg = clean(D, { level: 13, feats: { 1: 'toughened', 11: 'warden-of-the-group' } });
+check('Warden of the Group is gone, with a note', [wotg.feats, /Warden of the Group is gone/.test(wotg.notes)], [{ 1: 'toughened' }, true]);
+const st = { level: 9, feats: { 1: 'skill-training', 5: 'skill-training', 9: 'skill-training' }, featTarget: { 1: 'Stealth', 5: 'Stealth', 9: 'Knowledge' } };
+check('A bonus Feat keeps Steps per target', R.featTargets(D, make(st), 'skill-training'), [{ target: 'Stealth', steps: 2 }, { target: 'Knowledge', steps: 1 }]);
+check('A bonus Feat for a new target starts at Step 1', [R.takenBefore(D, make(st), 9, 'feats.9', 'skill-training'), R.stepsHeld(D, make(st), 'skill-training')], [0, 2]);
+check('A target is kept only for a bonus Feat', clean(D, { feats: { 1: 'fleet' }, bonusFeat: 'guarded', featTarget: { 1: 'Body', bonus: 'Mind' } }).featTarget, { bonus: 'Mind' });
+check('A second Novice Step for a new target is not a problem', R.featProblems(D, make({ level: 3, feats: { 1: 'guarded', 3: 'guarded' }, featTarget: { 1: 'Body', 3: 'Spirit' } })), []);
+check('Only three Feats are bonus Feats', D.feats.filter(f => f.choice).map(f => f.id).sort(), ['guarded', 'skill-training', 'weapon-training']);
+check('A merged Feat becomes its survivor', clean(D, { level: 3, feats: { 1: 'first-move', 3: 'cleave' } }).feats, { 1: 'danger-sense', 3: 'basher' });
 check('Two Feats merged into one empty a slot, with a note', (x => [x.feats, x.notes.includes('Danger Sense')])(clean(D, { level: 3, feats: { 1: 'first-move', 3: 'situational-awareness' } })), [{ 1: 'danger-sense' }, true]);
-check('A Specialty Mastery in a slot is emptied, with a note', (x => [x.capstone, x.notes.includes('Basher')])(clean(D, { level: 17, capstone: 'frenzy' })), ['', true]);
+check('A Specialty Mastery in a slot is emptied, with a note', (x => [x.capstone, x.notes.includes('Battle Fury')])(clean(D, { level: 17, capstone: 'frenzy' })), ['', true]);
 check('No Feat requires a Role: Combat Triage needs only Survive', R.checkRequirements(D.featsById.get('combat-triage').requires, R.requirementContext(D, make({ role: 'striker', focus: ['survive'] }), 1)).ok, true);
 check('Combination Feats name the Feats they need', R.checkRequirements(D.featsById.get('battle-meditation').requires,
   R.requirementContext(D, make({ level: 5, feats: { 1: 'duelist', 3: 'anchor' } }), 5)).ok, true);
@@ -197,7 +210,8 @@ check('A retake too early is flagged', R.featProblems(D, make({ level: 3, feats:
 check('Requirements count only the first time', R.takenBefore(D, make({ feats: { 1: 'duelist', 5: 'duelist' } }), 5, 'feats.5', 'duelist'), 1);
 check('A Role shows its Steps by level', R.stepsAt(D.rolesById.get('striker'), 9).length, 3);
 check('Toughened grows by being taken again, not by tier', [R.pools(D, make({ level: 13, feats: { 1: 'toughened' } })).mana.size - R.pools(D, make({ level: 13 })).mana.size,
-  R.pools(D, make({ level: 5, feats: { 3: 'toughened', 5: 'toughened' } })).mana.size - R.pools(D, make({ level: 5 })).mana.size], [1, 2]);
+  R.pools(D, make({ level: 5, feats: { 3: 'toughened', 5: 'toughened' } })).mana.size - R.pools(D, make({ level: 5 })).mana.size,
+  R.pools(D, make({ level: 9, feats: { 3: 'toughened', 5: 'toughened', 9: 'toughened' } })).mana.size - R.pools(D, make({ level: 9 })).mana.size], [1, 1, 2]);
 check('A former Specialty gives its bonus skills the first time', R.bonusSkills(D, make({ bonusFeat: 'duelist' })).filter(b => b.from === 'Duelist').length, 2);
 const oldSave = { level: 9, specialties: [{ id: 'striker', level: 1 }, { id: 'empath', level: 5 }],
   feats: { 1: 'toughened', 3: 'specialty-ability-2', 7: 'surge-discipline-1' }, featChoices: { 3: 'striker' } };

@@ -63,6 +63,8 @@ python scripts/draft_data.py source drafts      # re-draft into a scratch folder
   and is a Feat) never collides.
 - Feats: two at Level 1 (`feats[1]` and `bonusFeat`), then one at every odd level (`feats`), and the Capstone at 17.
   A Feat taken again in a later slot gains its next Step (`stepsHeld` in `rules.js`); no Feat requires a Role.
+  The three bonus Feats (`choice` in the data) record what each pick is for in `featTarget`; each target keeps its own
+  Steps (`featTargets`).
 - Ability Score ids: `str tou agi int wil acu bel mor ser`. Domains: `body mind spirit`. Pools: `stamina mana
   resolve`.
 - A renamed or removed id goes in `js/migrate.js`, so old saves still load.

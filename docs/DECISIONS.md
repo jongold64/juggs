@@ -1452,3 +1452,42 @@ The author ruled that any roll for a choice uses a d20; no book uses another die
   Imperium Buried and Letters from the Revenue are now d20 tables of 20 entries (approved 2026-12-31): the old entries
   are kept, and each table's old closing entry moved to 20. The Auren book is now 30 pages.
 - Old drafts in `_Archive` are left as they are. Backup: `_Backups/Before_d20_Only`.
+
+## Feat bonuses standardized (decided 2026-12-31)
+
+The author ruled that Feat bonuses are standardized so fewer Feats are needed. Pathfinder and 5e are used only to spot
+obvious gaps, never copied or named.
+- **Only three Feats give a standing bonus:** Weapon or Power Training (attacks with a chosen weapon type, or casting
+  with a chosen Power Source), Guarded (Defend and Deflect in a chosen Domain) and Skill Training (one Skill or a Skill
+  group, social skills included). Every other Feat drops its standing bonus and keeps its tricks; a Feat left with
+  nothing of its own merges into another.
+- **The bonus is +2 at Step 1, +4 at Step 3 and +6 at Step 5.** Steps 2 and 4 add a trick (a reroll, a second choice, a
+  free first use, an ignored penalty, or a share with an ally), each taken from an existing Feat.
+- **Rolls outside the groups fold in:** Initiative counts as Deflect, so Guarded in the primary Domain adds to it. A roll
+  to resist or end a Condition counts as Defend in that Condition's Domain, so Guarded covers it. Luck Rolls take no
+  Feat bonus. Danger Sense, Shrug It Off, Iron Will and Born Lucky keep only their tricks.
+- **One-shot bonuses** (one roll after a trigger, or one narrow case: Counter-Stance, Born Leader, Sworn Vow) are allowed
+  on the same curve, +2 / +4 / +6 at Steps 1, 3, 5, but never as a standing bonus to a whole group.
+- **Armor, pool boxes and damage** use their own curve: +1 / +2 / +3 at Steps 1, 3, 5.
+- **Applied (approved 2026-12-31),** with the proposal's recommended answers: a roll takes only one Feat bonus (the
+  highest); each bonus Feat may be taken for a different weapon type or Power Source, Domain, or Skill, and each target
+  keeps its own Steps (the builder's `featTarget`); a Skill group is the Social rolls (any Press or Hold) or one skill
+  family (Combat, or a family in brackets such as Psi or Lore), never a whole Domain; penalties to others and healing
+  amounts are unchanged.
+- **99 Feats became 91:** Weapon Specialist, Hard to Hit and Versatile Training became Weapon or Power Training
+  (`weapon-training`), Guarded and Skill Training. Brutal Strike merged into Basher, Counter-Stance into Duelist, Steady
+  Aim into Sharpshooter, Steady Presence into Anchor, Born Leader into Warden, True Sight into Seeker, Shadow Broker into
+  Broker, Master Deceiver into Chameleon. Warden of the Group (Gated) is cut: it is the merged Warden's Legendary Step.
+  New: **Rider** (Body; Ride, Drive or Operate as a Focus Skill), the one gap Pathfinder and 5e both point to, mounted
+  and vehicle combat. Old ids are in `js/migrate.js`; a renamed or merged Feat taken twice keeps both Steps.
+- **Departures from the draft:** Braced stays Armor +2 (it is a Condition, also given by Granite Skin and the Boon
+  Menu), so Unbroken Guard's Step 3 is "+4 to your next Defend" instead of more Armor. Basher drops Reckless, Berserk
+  Threshold and Frenzy (Battle Fury has them). Twin Weapons and Keep Your Cool no longer say "fills the gap of" a
+  D&D feat. Stray leftover lines "Design Summary" (Book of Feats) and "SPIRIT FEATS — …" (Book of Powers) were removed.
+- **Other books:** the Player Book's Feat list and Archetypes (Fighter: Weapon or Power Training; Ranger: Marked Prey,
+  since Steady Aim is now its Sharpshooter; Spirit Healer: Anchor), Braced's source (the Unbroken Guard Feat, also on the
+  Conditions sheet), the Quick Start Guide example (Longsword +12, +13 while Healthy: a 9 makes 22, overage 12), and the
+  Quick Start Heroes: Brannoc (Weapon or Power Training, blades, +2; new Riposte), Hroth (Cleave; Battle Fury +2), Ysolt
+  and Odo (Unshakeable Faith's Step 1), Pip (Shadow Step's +1 off: Stealth +7), Wren (Sharpshooter in place of Steady
+  Aim: Longbow +8). Backup: `_Backups/Before_Feat_Standardization`.
+- Draft and examples: `docs/drafts/Feat_Standardization_Examples.md` and `Feat_Standardization_PROPOSAL.md`.

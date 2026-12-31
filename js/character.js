@@ -24,6 +24,7 @@ export function newCharacter() {
     abilityIncreases: {},       // even level -> Ability Score id
     bonusFeat: '',              // the second Level 1 Feat (a Stepped Feat)
     feats: {},                  // Feat level -> Feat id or "role:<id>"; a Feat taken again gains its next Step
+    featTarget: {},             // Feat level (or 'bonus') -> what a bonus Feat is for: a weapon type or Power Source, a Domain, a Skill
     capstone: '', capstoneNote: '',     // Level 17's Feat: any Gated Feat, and a scene-level capability
     signature: { offensive: '', extra: [] },   // extra: from the Expanded Signature Feat
     powerSources: [],           // declared beyond Physical and the Focus Skill defaults
@@ -171,6 +172,13 @@ export function clean(D, raw) {
   c.feats = levelMap(raw.feats, f => has(D.featsById, f)
     || (typeof f === 'string' && f.startsWith('role:') && has(D.rolesById, f.slice(5))));
   c.bonusFeat = D.featsById.get(raw.bonusFeat)?.kind === 'stepped' ? raw.bonusFeat : '';
+  c.featTarget = {};   // kept only for a slot that holds a bonus Feat
+  if (isObj(raw.featTarget)) {
+    for (const [k, v] of Object.entries(raw.featTarget)) {
+      const id = k === 'bonus' ? c.bonusFeat : c.feats[k];
+      if (D.featsById.get(id)?.choice && typeof v === 'string' && v.trim()) c.featTarget[k] = v.slice(0, 60);
+    }
+  }
   c.capstone = D.featsById.get(raw.capstone)?.kind === 'gated' ? raw.capstone : '';
   c.capstoneNote = str(raw.capstoneNote).slice(0, 500);
   if (isObj(raw.signature)) {

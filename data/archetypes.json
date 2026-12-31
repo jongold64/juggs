@@ -85,7 +85,7 @@
       "combat-ranged"
     ],
     "power_sources": [],
-    "feat": "weapon-specialist"
+    "feat": "weapon-training"
   },
   {
     "id": "monk",
@@ -176,7 +176,7 @@
       "athletics"
     ],
     "power_sources": [],
-    "feat": "steady-aim"
+    "feat": "marked-prey"
   },
   {
     "id": "spy",
@@ -398,7 +398,7 @@
     "power_sources": [
       "spirit"
     ],
-    "feat": "steady-presence",
+    "feat": "anchor",
     "genre": "magic"
   }
 ]
