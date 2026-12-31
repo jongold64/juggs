@@ -1438,3 +1438,16 @@ banded Errand 1–6, Contract 7–12, Hazard 13–18, Charter 19–20, with pay 
   pay and mark; still uninsured).
 - **Bell Company gear:** a Bell coat and a company cutlass (Standard) for the run; the coat must be returned.
 - Backup: `_Backups/Before_Auren_Jobs`. The book is now 29 pages.
+
+## Every roll is a d20 (decided 2026-12-31)
+
+The author ruled that any roll for a choice uses a d20; no book uses another die.
+- **Amounts** use d20 bands (1–5 one, 6–10 two, 11–15 three, 16–20 four): Research failure costs 1 to 4 hours, Reputation
+  Debt 1 to 4 boxes (Player Book, Core, the Social Conflict sheet), and an ALT.Earth regeneration clause wakes the dead 1
+  to 4 days later.
+- **Weyden's Weird table** (The Last Sacrament of New Amsterdam) keeps its 8 results over a d20 (1–3, 4–5, 6–8, 9–10,
+  11–13, 14–15, 16–18, 19–20); its pool roll is a d20 (1–7 Mana, 8–14 Stamina, 15–20 Resolve).
+- **Quick Start:** the first job rolls on the Auren Guild Board, rolling again on 13 or higher.
+- **Random tables** are filled out to 20 entries rather than spread over a d20, for variety. The Auren tables What the
+  Imperium Buried (d12) and Letters from the Revenue (d6) are drafted for approval.
+- Old drafts in `_Archive` are left as they are. Backup: `_Backups/Before_d20_Only`.
