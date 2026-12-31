@@ -1449,5 +1449,6 @@ The author ruled that any roll for a choice uses a d20; no book uses another die
   11–13, 14–15, 16–18, 19–20); its pool roll is a d20 (1–7 Mana, 8–14 Stamina, 15–20 Resolve).
 - **Quick Start:** the first job rolls on the Auren Guild Board, rolling again on 13 or higher.
 - **Random tables** are filled out to 20 entries rather than spread over a d20, for variety. The Auren tables What the
-  Imperium Buried (d12) and Letters from the Revenue (d6) are drafted for approval.
+  Imperium Buried and Letters from the Revenue are now d20 tables of 20 entries (approved 2026-12-31): the old entries
+  are kept, and each table's old closing entry moved to 20. The Auren book is now 30 pages.
 - Old drafts in `_Archive` are left as they are. Backup: `_Backups/Before_d20_Only`.
