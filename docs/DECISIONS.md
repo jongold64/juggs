@@ -1411,3 +1411,16 @@ Applied 2026-12-29 to the builder, the Player Book, Book of Powers (spells as re
   `_Backups/Before_Wealth_Steps`.
 - **ALT.Earth Clearance** (2026-12-30, author): Clearance is a security protocol, not Employer Rank; it stays a Reputation
   reskin for now. The author may revisit it with a new ALT.Earth adventure.
+
+## Running Wealth and jobs, GM Guide (decided 2026-12-31)
+
+The author approved a GM Guide section, **Wealth and Jobs**, after Milestones and Levels: how big a Wealth Milestone's
+event must be at each tier, paying in Purses, setting up an employer, jobs as adventures (with a sample job board),
+Rank in play, and debt as a story. Rulings in it:
+
+- **Pace:** about one Wealth Milestone every two adventures.
+- **Investing:** a hero who puts 10 Purses of their tier into something lasting (a shop, a ship's share, a farm) has made
+  a Wealth Milestone, if the investment holds up in play; it counts as that adventure's one Wealth Milestone.
+- **A fixed sum** is divided by each hero's own Purse, rounded down; coin short of a full Purse stays on the sheet.
+- **The Wrong Job** (starter adventure) pays a Hazard, 5 Purses each; the Employer's offer in Scene 3 is 10 Purses each.
+- Written into the GM Guide Lite and the Core Rulebook. Backup: `_Backups/Before_GM_Wealth`.
