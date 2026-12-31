@@ -1491,3 +1491,6 @@ obvious gaps, never copied or named.
   and Odo (Unshakeable Faith's Step 1), Pip (Shadow Step's +1 off: Stealth +7), Wren (Sharpshooter in place of Steady
   Aim: Longbow +8). Backup: `_Backups/Before_Feat_Standardization`.
 - Draft and examples: `docs/drafts/Feat_Standardization_Examples.md` and `Feat_Standardization_PROPOSAL.md`.
+- **Twin Weapons** (2026-12-31, author): its second attack costs 2 Stamina, then 1, then is free once per encounter;
+  Step 4 adds an off-hand guard, +4 to your next Defend this round after the second attack; Step 5 makes the second
+  attack free once per round, and the Defend bonus +6.

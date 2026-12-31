@@ -845,12 +845,12 @@
       {
         "tier": "Heroic",
         "level": 13,
-        "text": "The second attack is free twice per encounter."
+        "text": "After you make the second attack, +4 to your next Defend this round."
       },
       {
         "tier": "Legendary",
         "level": 17,
-        "text": "The second attack is free once per round."
+        "text": "The second attack is free once per round, and that Defend bonus becomes +6."
       }
     ],
     "requires": [
