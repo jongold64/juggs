@@ -1423,4 +1423,5 @@ Rank in play, and debt as a story. Rulings in it:
   a Wealth Milestone, if the investment holds up in play; it counts as that adventure's one Wealth Milestone.
 - **A fixed sum** is divided by each hero's own Purse, rounded down; coin short of a full Purse stays on the sheet.
 - **The Wrong Job** (starter adventure) pays a Hazard, 5 Purses each; the Employer's offer in Scene 3 is 10 Purses each.
-- Written into the GM Guide Lite and the Core Rulebook. Backup: `_Backups/Before_GM_Wealth`.
+- Written into the GM Guide Lite only (the Core Rulebook takes just the NPC and Bestiary parts of the GM Guide).
+  Backup: `_Backups/Before_GM_Wealth`.
