@@ -1428,3 +1428,13 @@ Rank in play, and debt as a story. Rulings in it:
 - **Builder** (2026-12-31): tracks Wealth Milestones toward the next step (`wealthToward`, shown only when the step takes
   2 or more: "Wealthy 4, 1 toward 5") and promotion marks toward the next Rank (`employerMarks`, Rank 1–4: "2 of 3
   marks"). Changing the tier or step resets the first; changing the Rank or ladder resets the second.
+
+## Auren job boards (decided 2026-12-31)
+
+The Auren world book's Tables for the GM gained **The Guild Board (d20)** and **Bell Company Postings (d20)**, each
+banded Errand 1–6, Contract 7–12, Hazard 13–18, Charter 19–20, with pay per the Player Book and a twist per job.
+- **Who may take what:** the Guild offers Errands to Fourth Class, Contracts to Third and Hazards to Second, but since the
+  Void pulled back it is short-handed, and a Fourth Class crew may take any Contract or Hazard nobody better wants (same
+  pay and mark; still uninsured).
+- **Bell Company gear:** a Bell coat and a company cutlass (Standard) for the run; the coat must be returned.
+- Backup: `_Backups/Before_Auren_Jobs`. The book is now 29 pages.
