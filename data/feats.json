@@ -2152,7 +2152,7 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Hold Together: When a party member would become Frightened, spend 2 Resolve as a Reaction. They ignore it instead. Once per scene per character. Battlecry: Once per encounter, as an Action, make a Morale-based Lead roll (no target DC — this is an area effect). Every ally who can hear you gains +2 to all rolls until end of their next turn. Allies who are currently Frightened also clear 1 Fear level (or Frightened, without the Fear tracker). This is not a social action — it cannot be Deflected or Defended against. Cost: 1 Resolve. At the table: Once per encounter. Costs 1 Resolve and 1 Action. Affects all allies in Near range who can hear — no roll needed, no DC. Frightened allies get +2 AND clear 1 Fear level (or Frightened). Cannot be countered socially."
+        "text": "Hold Together: When a party member would become Frightened, spend 2 Resolve as a Reaction. They ignore it instead. Once per scene per character. Battlecry: Once per encounter, as an Action, spend 1 Resolve. With no roll, every ally in Near range who can hear you gains +2 to all rolls until the end of their next turn, and Frightened allies also clear 1 Fear level (or Frightened, without the Fear tracker). It is not a social action and cannot be Deflected or Defended against."
       },
       {
         "tier": "Veteran",

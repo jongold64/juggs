@@ -1545,8 +1545,9 @@ changes: each cut keeps one full statement of the rule (and a short pointer wher
 - **Checked, nothing to cut:** GM Guide Lite, Quick Start Guide, Effects and Conditions, the Glossary, the One Page
   sheets. Table-style repeats are kept on purpose: spell recipe lines and By Rank ladders, "As written above" Steps,
   the Quick Reference tables.
-- **Left for the author:** Warden's Step 2 says Battlecry is "a Morale-based Lead roll" but its At the table said "no
-  roll needed" and limits it to Near range; it is unchanged until the author rules. Also flagged, not changed: Genre
+- **Warden's Battlecry** (2027-01-02, author): no roll, and it reaches allies in Near range who can hear you (the old
+  text said "a Morale-based Lead roll" for every ally who can hear; its At the table said no roll, Near range). It still
+  costs an Action and 1 Resolve, once per encounter. Also flagged, not changed: Genre
   Rules says "Three Overlays" and then "All four Overlays"; the Dread Pool "renames the Resolve wound tiers" but is
   later "separate" from Resolve; and several Fantasy item names in Items by Setting are D&D item names.
 - The standalone Glossary's page numbers were refreshed from new exports of the six books (129 of 253 had moved,
