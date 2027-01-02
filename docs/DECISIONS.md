@@ -1588,8 +1588,9 @@ example lists still name D&D items (Belt of Giant Strength, Bracers of Defense, 
   GM adds 1 for contact with the unnatural, such as Mythos lore or an unholy bargain.
 - **Corruption's first stage (1–2) is now Stained** (author, 2027-01-02), so the name no longer clashes with the
   Tainted track: Clean · Stained · Marked · Claimed. Written in: Book of Settings (Corruption table and clearing
-  note), GM Screen, ALT.Earth (Fracture), the builder's sheet. Not changed: the Affliction Tracker's stage 0,
-  also named "Tainted" (GM Guide and the One Page Affliction Tracker).
+  note), GM Screen, ALT.Earth (Fracture), the builder's sheet.
+- **Vampirism's stage 0 is now Kissed** (author asked for a rename, 2027-01-02; "Bitten" was taken by Lycanthropy's
+  stage 0). It was also named "Tainted". Written in: GM Guide, One Page Affliction Tracker, `data/afflictions.json`.
 - The builder's sheet shows Dread and Tainted only when a setting that adds them is on (`tracks` in
   `data/genres.json`); the Weird Table's results now say "Add 1 Tainted".
 - **One Skills list, one Feats list.** Every skill (universal and setting skills) goes in one list, and every Feat in

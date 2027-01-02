@@ -60,7 +60,7 @@
       "stages": [
         {
           "stage": 0,
-          "name": "Tainted",
+          "name": "Kissed",
           "gives": "You no longer age. Ordinary disease cannot touch you.",
           "takes": "Your reflection is slightly wrong in ways people notice without naming."
         },
