@@ -444,8 +444,8 @@ check('Pilot Aptitude now gives Operate and Observe', D.aptitudesById.get('pilot
 check('Unknown ids are dropped', clean(D, { role: 'no-such-role', feats: { 3: 'nope', 1: 'toughened' } }).feats, { 1: 'toughened' });
 check('Level is kept within 1-20', clean(D, { level: 40 }).level, 20);
 check('Missing fields get defaults', clean(D, {}).play.trackers.corruption, 0);
-check('Dread keeps up to 15 boxes, Tainted up to 5', [clean(D, { play: { trackers: { dread: 12, tainted: 9 } } }).play.trackers.dread,
-  clean(D, { play: { trackers: { dread: 12, tainted: 9 } } }).play.trackers.tainted], [12, 5]);
+check('Stage Ladder: Dread, Fear and Tainted all stop at 5', ['dread', 'fear', 'tainted'].map(k =>
+  clean(D, { play: { trackers: { dread: 12, fear: 9, tainted: 9 } } }).play.trackers[k]), [5, 5, 5]);
 check('Setting tracks: Horror adds Dread and Tainted, Weird Magic only Tainted',
   [D.genresById.get('horror').tracks, D.genresById.get('weird-magic').tracks], [['dread', 'tainted'], ['tainted']]);
 check('Weird results add Tainted, not Corruption', D.powers.weird.table.some(r => /Corruption/.test(r.effect)), false);

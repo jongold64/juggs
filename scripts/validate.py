@@ -121,6 +121,11 @@ def main(folder):
     maneuvers = ck.records('maneuvers.json', ck.load('maneuvers.json') or [])
     aff = ck.load('afflictions.json') or {}
     ck.records('afflictions.json', aff.get('afflictions', []))
+    for a in aff.get('afflictions', []):   # the Stage Ladder: stages 0-5, and who counts as an outsider
+        if [s.get('stage') for s in a.get('stages', [])] != list(range(6)):
+            ck.err(f'affliction {a.get("id")}', 'stages must run 0 to 5')
+        if not a.get('outsiders'):
+            ck.err(f'affliction {a.get("id")}', 'no outsiders (who gives the Stage Ladder social penalty)')
     powers = ck.load('powers.json') or {}
     sources = ck.records('powers.json sources', powers.get('sources', []))
     abilities, domains = ctx['abilities'], ctx['domains']

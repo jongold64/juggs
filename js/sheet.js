@@ -32,7 +32,7 @@ function poolTrack(D, c, pool, info) {
 // Setting tracks (Dread, Tainted) show only when a setting the campaign uses adds them.
 function settingTracks(D, c) {
   const on = [...R.enabledGenres(D, c)].flatMap(g => D.genresById.get(g).tracks || []);
-  return [['dread', 15, 'setting track · apart from Resolve'], ['tainted', 5, 'setting track · Corruption’s scale']]
+  return [['dread', 5, 'setting track · −1 Spirit per stage'], ['tainted', 5, 'setting track · as Corruption']]
     .filter(([k]) => on.includes(k));
 }
 
@@ -228,10 +228,10 @@ export function renderSheet(D, c) {
       c.play.boonToken ? ' checked' : ''} aria-label="Boon Token"></span><span class="s-hint">cancel a Bane, or a Boon pick on a success</span></div>
     <p class="s-hint">Each Milestone, pick one: ${ms.menu.map(m => m.name).join(' · ')}.</p>`;
   const trackers = `<section class="s-box"><h3>Status Trackers</h3>
-    ${[['corruption', 5, 'persistent · never resets'], ['fear', 4, 'individual, acute'], ['morale', 5, 'party shared'],
+    ${[['corruption', 5, 'persistent · never resets'], ['fear', 5, 'acute · −1 per stage toward its source'], ['morale', 5, 'party shared'],
        ['sanity', 4, 'horror campaigns'], ...settingTracks(D, c)].map(([k, n, note]) =>
       `<div class="s-tracker"><span>${cap(k)}</span><span class="s-boxes">${trackerBoxes(c, k, n)}</span><span class="s-hint">${note}</span></div>`).join('')}
-    <p class="s-hint">Corruption: Clean · Stained 1–2 · Marked 3–4 · Claimed 5</p>
+    <p class="s-hint">Corruption: Clean · Stained 1–2 · Marked 3–4 · Claimed 5. Stage Ladder: −1 per stage with outsiders who notice (−5 at 5); resist DC 12 + stage.</p>
     <h4>Advancement</h4>${milestones}</section>`;
   const conds = R.playConditions(D, false);
   const conditions = `<section class="s-box"><h3>Conditions</h3><div class="s-conds">${conds.map(x =>

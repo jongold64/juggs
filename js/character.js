@@ -43,7 +43,7 @@ export function newCharacter() {
     repCircle: '', repOpposed: '',      // where you're known (+1 Reputation) and the circle opposed to it (−1, min 0)
     languages: '', gear: '', notes: '',
     play: { marked: { stamina: 0, mana: 0, resolve: 0 }, conditions: [],
-            trackers: { corruption: 0, fear: 0, morale: 0, sanity: 0, dread: 0, tainted: 0 },   // dread and tainted: setting tracks
+            trackers: { corruption: 0, fear: 0, morale: 0, sanity: 0, dread: 0, tainted: 0 },   // dread and tainted: setting tracks; all but sanity use the 0–5 Stage Ladder
             milestones: 0, boonToken: false },   // Milestones toward the next level (3 make a level); one Boon Token at most
   };
 }
@@ -219,7 +219,7 @@ export function clean(D, raw) {
     if (isObj(p.marked)) for (const k of Object.keys(d.play.marked)) c.play.marked[k] = int(p.marked[k], 0, 0, 40);
     c.play.conditions = Array.isArray(p.conditions) ? p.conditions.filter(x => has(D.conditionsById, x)) : [];
     if (isObj(p.trackers)) {
-      for (const k of Object.keys(d.play.trackers)) c.play.trackers[k] = int(p.trackers[k], 0, 0, k === 'dread' ? 15 : 5);
+      for (const k of Object.keys(d.play.trackers)) c.play.trackers[k] = int(p.trackers[k], 0, 0, 5);
     }
     c.play.milestones = int(p.milestones, 0, 0, D.core.advancement.milestones.per_level);
     c.play.boonToken = p.boonToken === true;

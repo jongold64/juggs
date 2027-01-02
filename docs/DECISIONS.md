@@ -1578,7 +1578,7 @@ example lists still name D&D items (Belt of Giant Strength, Bracers of Defense, 
   normal rules need more deadliness.
 - **Tainted** (0–5) belongs to Horror (gothic horror included), Cthulhu, Weird Magic, Weird West / Pulp and Dark
   Renaissance. Before, Genre Rules said "three Overlays" and then "all four Overlays", and Cthulhu was left out.
-- **Dread is its own track** (15 boxes), separate from Resolve, and no longer called the Dread *Pool*. Filling Dread
+- **Dread is its own track** (15 boxes at first; 0–5 since the Stage Ladder below), separate from Resolve, and no longer called the Dread *Pool*. Filling Dread
   does not mark Resolve and unmarking Resolve does not clear Dread (the old text said the Dread Pool "renames the
   Resolve wound tiers"). Kept as written: a Broken crisis on the Dread track, and Paralysed on the Fear tracker, each
   still fill 2 Resolve boxes. Dread comes with Horror, Cthulhu and Dark Renaissance (the settings that use Horror
@@ -1610,3 +1610,46 @@ example lists still name D&D items (Belt of Giant Strength, Bracers of Defense, 
     System Exploit and Zero-Day: Cyberpunk, Transhumanist, Interstellar, Space Opera; Weird Touched: Weird Magic;
     Spiritual Armor and Seeker: settings with the supernatural. Every other Feat: all settings.
 - **D&D names** other games also use (Everburning Torch, Sending Stone, the template examples) stay as they are.
+
+## The Stage Ladder: one 0–5 scale for every staged track (decided 2027-01-02)
+
+The author asked for one way to measure stages and make them complicate the character ("stage 1 gives a minus 1 to
+interactions with non-whatever"). Corruption, Tainted, Dread, Fear and all six Afflictions now run on the **Stage
+Ladder** (Book of Settings, Status Trackers):
+
+| Stage | Who notices | Penalty | Resist |
+|---|---|---|---|
+| 0 | No one, unless they look closely | None | — |
+| 1–2 | Anyone who looks (Observe DC 13) | −1, −2 | DC 13, 14 |
+| 3–4 | Anyone, with no roll | −3, −4 | DC 15, 16 |
+| 5 | Everyone | −5 | DC 17 |
+
+- **The penalty rises by 1 per stage, to −5** (author: "each bump on the scale, it should be increasingly harder to
+  maintain civility"). It applies to social rolls with *outsiders* who notice for Corruption, Tainted and Afflictions
+  (Corruption and Tainted: anyone untouched by the supernatural, so Corruption's old "−1 with those who sense the
+  supernatural" is flipped); to all Spirit rolls for Dread; to rolls toward or against its source for Fear. It
+  replaces the tracks' old, smaller penalties (Lycanthropy 3's −2 with anyone who knows, Ghoul Fever 2's −2 on first
+  impressions) rather than stacking.
+- **Resists are DC 12 + stage** (author's pick): DC 13 at stage 1, matching the game's usual DC 13, up to 17. Every
+  Affliction Compulsion now uses it (Lycanthropy 3, Vampirism 3, Ghoul Fever 3: DC 13 → 15; Fae Bargain 3: DC 16 →
+  15). The cure rolls (DC 13 + stage, DC 16 + stage) are unchanged.
+- **Stage 5 is a last stand, not the end** (author: the character goes to the GM as an NPC "once that character fails
+  his save for −5. until that point the character still has a chance to be redeemed or cured"). Whenever the
+  Affliction pushes them, the player resists at DC 17; the first failure hands the character to the GM. Lycanthropy's
+  and Fae Bargain's cures now work at stage 5 until that resist fails. Doom 5 is unchanged (death at the next Broken).
+  Corruption and Tainted 5 (Claimed) keep their once-per-session GM consequence, now with −5.
+- **Lycanthropy follows the moon** (author): who notices and the social penalty apply only on the three nights around
+  the full moon.
+- **Outsiders** (judgment call, written into each Affliction in the GM Guide, the Affliction Tracker and
+  `data/afflictions.json`): Lycanthropy, anyone outside the pack; Vampirism, Mummy Rot and Ghoul Fever, the living;
+  Fae Bargain, mortals; Doom, anyone who notices the doom on you.
+- **Dread is now 0–5** (author's pick), not 15 boxes: Steady 0, Uneasy 1, Disturbed 2, Shaken 3, Harrowed 4 (new
+  names, judgment call), Broken 5 (the crisis, still filling 2 Resolve boxes); −1 Spirit per stage. A failed Horror
+  Check is Dread +1, a natural 1 is +2, a natural 20 is −1 (the margin ÷ 3 rule is gone). Each way of clearing Dread
+  clears 1 (divine healing 2 with extra Mana; an act of faith 1 or 2); the Anchor's Lighthouse clears 1 (was 3 boxes).
+  Shaken's separate −1 on trust rolls is gone.
+- **Fear is now 0–5** (author's pick): Calm, Unnerved −1, Frightened −2 (the Frightened condition's −2 is the same
+  −2), Terrified −3 (flee or freeze), **Panicked −4** (new: drop what you hold and run), Paralysed −5 (incapacitated,
+  fill 2 Resolve boxes).
+- Builder: the sheet's Dread and Fear trackers have 5 boxes, and the hint line states the ladder; `validate.py` checks
+  each Affliction has stages 0–5 and `outsiders`.
