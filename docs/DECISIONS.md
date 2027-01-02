@@ -1585,8 +1585,11 @@ example lists still name D&D items (Belt of Giant Strength, Bracers of Defense, 
   Checks or Sanity Check).
 - **Tainted**, as written in Setting Rules (editorial, from the book's own rules): Corruption's scale, with the same
   effects at 3+ and 5 and the same clearing. Weird Magic adds to it when you cast; in the other Tainted settings the
-  GM adds 1 for contact with the unnatural, such as Mythos lore or an unholy bargain. Open question for the author:
-  Corruption's first stage (1–2) is also named "Tainted".
+  GM adds 1 for contact with the unnatural, such as Mythos lore or an unholy bargain.
+- **Corruption's first stage (1–2) is now Stained** (author, 2027-01-02), so the name no longer clashes with the
+  Tainted track: Clean · Stained · Marked · Claimed. Written in: Book of Settings (Corruption table and clearing
+  note), GM Screen, ALT.Earth (Fracture), the builder's sheet. Not changed: the Affliction Tracker's stage 0,
+  also named "Tainted" (GM Guide and the One Page Affliction Tracker).
 - The builder's sheet shows Dread and Tainted only when a setting that adds them is on (`tracks` in
   `data/genres.json`); the Weird Table's results now say "Add 1 Tainted".
 - **One Skills list, one Feats list.** Every skill (universal and setting skills) goes in one list, and every Feat in

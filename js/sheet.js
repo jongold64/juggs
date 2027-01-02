@@ -231,7 +231,7 @@ export function renderSheet(D, c) {
     ${[['corruption', 5, 'persistent · never resets'], ['fear', 4, 'individual, acute'], ['morale', 5, 'party shared'],
        ['sanity', 4, 'horror campaigns'], ...settingTracks(D, c)].map(([k, n, note]) =>
       `<div class="s-tracker"><span>${cap(k)}</span><span class="s-boxes">${trackerBoxes(c, k, n)}</span><span class="s-hint">${note}</span></div>`).join('')}
-    <p class="s-hint">Corruption: Clean · Tainted 1–2 · Marked 3–4 · Claimed 5</p>
+    <p class="s-hint">Corruption: Clean · Stained 1–2 · Marked 3–4 · Claimed 5</p>
     <h4>Advancement</h4>${milestones}</section>`;
   const conds = R.playConditions(D, false);
   const conditions = `<section class="s-box"><h3>Conditions</h3><div class="s-conds">${conds.map(x =>
