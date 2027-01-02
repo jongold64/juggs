@@ -1502,3 +1502,53 @@ obvious gaps, never copied or named.
   at −2. Guarded's Step 2 (an attacker who misses you) goes from −1 to −2; Chameleon's Step 2 (investigating your
   deception) and Broker's The Leverage go from −3 to −2. Duelist's refused Duel, Iron Negotiator and Confidant were
   already −2. Penalties you take yourself (a free attack at −2) and Condition penalties are not Feat penalties.
+
+## Redundancy pass (editorial, 2027-01-02)
+
+The author asked for every repeated passage in the Core Rulebook to be cut, then the other books checked. No rule
+changes: each cut keeps one full statement of the rule (and a short pointer where a reader would look for it).
+
+- **Fixed in the book itself** (WIP and build copies), so the Core inherits it:
+  - *Player Book:* the second "twelve minutes"; the Signature and Power Source lines of Step 2 that repeat the
+    Signature Effect section; the old Role definition ("the relationship you have to magic"); "Prerequisite: No
+    prerequisite" on each Role (the Step tables already say it; Face keeps its tip); the Role → Suggested Feats table in
+    Feats in Brief (each Role lists its own); three of the five Background intro paragraphs; every Background's Ability bonuses, which
+    named each Score twice ("Strength +1, … Strength (…)" is now "Strength +1 (…)"); the fifteen identical "Genres:
+    Fantasy and any setting where the role fits." lines, said once above the entries; the bare Domain list at the top
+    of Domains and Ability Scores, now replaced by the three Domain blocks that sat under Skills; the Skills line and
+    paragraph restating social approach Abilities; the fourteen "Reading the Progression Table" column notes (one line
+    now points to where each rule lives); the Capstone restated under Tiers and Levels; Technique Rank and Cost; the old
+    "Melee and Ranged" paragraph; the Movement Summary lines the Range Bands already give; the Maximum Effort line (Tier
+    Card); two restatements under Conditions; "once per week" for magical rest, said twice; the Social Conflict and
+    chase Bane restatements; two Wealth notes.
+  - *Book of Genres:* the second intro, "Decide at Session Zero" (said just above), the Shared Genre Skills note (the
+    list's own intro says it), the Status Trackers sentence repeated from Status Trackers, the Dread "clears slowly"
+    note, and Tainted's sources and clearing said three times in Weird Magic.
+  - *Vehicles:* box counts and System bands that the Systems table gives; the "when a System breaks" list (the
+    Broken column), keeping Breached and Venting; the Effort line given in the crew table; "strain replaces Heat" and
+    "every weapon lists strain", each said twice.
+  - *Book of Powers:* Reading a Recipe's recap of the five tracks, Casting, free rungs, Effort and lasting effects
+    (Making a Power, a page earlier, has them); "1 Mana at every Rank" said three more times; "Here, Rank always means
+    Rank" (a leftover).
+  - *Feats (data, Book of Feats, Book of Powers):* the 26 Feats with an "At the table" paragraph that restated their
+    text now have one text, with every fact the restatement added folded in (Armor Training's +1 Armor, Dabbler's Ranks
+    by tier, Arcane Supremacy's Rank 5 limit, and so on). Counter Power's text is its former At the table. In 31 Step
+    cells of the merged Role-style Feats, the "At the table:" recap is cut and only what it added is kept.
+- **Core only** (`rb_build.py`; the standalone books keep these, since each must stand alone): the Feat counts and
+  bonus-skill rule in Feats at a Glance (How Feats Work, next, says them), the Role rules in How Feats Work, the Magic
+  Feats' restated Feat rules; the Boon Token Milestone (What You Need to Play); "every character takes one Race, Origin
+  …" in the build's intros; the Corruption rule in the Bane Menu and Power Sources (kept in Status Trackers); the Hit
+  Cap in the NPC notes; Minion Groups' copy of the Minion rules; the Effect table again after Weird Magic; and in
+  Powers and Maneuvers, Powers in One Page (all but its first paragraph), Making a Power's Rank 1 base, upgrade table,
+  free rungs, lasting effects and Free Casting (Core Mechanics teaches them), and Reading a Recipe's Minion and Stun
+  notes. "Two Limits" is now "Story-Changing Magic".
+- **Checked, nothing to cut:** GM Guide Lite, Quick Start Guide, Effects and Conditions, the Glossary, the One Page
+  sheets. Table-style repeats are kept on purpose: spell recipe lines and By Rank ladders, "As written above" Steps,
+  the Quick Reference tables.
+- **Left for the author:** Warden's Step 2 says Battlecry is "a Morale-based Lead roll" but its At the table said "no
+  roll needed" and limits it to Near range; it is unchanged until the author rules. Also flagged, not changed: Genre
+  Rules says "Three Overlays" and then "All four Overlays"; the Dread Pool "renames the Resolve wound tiers" but is
+  later "separate" from Resolve; and several Fantasy item names in Items by Setting are D&D item names.
+- The standalone Glossary's page numbers were refreshed from new exports of the six books (129 of 253 had moved,
+  some since the Feat standardization); its text is unchanged. The Core is now 228 pages (was 235).
+- Backup: `_Backups/Before_Redundancy_Pass`.
