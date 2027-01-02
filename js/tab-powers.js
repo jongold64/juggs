@@ -87,7 +87,7 @@ function makeCard(D, c) {
     ...(draft.force ? [[`Force ×${draft.force}`, draft.force]] : [])].filter(ch => ch[1] !== 0);
   return `<section class="card wide spell-builder">
     <h2>${editing !== null ? 'Edit Power' : 'Make a Power'}</h2>
-    ${magicOn ? '' : '<p class="warn">No Magic, Psionics or Weird Magic Genre is switched on for this campaign.</p>'}
+    ${magicOn ? '' : '<p class="warn">No Magic, Psionics or Weird Magic setting is switched on for this campaign.</p>'}
     <p class="hint">${esc(D.powers.making_rule)}</p>
     <div class="two-col">
       <label class="field">Name <input type="text" data-draft="name" value="${esc(draft.name)}" placeholder="Name your Power…" maxlength="80"></label>
@@ -194,7 +194,7 @@ function spellCard(D, c) {
 function sourceCard(D) {
   const pool = s => (s.pools_text ? ` · ${esc(s.pools_text)}` : '');
   return `<section class="card wide"><h2>Power Sources</h2>
-    <p class="hint">Physical always applies. The first six are core; the rest are genre expansions to agree with your GM.</p>
+    <p class="hint">Physical always applies. The first six are core; the rest are setting expansions to agree with your GM.</p>
     ${D.powers.sources.filter(s => !s.universal).map(s => `<details class="rf-card"><summary><b>${esc(s.name)}</b>
       <span class="hint">${s.abilities?.length ? s.abilities.map(a => D.abilitiesById.get(a).name).join(' or ') : 'To be decided'}${pool(s)}${s.tier ? ` · ${cap(s.tier)}` : ''}</span></summary>
       ${(s.text || []).map(t => `<p class="hint">${esc(t)}</p>`).join('') || '<p class="warn">Details to be decided.</p>'}</details>`).join('')}

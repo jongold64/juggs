@@ -221,7 +221,7 @@
     "domain": "universal",
     "magic": false,
     "prerequisite_text": "Intellect 2+ or Knowledge as a Focus Skill",
-    "text": "Gain two additional languages, chosen freely: living, dead, regional dialects, or non-human communication available in the active Genre. You speak, read and write them without a roll in normal conditions; specialized technical vocabulary or archaic forms still need a Knowledge roll. Each later Step adds two more.",
+    "text": "Gain two additional languages, chosen freely: living, dead, regional dialects, or non-human communication available in the active setting. You speak, read and write them without a roll in normal conditions; specialized technical vocabulary or archaic forms still need a Knowledge roll. Each later Step adds two more.",
     "at_the_table": "",
     "steps": [
       {
@@ -1408,7 +1408,7 @@
     "kind": "stepped",
     "domain": "mind",
     "magic": false,
-    "prerequisite_text": "Cyberpunk, Transhumanist, Interstellar or Space Opera Genre, Intellect 2+",
+    "prerequisite_text": "Cyberpunk, Transhumanist, Interstellar or Space Opera setting, Intellect 2+",
     "text": "Digital infiltration, unseen and untraceable.",
     "at_the_table": "",
     "steps": [
@@ -1440,7 +1440,7 @@
     ],
     "requires": [
       {
-        "text": "Cyberpunk, Transhumanist, Interstellar or Space Opera Genre, Intellect 2+"
+        "text": "Cyberpunk, Transhumanist, Interstellar or Space Opera setting, Intellect 2+"
       }
     ]
   },
@@ -1587,7 +1587,7 @@
     "kind": "stepped",
     "domain": "mind",
     "magic": false,
-    "prerequisite_text": "Magic Overlay, Weird Magic Overlay",
+    "prerequisite_text": "the Weird Magic setting",
     "text": "Chaotic, tradition-less magic, where the chaos is the identity and not a side effect.",
     "at_the_table": "",
     "steps": [
@@ -3131,7 +3131,7 @@
     "kind": "stepped",
     "domain": "magic",
     "magic": true,
-    "prerequisite_text": "Intellect 2+ or Belief 2+, Magic Overlay",
+    "prerequisite_text": "Intellect 2+ or Belief 2+, a setting with magic",
     "text": "Choose a Power Source. You cast its Powers, healing and protection included, but your highest Rank is always one below a caster's at your tier (1, 2, 3, 4 and 4). Costs are the usual ones: 1 Mana per Power. Because you have a Source, the Basic Cast and harmless tricks are free for you.",
     "at_the_table": "",
     "steps": [
@@ -3416,12 +3416,12 @@
       {
         "tier": "Seasoned",
         "level": 5,
-        "text": "Adaptive Range: Once per scene, cast at one range band beyond stated range at no added cost. Environmental Shaping: Once per scene, you may declare a persistent environmental Effect covering one range band — difficult terrain, obscuring fog, an area of intense heat or cold, a zone of silence. The Effect lasts until end of scene. The specific Effect is defined when declared and must be consistent with an available Effect type in the active Genre. Cost: 2 Mana. No attack roll — this targets the environment, not creatures. Creatures entering it are subject to it."
+        "text": "Adaptive Range: Once per scene, cast at one range band beyond stated range at no added cost. Environmental Shaping: Once per scene, you may declare a persistent environmental Effect covering one range band — difficult terrain, obscuring fog, an area of intense heat or cold, a zone of silence. The Effect lasts until end of scene. The specific Effect is defined when declared and must be consistent with an available Effect type in the active setting. Cost: 2 Mana. No attack roll — this targets the environment, not creatures. Creatures entering it are subject to it."
       },
       {
         "tier": "Veteran",
         "level": 9,
-        "text": "Shape Reality: Once per session, cast any Power you know with the following changes simultaneously applied: any range band, any Effect type available in the Genre, any combination of targets you can legally affect. Mana cost is the Power’s base Rank cost plus 3. Effort is available normally. This is the Weaver’s defining moment — the moment when all the flexibility resolves into a single perfectly composed effect."
+        "text": "Shape Reality: Once per session, cast any Power you know with the following changes simultaneously applied: any range band, any Effect type available in the setting, any combination of targets you can legally affect. Mana cost is the Power’s base Rank cost plus 3. Effort is available normally. This is the Weaver’s defining moment — the moment when all the flexibility resolves into a single perfectly composed effect."
       },
       {
         "tier": "Heroic",

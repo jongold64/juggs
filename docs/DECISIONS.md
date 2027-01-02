@@ -196,7 +196,8 @@ design, with Pilot and Tactics station rolls moved to Operate and Analyze. Gunne
 
 - The Weird Table is rolled on a **d20** with ranged results (Book of Genres version). Weird Role references to
   results by number (1 Backlash, 4 Drain, 8 Revelation) mean the named results.
-- Weird results add to **Corruption** (no separate Tainted track).
+- Weird results add to **Tainted**, a setting track of its own on Corruption's scale (changed 2027-01-02, see
+  Settings replace Overlays and Genres; before, they added to Corruption).
 - **Weird Fallout replaces normal Fallout**: on a Weird Magic cast, a natural 1 while Surging 3+ uses the Weird
   Fallout table instead of the Surge table's Fallout.
 - The Weird Table shows for every character when the Weird Magic Genre is on (not only Weird Role or Weird source).
@@ -1548,7 +1549,7 @@ changes: each cut keeps one full statement of the rule (and a short pointer wher
 - **Warden's Battlecry** (2027-01-02, author): no roll, and it reaches allies in Near range who can hear you (the old
   text said "a Morale-based Lead roll" for every ally who can hear; its At the table said no roll, Near range). It still
   costs an Action and 1 Resolve, once per encounter. Also flagged, not changed: Genre
-  Rules says "Three Overlays" and then "All four Overlays"; the Dread Pool "renames the Resolve wound tiers" but is
+  Rules says "Three Overlays" and then "All four Overlays" (fixed in Settings replace Overlays and Genres); the Dread Pool "renames the Resolve wound tiers" but is
   later "separate" from Resolve; and several Fantasy item names in Items by Setting are D&D item names.
 - The standalone Glossary's page numbers were refreshed from new exports of the six books (129 of 253 had moved,
   some since the Feat standardization); its text is unchanged. The Core is now 228 pages (was 235).
@@ -1566,3 +1567,42 @@ names; saved characters keep their own copy of an item's name, so no migration i
 Healing, Winged Boots, Adamantine Armor. Not yet renamed (D&D names that read as plain description): Everburning
 Torch, Sending Stone, Gem of Seeing, Stone of Good Luck, Chime of Opening, Wand of Web; and the item templates'
 example lists still name D&D items (Belt of Giant Strength, Bracers of Defense, Luck Blade and others).
+
+## Settings replace Overlays and Genres (decided 2027-01-02)
+
+- **One word: setting.** "Overlay" and "Genre" both become *setting* everywhere players read them (the books, the
+  Core, the builder). Magic and Powers, Horror and Weird Magic were already listed as settings; they are simply
+  settings that can be combined with another (Fantasy with Magic and Powers, say). "Magic Overlay only" becomes
+  "settings with magic". Data ids and file names (`genres.json`, the Book of Genres file) stay as they are.
+- **Setting tracks.** The core Abilities and pools never change. Some settings add a track, for depth when the
+  normal rules need more deadliness.
+- **Tainted** (0–5) belongs to Horror (gothic horror included), Cthulhu, Weird Magic, Weird West / Pulp and Dark
+  Renaissance. Before, Genre Rules said "three Overlays" and then "all four Overlays", and Cthulhu was left out.
+- **Dread is its own track** (15 boxes), separate from Resolve, and no longer called the Dread *Pool*. Filling Dread
+  does not mark Resolve and unmarking Resolve does not clear Dread (the old text said the Dread Pool "renames the
+  Resolve wound tiers"). Kept as written: a Broken crisis on the Dread track, and Paralysed on the Fear tracker, each
+  still fill 2 Resolve boxes. Dread comes with Horror, Cthulhu and Dark Renaissance (the settings that use Horror
+  Checks or Sanity Check).
+- **Tainted**, as written in Setting Rules (editorial, from the book's own rules): Corruption's scale, with the same
+  effects at 3+ and 5 and the same clearing. Weird Magic adds to it when you cast; in the other Tainted settings the
+  GM adds 1 for contact with the unnatural, such as Mythos lore or an unholy bargain. Open question for the author:
+  Corruption's first stage (1–2) is also named "Tainted".
+- The builder's sheet shows Dread and Tainted only when a setting that adds them is on (`tracks` in
+  `data/genres.json`); the Weird Table's results now say "Add 1 Tainted".
+- **One Skills list, one Feats list.** Every skill (universal and setting skills) goes in one list, and every Feat in
+  one list, each naming the settings it works in. Each setting's section then names its skills instead of repeating
+  their definitions.
+  - **Skills.** The Book of Settings' Setting Skill List is now one table of all 112 setting skills (Domain, Ability,
+    Settings, what it does); the old index table, the Shared Setting Skills table and the 19 per-setting tables are
+    gone. A skill's settings come from `data/skills.json`. Where a setting's row only restated the skill it was
+    dropped; where it added a rule or a real change of scope it was kept as a note ("In Cthulhu it…"): Occult,
+    Exorcism, Sanity Check, Medic, Shoot, Hack, Surveillance, Law, Interface, Beam Weapons, Barter, Alchemy and
+    Psi (Attack). Streetwise's two texts were merged, "Used in …" sentences dropped (the Settings column says it),
+    and "Lightsaber" became "energy-blade". The Player Book's Complete Skill List gained a Settings column. In the
+    Core, Setting Skills closes the Skills chapter.
+  - **Feats.** The Player Book's "Stepped Feats at a Glance" is now "Every Feat at a Glance": all 91 Feats (Stepped,
+    Gated and Magic) with Domain, Kind and Settings. Judgment calls, for the author to check: every Magic Feat and
+    Counter Power and The Complete Operative: settings with magic (Magic and Powers, Psionics, Weird Magic); Net Diver,
+    System Exploit and Zero-Day: Cyberpunk, Transhumanist, Interstellar, Space Opera; Weird Touched: Weird Magic;
+    Spiritual Armor and Seeker: settings with the supernatural. Every other Feat: all settings.
+- **D&D names** other games also use (Everburning Torch, Sending Stone, the template examples) stay as they are.

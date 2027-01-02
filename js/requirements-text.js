@@ -10,7 +10,7 @@ export function reqText(D, clause) {
   if (clause.focus) return `${clause.focus.map(skill).join(clause.all ? ' and ' : ' or ')} as Focus Skill`;
   if (clause.role) return `${clause.role.map(r => D.rolesById.get(r).name).join(' or ')} Role`;
   if (clause.feat) return clause.feat.map(f => D.featsById.get(f).name).join(' or ');
-  if (clause.genre) return `${clause.genre.map(g => D.genresById.get(g).name).join(' or ')} Genre`;
+  if (clause.genre) return `${clause.genre.map(g => D.genresById.get(g).name).join(' or ')} setting`;
   if (clause.power_level_min) return `${D.core.tiers[clause.power_level_min - 1].name} tier or above`;
   if (clause.reputation_min) return `Reputation ${clause.reputation_min}+`;
   if (clause.any) return clause.any.map(x => reqText(D, x)).join(' or ');

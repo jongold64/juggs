@@ -308,7 +308,7 @@
       "psionics"
     ],
     "description": "Self-directed psionic transformation: accelerated healing, metabolic control, altered sensory processing, physiological adaptation.",
-    "relation": "As Magic Genre"
+    "relation": "As Magic setting"
   },
   {
     "id": "psi-attack",
@@ -322,7 +322,7 @@
       "psionics"
     ],
     "description": "Psionic offensive use: telepathic assault, neural disruption, mental domination attempt. Opposed by target’s Willpower.",
-    "relation": "As Magic Genre"
+    "relation": "As Magic setting"
   },
   {
     "id": "psi-defend",
@@ -336,7 +336,7 @@
       "psionics"
     ],
     "description": "Mental shielding: blocking intrusion, thought-privacy, resisting memory tampering or psionic domination.",
-    "relation": "As Magic Genre"
+    "relation": "As Magic setting"
   },
   {
     "id": "psi-move",
@@ -350,7 +350,7 @@
       "psionics"
     ],
     "description": "Telekinesis, pyrokinesis, and physical matter manipulation at a distance. Rank determines scale.",
-    "relation": "As Magic Genre"
+    "relation": "As Magic setting"
   },
   {
     "id": "psi-sense",
@@ -364,7 +364,7 @@
       "psionics"
     ],
     "description": "Passive and active psionic perception: telepathy (surface thoughts), empathy, precognitive impressions, remote viewing.",
-    "relation": "As Magic Genre"
+    "relation": "As Magic setting"
   },
   {
     "id": "ritual",
@@ -1050,7 +1050,7 @@
       "space-opera"
     ],
     "description": "Offensive Force use: telekinetic assault, Force Lightning equivalents, crushing grips. Uses Belief because the Force’s offensive power draws on conviction and will.",
-    "relation": "Magic Genre — Force variant"
+    "relation": "Magic setting — Force variant"
   },
   {
     "id": "force-defend",
@@ -1063,7 +1063,7 @@
       "space-opera"
     ],
     "description": "Defensive Force use: Force Shield, deflecting blaster bolts, absorbing energy. Uses Willpower because it is sustained resistance.",
-    "relation": "Magic Genre — Force variant"
+    "relation": "Magic setting — Force variant"
   },
   {
     "id": "force-move",
@@ -1076,7 +1076,7 @@
       "space-opera"
     ],
     "description": "Telekinesis, levitation, object manipulation, Force Jump. Intellect because this is applied will-as-tool.",
-    "relation": "Magic Genre — Force variant"
+    "relation": "Magic setting — Force variant"
   },
   {
     "id": "force-sense",
@@ -1089,7 +1089,7 @@
       "space-opera"
     ],
     "description": "Foresight, danger-sense, reading living Force signatures, and sensing the emotional state of others across distance. Serenity because the Living Force is perceived through calm, not effort.",
-    "relation": "Magic Genre — Force variant"
+    "relation": "Magic setting — Force variant"
   },
   {
     "id": "mechanics",

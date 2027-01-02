@@ -142,6 +142,9 @@ def main(folder):
         w = f'genres.json {g["id"]}'
         ck.ref(w, g.get('skills', []), skills, 'skill')
         ck.ref(w, g.get('requires', []), ctx['genres'], 'Genre')
+        for t in g.get('tracks', []):
+            if t not in ('dread', 'tainted'):
+                ck.err(w, f'unknown setting track {t!r} (use dread or tainted)')
         for sid in g.get('skills', []):
             if sid in skills and g['id'] not in skills[sid].get('genres', []):
                 ck.err(w, f'lists skill {sid!r}, but the skill does not list this Genre')

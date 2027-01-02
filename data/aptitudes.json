@@ -14,7 +14,7 @@
       "endure"
     ],
     "talent": "Once per scene, issue a short tactical command as a Free Action. One ally in Near range may immediately reposition up to 1 range band at no Action cost.",
-    "genres_text": "All genres. Fighter, guard, legionary, mercenary, marine.",
+    "genres_text": "All settings. Fighter, guard, legionary, mercenary, marine.",
     "starting_wealth": 3,
     "ability_notes": "Strength (combat training and weapons work), Toughness (physical conditioning and enduring punishment), Morale (unit cohesion, command pressure, and the confidence that comes from belonging to something larger)."
   },
@@ -71,7 +71,7 @@
       "observe"
     ],
     "talent": "You are never Surprised. When standing guard or watching a space, ask the GM one yes/no question about what has moved through it in the last hour.",
-    "genres_text": "All genres. Guard, watchman, bodyguard, door warden.",
+    "genres_text": "All settings. Guard, watchman, bodyguard, door warden.",
     "starting_wealth": 3,
     "ability_notes": "Toughness (holding a post through exhaustion and discomfort), Acuity (sustained attention and threat detection), Willpower (the mental endurance to stay alert when nothing happens for hours)."
   },
@@ -90,7 +90,7 @@
       "analyze"
     ],
     "talent": "Once per scene, declare a field of study. Your next Knowledge or Analyze roll in that field automatically succeeds at Standard quality — no roll needed.",
-    "genres_text": "All genres. Scholar, historian, physician, lawyer, scientist.",
+    "genres_text": "All settings. Scholar, historian, physician, lawyer, scientist.",
     "starting_wealth": 5,
     "ability_notes": "Intellect (knowledge acquisition and analysis), Acuity (discerning reliable from unreliable sources), Willpower (the mental discipline to sustain concentrated study)."
   },
@@ -108,7 +108,7 @@
       "operate",
       "analyze"
     ],
-    "talent": "Given access to materials and one uninterrupted Task Block, identify any substance, mechanism, or compound with a successful Analyze roll — even without Genre-specific tools.",
+    "talent": "Given access to materials and one uninterrupted Task Block, identify any substance, mechanism, or compound with a successful Analyze roll — even without setting-specific tools.",
     "genres_text": "Fantasy and any setting where the role fits.",
     "starting_wealth": 5,
     "ability_notes": "Intellect (systematic reasoning and hypothesis formation), Acuity (precise observation and measurement), Serenity (the patience to run an experiment properly rather than jumping to conclusions)."
@@ -127,7 +127,7 @@
       "operate",
       "knowledge"
     ],
-    "talent": "Given tools and materials, repair, modify, or construct any mechanical or structural object within your Genre’s technology level. The result does not degrade unless deliberately damaged.",
+    "talent": "Given tools and materials, repair, modify, or construct any mechanical or structural object within your setting’s technology level. The result does not degrade unless deliberately damaged.",
     "genres_text": "Fantasy and any setting where the role fits.",
     "starting_wealth": 4,
     "ability_notes": "Intellect (systems thinking, design, calculation), Acuity (precise observation of mechanical failure), Strength (the physical labor engineering actually involves)."
@@ -147,7 +147,7 @@
       "handle"
     ],
     "talent": "Once per scene outside combat, attempt to clear one Condition from an ally using available materials and a Survive roll (Difficulty 13). On success, the Condition clears immediately.",
-    "genres_text": "All genres. Physician, medic, field surgeon, herbalist, combat medic.",
+    "genres_text": "All settings. Physician, medic, field surgeon, herbalist, combat medic.",
     "starting_wealth": 4,
     "ability_notes": "Acuity (diagnosis, observation, spotting what others miss), Intellect (medical knowledge, pharmacology, anatomy, procedure), Serenity (the calm required to work on someone who is suffering)."
   },
@@ -166,7 +166,7 @@
       "deceive"
     ],
     "talent": "Once per session, locate a fence, black market contact, or underground supplier in any settlement — no roll if the settlement has a criminal underworld.",
-    "genres_text": "All genres. Thief, smuggler, fixer, gang member, con artist.",
+    "genres_text": "All settings. Thief, smuggler, fixer, gang member, con artist.",
     "starting_wealth": 3,
     "ability_notes": "Acuity (reading marks, situations, and threats before they develop), Agility (movement in tight and contested environments), Morale (the nerve to hold a bluff or walk through a checkpoint)."
   },
@@ -204,7 +204,7 @@
       "network"
     ],
     "talent": "You always know the approximate true value of any item, service, or currency you examine. You cannot be meaningfully deceived about price.",
-    "genres_text": "All genres. Trader, merchant prince, deal-maker, fixer.",
+    "genres_text": "All settings. Trader, merchant prince, deal-maker, fixer.",
     "starting_wealth": 5,
     "ability_notes": "Acuity (evaluating goods, reading buyer and seller intent, spotting counterfeits), Intellect (market analysis, futures, logistics, negotiation strategy), Morale (the confidence to name a price and hold it)."
   },
@@ -223,7 +223,7 @@
       "analyze"
     ],
     "talent": "Once per encounter, grant one ally an additional Reaction this round — not an Action. The ally must be able to hear or see you.",
-    "genres_text": "All genres. Officer, captain, team leader, warlord, general.",
+    "genres_text": "All settings. Officer, captain, team leader, warlord, general.",
     "starting_wealth": 5,
     "ability_notes": "Morale (the personal authority that makes people follow in difficult moments), Intellect (tactical analysis, logistics, reading a battlefield or a crisis), Willpower (holding your own nerve so others can hold theirs)."
   },
@@ -241,7 +241,7 @@
       "choose": 2
     },
     "talent": "Once per encounter, use any Skill you are untrained in as if you have rank 2 (Focus Skill level) for one roll. You have encountered something like this before.",
-    "genres_text": "All genres. Renaissance person, autodidact, jack-of-all-trades.",
+    "genres_text": "All settings. Renaissance person, autodidact, jack-of-all-trades.",
     "starting_wealth": 4,
     "ability_notes": "Intellect (the foundational cognitive capacity to absorb and apply knowledge across domains), Acuity (the observational habit that turns every experience into learning), Serenity (the equanimity to be a beginner repeatedly)."
   },

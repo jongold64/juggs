@@ -1424,7 +1424,7 @@
     "questions": [
       {
         "question": "Does it already exist as a Universal Item?",
-        "decides": "If three or more genres would want it, it is Universal. Give it the local name and move on."
+        "decides": "If three or more settings would want it, it is Universal. Give it the local name and move on."
       },
       {
         "question": "Which of the five shapes is it?",

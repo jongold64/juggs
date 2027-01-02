@@ -253,7 +253,7 @@ export function bandAt(bands, marked) {
 
 export function enabledGenres(D, c) {
   const on = new Set(c.genres || []);
-  // A Genre that needs another (Weird Magic needs Magic) only counts when that one is on too.
+  // A setting that needs another (Weird Magic needs Magic) only counts when that one is on too.
   return new Set([...on].filter(g => (D.genresById.get(g)?.requires || []).every(r => on.has(r))));
 }
 
@@ -598,7 +598,7 @@ export function madePowerLevel(D, p) {
 // A spell's Step N is its Rank N form: the Steps up to the tier's highest Rank are open.
 export const spellStepsAt = (D, spell, level) => spell.steps.filter(s => s.pl <= rankCap(D, level));
 
-// Anyone who can cast (the Magic Overlay is on, so the Cast skill exists) gets the Basic Cast and harmless tricks
+// Anyone who can cast (the setting has magic, so the Cast skill exists) gets the Basic Cast and harmless tricks
 // free. A trick is description: the spells that are only tricks say "Free for casters: a harmless trick". Anything
 // with a mechanical effect is a Power and costs Mana, Rank 1 included.
 export function canCast(D, c) {

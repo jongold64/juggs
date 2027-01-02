@@ -142,7 +142,7 @@ function renderRoleList(D, c) {
   const archetypes = D.archetypes.map(x => `<tr><th scope="row">${esc(x.name)}</th><td>${esc(D.rolesById.get(x.role).name)}</td>
     <td>${esc(D.featsById.get(x.core_feat).name)}</td><td>${esc(D.aptitudesById.get(x.aptitude).name)}</td>
     <td>${[x.feat && `${D.featsById.get(x.feat).name} Feat`, x.power_sources[0] && `${D.sourcesById.get(x.power_sources[0]).name} Source`,
-      x.genre && `${D.genresById.get(x.genre).name} Genre`].filter(Boolean).map(esc).join(', ')}</td>
+      x.genre && `${D.genresById.get(x.genre).name} setting`].filter(Boolean).map(esc).join(', ')}</td>
     <td>${btn('Use', 'archetype', x.id)}</td></tr>`).join('');
   return `<section class="card wide"><h2>All ${D.roles.length} Roles</h2>
     <p class="hint">✓ you meet the requirements now · ✗ not yet · ? check by hand. ${esc(D.core.advancement.role_advancement)}</p>

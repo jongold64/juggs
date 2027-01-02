@@ -126,8 +126,8 @@ check('Cast rolls with its Power Source Ability', R.skillAbility(D, make({ genre
   base: { ...spread, bel: 4, mor: 3 } }), 'cast', { ...spread, bel: 4, mor: 3 }), 'bel');
 check('Novice Focus cap is 3', R.skillCap(D, fighter, 'endure', 1), 3);
 check('Novice other cap is 2', R.skillCap(D, fighter, 'stealth', 1), 2);
-check('Genre skills hidden without their Genre', R.availableSkills(D, make()).some(s => s.id === 'cast'), false);
-check('Magic Genre shows Cast', R.availableSkills(D, make({ genres: ['magic'] })).some(s => s.id === 'cast'), true);
+check('Setting skills hidden without their setting', R.availableSkills(D, make()).some(s => s.id === 'cast'), false);
+check('Magic setting shows Cast', R.availableSkills(D, make({ genres: ['magic'] })).some(s => s.id === 'cast'), true);
 check('Weird Magic needs Magic on too',
   R.availableSkills(D, make({ genres: ['weird-magic'] })).some(s => s.id === 'weird-control'), false);
 
@@ -295,8 +295,8 @@ check('Level 4 caps free Reach at Far', R.madePowerSummary(D, make({ level: 4 })
 check('Shaped Technique is an extra free rung', /one extra free rung/.test(D.rolesById.get('controller').steps[0].text), true);
 check('A Rank 1 Touch Power costs 1 Mana', R.madePowerSummary(D, make(), made({ reach: 'touch' })).mana, 1);
 const lowMagic = { ...spread, int: 1, bel: 1 };
-check('Anyone with the Magic Overlay can cast', R.canCast(D, make({ base: lowMagic, genres: ['magic'] })), true);
-check('No casting without the Magic Overlay', R.canCast(D, make({ base: { ...lowMagic, int: 4 } })), false);
+check('Anyone in a Magic setting can cast', R.canCast(D, make({ base: lowMagic, genres: ['magic'] })), true);
+check('No casting without the Magic setting', R.canCast(D, make({ base: { ...lowMagic, int: 4 } })), false);
 check('A made Rank 1 Touch Power is never free, even for a caster', R.madePowerSummary(D, make({ base: lowMagic, genres: ['magic'], focus: ['cast'] }), made({ reach: 'touch' })).mana, 1);
 const fireball = D.spellsById.get('fireball');
 check('D&D-named spells are renamed, with the old name as analog', [D.spellsById.has('burning-hands'), D.spellsById.get('flame-fan')?.analog, D.powers.spells.filter(s => s.analog).length], [false, 'Burning Hands', 59]);
@@ -330,7 +330,7 @@ check('A harmless trick is free for a caster', R.spellStepSummary(D, caster1, D.
 check('Borrowed Face is a free trick', R.spellStepSummary(D, caster1, D.spellsById.get('borrowed-face').steps[0]).mana, 0);
 check('Counterspell is a Power: 1 Mana', R.spellStepSummary(D, caster1, D.spellsById.get('counterspell').steps[0]).mana, 1);
 check('Guiding Word has an effect: 1 Mana', R.spellStepSummary(D, caster1, D.spellsById.get('guiding-word').steps[0]).mana, 1);
-check('A trick costs Mana without the Magic Overlay', R.spellStepSummary(D, make(), D.spellsById.get('message').steps[0]).mana, 1);
+check('A trick costs Mana without the Magic setting', R.spellStepSummary(D, make(), D.spellsById.get('message').steps[0]).mana, 1);
 check('Action cap rule is stated', /more than 5 Actions/.test(D.core.action_cap_rule), true);
 check('No tier gives more than 5 Actions or Reactions', D.core.tiers.every(t => t.actions <= 5 && t.reactions <= 5), true);
 check('Spell Step Mana is 1 at Rank 3', R.spellStepSummary(D, make({ level: 9, role: 'controller' }), fireball.steps[2]).mana, 1);
@@ -444,6 +444,11 @@ check('Pilot Aptitude now gives Operate and Observe', D.aptitudesById.get('pilot
 check('Unknown ids are dropped', clean(D, { role: 'no-such-role', feats: { 3: 'nope', 1: 'toughened' } }).feats, { 1: 'toughened' });
 check('Level is kept within 1-20', clean(D, { level: 40 }).level, 20);
 check('Missing fields get defaults', clean(D, {}).play.trackers.corruption, 0);
+check('Dread keeps up to 15 boxes, Tainted up to 5', [clean(D, { play: { trackers: { dread: 12, tainted: 9 } } }).play.trackers.dread,
+  clean(D, { play: { trackers: { dread: 12, tainted: 9 } } }).play.trackers.tainted], [12, 5]);
+check('Setting tracks: Horror adds Dread and Tainted, Weird Magic only Tainted',
+  [D.genresById.get('horror').tracks, D.genresById.get('weird-magic').tracks], [['dread', 'tainted'], ['tainted']]);
+check('Weird results add Tainted, not Corruption', D.powers.weird.table.some(r => /Corruption/.test(r.effect)), false);
 
 // Vehicles
 const covers = rows => [...Array(20)].every((_, i) => rows.filter(r => i + 1 >= r.min && i + 1 <= r.max).length === 1);

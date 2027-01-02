@@ -5,7 +5,7 @@ import { esc, signed, options, groupedOptions, cap } from './dom.js';
 
 const qualityByBonus = (D, bonus) => D.gear.quality.find(q => q.weapon_bonus === bonus)?.id || 'standard';
 
-// The genre a universal item is named for: the first of the campaign's Genres the item has a name in.
+// The genre a universal item is named for: the first of the campaign's settings the item has a name in.
 function localName(D, c, item) {
   const g = c.genres.find(x => item.names[x]) || 'fantasy';
   return { genre: g, name: item.names[g] || item.name };
@@ -174,7 +174,7 @@ export function renderGear(D, c, rollBtn) {
     <p class="hint">${esc(D.items.rules)} Only the highest Enhancement to a given roll counts.</p>
     <div class="row"><select id="universal-pick">${options(universal, '', 'Universal item…')}</select>
       <button type="button" data-gear="add-universal">Add</button></div>
-    <div class="row"><select id="genre-item-pick">${groupedOptions(genreGroups, '', 'Genre item…')}</select>
+    <div class="row"><select id="genre-item-pick">${groupedOptions(genreGroups, '', 'Setting item…')}</select>
       <button type="button" data-gear="add-genre-item">Add</button>
       <button type="button" data-gear="custom-item">Build your own</button></div>
     ${itemRows}</section>`;

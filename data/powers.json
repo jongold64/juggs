@@ -230,14 +230,14 @@
     }
   ],
   "weird": {
-    "source": "Book of Genres, Weird Magic. Tainted is tracked as Corruption (DECISIONS.md).",
-    "when": "Whenever you cast a Weird Magic Power, roll d20 after the Power's success or failure is resolved. The result applies on top of the normal Power effect. A Bane (natural 1) on the cast, or a Backlash or Revelation result, adds 1 Corruption.",
+    "source": "Book of Settings, Weird Magic. Tainted is its own setting track (DECISIONS.md).",
+    "when": "Whenever you cast a Weird Magic Power, roll d20 after the Power's success or failure is resolved. The result applies on top of the normal Power effect. A Bane (natural 1) on the cast, or a Backlash or Revelation result, adds 1 Tainted.",
     "table": [
       {
         "min": 1,
         "max": 2,
         "name": "Backlash",
-        "effect": "The Power also targets the caster at half effect. Add 1 Corruption immediately."
+        "effect": "The Power also targets the caster at half effect. Add 1 Tainted immediately."
       },
       {
         "min": 3,
@@ -296,7 +296,7 @@
         "min": 20,
         "max": 20,
         "name": "Revelation",
-        "effect": "The caster briefly perceives something they were not meant to see. The GM narrates a fragment of forbidden knowledge. Mark 1 Resolve box. Add 1 Corruption."
+        "effect": "The caster briefly perceives something they were not meant to see. The GM narrates a fragment of forbidden knowledge. Mark 1 Resolve box. Add 1 Tainted."
       }
     ],
     "fallout_when": "On a Weird Magic cast, a natural 1 while using Effort 3+ boxes is Weird Fallout instead of the normal Effort Fallout. Roll d20:",
@@ -305,29 +305,29 @@
         "min": 1,
         "max": 5,
         "name": "Uncontrolled outward",
-        "effect": "The Power manifests in the environment. Add 1 Corruption."
+        "effect": "The Power manifests in the environment. Add 1 Tainted."
       },
       {
         "min": 6,
         "max": 10,
         "name": "Inward",
-        "effect": "The caster gains Removed (Spirit) for the rest of the scene. Add 1 Corruption."
+        "effect": "The caster gains Removed (Spirit) for the rest of the scene. Add 1 Tainted."
       },
       {
         "min": 11,
         "max": 15,
         "name": "Unravelling",
-        "effect": "The Power fails completely — no effect, pool cost still paid. Add 1 Corruption."
+        "effect": "The Power fails completely — no effect, pool cost still paid. Add 1 Tainted."
       },
       {
         "min": 16,
         "max": 20,
         "name": "Something notices",
-        "effect": "The GM introduces a supernatural consequence in the next scene — an entity drawn by the signal, a shift in local reality, an uninvited presence. Add 2 Corruption."
+        "effect": "The GM introduces a supernatural consequence in the next scene — an entity drawn by the signal, a shift in local reality, an uninvited presence. Add 2 Tainted."
       }
     ],
     "notes": [
-      "Weird Control (Willpower, DC 13): try to direct or suppress a Weird Table result before it resolves — choose between the rolled result and a re-roll. Succeeding twice on Weird Control in one scene adds 1 Corruption.",
+      "Weird Control (Willpower, DC 13): try to direct or suppress a Weird Table result before it resolves — choose between the rolled result and a re-roll. Succeeding twice on Weird Control in one scene adds 1 Tainted.",
       "Weird Read (Acuity): after 3+ Weird rolls in a session, the GM gives insight into what the Weird is doing.",
       "Witnesses to Weird Magic, allies included, make a Horror Check DC 13 when they see it cast. The caster is exempt.",
       "The Weird Role changes these rolls: roll twice and choose (Step 1), Revelation marks no Resolve (Step 2), declare a result once per scene (Step 3), choose the Drain pool (Step 4), redirect Backlash to a visible target (Step 5)."

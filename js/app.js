@@ -231,8 +231,8 @@ function renderCharacter() {
   const needs = D.genres.filter(g => c.genres.includes(g.id) && (g.requires || []).some(r => !c.genres.includes(r)))
     .map(g => `${g.name} needs ${g.requires.map(r => D.genresById.get(r).name).join(' and ')} switched on too.`);
   const campaign = card('Campaign', `
-    <p class="hint">Genres are agreed at Session Zero. Each one adds its skills; Magic, Psionics and Weird Magic
-      unlock their Roles.</p>
+    <p class="hint">Settings are agreed at Session Zero and can be combined. Each one adds its skills; Magic, Psionics and
+      Weird Magic unlock their Roles.</p>
     <div class="genre-grid">${genreBoxes}</div>${problems(needs)}
     <label class="row">Level <select data-bind="level" data-type="int">${options(
       Array.from({ length: 20 }, (_, i) => ({ value: i + 1, label: `${i + 1} (${R.tierFor(D, i + 1).name})` })), c.level)}</select></label>

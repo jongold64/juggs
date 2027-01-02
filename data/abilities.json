@@ -79,7 +79,7 @@
       "name": "Belief",
       "domain": "spirit",
       "slot": "attack",
-      "description": "Channeling conviction into power — divine force, healing, and spiritual assault. Used with Channel in the Magic Overlay."
+      "description": "Channeling conviction into power — divine force, healing, and spiritual assault. Used with Channel in settings with magic."
     },
     {
       "id": "mor",

@@ -29,6 +29,13 @@ function poolTrack(D, c, pool, info) {
   return { boxes: boxes.join(''), legend, marked, band };
 }
 
+// Setting tracks (Dread, Tainted) show only when a setting the campaign uses adds them.
+function settingTracks(D, c) {
+  const on = [...R.enabledGenres(D, c)].flatMap(g => D.genresById.get(g).tracks || []);
+  return [['dread', 15, 'setting track · apart from Resolve'], ['tainted', 5, 'setting track · Corruption’s scale']]
+    .filter(([k]) => on.includes(k));
+}
+
 function trackerBoxes(c, key, max) {
   const v = c.play.trackers[key];
   return Array.from({ length: max }, (_, i) => `<button type="button" class="box small${i < v ? ' marked' : ''}" data-track="${key}"
@@ -51,7 +58,7 @@ export function renderSheet(D, c) {
   // Identity: three rows
   const identity = `<section class="s-box s-wide s-compact"><h3>Identity</h3><div class="sf-grid six">
     ${field('Character name', c.name, 'span2')}
-    ${field('Player', c.player)}${field('Level', `${c.level} · ${tier.name}`)}${field('Genre', genres, 'span2')}
+    ${field('Player', c.player)}${field('Level', `${c.level} · ${tier.name}`)}${field('Setting', genres, 'span2')}
     ${field('Concept', c.concept, 'span2')}${field('Role', roleNames)}${field('Level 1 Feats', firstFeats.join(', '))}
     ${field('Race', race ? `${race.name}${c.raceChoice ? ` (${R.veilLine(D, c)?.name || c.raceChoice})` : ''}` : '')}${field('Origin', origin ? `${origin.name}${c.originChoice ? ` (${c.originChoice})` : ''}` : '')}
     ${field('Background', apt?.name)}
@@ -222,7 +229,7 @@ export function renderSheet(D, c) {
     <p class="s-hint">Each Milestone, pick one: ${ms.menu.map(m => m.name).join(' · ')}.</p>`;
   const trackers = `<section class="s-box"><h3>Status Trackers</h3>
     ${[['corruption', 5, 'persistent · never resets'], ['fear', 4, 'individual, acute'], ['morale', 5, 'party shared'],
-       ['sanity', 4, 'horror campaigns']].map(([k, n, note]) =>
+       ['sanity', 4, 'horror campaigns'], ...settingTracks(D, c)].map(([k, n, note]) =>
       `<div class="s-tracker"><span>${cap(k)}</span><span class="s-boxes">${trackerBoxes(c, k, n)}</span><span class="s-hint">${note}</span></div>`).join('')}
     <p class="s-hint">Corruption: Clean · Tainted 1–2 · Marked 3–4 · Claimed 5</p>
     <h4>Advancement</h4>${milestones}</section>`;

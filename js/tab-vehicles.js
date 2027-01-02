@@ -1,9 +1,9 @@
-// The Vehicles tab: pick vehicles from the catalog (filtered by the campaign's Genres) and see their Systems, tracks
+// The Vehicles tab: pick vehicles from the catalog (filtered by the campaign's settings) and see their Systems, tracks
 // and what this character rolls at each station.
 import * as R from './rules.js';
 import { esc, signed, groupedOptions } from './dom.js';
 
-// Catalog entries for the campaign's Genres. Vehicles with no Genre (the Mech setting) always show.
+// Catalog entries for the campaign's settings. Vehicles with no setting (the Mech setting) always show.
 function shown(D, c) {
   return D.vehicles.catalog.filter(v => !c.genres.length || !v.genres.length || v.genres.some(g => c.genres.includes(g)));
 }
@@ -82,7 +82,7 @@ export function renderVehicles(D, c, rollBtn) {
     <p class="hint">${esc(V.rules.systems)} ${esc(V.rules.bands)}</p>
     <div class="row"><select id="vehicle-pick">${groupedOptions(groups, '', 'Choose a vehicle…')}</select>
       <button type="button" data-vehicle="add">Add</button></div>
-    ${c.vehicles.length ? '' : '<p class="hint">No vehicles yet. The list follows the campaign’s Genres on the Character tab.</p>'}</section>`;
+    ${c.vehicles.length ? '' : '<p class="hint">No vehicles yet. The list follows the campaign’s settings on the Character tab.</p>'}</section>`;
 
   const hitCard = `<section class="card wide"><h2>Running a vehicle</h2>
     <p class="hint">${esc(V.rules.deflect)} ${esc(V.rules.hit_cap)}</p>
