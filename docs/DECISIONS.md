@@ -1553,3 +1553,16 @@ changes: each cut keeps one full statement of the rule (and a short pointer wher
 - The standalone Glossary's page numbers were refreshed from new exports of the six books (129 of 253 had moved,
   some since the Feat standardization); its text is unchanged. The Core is now 228 pages (was 235).
 - Backup: `_Backups/Before_Redundancy_Pass`.
+
+## Fantasy item names no longer D&D's (decided 2027-01-02)
+
+The author asked for the 13 signature D&D item names in Items by Setting (Fantasy) to be renamed. What each item does
+is unchanged: Flame Tongue → **Emberbrand**, Cloak of Elvenkind → **Shadowweave Cloak**, Bag of Holding →
+**Bottomless Satchel**, Bag of Tricks → **Menagerie Pouch**, Figurine of Wondrous Power → **Waking Figurine**, Deck of
+Many Things → **Deck of Fortunes**, Horn of Valhalla → **Warhost Horn**, Instrument of the Bards → **Heartstring Lute**,
+Ioun Stone → **Halo Stone**, Robe of the Archmagi → **Mantle of Warding**, Rod of Lordly Might → **Sixfold Rod**, Manual
+of Bodily Health → **Tome of Becoming**, Portable Hole → **Folding Pit**. The Fantasy-only items' ids changed with their
+names; saved characters keep their own copy of an item's name, so no migration is needed. Kept as generic: Potion of
+Healing, Winged Boots, Adamantine Armor. Not yet renamed (D&D names that read as plain description): Everburning
+Torch, Sending Stone, Gem of Seeing, Stone of Good Luck, Chime of Opening, Wand of Web; and the item templates'
+example lists still name D&D items (Belt of Giant Strength, Bracers of Defense, Luck Blade and others).

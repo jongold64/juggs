@@ -7,7 +7,7 @@
       "summary": "Adds to a roll you were already making.",
       "grants": "+1 / +2 / +3 to one named Skill, Attack, Deflect, Defend, or Ability Score.",
       "rating": "Rating 1-5 = +1 to +5 (the bonus equals the Rating). Only the highest Enhancement to a given roll applies; they do not stack with each other.",
-      "examples": "Flame Tongue, Belt of Giant Strength, Headband of Intellect, Bracers of Defense, Cloak of Protection, weapon and armor runes",
+      "examples": "Emberbrand, Belt of Giant Strength, Headband of Intellect, Bracers of Defense, Cloak of Protection, weapon and armor runes",
       "has_rating": true,
       "rating_values": {
         "1": "+1",
@@ -55,7 +55,7 @@
       "summary": "Grants a capability the character did not previously have.",
       "grants": "One named ability: a movement mode, a sense, a form of access, or a means of carrying, communicating, or perceiving.",
       "rating": "Faculties have no Rating — you either have the capability or you do not. Some carry a per-scene or per-session limit, noted on the item.",
-      "examples": "Winged Boots, Bag of Holding, Goggles of Night, Ring of Water Walking, Amulet of the Planes, Decanter of Endless Water, Crystal Ball",
+      "examples": "Winged Boots, Bottomless Satchel, Goggles of Night, Ring of Water Walking, Amulet of the Planes, Decanter of Endless Water, Crystal Ball",
       "has_rating": false
     },
     {
@@ -64,7 +64,7 @@
       "summary": "Once per session, decisively changes one outcome.",
       "grants": "Negate a hit, reroll any roll, auto-succeed at one Check, escape any Condition, or undo one consequence. Declared after the result is known.",
       "rating": "Reserve items have no Rating and no charges — one use, refreshing at session end. A character may benefit from only one Reserve item per session regardless of how many they carry.",
-      "examples": "Luck Blade, Stone of Good Luck, Ring of Evasion, Rod of Security, Deck of Many Things, Elder Sign",
+      "examples": "Luck Blade, Stone of Good Luck, Ring of Evasion, Rod of Security, Deck of Fortunes, Elder Sign",
       "has_rating": false
     }
   ],
@@ -317,7 +317,7 @@
       "template": "enhancement",
       "rating_text": "Rating 1-5 = +1 to +5",
       "names": {
-        "fantasy": "Flame Tongue",
+        "fantasy": "Emberbrand",
         "horror": "Silver Bullet",
         "cthulhu": "Service Revolver",
         "modern": "Match-Grade Barrel",
@@ -341,7 +341,7 @@
       "template": "faculty",
       "rating_text": "No Rating",
       "names": {
-        "fantasy": "Cloak of Elvenkind",
+        "fantasy": "Shadowweave Cloak",
         "horror": "Warding Chalk",
         "cthulhu": "Unremarkable Coat",
         "modern": "Signal Blocker",
@@ -365,7 +365,7 @@
       "template": "faculty",
       "rating_text": "No Rating",
       "names": {
-        "fantasy": "Bag of Holding",
+        "fantasy": "Bottomless Satchel",
         "horror": "Hunting Trunk",
         "cthulhu": "Gladstone Bag",
         "modern": "Go Bag",
@@ -506,71 +506,71 @@
   ],
   "genre_items": [
     {
-      "id": "fantasy-bag-of-tricks",
-      "name": "Bag of Tricks",
+      "id": "fantasy-menagerie-pouch",
+      "name": "Menagerie Pouch",
       "genre": "fantasy",
       "template": "faculty",
       "text": "Draws out a random living beast, once per scene."
     },
     {
-      "id": "fantasy-figurine-of-wondrous-power",
-      "name": "Figurine of Wondrous Power",
+      "id": "fantasy-waking-figurine",
+      "name": "Waking Figurine",
       "genre": "fantasy",
       "template": "faculty",
       "text": "Statuette becomes a loyal mount or guardian."
     },
     {
-      "id": "fantasy-deck-of-many-things",
-      "name": "Deck of Many Things",
+      "id": "fantasy-deck-of-fortunes",
+      "name": "Deck of Fortunes",
       "genre": "fantasy",
       "template": "reserve",
       "text": "Draw once. The GM decides what you have done."
     },
     {
-      "id": "fantasy-horn-of-valhalla",
-      "name": "Horn of Valhalla",
+      "id": "fantasy-warhost-horn",
+      "name": "Warhost Horn",
       "genre": "fantasy",
       "template": "reservoir",
       "text": "3 charges. Each summons spectral warriors for a scene."
     },
     {
-      "id": "fantasy-instrument-of-the-bards",
-      "name": "Instrument of the Bards",
+      "id": "fantasy-heartstring-lute",
+      "name": "Heartstring Lute",
       "genre": "fantasy",
       "template": "enhancement",
       "text": "+2 to Persuade and Lead when performed."
     },
     {
-      "id": "fantasy-ioun-stone",
-      "name": "Ioun Stone",
+      "id": "fantasy-halo-stone",
+      "name": "Halo Stone",
       "genre": "fantasy",
       "template": "enhancement",
       "text": "Orbits the head. +1 to one Ability Score, never removed."
     },
     {
-      "id": "fantasy-robe-of-the-archmagi",
-      "name": "Robe of the Archmagi",
+      "id": "fantasy-mantle-of-warding",
+      "name": "Mantle of Warding",
       "genre": "fantasy",
       "template": "ward",
       "text": "Armor 2 and +2 against hostile Powers."
     },
     {
-      "id": "fantasy-rod-of-lordly-might",
-      "name": "Rod of Lordly Might",
+      "id": "fantasy-sixfold-rod",
+      "name": "Sixfold Rod",
       "genre": "fantasy",
       "template": "faculty",
       "text": "Becomes six different weapons and tools on command."
     },
     {
-      "id": "fantasy-manual-of-bodily-health",
-      "name": "Manual of Bodily Health",
+      "id": "fantasy-tome-of-becoming",
+      "name": "Tome of Becoming",
       "genre": "fantasy",
       "template": "faculty",
       "text": "Read over a month. One Ability Score +1, permanently."
     },
     {
-      "id": "fantasy-portable-hole",
-      "name": "Portable Hole",
+      "id": "fantasy-folding-pit",
+      "name": "Folding Pit",
       "genre": "fantasy",
       "template": "faculty",
       "text": "A hole you fold up and carry. Ten feet deep."

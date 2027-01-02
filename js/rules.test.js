@@ -352,7 +352,7 @@ check('Sword attack = Str 4 + Combat (Melee) 2 + Standard 2',
 const bow = { name: 'Bow', quality: 'quality', kind: 'ranged' };
 check('Ranged uses Agility and Combat (Ranged)', R.weaponAttack(D, make({ base: spread, focus }), bow).total, 3 + 1 + 3);
 check('Attack Enhancement stacks with quality', R.weaponAttack(D, make({ base: spread, focus,
-  items: [{ name: 'Flame Tongue', template: 'enhancement', rating: 3, appliesTo: 'attack' }] }), warrior.weapons[0]).total, 11);
+  items: [{ name: 'Emberbrand', template: 'enhancement', rating: 3, appliesTo: 'attack' }] }), warrior.weapons[0]).total, 11);
 check('Only the highest Enhancement counts', R.enhancements(make({ items: [
   { template: 'enhancement', rating: 2, appliesTo: 'attack' }, { template: 'enhancement', rating: 4, appliesTo: 'attack' }] })).attack, 4);
 check('Skill Enhancement adds to that skill', R.skillTotal(D, make({ base: spread, focus,
